@@ -29,6 +29,22 @@ class Settings(BaseSettings):
     CATALOG_MANIFEST_PATH: Path = (
         REPO_ROOT / "backend" / "data" / "catalog" / "DATASET_MANIFEST.yaml"
     )
+    # v2 smart assistant. The key lives only here (backend .env), never in the app or git.
+    AI_ENABLED: bool = True
+    GEMINI_API_KEY: SecretStr | None = None
+    GEMINI_CHAT_MODEL: str = "gemini-3.8-flash"
+    GEMINI_VISION_MODEL: str = "gemini-3.8-flash"
+    GEMINI_TIMEOUT_SECONDS: float = 30.0
+    GEMINI_MAX_RETRIES: int = 2
+    AI_CHAT_DAILY_LIMIT: int = 30
+    AI_VISION_DAILY_LIMIT: int = 10
+    # Open Food Facts product reads (v3.6 API, 15 reads/min/IP).
+    OFF_BASE_URL: str = "https://world.openfoodfacts.org"
+    OFF_API_VERSION: str = "v3.6"
+    OFF_CONTACT: str = ""
+    OFF_TIMEOUT_SECONDS: float = 8.0
+    OFF_READS_PER_MINUTE: int = 15
+    PRODUCT_CACHE_DAYS: int = 30
 
     @field_validator("DATABASE_URL")
     @classmethod

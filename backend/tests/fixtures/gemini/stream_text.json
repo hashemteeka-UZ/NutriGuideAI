@@ -1,0 +1,15 @@
+[
+  {
+    "candidates": [{"content": {"role": "model", "parts": [{"text": "Thinking about sodium and fluid balance.", "thought": true}]}, "index": 0}],
+    "modelVersion": "gemini-3.8-flash"
+  },
+  {
+    "candidates": [{"content": {"role": "model", "parts": [{"text": "Salt makes the body hold more water, "}]}, "index": 0}],
+    "modelVersion": "gemini-3.8-flash"
+  },
+  {
+    "candidates": [{"content": {"role": "model", "parts": [{"text": "which raises the pressure inside blood vessels."}]}, "finishReason": "STOP", "index": 0}],
+    "usageMetadata": {"promptTokenCount": 20, "candidatesTokenCount": 18, "totalTokenCount": 38},
+    "modelVersion": "gemini-3.8-flash"
+  }
+]

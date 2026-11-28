@@ -1,0 +1,18 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "{\"dish\": \"Couscous with chickpeas and lamb\", \"items\": [{\"name\": \"couscous, cooked\", \"grams\": 180}, {\"name\": \"lamb, stewed\", \"grams\": 90}, {\"name\": \"chickpeas, cooked\", \"grams\": 50}, {\"name\": \"tomato sauce\", \"grams\": 30}]}"
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {"promptTokenCount": 41, "candidatesTokenCount": 62, "totalTokenCount": 103},
+  "modelVersion": "gemini-3.8-flash"
+}

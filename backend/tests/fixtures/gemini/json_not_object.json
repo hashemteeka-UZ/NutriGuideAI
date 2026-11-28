@@ -1,0 +1,10 @@
+{
+  "candidates": [
+    {
+      "content": {"role": "model", "parts": [{"text": "[\"couscous\", \"lamb\"]"}]},
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "modelVersion": "gemini-3.8-flash"
+}
