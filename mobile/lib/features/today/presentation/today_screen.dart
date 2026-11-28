@@ -152,6 +152,7 @@ class TodayScreen extends ConsumerWidget {
                       const SizedBox(height: 14),
                       _WaterCard(water: water),
                       ...latestReading,
+                      const ExtrasSection(),
                     ] else ...<Widget>[
                       _CalorieCard(
                         plan: plan,

@@ -459,6 +459,44 @@ void main() {
     expect(find.byKey(const Key('extra-m-1')), findsNothing);
   });
 
+  testNutriguide('a scanned product shows on Today without a plan', (
+    tester,
+  ) async {
+    final database = await seeded(withPlan: false);
+    addTearDown(database.close);
+    await database
+        .into(database.consumptionLogs)
+        .insert(
+          ConsumptionLogsCompanion.insert(
+            clientUuid: 'd-1',
+            kind: 'DISH',
+            logDate: '2026-10-25',
+            consumedAt: DateTime.utc(2026, 10, 25, 7),
+            name: const Value('عصير'),
+            kcal: const Value(120),
+            state: 'PENDING',
+          ),
+        );
+    await pumpNutriguide(
+      tester,
+      auth: _signedIn(),
+      database: database,
+      extra: at(),
+    );
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('extra-d-1')),
+      200,
+      scrollable: find
+          .descendant(
+            of: find.byKey(const Key('today-screen')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    expect(find.text('إضافات اليوم'), findsOneWidget);
+    expect(find.textContaining('120 سعرة'), findsOneWidget);
+  });
+
   testWidgets('the bottle waves only when motion is on', (tester) async {
     Future<void> pump({required bool disable}) {
       return tester.pumpWidget(
