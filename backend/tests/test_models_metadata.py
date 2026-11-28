@@ -84,6 +84,7 @@ USER_TABLES = {
     "health_readings",
     "product_cache",
     "ai_usage",
+    "ai_usage_global",
     "daily_activity",
     "consumption_log_items",
 }
@@ -126,7 +127,11 @@ NON_FK_PK_COLUMNS = {
 }
 # Single-column PKs that are also the FK to the parent (1:1, §11.2).
 FK_AS_PK = {"user_profiles": "user_id"}
-SURROGATE_PK_TABLES = sorted(EXPECTED_TABLES - COMPOSITE_PK.keys() - FK_AS_PK.keys())
+# Single-column natural PKs that are neither identity nor FK.
+NATURAL_PK = {"ai_usage_global": "day"}
+SURROGATE_PK_TABLES = sorted(
+    EXPECTED_TABLES - COMPOSITE_PK.keys() - FK_AS_PK.keys() - NATURAL_PK.keys()
+)
 
 # §15.10 audit-column classes.
 MUTABLE_TABLES = {
@@ -154,6 +159,7 @@ MUTABLE_TABLES = {
     "health_readings",
     "product_cache",
     "ai_usage",
+    "ai_usage_global",
     "daily_activity",
 }
 # weight_logs.updated_at is client-supplied (§11.10), so the ORM must not maintain it.
@@ -320,6 +326,15 @@ def test_fk_as_pk(table_name: str, column: str) -> None:
     assert col.foreign_keys
     assert col.identity is None
     assert isinstance(col.type, BigInteger)
+
+
+@pytest.mark.parametrize(("table_name", "column"), sorted(NATURAL_PK.items()))
+def test_natural_pk(table_name: str, column: str) -> None:
+    table = _table(table_name)
+    assert [c.name for c in table.primary_key.columns] == [column]
+    col = table.c[column]
+    assert not col.foreign_keys
+    assert col.identity is None
 
 
 @pytest.mark.parametrize("table_name", sorted(EXPECTED_TABLES))
@@ -784,8 +799,10 @@ def test_consumption_logs_columns_and_checks() -> None:
         " AND (meal_id IS NOT NULL OR food_id IS NOT NULL OR entry_label IS NOT NULL)",
         "meal_id IS NOT NULL OR food_id IS NOT NULL"
         " OR (grams_consumed IS NOT NULL AND grams_consumed > 0 AND servings_consumed IS NULL)",
-        "meal_id IS NULL OR (servings_consumed > 0 AND grams_consumed IS NULL)",
-        "food_id IS NULL OR (grams_consumed > 0 AND servings_consumed IS NULL)",
+        "meal_id IS NULL OR (servings_consumed IS NOT NULL AND servings_consumed > 0"
+        " AND grams_consumed IS NULL)",
+        "food_id IS NULL OR (grams_consumed IS NOT NULL AND grams_consumed > 0"
+        " AND servings_consumed IS NULL)",
         "plan_item_id IS NULL OR meal_id IS NOT NULL",
         "entry_group IS NULL OR meal_id IS NULL",
         "entry_label IS NULL OR (entry_group IS NOT NULL AND length(btrim(entry_label)) > 0)",

@@ -464,6 +464,11 @@ CHECK_CASES: dict[str, CheckCase] = {
         positive={"chat_count": 0, "vision_count": 0},
         negative={"vision_count": -1},
     ),
+    "ck_ai_usage_global_counts_non_negative": CheckCase(
+        table="ai_usage_global",
+        positive={"chat_count": 0, "vision_count": 0},
+        negative={"chat_count": -1},
+    ),
     "ck_daily_activity_steps_non_negative": CheckCase(
         table="daily_activity",
         positive={"steps": 0},

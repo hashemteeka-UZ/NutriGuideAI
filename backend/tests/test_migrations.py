@@ -18,11 +18,16 @@ from app.db.base import Base
 ALEMBIC_INI = Path(__file__).resolve().parents[1] / "alembic.ini"
 
 PROJECT_TABLES = set(Base.metadata.tables)
+# Single-column PKs that are neither identity nor FK (a natural key).
+NATURAL_PKS = {("ai_usage_global", "day")}
 SURROGATE_PKS = sorted(
-    (table.name, col.name)
-    for table in Base.metadata.tables.values()
-    for col in table.primary_key.columns
-    if len(table.primary_key.columns) == 1 and not col.foreign_keys
+    {
+        (table.name, col.name)
+        for table in Base.metadata.tables.values()
+        for col in table.primary_key.columns
+        if len(table.primary_key.columns) == 1 and not col.foreign_keys
+    }
+    - NATURAL_PKS
 )
 GIN_TRGM_INDEXES = {
     "ix_ingredient_aliases_alias_normalized",
@@ -62,6 +67,7 @@ MIGRATION_0007_TABLES = {
     "health_readings",
     "product_cache",
     "ai_usage",
+    "ai_usage_global",
     "daily_activity",
     "consumption_log_items",
 }
@@ -367,6 +373,47 @@ def test_0006_existing_profile_keeps_its_other_values(migration_db: Engine) -> N
         conn.execute(text("DELETE FROM users"))
 
 
+def test_0007_stops_when_a_food_log_has_no_grams(migration_db: Engine) -> None:
+    _upgrade(migration_db, "0006")
+    with migration_db.begin() as conn:
+        user_id = conn.execute(
+            text(
+                "INSERT INTO users (email, hashed_password) "
+                "VALUES ('nulls@example.com', 'hashed') RETURNING user_id"
+            )
+        ).scalar_one()
+        category_id = conn.execute(
+            text(
+                "INSERT INTO categories (name_en, name_ar) VALUES ('c', 'ت') RETURNING category_id"
+            )
+        ).scalar_one()
+        food_id = conn.execute(
+            text(
+                "INSERT INTO foods (category_id, description, basis_grams, external_source, "
+                "external_code, state, source_reference) "
+                "VALUES (:c, 'rice', 100, 'MANUAL', 'rice-1', 'raw', 'test') RETURNING food_id"
+            ),
+            {"c": category_id},
+        ).scalar_one()
+        conn.execute(
+            text(
+                "INSERT INTO consumption_logs (user_id, consumed_at, log_date, food_id, "
+                "nutrients_snapshot) VALUES (:u, '2026-03-01T12:00:00Z', '2026-03-01', :f, '{}')"
+            ),
+            {"u": user_id, "f": food_id},
+        )
+    with pytest.raises(RuntimeError, match="1 consumption_logs rows violate "):
+        _upgrade(migration_db, "0007")
+    assert _current_revision(migration_db) == "0006"
+    with migration_db.begin() as conn:
+        conn.execute(text("DELETE FROM consumption_logs"))
+        conn.execute(text("DELETE FROM foods"))
+        conn.execute(text("DELETE FROM categories"))
+        conn.execute(text("DELETE FROM users"))
+    _upgrade(migration_db, "0007")
+    assert _current_revision(migration_db) == "0007"
+
+
 def test_no_drift_between_migration_and_models(migration_db: Engine) -> None:
     _upgrade(migration_db)
     with migration_db.connect() as conn:
@@ -380,7 +427,7 @@ def test_no_drift_between_migration_and_models(migration_db: Engine) -> None:
 def test_migrated_schema_shape(migration_db: Engine) -> None:
     _upgrade(migration_db)
 
-    assert len(PROJECT_TABLES) == 42
+    assert len(PROJECT_TABLES) == 43
     assert _tables(migration_db) == PROJECT_TABLES | {"alembic_version"}
     assert "pg_trgm" in _extensions(migration_db)
 

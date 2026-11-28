@@ -311,11 +311,13 @@ class ConsumptionLog(Base):
             name="dish_requires_grams",
         ),
         CheckConstraint(
-            "meal_id IS NULL OR (servings_consumed > 0 AND grams_consumed IS NULL)",
+            "meal_id IS NULL OR (servings_consumed IS NOT NULL AND servings_consumed > 0"
+            " AND grams_consumed IS NULL)",
             name="meal_requires_servings",
         ),
         CheckConstraint(
-            "food_id IS NULL OR (grams_consumed > 0 AND servings_consumed IS NULL)",
+            "food_id IS NULL OR (grams_consumed IS NOT NULL AND grams_consumed > 0"
+            " AND servings_consumed IS NULL)",
             name="food_requires_grams",
         ),
         CheckConstraint("plan_item_id IS NULL OR meal_id IS NOT NULL", name="plan_item_needs_meal"),

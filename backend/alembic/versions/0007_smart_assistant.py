@@ -1,13 +1,15 @@
 """smart assistant: health readings, product cache, AI usage, daily activity, dish logs
 
 Fifth post-freeze change (v2 smart assistant, §20.1). New tables health_readings,
-product_cache, ai_usage, daily_activity and consumption_log_items;
-user_profiles.ai_consent_at; weight_logs gains a HEALTH_CONNECT source with
-external_id and device_name. consumption_logs accepts an off-catalog dish row
-(no meal, no food, entry_label set, grams = total of its items), so one_target and
-entry_group_food_only are replaced. Downgrade restores the 0006 CHECKs and fails if
-dish rows or Health Connect weights exist, which is acceptable: both are only
-written after this revision.
+product_cache, ai_usage, ai_usage_global (project-wide counts per Pacific day),
+daily_activity and consumption_log_items; user_profiles.ai_consent_at; weight_logs
+gains a HEALTH_CONNECT source with external_id and device_name. consumption_logs
+accepts an off-catalog dish row (no meal, no food, entry_label set, grams = total of
+its items), so one_target and entry_group_food_only are replaced. The 0001 CHECKs
+meal_requires_servings and food_requires_grams are recreated so a NULL amount is
+rejected; the upgrade stops with a row count if existing rows violate them.
+Downgrade restores the 0001/0006 CHECKs and fails if dish rows or Health Connect
+weights exist, which is acceptable: both are only written after this revision.
 
 Revision ID: 0007
 Revises: 0006
@@ -29,6 +31,17 @@ depends_on: str | Sequence[str] | None = None
 ONE_TARGET_0006 = "(meal_id IS NOT NULL) <> (food_id IS NOT NULL)"
 ENTRY_GROUP_0006 = "entry_group IS NULL OR food_id IS NOT NULL"
 WEIGHT_SOURCE_0006 = "source IN ('MANUAL')"
+MEAL_SERVINGS_0001 = "meal_id IS NULL OR (servings_consumed > 0 AND grams_consumed IS NULL)"
+FOOD_GRAMS_0001 = "food_id IS NULL OR (grams_consumed > 0 AND servings_consumed IS NULL)"
+# A CHECK passes when it evaluates to NULL, so `x > 0` alone lets x = NULL through.
+MEAL_SERVINGS = (
+    "meal_id IS NULL OR (servings_consumed IS NOT NULL AND servings_consumed > 0"
+    " AND grams_consumed IS NULL)"
+)
+FOOD_GRAMS = (
+    "food_id IS NULL OR (grams_consumed IS NOT NULL AND grams_consumed > 0"
+    " AND servings_consumed IS NULL)"
+)
 
 
 def _timestamps(*, client_updated_at: bool) -> list[sa.Column[datetime]]:
@@ -50,6 +63,24 @@ def _user_fk(table: str, column: str = "user_id") -> sa.ForeignKeyConstraint:
         name=op.f(f"fk_{table}_{column}_users"),
         ondelete="CASCADE",
     )
+
+
+def _replace_consumption_check(name: str, definition: str, *, verify: bool) -> None:
+    if verify:
+        violating = (
+            op.get_bind()
+            .execute(
+                sa.text(f"SELECT count(*) FROM consumption_logs WHERE ({definition}) IS NOT TRUE")
+            )
+            .scalar_one()
+        )
+        if violating:
+            raise RuntimeError(
+                f"{violating} consumption_logs rows violate ck_consumption_logs_{name};"
+                " fix them before upgrading"
+            )
+    op.drop_constraint(op.f(f"ck_consumption_logs_{name}"), "consumption_logs", type_="check")
+    op.create_check_constraint(op.f(f"ck_consumption_logs_{name}"), "consumption_logs", definition)
 
 
 def upgrade() -> None:
@@ -93,6 +124,8 @@ def upgrade() -> None:
         "consumption_logs",
         "entry_group IS NULL OR meal_id IS NULL",
     )
+    _replace_consumption_check("meal_requires_servings", MEAL_SERVINGS, verify=True)
+    _replace_consumption_check("food_requires_grams", FOOD_GRAMS, verify=True)
 
     op.create_table(
         "health_readings",
@@ -176,6 +209,7 @@ def upgrade() -> None:
         sa.Column("per100", postgresql.JSONB(astext_type=sa.Text()), nullable=False),
         sa.Column("allergens", postgresql.ARRAY(sa.Text()), server_default="{}", nullable=False),
         sa.Column("nutriscore", sa.String(length=1), nullable=True),
+        sa.Column("is_drink", sa.Boolean(), server_default=sa.text("false"), nullable=False),
         sa.Column("fetched_at", sa.DateTime(timezone=True), nullable=False),
         *_timestamps(client_updated_at=False),
         sa.CheckConstraint(
@@ -221,6 +255,19 @@ def upgrade() -> None:
         ),
         _user_fk("ai_usage"),
         sa.PrimaryKeyConstraint("user_id", "day", name=op.f("pk_ai_usage")),
+    )
+
+    op.create_table(
+        "ai_usage_global",
+        sa.Column("day", sa.Date(), nullable=False),
+        sa.Column("chat_count", sa.Integer(), server_default="0", nullable=False),
+        sa.Column("vision_count", sa.Integer(), server_default="0", nullable=False),
+        *_timestamps(client_updated_at=False),
+        sa.CheckConstraint(
+            "chat_count >= 0 AND vision_count >= 0",
+            name=op.f("ck_ai_usage_global_counts_non_negative"),
+        ),
+        sa.PrimaryKeyConstraint("day", name=op.f("pk_ai_usage_global")),
     )
 
     op.create_table(
@@ -299,6 +346,7 @@ def downgrade() -> None:
     )
     op.drop_table("consumption_log_items")
     op.drop_table("daily_activity")
+    op.drop_table("ai_usage_global")
     op.drop_table("ai_usage")
     op.drop_index(
         op.f("ix_product_cache_barcode"),
@@ -309,6 +357,8 @@ def downgrade() -> None:
     op.drop_index(op.f("ix_health_readings_user_id_measured_at"), table_name="health_readings")
     op.drop_table("health_readings")
 
+    _replace_consumption_check("food_requires_grams", FOOD_GRAMS_0001, verify=False)
+    _replace_consumption_check("meal_requires_servings", MEAL_SERVINGS_0001, verify=False)
     op.drop_constraint(
         op.f("ck_consumption_logs_entry_group_not_meal"), "consumption_logs", type_="check"
     )

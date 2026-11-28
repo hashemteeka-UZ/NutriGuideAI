@@ -28,6 +28,7 @@ from app.db.models.reference import (
 )
 from app.db.models.smart import (
     AiUsage,
+    AiUsageGlobal,
     ConsumptionLogItem,
     DailyActivity,
     HealthReading,
@@ -53,6 +54,7 @@ from app.db.models.user import (
 
 __all__ = [
     "AiUsage",
+    "AiUsageGlobal",
     "Allergen",
     "Category",
     "ConditionNutrientLimit",

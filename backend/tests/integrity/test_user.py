@@ -113,6 +113,36 @@ def test_consumption_logs_food_with_servings_and_no_grams_rejected(
     )
 
 
+def test_consumption_logs_food_with_null_amounts_rejected(integrity_conn: Connection) -> None:
+    food_id = make_food(integrity_conn)
+    assert_rejects(
+        integrity_conn,
+        "ck_consumption_logs_food_requires_grams",
+        lambda: make_consumption_log(
+            integrity_conn,
+            meal_id=None,
+            food_id=food_id,
+            servings_consumed=None,
+            grams_consumed=None,
+        ),
+    )
+
+
+def test_consumption_logs_meal_with_null_amounts_rejected(integrity_conn: Connection) -> None:
+    meal_id = make_meal(integrity_conn)
+    assert_rejects(
+        integrity_conn,
+        "ck_consumption_logs_meal_requires_servings",
+        lambda: make_consumption_log(
+            integrity_conn,
+            meal_id=meal_id,
+            food_id=None,
+            servings_consumed=None,
+            grams_consumed=None,
+        ),
+    )
+
+
 def test_consumption_logs_plan_item_without_meal_rejected(integrity_conn: Connection) -> None:
     item_id = make_meal_plan_item(integrity_conn)
     food_id = make_food(integrity_conn)

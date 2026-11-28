@@ -6,6 +6,7 @@ from typing import Any
 from uuid import UUID
 
 from sqlalchemy import (
+    Boolean,
     CheckConstraint,
     Date,
     DateTime,
@@ -17,6 +18,7 @@ from sqlalchemy import (
     Text,
     UniqueConstraint,
     Uuid,
+    false,
     text,
 )
 from sqlalchemy.dialects.postgresql import ARRAY, JSONB
@@ -142,6 +144,8 @@ class ProductCache(Base):
     per100: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
     allergens: Mapped[list[str]] = mapped_column(ARRAY(Text), nullable=False, server_default="{}")
     nutriscore: Mapped[str | None] = mapped_column(String(1), nullable=True)
+    # FSA drink criteria apply (OFF category en:beverages, or the user said so on a label scan).
+    is_drink: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=false())
     fetched_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     created_at: Mapped[datetime] = created_at_column()
     updated_at: Mapped[datetime] = updated_at_column()
@@ -158,6 +162,21 @@ class AiUsage(Base):
 
     user_id: Mapped[int] = fk_column("users.user_id", ondelete="CASCADE")
     day: Mapped[date] = mapped_column(Date, nullable=False)
+    chat_count: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
+    vision_count: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
+    created_at: Mapped[datetime] = created_at_column()
+    updated_at: Mapped[datetime] = updated_at_column()
+
+
+class AiUsageGlobal(Base):
+    """Project-wide AI calls of one America/Los_Angeles day (Gemini quotas reset then)."""
+
+    __tablename__ = "ai_usage_global"
+    __table_args__ = (
+        CheckConstraint("chat_count >= 0 AND vision_count >= 0", name="counts_non_negative"),
+    )
+
+    day: Mapped[date] = mapped_column(Date, primary_key=True)
     chat_count: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
     vision_count: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
     created_at: Mapped[datetime] = created_at_column()

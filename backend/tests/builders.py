@@ -515,6 +515,10 @@ def values_ai_usage(conn: Connection, **overrides: Any) -> dict[str, Any]:
     return values
 
 
+def values_ai_usage_global(_conn: Connection, **overrides: Any) -> dict[str, Any]:
+    return {"day": date(2026, 1, 1) + timedelta(days=nxt()), **overrides}
+
+
 def values_daily_activity(conn: Connection, **overrides: Any) -> dict[str, Any]:
     values: dict[str, Any] = {
         "day": date(2026, 1, 1) + timedelta(days=nxt()),
@@ -578,6 +582,7 @@ VALUE_BUILDERS: dict[str, Callable[..., dict[str, Any]]] = {
     "health_readings": values_health_readings,
     "product_cache": values_product_cache,
     "ai_usage": values_ai_usage,
+    "ai_usage_global": values_ai_usage_global,
     "daily_activity": values_daily_activity,
     "consumption_log_items": values_consumption_log_items,
 }
@@ -743,6 +748,10 @@ def make_ai_usage(conn: Connection, **overrides: Any) -> tuple[int, date]:
     return make_row(conn, "ai_usage", **overrides)
 
 
+def make_ai_usage_global(conn: Connection, **overrides: Any) -> date:
+    return make_row(conn, "ai_usage_global", **overrides)
+
+
 def make_daily_activity(conn: Connection, **overrides: Any) -> tuple[int, date]:
     return make_row(conn, "daily_activity", **overrides)
 
@@ -794,6 +803,7 @@ MAKERS: dict[str, Callable[..., Any]] = {
         "health_readings": "make_health_reading",
         "product_cache": "make_product_cache",
         "ai_usage": "make_ai_usage",
+        "ai_usage_global": "make_ai_usage_global",
         "daily_activity": "make_daily_activity",
         "consumption_log_items": "make_consumption_log_item",
     }.items()
