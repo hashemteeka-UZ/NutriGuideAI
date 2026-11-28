@@ -2324,4 +2324,461 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get themeTitle => 'Appearance';
+
+  @override
+  String get smartAddLabel => 'Smart add';
+
+  @override
+  String get smartAddTitle => 'Smart add';
+
+  @override
+  String get smartAddSubtitle => 'Choose how to log';
+
+  @override
+  String get smartPhotoTitle => 'Snap your plate';
+
+  @override
+  String get smartPhotoHint => 'We estimate your plate from a photo';
+
+  @override
+  String get smartScanTitle => 'Scan a product';
+
+  @override
+  String get smartScanHint => 'The barcode shows the product\'s health grade';
+
+  @override
+  String get smartVoiceTitle => 'Speak';
+
+  @override
+  String get smartVoiceHint => 'Say what you ate';
+
+  @override
+  String get smartAskTitle => 'Ask the assistant';
+
+  @override
+  String get smartAskHint => 'Questions about your food and plan';
+
+  @override
+  String get smartReadingTitle => 'Log a reading';
+
+  @override
+  String get smartReadingHint => 'Blood pressure or blood sugar';
+
+  @override
+  String get smartSoon => 'Soon';
+
+  @override
+  String get healthTitle => 'My readings';
+
+  @override
+  String get healthBp => 'Pressure';
+
+  @override
+  String get healthGlucose => 'Sugar';
+
+  @override
+  String get healthAdd => 'Add a reading';
+
+  @override
+  String get healthEmptyBp => 'No blood pressure readings yet';
+
+  @override
+  String get healthEmptyGlucose => 'No blood sugar readings yet';
+
+  @override
+  String get healthEmptyBody =>
+      'Log your first reading to follow it alongside your food';
+
+  @override
+  String get healthUrgentBanner =>
+      'See your doctor or call an ambulance if you have symptoms';
+
+  @override
+  String get healthPending => 'Waiting to upload';
+
+  @override
+  String get healthRejected => 'Not accepted by the server';
+
+  @override
+  String get healthChartOpen => 'Chart';
+
+  @override
+  String get healthLatestTitle => 'Latest reading';
+
+  @override
+  String get healthLatestEmpty => 'Log a blood pressure or sugar reading';
+
+  @override
+  String healthPulseValue(String bpm) {
+    return 'Pulse $bpm';
+  }
+
+  @override
+  String get catBpNormal => 'Normal';
+
+  @override
+  String get catBpElevated => 'Elevated';
+
+  @override
+  String get catBpStage1 => 'Stage 1 high';
+
+  @override
+  String get catBpStage2 => 'Stage 2 high';
+
+  @override
+  String get catBpCrisis => 'Very high';
+
+  @override
+  String get catGlucoseLow => 'Low';
+
+  @override
+  String get catGlucoseBelow => 'Below target';
+
+  @override
+  String get catGlucoseIn => 'In target';
+
+  @override
+  String get catGlucoseAbove => 'Above target';
+
+  @override
+  String get catGlucoseHigh => 'Very high';
+
+  @override
+  String get ctxFasting => 'Fasting';
+
+  @override
+  String get ctxBeforeMeal => 'Before a meal';
+
+  @override
+  String get ctxAfterMeal => '2 h after a meal';
+
+  @override
+  String get ctxRandom => 'Any time';
+
+  @override
+  String get readingSheetAdd => 'New reading';
+
+  @override
+  String get readingSheetEdit => 'Edit reading';
+
+  @override
+  String get readingSystolic => 'Systolic';
+
+  @override
+  String get readingDiastolic => 'Diastolic';
+
+  @override
+  String get readingPulse => 'Pulse';
+
+  @override
+  String get readingPulseAdd => 'Add pulse';
+
+  @override
+  String get readingPulseRemove => 'No pulse';
+
+  @override
+  String get readingGlucose => 'Blood sugar';
+
+  @override
+  String get readingUnitMmhg => 'mmHg';
+
+  @override
+  String get readingUnitMgdl => 'mg/dL';
+
+  @override
+  String get readingContext => 'When did you measure?';
+
+  @override
+  String get readingTime => 'Time';
+
+  @override
+  String get readingSave => 'Save';
+
+  @override
+  String get readingDelete => 'Delete reading';
+
+  @override
+  String get readingSaved => 'Reading saved';
+
+  @override
+  String get readingDeleted => 'Reading deleted';
+
+  @override
+  String get readingErrorRange => 'The value is out of range';
+
+  @override
+  String get readingErrorSystolic => 'Systolic must be higher than diastolic';
+
+  @override
+  String get readingErrorFuture => 'A reading cannot be in the future';
+
+  @override
+  String get chartTitle => 'Your readings and your food';
+
+  @override
+  String get chartWeek => 'Week';
+
+  @override
+  String get chartMonth => 'Month';
+
+  @override
+  String get chartTargetBand => 'Target range';
+
+  @override
+  String get chartSystolic => 'Systolic';
+
+  @override
+  String get chartDiastolic => 'Diastolic';
+
+  @override
+  String get chartSodium => 'Daily sodium';
+
+  @override
+  String get chartCarbs => 'Daily carbohydrate';
+
+  @override
+  String get chartEmpty => 'No readings in this period';
+
+  @override
+  String get chartIntakeNote =>
+      'Food bars show for days whose adherence is loaded in Progress';
+
+  @override
+  String chartSummary(String count, String days) {
+    return '$count days with readings out of $days';
+  }
+
+  @override
+  String get insightsTitle => 'From your data';
+
+  @override
+  String get insightsMore => 'Log more readings so we can share an observation';
+
+  @override
+  String insightsBp(
+    String limit,
+    String over,
+    String overN,
+    String within,
+    String withinN,
+  ) {
+    return 'On days after your sodium went over your limit ($limit mg), your mean morning systolic was $over, against $within after other days ($overN and $withinN readings).';
+  }
+
+  @override
+  String insightsGlucose(String max, String mean, String min, String n) {
+    return 'After meals with $min–$max g of carbohydrate your mean sugar was $mean mg/dL ($n readings).';
+  }
+
+  @override
+  String get insightsDisclaimer =>
+      'An observation, not a diagnosis; discuss it with your doctor.';
+
+  @override
+  String get insightsOffline => 'The observation shows when you are online';
+
+  @override
+  String get scanTitle => 'Scan a product';
+
+  @override
+  String get scanHint => 'Point the camera at the barcode';
+
+  @override
+  String get scanTorch => 'Torch';
+
+  @override
+  String get scanManual => 'Enter the number';
+
+  @override
+  String get scanManualTitle => 'Barcode number';
+
+  @override
+  String get scanManualHint => '8 to 14 digits';
+
+  @override
+  String get scanManualGo => 'Look up';
+
+  @override
+  String get scanInvalidCode => 'That barcode is not valid';
+
+  @override
+  String get scanHistory => 'Recent scans';
+
+  @override
+  String get scanHistoryEmpty => 'You have not scanned anything yet';
+
+  @override
+  String get cameraWhyTitle => 'We need the camera to read barcodes';
+
+  @override
+  String get cameraWhyBody =>
+      'The camera only reads the barcode number; no picture is kept or sent.';
+
+  @override
+  String get cameraAllow => 'Continue';
+
+  @override
+  String get cameraDenied =>
+      'The camera is not allowed. Enter the number, or allow it in the phone settings.';
+
+  @override
+  String get productGradeLabel => 'Health grade';
+
+  @override
+  String get productGradeUnknown => 'Not enough data to grade this product';
+
+  @override
+  String get productReasons => 'Why this grade?';
+
+  @override
+  String get productDrink => 'Drink';
+
+  @override
+  String get lightFat => 'Fat';
+
+  @override
+  String get lightSaturates => 'Saturates';
+
+  @override
+  String get lightSugars => 'Sugars';
+
+  @override
+  String get lightSalt => 'Salt';
+
+  @override
+  String get levelLow => 'Low';
+
+  @override
+  String get levelMedium => 'Medium';
+
+  @override
+  String get levelHigh => 'High';
+
+  @override
+  String get levelUnknown => 'Unknown';
+
+  @override
+  String reasonPer100(String amount) {
+    return '$amount g per 100';
+  }
+
+  @override
+  String reasonPerPortion(String amount) {
+    return '$amount g per portion';
+  }
+
+  @override
+  String reasonCondition(String condition) {
+    return 'Matters for $condition';
+  }
+
+  @override
+  String productAllergens(String list) {
+    return 'Contains what you avoid: $list';
+  }
+
+  @override
+  String get portionTitle => 'Amount';
+
+  @override
+  String get portionGrams => 'Grams';
+
+  @override
+  String get portionServings => 'Servings';
+
+  @override
+  String portionGramsValue(String grams) {
+    return '$grams g';
+  }
+
+  @override
+  String portionServingsValue(String count) {
+    return '$count serving';
+  }
+
+  @override
+  String get portionKcal => 'Calories';
+
+  @override
+  String get portionSugar => 'Sugar (g)';
+
+  @override
+  String get portionSalt => 'Salt (g)';
+
+  @override
+  String get productAddLog => 'Add to my log';
+
+  @override
+  String get productAdded => 'Added to your log';
+
+  @override
+  String get productNotFoundTitle => 'We could not find this product';
+
+  @override
+  String get productNotFoundBody =>
+      'Enter the values from the nutrition table on the pack and we will grade it.';
+
+  @override
+  String get productPhotoLabel => 'Photograph the nutrition table';
+
+  @override
+  String get productManualEntry => 'Enter the values';
+
+  @override
+  String get productBusy => 'Lookups are busy, try again in a minute';
+
+  @override
+  String get productOffline =>
+      'No connection. Product lookup needs the internet.';
+
+  @override
+  String get productError => 'Could not load the product';
+
+  @override
+  String get productRetry => 'Try again';
+
+  @override
+  String get labelFormTitle => 'Product values';
+
+  @override
+  String get labelFormPer100 => 'Values per 100 g or 100 ml';
+
+  @override
+  String get labelName => 'Product name';
+
+  @override
+  String get labelEnergy => 'Calories';
+
+  @override
+  String get labelFat => 'Fat (g)';
+
+  @override
+  String get labelSaturates => 'Saturates (g)';
+
+  @override
+  String get labelSugars => 'Sugars (g)';
+
+  @override
+  String get labelSalt => 'Salt (g)';
+
+  @override
+  String get labelCarbs => 'Carbohydrate (g)';
+
+  @override
+  String get labelProtein => 'Protein (g)';
+
+  @override
+  String get labelServing => 'Serving size (g)';
+
+  @override
+  String get labelIsDrink => 'This is a drink';
+
+  @override
+  String get labelSave => 'Save and grade';
+
+  @override
+  String get labelEnergyRequired => 'Enter the calories per 100';
+
+  @override
+  String get labelInvalid => 'Check the values';
 }

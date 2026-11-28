@@ -2314,4 +2314,459 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get themeTitle => 'المظهر';
+
+  @override
+  String get smartAddLabel => 'إضافة ذكية';
+
+  @override
+  String get smartAddTitle => 'إضافة ذكية';
+
+  @override
+  String get smartAddSubtitle => 'اختر طريقة التسجيل';
+
+  @override
+  String get smartPhotoTitle => 'صوّر طبقك';
+
+  @override
+  String get smartPhotoHint => 'نقدّر مكوّنات طبقك من صورة';
+
+  @override
+  String get smartScanTitle => 'امسح منتجًا';
+
+  @override
+  String get smartScanHint => 'الباركود يكشف درجة المنتج الصحية';
+
+  @override
+  String get smartVoiceTitle => 'تكلّم';
+
+  @override
+  String get smartVoiceHint => 'قل ما أكلته بصوتك';
+
+  @override
+  String get smartAskTitle => 'اسأل المساعد';
+
+  @override
+  String get smartAskHint => 'أسئلة عن أكلك وخطتك';
+
+  @override
+  String get smartReadingTitle => 'سجّل قراءة';
+
+  @override
+  String get smartReadingHint => 'ضغط الدم أو سكر الدم';
+
+  @override
+  String get smartSoon => 'قريبًا';
+
+  @override
+  String get healthTitle => 'قراءاتي';
+
+  @override
+  String get healthBp => 'الضغط';
+
+  @override
+  String get healthGlucose => 'السكر';
+
+  @override
+  String get healthAdd => 'أضف قراءة';
+
+  @override
+  String get healthEmptyBp => 'لا توجد قراءات ضغط بعد';
+
+  @override
+  String get healthEmptyGlucose => 'لا توجد قراءات سكر بعد';
+
+  @override
+  String get healthEmptyBody => 'سجّل قراءتك الأولى لتتابع تغيّرها مع أكلك';
+
+  @override
+  String get healthUrgentBanner =>
+      'راجع طبيبك أو اتصل بالإسعاف إذا شعرت بأعراض';
+
+  @override
+  String get healthPending => 'بانتظار الرفع';
+
+  @override
+  String get healthRejected => 'لم يقبلها الخادم';
+
+  @override
+  String get healthChartOpen => 'الرسم البياني';
+
+  @override
+  String get healthLatestTitle => 'آخر قراءة';
+
+  @override
+  String get healthLatestEmpty => 'سجّل قراءة ضغط أو سكر';
+
+  @override
+  String healthPulseValue(String bpm) {
+    return 'النبض $bpm';
+  }
+
+  @override
+  String get catBpNormal => 'طبيعي';
+
+  @override
+  String get catBpElevated => 'مرتفع قليلًا';
+
+  @override
+  String get catBpStage1 => 'ارتفاع درجة أولى';
+
+  @override
+  String get catBpStage2 => 'ارتفاع درجة ثانية';
+
+  @override
+  String get catBpCrisis => 'مرتفع جدًا';
+
+  @override
+  String get catGlucoseLow => 'منخفض';
+
+  @override
+  String get catGlucoseBelow => 'أقل من الهدف';
+
+  @override
+  String get catGlucoseIn => 'ضمن الهدف';
+
+  @override
+  String get catGlucoseAbove => 'أعلى من الهدف';
+
+  @override
+  String get catGlucoseHigh => 'مرتفع جدًا';
+
+  @override
+  String get ctxFasting => 'صائم';
+
+  @override
+  String get ctxBeforeMeal => 'قبل الأكل';
+
+  @override
+  String get ctxAfterMeal => 'بعد الأكل بساعتين';
+
+  @override
+  String get ctxRandom => 'وقت عشوائي';
+
+  @override
+  String get readingSheetAdd => 'قراءة جديدة';
+
+  @override
+  String get readingSheetEdit => 'تعديل القراءة';
+
+  @override
+  String get readingSystolic => 'الانقباضي';
+
+  @override
+  String get readingDiastolic => 'الانبساطي';
+
+  @override
+  String get readingPulse => 'النبض';
+
+  @override
+  String get readingPulseAdd => 'أضف النبض';
+
+  @override
+  String get readingPulseRemove => 'بدون نبض';
+
+  @override
+  String get readingGlucose => 'سكر الدم';
+
+  @override
+  String get readingUnitMmhg => 'ملم زئبق';
+
+  @override
+  String get readingUnitMgdl => 'ملغ/دسل';
+
+  @override
+  String get readingContext => 'متى قستها؟';
+
+  @override
+  String get readingTime => 'الوقت';
+
+  @override
+  String get readingSave => 'احفظ';
+
+  @override
+  String get readingDelete => 'احذف القراءة';
+
+  @override
+  String get readingSaved => 'حُفظت القراءة';
+
+  @override
+  String get readingDeleted => 'حُذفت القراءة';
+
+  @override
+  String get readingErrorRange => 'القيمة خارج المدى المسموح';
+
+  @override
+  String get readingErrorSystolic => 'يجب أن يكون الانقباضي أعلى من الانبساطي';
+
+  @override
+  String get readingErrorFuture => 'لا يمكن تسجيل قراءة في المستقبل';
+
+  @override
+  String get chartTitle => 'قراءاتك مع أكلك';
+
+  @override
+  String get chartWeek => 'أسبوع';
+
+  @override
+  String get chartMonth => 'شهر';
+
+  @override
+  String get chartTargetBand => 'النطاق المستهدف';
+
+  @override
+  String get chartSystolic => 'الانقباضي';
+
+  @override
+  String get chartDiastolic => 'الانبساطي';
+
+  @override
+  String get chartSodium => 'الصوديوم اليومي';
+
+  @override
+  String get chartCarbs => 'الكربوهيدرات اليومية';
+
+  @override
+  String get chartEmpty => 'لا توجد قراءات في هذه الفترة';
+
+  @override
+  String get chartIntakeNote =>
+      'تظهر أعمدة الأكل للأيام التي حُسب التزامها في صفحة تقدّمي';
+
+  @override
+  String chartSummary(String count, String days) {
+    return '$count أيام فيها قراءات من $days';
+  }
+
+  @override
+  String get insightsTitle => 'ملاحظة من بياناتك';
+
+  @override
+  String get insightsMore => 'سجّل قراءات أكثر لنعطيك ملاحظة';
+
+  @override
+  String insightsBp(
+    String limit,
+    String over,
+    String overN,
+    String within,
+    String withinN,
+  ) {
+    return 'في الأيام التي تلت تجاوز الصوديوم حدّك ($limit ملغ) كان متوسط ضغطك الانقباضي صباحًا $over، مقابل $within بعد الأيام الأخرى (عدد القراءات $overN و$withinN).';
+  }
+
+  @override
+  String insightsGlucose(String max, String mean, String min, String n) {
+    return 'بعد وجبات فيها $min–$max غ كربوهيدرات كان متوسط سكرك $mean ملغ/دسل (عدد القراءات $n).';
+  }
+
+  @override
+  String get insightsDisclaimer => 'ملاحظة وليست تشخيصًا؛ ناقشها مع طبيبك.';
+
+  @override
+  String get insightsOffline => 'تظهر الملاحظة عند الاتصال بالإنترنت';
+
+  @override
+  String get scanTitle => 'امسح منتجًا';
+
+  @override
+  String get scanHint => 'وجّه الكاميرا إلى الباركود';
+
+  @override
+  String get scanTorch => 'الإضاءة';
+
+  @override
+  String get scanManual => 'أدخل الرقم يدويًا';
+
+  @override
+  String get scanManualTitle => 'رقم الباركود';
+
+  @override
+  String get scanManualHint => 'من 8 إلى 14 رقمًا';
+
+  @override
+  String get scanManualGo => 'ابحث';
+
+  @override
+  String get scanInvalidCode => 'رقم الباركود غير صحيح';
+
+  @override
+  String get scanHistory => 'آخر ما مسحت';
+
+  @override
+  String get scanHistoryEmpty => 'لم تمسح أي منتج بعد';
+
+  @override
+  String get cameraWhyTitle => 'نحتاج الكاميرا لقراءة الباركود';
+
+  @override
+  String get cameraWhyBody =>
+      'نستخدم الكاميرا لقراءة رقم الباركود فقط، ولا نحفظ الصور ولا نرسلها.';
+
+  @override
+  String get cameraAllow => 'متابعة';
+
+  @override
+  String get cameraDenied =>
+      'الكاميرا غير مسموحة. أدخل الرقم يدويًا أو اسمح بها من إعدادات الهاتف.';
+
+  @override
+  String get productGradeLabel => 'الدرجة الصحية';
+
+  @override
+  String get productGradeUnknown => 'بيانات غير كافية لتقييم المنتج';
+
+  @override
+  String get productReasons => 'لماذا هذه الدرجة؟';
+
+  @override
+  String get productDrink => 'مشروب';
+
+  @override
+  String get lightFat => 'الدهون';
+
+  @override
+  String get lightSaturates => 'الدهون المشبعة';
+
+  @override
+  String get lightSugars => 'السكريات';
+
+  @override
+  String get lightSalt => 'الملح';
+
+  @override
+  String get levelLow => 'منخفض';
+
+  @override
+  String get levelMedium => 'متوسط';
+
+  @override
+  String get levelHigh => 'مرتفع';
+
+  @override
+  String get levelUnknown => 'غير معروف';
+
+  @override
+  String reasonPer100(String amount) {
+    return '$amount غ لكل 100';
+  }
+
+  @override
+  String reasonPerPortion(String amount) {
+    return '$amount غ في الحصة';
+  }
+
+  @override
+  String reasonCondition(String condition) {
+    return 'يهمّك بسبب $condition';
+  }
+
+  @override
+  String productAllergens(String list) {
+    return 'يحتوي على ما تتجنبه: $list';
+  }
+
+  @override
+  String get portionTitle => 'الكمية';
+
+  @override
+  String get portionGrams => 'غرام';
+
+  @override
+  String get portionServings => 'حصص';
+
+  @override
+  String portionGramsValue(String grams) {
+    return '$grams غ';
+  }
+
+  @override
+  String portionServingsValue(String count) {
+    return '$count حصة';
+  }
+
+  @override
+  String get portionKcal => 'سعرات';
+
+  @override
+  String get portionSugar => 'سكر (غ)';
+
+  @override
+  String get portionSalt => 'ملح (غ)';
+
+  @override
+  String get productAddLog => 'أضف إلى سجلي';
+
+  @override
+  String get productAdded => 'أُضيف إلى سجلك';
+
+  @override
+  String get productNotFoundTitle => 'لم نجد هذا المنتج';
+
+  @override
+  String get productNotFoundBody =>
+      'أدخل القيم من جدول القيم الغذائية على العبوة لنقيّمه لك.';
+
+  @override
+  String get productPhotoLabel => 'صوّر جدول القيم الغذائية';
+
+  @override
+  String get productManualEntry => 'أدخل القيم يدويًا';
+
+  @override
+  String get productBusy => 'البحث مشغول الآن، حاول بعد دقيقة';
+
+  @override
+  String get productOffline =>
+      'لا يوجد اتصال. البحث عن المنتجات يحتاج الإنترنت.';
+
+  @override
+  String get productError => 'تعذّر جلب المنتج';
+
+  @override
+  String get productRetry => 'حاول مجددًا';
+
+  @override
+  String get labelFormTitle => 'قيم المنتج';
+
+  @override
+  String get labelFormPer100 => 'القيم لكل 100 غ أو 100 مل';
+
+  @override
+  String get labelName => 'اسم المنتج';
+
+  @override
+  String get labelEnergy => 'السعرات';
+
+  @override
+  String get labelFat => 'الدهون (غ)';
+
+  @override
+  String get labelSaturates => 'الدهون المشبعة (غ)';
+
+  @override
+  String get labelSugars => 'السكريات (غ)';
+
+  @override
+  String get labelSalt => 'الملح (غ)';
+
+  @override
+  String get labelCarbs => 'الكربوهيدرات (غ)';
+
+  @override
+  String get labelProtein => 'البروتين (غ)';
+
+  @override
+  String get labelServing => 'حجم الحصة (غ)';
+
+  @override
+  String get labelIsDrink => 'هذا مشروب';
+
+  @override
+  String get labelSave => 'احفظ وقيّم';
+
+  @override
+  String get labelEnergyRequired => 'أدخل السعرات لكل 100';
+
+  @override
+  String get labelInvalid => 'تحقق من القيم';
 }
