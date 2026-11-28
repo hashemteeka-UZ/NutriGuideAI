@@ -135,6 +135,7 @@ class ProductCache(Base):
         "users.user_id", ondelete="CASCADE", nullable=True
     )
     name: Mapped[str | None] = mapped_column(Text, nullable=True)
+    name_ar: Mapped[str | None] = mapped_column(Text, nullable=True)
     brand: Mapped[str | None] = mapped_column(Text, nullable=True)
     image_url: Mapped[str | None] = mapped_column(Text, nullable=True)
     serving_g: Mapped[float | None] = mapped_column(MEASURE, nullable=True)

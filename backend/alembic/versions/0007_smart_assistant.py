@@ -169,6 +169,7 @@ def upgrade() -> None:
         sa.Column("source", sa.String(), nullable=False),
         sa.Column("owner_user_id", sa.BigInteger(), nullable=True),
         sa.Column("name", sa.Text(), nullable=True),
+        sa.Column("name_ar", sa.Text(), nullable=True),
         sa.Column("brand", sa.Text(), nullable=True),
         sa.Column("image_url", sa.Text(), nullable=True),
         sa.Column("serving_g", sa.Numeric(precision=12, scale=3, asdecimal=False), nullable=True),
