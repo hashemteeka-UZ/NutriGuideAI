@@ -8,6 +8,7 @@ a deletion do not.
 from __future__ import annotations
 
 import logging
+from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from decimal import Decimal
@@ -51,6 +52,7 @@ from app.services.consumption import (
     log_meal,
     log_plan_item,
 )
+from app.services.dish_logging import DishItemInput, items_of, log_dish
 from app.services.weight import CLOCK_SKEW_TOLERANCE, ClockSkewError
 
 logger = logging.getLogger("nutriguide.api")
@@ -58,7 +60,7 @@ logger = logging.getLogger("nutriguide.api")
 LOG_HISTORY_DAYS: Final = 30
 RATIO_PLACES: Final = 3
 
-LogKind = Literal["PLAN_ITEM", "MEAL", "FOOD"]
+LogKind = Literal["PLAN_ITEM", "MEAL", "FOOD", "DISH"]
 
 # Response fields and the snapshot codes they read. A code absent from the snapshot is None.
 _NUTRIENT_FIELDS: Final = (
@@ -71,6 +73,14 @@ _NUTRIENT_FIELDS: Final = (
     ("sugars_g", "sugars"),
     ("saturated_fat_g", "saturated_fat"),
 )
+
+
+@dataclass(frozen=True)
+class DishItemView:
+    label: str
+    grams: float
+    ingredient_id: int | None
+    product_barcode: str | None
 
 
 @dataclass(frozen=True)
@@ -88,6 +98,7 @@ class LoggedConsumption:
     name: str
     nutrients: dict[str, float | None]
     status: LogStatus
+    items: tuple[DishItemView, ...] | None = None
 
 
 def ensure_log_instant(
@@ -146,7 +157,9 @@ def _kind(log: ConsumptionLog) -> LogKind:
         return "PLAN_ITEM"
     if log.meal_id is not None:
         return "MEAL"
-    return "FOOD"
+    if log.food_id is not None:
+        return "FOOD"
+    return "DISH"
 
 
 def snapshot_nutrients(snapshot: dict[str, object]) -> dict[str, float | None]:
@@ -223,15 +236,25 @@ def _views(
     food_ids = sorted({log.food_id for log in logs if log.food_id is not None})
     meals = _meal_names(session, meal_ids, lang)
     foods = _food_names(session, food_ids, lang)
+    dish_items = items_of(
+        session, [log.id for log in logs if log.meal_id is None and log.food_id is None]
+    )
     views: list[LoggedConsumption] = []
     for log in logs:
+        items: tuple[DishItemView, ...] | None = None
         if log.meal_id is not None:
             name = meals.get(log.meal_id)
             if name is None:
                 raise MealNotFoundError(f"meal {log.meal_id} does not exist")
-        else:
-            assert log.food_id is not None
+        elif log.food_id is not None:
             name = foods[log.food_id]
+        else:
+            assert log.entry_label is not None  # one_target_or_dish
+            name = log.entry_label
+            items = tuple(
+                DishItemView(item.label, item.grams, item.ingredient_id, item.product_barcode)
+                for item in dish_items.get(log.id, [])
+            )
         views.append(
             LoggedConsumption(
                 log_id=log.id,
@@ -247,6 +270,7 @@ def _views(
                 name=name,
                 nutrients=snapshot_nutrients(log.nutrients_snapshot),
                 status=status,
+                items=items,
             )
         )
     return views
@@ -305,8 +329,10 @@ def create_log(
     servings_consumed: float | None = None,
     grams_consumed: float | None = None,
     slot: str | None = None,
+    label: str | None = None,
+    items: Sequence[DishItemInput] | None = None,
 ) -> LoggedConsumption:
-    """Log one plan item, catalog meal, or single food. Never fills entry_group or entry_label."""
+    """Log one plan item, catalog meal, single food, or off-catalog dish (label + items)."""
     eaten = ensure_log_instant(session, user_id, consumed_at, now)
     if kind == "PLAN_ITEM":
         assert plan_item_id is not None and servings_consumed is not None
@@ -326,11 +352,14 @@ def create_log(
         result = log_meal(
             session, user_id, meal_id, servings_consumed, consumed_at, slot, client_uuid, now
         )
-    else:
+    elif kind == "FOOD":
         assert food_id is not None and grams_consumed is not None
         result = log_food(
             session, user_id, food_id, grams_consumed, consumed_at, slot, client_uuid, now
         )
+    else:
+        assert label is not None and items is not None
+        result = log_dish(session, user_id, label, items, consumed_at, slot, client_uuid, now)
     _write(user_id, kind, result.status.value)
     return _one(session, result, lang)
 

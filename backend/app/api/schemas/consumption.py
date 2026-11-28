@@ -1,4 +1,4 @@
-"""Consumption logs: a plan item, a catalog meal, or one food (I.6)."""
+"""Consumption logs: a plan item, a catalog meal, one food (I.6), or an off-catalog dish (v2)."""
 
 from datetime import date, datetime
 from typing import Annotated, Literal, Self
@@ -34,6 +34,13 @@ CONSUMPTION_LOG_EXAMPLE = {
     "name": "شكشوكة",
     "nutrients": LOG_NUTRIENTS,
     "status": "CREATED",
+}
+
+DISH_ITEM_EXAMPLE = {
+    "label": "Nutella",
+    "grams": 15,
+    "ingredient_id": None,
+    "product_barcode": "3017620422003",
 }
 
 
@@ -87,12 +94,51 @@ class FoodLog(BaseModel):
     slot: MealSlot | None = None
 
 
-ConsumptionCreate = Annotated[PlanItemLog | MealLog | FoodLog, Field(discriminator="kind")]
+class DishItem(BaseModel):
+    """One part of a dish: a catalog ingredient or a product looked up by barcode first."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    ingredient_id: int | None = None
+    product_barcode: str | None = Field(default=None, pattern=r"^[0-9]{8,14}$")
+    label: str = Field(min_length=1, max_length=120)
+    grams: float = Field(gt=0, le=3000)
+
+    @model_validator(mode="after")
+    def one_source(self) -> Self:
+        if (self.ingredient_id is None) == (self.product_barcode is None):
+            raise ValueError("send exactly one of ingredient_id, product_barcode")
+        return self
+
+
+class DishLog(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    kind: Literal["DISH"]
+    client_uuid: UUID
+    label: str = Field(min_length=1, max_length=120)
+    items: list[DishItem] = Field(min_length=1, max_length=20)
+    consumed_at: AwareDatetime
+    slot: MealSlot | None = None
+
+
+ConsumptionCreate = Annotated[
+    PlanItemLog | MealLog | FoodLog | DishLog, Field(discriminator="kind")
+]
+
+
+class DishItemOut(BaseModel):
+    label: str
+    grams: float
+    ingredient_id: int | None = None
+    product_barcode: str | None = None
+
+    model_config = with_example(DISH_ITEM_EXAMPLE)
 
 
 class ConsumptionLogOut(BaseModel):
     log_id: int
-    kind: Literal["PLAN_ITEM", "MEAL", "FOOD"]
+    kind: Literal["PLAN_ITEM", "MEAL", "FOOD", "DISH"]
     log_date: date
     consumed_at: datetime
     slot: MealSlot | None = None
@@ -104,6 +150,7 @@ class ConsumptionLogOut(BaseModel):
     name: str
     nutrients: NutrientTotals
     status: Literal["CREATED", "DUPLICATE"]
+    items: list[DishItemOut] | None = None
 
     model_config = with_example(CONSUMPTION_LOG_EXAMPLE)
 

@@ -5,12 +5,14 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from typing import Final
+from uuid import UUID
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.db.models import (
     ConsumptionLog,
+    HealthReading,
     MealPlan,
     MealPlanItem,
     UserAllergenPref,
@@ -24,6 +26,7 @@ from app.db.models import (
 )
 from app.services.common import InputRejectedError, require_aware
 from app.services.consumption import local_date
+from app.services.health_readings import readings_changed_since
 from app.services.logging_requests import LoggedConsumption, consumption_views
 from app.services.meal_prefs import list_meal_prefs
 from app.services.plan_requests import current_plans
@@ -45,6 +48,8 @@ class SyncFeed:
     plans: list[PlanViewData]
     meal_prefs: list[UserMealPref]
     profile_changed: bool
+    health_readings: list[HealthReading]
+    deleted_health_reading_uuids: list[UUID]
 
 
 def _profile_changed(session: Session, user_id: int, cutoff: datetime) -> bool:
@@ -156,6 +161,7 @@ def changes_since(
             .order_by(WaterLog.id)
         ).all()
     )
+    readings, deleted_readings = readings_changed_since(session, user_id, cutoff)
     return SyncFeed(
         consumption_logs=consumption_views(session, logs, lang),
         deleted_consumption_log_ids=deleted_logs,
@@ -167,4 +173,6 @@ def changes_since(
         plans=_plans_since(session, user_id, today - timedelta(days=1), cutoff, lang),
         meal_prefs=list_meal_prefs(session, user_id),
         profile_changed=_profile_changed(session, user_id, cutoff),
+        health_readings=readings,
+        deleted_health_reading_uuids=deleted_readings,
     )
