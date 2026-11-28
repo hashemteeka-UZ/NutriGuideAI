@@ -133,14 +133,19 @@ def withdraw_consent(session: Session, user_id: int) -> None:
     session.flush()
 
 
+def require_adult(session: Session, user_id: int, now: datetime) -> UserProfile:
+    profile = _profile(session, user_id)
+    if age_in_years(profile.birth_date, _local_day(profile, now)) < ADULT_AGE_YEARS:
+        raise AiAgeRestrictedError("AI features are for users aged 18 or over")
+    return profile
+
+
 def require_consent(session: Session, user_id: int, now: datetime) -> UserProfile:
     """Consent and age checks without touching the quota."""
     profile = _profile(session, user_id)
     if profile.ai_consent_at is None:
         raise AiConsentRequiredError(f"user {user_id} has not accepted the AI terms")
-    if age_in_years(profile.birth_date, _local_day(profile, now)) < ADULT_AGE_YEARS:
-        raise AiAgeRestrictedError("AI features are for users aged 18 or over")
-    return profile
+    return require_adult(session, user_id, now)
 
 
 def consume(

@@ -14,15 +14,18 @@ from app.api.observability import RequestIdMiddleware, configure_logging
 from app.api.routers import (
     account,
     adherence,
+    ai,
     auth,
     catalog,
     consumption,
     health,
+    health_readings,
     ingredients,
     interactions,
     meal_prefs,
     meals,
     plans,
+    products,
     profile,
     reference,
     sync,
@@ -88,6 +91,9 @@ def create_app() -> FastAPI:
         adherence,
         interactions,
         sync,
+        health_readings,
+        products,
+        ai,
     ):
         application.include_router(module.router, prefix=API_PREFIX)
     _prefer_problem_json(application)
