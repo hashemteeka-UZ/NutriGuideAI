@@ -5,23 +5,26 @@
 import 'package:dio/dio.dart';
 
 import 'clients/adherence_client.dart';
+import 'clients/ai_client.dart';
 import 'clients/auth_client.dart';
 import 'clients/catalog_client.dart';
 import 'clients/consumption_client.dart';
 import 'clients/plans_client.dart';
 import 'clients/health_client.dart';
+import 'clients/health_readings_client.dart';
 import 'clients/ingredients_client.dart';
 import 'clients/interactions_client.dart';
 import 'clients/account_client.dart';
 import 'clients/meal_prefs_client.dart';
 import 'clients/profile_client.dart';
 import 'clients/meals_client.dart';
+import 'clients/products_client.dart';
 import 'clients/reference_client.dart';
 import 'clients/sync_client.dart';
 import 'clients/water_client.dart';
 import 'clients/weights_client.dart';
 
-/// NutriGuideAI API `v1.2.0`
+/// NutriGuideAI API `v1.3.0`
 class RestClient {
   RestClient(
     Dio dio, {
@@ -32,26 +35,31 @@ class RestClient {
   final Dio _dio;
   final String? _baseUrl;
 
-  static String get version => '1.2.0';
+  static String get version => '1.3.0';
 
   AdherenceClient? _adherence;
+  AiClient? _ai;
   AuthClient? _auth;
   CatalogClient? _catalog;
   ConsumptionClient? _consumption;
   PlansClient? _plans;
   HealthClient? _health;
+  HealthReadingsClient? _healthReadings;
   IngredientsClient? _ingredients;
   InteractionsClient? _interactions;
   AccountClient? _account;
   MealPrefsClient? _mealPrefs;
   ProfileClient? _profile;
   MealsClient? _meals;
+  ProductsClient? _products;
   ReferenceClient? _reference;
   SyncClient? _sync;
   WaterClient? _water;
   WeightsClient? _weights;
 
   AdherenceClient get adherence => _adherence ??= AdherenceClient(_dio, baseUrl: _baseUrl);
+
+  AiClient get ai => _ai ??= AiClient(_dio, baseUrl: _baseUrl);
 
   AuthClient get auth => _auth ??= AuthClient(_dio, baseUrl: _baseUrl);
 
@@ -62,6 +70,8 @@ class RestClient {
   PlansClient get plans => _plans ??= PlansClient(_dio, baseUrl: _baseUrl);
 
   HealthClient get health => _health ??= HealthClient(_dio, baseUrl: _baseUrl);
+
+  HealthReadingsClient get healthReadings => _healthReadings ??= HealthReadingsClient(_dio, baseUrl: _baseUrl);
 
   IngredientsClient get ingredients => _ingredients ??= IngredientsClient(_dio, baseUrl: _baseUrl);
 
@@ -74,6 +84,8 @@ class RestClient {
   ProfileClient get profile => _profile ??= ProfileClient(_dio, baseUrl: _baseUrl);
 
   MealsClient get meals => _meals ??= MealsClient(_dio, baseUrl: _baseUrl);
+
+  ProductsClient get products => _products ??= ProductsClient(_dio, baseUrl: _baseUrl);
 
   ReferenceClient get reference => _reference ??= ReferenceClient(_dio, baseUrl: _baseUrl);
 

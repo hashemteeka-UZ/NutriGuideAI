@@ -10,6 +10,32 @@ Map<String, dynamic> _$SyncConsumptionCreateLogSealedToJson(
   SyncConsumptionCreateLogSealed instance,
 ) => <String, dynamic>{};
 
+SyncConsumptionCreateLogSealedDishLog
+_$SyncConsumptionCreateLogSealedDishLogFromJson(Map<String, dynamic> json) =>
+    SyncConsumptionCreateLogSealedDishLog(
+      clientUuid: json['clientUuid'] as String,
+      consumedAt: DateTime.parse(json['consumedAt'] as String),
+      items: (json['items'] as List<dynamic>)
+          .map((e) => DishItem.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      kind: json['kind'] as String,
+      label: json['label'] as String,
+      slot: json['slot'] == null
+          ? null
+          : MealSlot.fromJson(json['slot'] as String),
+    );
+
+Map<String, dynamic> _$SyncConsumptionCreateLogSealedDishLogToJson(
+  SyncConsumptionCreateLogSealedDishLog instance,
+) => <String, dynamic>{
+  'clientUuid': instance.clientUuid,
+  'consumedAt': instance.consumedAt.toIso8601String(),
+  'items': instance.items.map((e) => e.toJson()).toList(),
+  'kind': instance.kind,
+  'label': instance.label,
+  'slot': instance.slot?.toJson(),
+};
+
 SyncConsumptionCreateLogSealedFoodLog
 _$SyncConsumptionCreateLogSealedFoodLogFromJson(Map<String, dynamic> json) =>
     SyncConsumptionCreateLogSealedFoodLog(

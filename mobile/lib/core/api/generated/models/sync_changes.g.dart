@@ -14,8 +14,15 @@ SyncChanges _$SyncChangesFromJson(Map<String, dynamic> json) => SyncChanges(
       (json['deleted_consumption_log_ids'] as List<dynamic>)
           .map((e) => (e as num).toInt())
           .toList(),
+  deletedHealthReadingUuids:
+      (json['deleted_health_reading_uuids'] as List<dynamic>)
+          .map((e) => e as String)
+          .toList(),
   deletedWaterLogIds: (json['deleted_water_log_ids'] as List<dynamic>)
       .map((e) => (e as num).toInt())
+      .toList(),
+  healthReadings: (json['health_readings'] as List<dynamic>)
+      .map((e) => HealthReadingOut.fromJson(e as Map<String, dynamic>))
       .toList(),
   mealPrefs: (json['meal_prefs'] as List<dynamic>)
       .map((e) => MealPref.fromJson(e as Map<String, dynamic>))
@@ -38,7 +45,9 @@ Map<String, dynamic> _$SyncChangesToJson(
 ) => <String, dynamic>{
   'consumption_logs': instance.consumptionLogs.map((e) => e.toJson()).toList(),
   'deleted_consumption_log_ids': instance.deletedConsumptionLogIds,
+  'deleted_health_reading_uuids': instance.deletedHealthReadingUuids,
   'deleted_water_log_ids': instance.deletedWaterLogIds,
+  'health_readings': instance.healthReadings.map((e) => e.toJson()).toList(),
   'meal_prefs': instance.mealPrefs.map((e) => e.toJson()).toList(),
   'plans': instance.plans.map((e) => e.toJson()).toList(),
   'profile_changed': instance.profileChanged,

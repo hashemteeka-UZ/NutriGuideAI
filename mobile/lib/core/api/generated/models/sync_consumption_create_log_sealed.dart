@@ -4,6 +4,8 @@
 
 import 'package:json_annotation/json_annotation.dart';
 
+import 'dish_item.dart';
+import 'dish_log.dart';
 import 'food_log.dart';
 import 'meal_log.dart';
 import 'meal_slot.dart';
@@ -29,6 +31,7 @@ extension SyncConsumptionCreateLogSealedDeserializer on SyncConsumptionCreateLog
     Map<Type, Object?>? mapping,
   }) {
     final mappingFallback = const <Type, Object?>{
+      SyncConsumptionCreateLogSealedDishLog: 'DISH',
       SyncConsumptionCreateLogSealedFoodLog: 'FOOD',
       SyncConsumptionCreateLogSealedMealLog: 'MEAL',
       SyncConsumptionCreateLogSealedPlanItemLog: 'PLAN_ITEM',
@@ -36,6 +39,7 @@ extension SyncConsumptionCreateLogSealedDeserializer on SyncConsumptionCreateLog
     final value = json[key];
     final effective = mapping ?? mappingFallback;
     return switch (value) {
+      _ when value == effective[SyncConsumptionCreateLogSealedDishLog] => SyncConsumptionCreateLogSealedDishLog.fromJson(json),
       _ when value == effective[SyncConsumptionCreateLogSealedFoodLog] => SyncConsumptionCreateLogSealedFoodLog.fromJson(json),
       _ when value == effective[SyncConsumptionCreateLogSealedMealLog] => SyncConsumptionCreateLogSealedMealLog.fromJson(json),
       _ when value == effective[SyncConsumptionCreateLogSealedPlanItemLog] => SyncConsumptionCreateLogSealedPlanItemLog.fromJson(json),
@@ -44,6 +48,36 @@ extension SyncConsumptionCreateLogSealedDeserializer on SyncConsumptionCreateLog
   }
 }
 
+@JsonSerializable()
+class SyncConsumptionCreateLogSealedDishLog extends SyncConsumptionCreateLogSealed implements DishLog {
+  @override
+  final String clientUuid;
+  @override
+  final DateTime consumedAt;
+  @override
+  final List<DishItem> items;
+  @override
+  final String kind;
+  @override
+  final String label;
+  @override
+  final MealSlot? slot;
+
+  const SyncConsumptionCreateLogSealedDishLog({
+    required this.clientUuid,
+    required this.consumedAt,
+    required this.items,
+    required this.kind,
+    required this.label,
+    required this.slot,
+  });
+  
+  factory SyncConsumptionCreateLogSealedDishLog.fromJson(Map<String, dynamic> json) =>
+      _$SyncConsumptionCreateLogSealedDishLogFromJson(json);
+      
+  @override
+  Map<String, dynamic> toJson() => _$SyncConsumptionCreateLogSealedDishLogToJson(this);
+}
 @JsonSerializable()
 class SyncConsumptionCreateLogSealedFoodLog extends SyncConsumptionCreateLogSealed implements FoodLog {
   @override

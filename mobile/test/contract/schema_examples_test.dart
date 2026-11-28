@@ -5,8 +5,12 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nutriguide/core/api/generated/models/account.dart';
 import 'package:nutriguide/core/api/generated/models/adherence_range_out.dart';
+import 'package:nutriguide/core/api/generated/models/ai_consent_out.dart';
+import 'package:nutriguide/core/api/generated/models/ai_quota.dart';
+import 'package:nutriguide/core/api/generated/models/ai_status_out.dart';
 import 'package:nutriguide/core/api/generated/models/allergen_choice.dart';
 import 'package:nutriguide/core/api/generated/models/alternative.dart';
+import 'package:nutriguide/core/api/generated/models/carb_band_out.dart';
 import 'package:nutriguide/core/api/generated/models/catalog_snapshot.dart';
 import 'package:nutriguide/core/api/generated/models/code_name.dart';
 import 'package:nutriguide/core/api/generated/models/condition_choice.dart';
@@ -15,7 +19,11 @@ import 'package:nutriguide/core/api/generated/models/consumption_log_out.dart';
 import 'package:nutriguide/core/api/generated/models/day_adherence_out.dart';
 import 'package:nutriguide/core/api/generated/models/day_plan_out.dart';
 import 'package:nutriguide/core/api/generated/models/day_view.dart';
+import 'package:nutriguide/core/api/generated/models/dish_item_out.dart';
+import 'package:nutriguide/core/api/generated/models/evaluation_reason.dart';
 import 'package:nutriguide/core/api/generated/models/exceeded_limit_out.dart';
+import 'package:nutriguide/core/api/generated/models/group_mean_out.dart';
+import 'package:nutriguide/core/api/generated/models/health_reading_out.dart';
 import 'package:nutriguide/core/api/generated/models/health_response.dart';
 import 'package:nutriguide/core/api/generated/models/ingredient_choice.dart';
 import 'package:nutriguide/core/api/generated/models/ingredient_hit.dart';
@@ -29,22 +37,29 @@ import 'package:nutriguide/core/api/generated/models/meal_summary.dart';
 import 'package:nutriguide/core/api/generated/models/meal_window.dart';
 import 'package:nutriguide/core/api/generated/models/nutrient_amount.dart';
 import 'package:nutriguide/core/api/generated/models/nutrient_totals.dart';
+import 'package:nutriguide/core/api/generated/models/per100.dart';
 import 'package:nutriguide/core/api/generated/models/plan_item_out.dart';
 import 'package:nutriguide/core/api/generated/models/plan_stats.dart';
 import 'package:nutriguide/core/api/generated/models/plan_target_out.dart';
+import 'package:nutriguide/core/api/generated/models/product_evaluation.dart';
+import 'package:nutriguide/core/api/generated/models/product_out.dart';
 import 'package:nutriguide/core/api/generated/models/profile.dart';
 import 'package:nutriguide/core/api/generated/models/profile_state.dart';
+import 'package:nutriguide/core/api/generated/models/reading_insights_out.dart';
 import 'package:nutriguide/core/api/generated/models/reference.dart';
 import 'package:nutriguide/core/api/generated/models/screening.dart';
 import 'package:nutriguide/core/api/generated/models/shopping_item.dart';
 import 'package:nutriguide/core/api/generated/models/shopping_list.dart';
 import 'package:nutriguide/core/api/generated/models/snapshot_meal.dart';
+import 'package:nutriguide/core/api/generated/models/sodium_blood_pressure_out.dart';
 import 'package:nutriguide/core/api/generated/models/sync_changes.dart';
 import 'package:nutriguide/core/api/generated/models/sync_op_result.dart';
 import 'package:nutriguide/core/api/generated/models/sync_result.dart';
 import 'package:nutriguide/core/api/generated/models/target.dart';
 import 'package:nutriguide/core/api/generated/models/targets_view.dart';
 import 'package:nutriguide/core/api/generated/models/token_pair.dart';
+import 'package:nutriguide/core/api/generated/models/traffic_light_basis.dart';
+import 'package:nutriguide/core/api/generated/models/traffic_lights.dart';
 import 'package:nutriguide/core/api/generated/models/unmet_minimum_out.dart';
 import 'package:nutriguide/core/api/generated/models/water_day.dart';
 import 'package:nutriguide/core/api/generated/models/water_goal.dart';
@@ -80,6 +95,7 @@ void main() {
       "date": "2026-10-20",
       "exceeded_limits": [],
       "fiber_target_g": 30,
+      "incomplete_nutrients": false,
       "log_count": 4,
       "plan_items_consumed": 4,
       "plan_items_total": 4,
@@ -95,6 +111,7 @@ void main() {
         "sodium_mg": 1550,
         "sugars_g": 36
       },
+      "unknown_max_per_day": [],
       "unmet_minimums": [
         {
           "minimum": 30,
@@ -108,6 +125,57 @@ void main() {
 }
 ''');
       final model = AdherenceRangeOut.fromJson(
+        Map<String, Object?>.from(example as Map<String, dynamic>),
+      );
+      final back = model.toJson();
+      expect(canonicalize(back), canonicalize(example));
+    });
+
+    test('AiConsentOut example round-trips', () {
+      final example = jsonDecode(r'''
+{
+  "consent_at": "2026-10-20T08:15:00Z"
+}
+''');
+      final model = AiConsentOut.fromJson(
+        Map<String, Object?>.from(example as Map<String, dynamic>),
+      );
+      final back = model.toJson();
+      expect(canonicalize(back), canonicalize(example));
+    });
+
+    test('AiQuota example round-trips', () {
+      final example = jsonDecode(r'''
+{
+  "limit": 30,
+  "remaining": 27
+}
+''');
+      final model = AiQuota.fromJson(
+        Map<String, Object?>.from(example as Map<String, dynamic>),
+      );
+      final back = model.toJson();
+      expect(canonicalize(back), canonicalize(example));
+    });
+
+    test('AiStatusOut example round-trips', () {
+      final example = jsonDecode(r'''
+{
+  "age_ok": true,
+  "chat": {
+    "limit": 30,
+    "remaining": 27
+  },
+  "consent_at": "2026-10-20T08:15:00Z",
+  "enabled": true,
+  "resets_at": "2026-10-20T22:00:00Z",
+  "vision": {
+    "limit": 10,
+    "remaining": 10
+  }
+}
+''');
+      final model = AiStatusOut.fromJson(
         Map<String, Object?>.from(example as Map<String, dynamic>),
       );
       final back = model.toJson();
@@ -154,6 +222,22 @@ void main() {
 }
 ''');
       final model = Alternative.fromJson(
+        Map<String, Object?>.from(example as Map<String, dynamic>),
+      );
+      final back = model.toJson();
+      expect(canonicalize(back), canonicalize(example));
+    });
+
+    test('CarbBandOut example round-trips', () {
+      final example = jsonDecode(r'''
+{
+  "carb_max_g": 45.5,
+  "carb_min_g": 20.0,
+  "mean_glucose_mgdl": 128.3,
+  "n": 5
+}
+''');
+      final model = CarbBandOut.fromJson(
         Map<String, Object?>.from(example as Map<String, dynamic>),
       );
       final back = model.toJson();
@@ -345,6 +429,7 @@ void main() {
   "date": "2026-10-20",
   "exceeded_limits": [],
   "fiber_target_g": 30,
+  "incomplete_nutrients": false,
   "log_count": 4,
   "plan_items_consumed": 4,
   "plan_items_total": 4,
@@ -360,6 +445,7 @@ void main() {
     "sodium_mg": 1550,
     "sugars_g": 36
   },
+  "unknown_max_per_day": [],
   "unmet_minimums": [
     {
       "minimum": 30,
@@ -562,6 +648,7 @@ void main() {
     "date": "2026-10-20",
     "exceeded_limits": [],
     "fiber_target_g": 30,
+    "incomplete_nutrients": false,
     "log_count": 4,
     "plan_items_consumed": 4,
     "plan_items_total": 4,
@@ -577,6 +664,7 @@ void main() {
       "sodium_mg": 1550,
       "sugars_g": 36
     },
+    "unknown_max_per_day": [],
     "unmet_minimums": [
       {
         "minimum": 30,
@@ -807,6 +895,39 @@ void main() {
       expect(canonicalize(back), canonicalize(example));
     });
 
+    test('DishItemOut example round-trips', () {
+      final example = jsonDecode(r'''
+{
+  "grams": 15,
+  "label": "Nutella",
+  "product_barcode": "3017620422003"
+}
+''');
+      final model = DishItemOut.fromJson(
+        Map<String, Object?>.from(example as Map<String, dynamic>),
+      );
+      final back = model.toJson();
+      expect(canonicalize(back), canonicalize(example));
+    });
+
+    test('EvaluationReason example round-trips', () {
+      final example = jsonDecode(r'''
+{
+  "basis": "PER_100",
+  "code": "SUGARS_HIGH",
+  "condition": "DIABETES_T2",
+  "level": "HIGH",
+  "nutrient": "sugars",
+  "per100": 56.3
+}
+''');
+      final model = EvaluationReason.fromJson(
+        Map<String, Object?>.from(example as Map<String, dynamic>),
+      );
+      final back = model.toJson();
+      expect(canonicalize(back), canonicalize(example));
+    });
+
     test('ExceededLimitOut example round-trips', () {
       final example = jsonDecode(r'''
 {
@@ -822,10 +943,47 @@ void main() {
       expect(canonicalize(back), canonicalize(example));
     });
 
+    test('GroupMeanOut example round-trips', () {
+      final example = jsonDecode(r'''
+{
+  "mean": 138.5,
+  "n": 6
+}
+''');
+      final model = GroupMeanOut.fromJson(
+        Map<String, Object?>.from(example as Map<String, dynamic>),
+      );
+      final back = model.toJson();
+      expect(canonicalize(back), canonicalize(example));
+    });
+
+    test('HealthReadingOut example round-trips', () {
+      final example = jsonDecode(r'''
+{
+  "category": "BP_STAGE_1",
+  "client_uuid": "22222222-2222-4222-8222-222222222222",
+  "diastolic": 86,
+  "kind": "BLOOD_PRESSURE",
+  "measured_at": "2026-10-20T07:30:00Z",
+  "pulse": 72,
+  "source": "MANUAL",
+  "status": "CREATED",
+  "systolic": 134,
+  "updated_at": "2026-10-20T07:30:00Z",
+  "urgent": false
+}
+''');
+      final model = HealthReadingOut.fromJson(
+        Map<String, Object?>.from(example as Map<String, dynamic>),
+      );
+      final back = model.toJson();
+      expect(canonicalize(back), canonicalize(example));
+    });
+
     test('HealthResponse example round-trips', () {
       final example = jsonDecode(r'''
 {
-  "api_version": "1.2.0",
+  "api_version": "1.3.0",
   "database": "ok",
   "dataset_version": "catalog_v3",
   "default_planner": "cpsat",
@@ -1160,6 +1318,27 @@ void main() {
       expect(canonicalize(back), canonicalize(example));
     });
 
+    test('Per100 example round-trips', () {
+      final example = jsonDecode(r'''
+{
+  "carbs_g": 57.5,
+  "energy_kcal": 539.0,
+  "fat_g": 30.9,
+  "fiber_g": 0.0,
+  "protein_g": 6.3,
+  "salt_g": 0.107,
+  "sat_fat_g": 10.6,
+  "sodium_mg": 42.8,
+  "sugars_g": 56.3
+}
+''');
+      final model = Per100.fromJson(
+        Map<String, Object?>.from(example as Map<String, dynamic>),
+      );
+      final back = model.toJson();
+      expect(canonicalize(back), canonicalize(example));
+    });
+
     test('PlanItemOut example round-trips', () {
       final example = jsonDecode(r'''
 {
@@ -1232,6 +1411,141 @@ void main() {
 }
 ''');
       final model = PlanTargetOut.fromJson(
+        Map<String, Object?>.from(example as Map<String, dynamic>),
+      );
+      final back = model.toJson();
+      expect(canonicalize(back), canonicalize(example));
+    });
+
+    test('ProductEvaluation example round-trips', () {
+      final example = jsonDecode(r'''
+{
+  "allergen_conflicts": [
+    "MILK"
+  ],
+  "criteria": "FOOD",
+  "grade": "D",
+  "light_basis": {
+    "fat": "PER_100",
+    "salt": "PER_100",
+    "saturates": "PER_100",
+    "sugars": "PER_100"
+  },
+  "lights": {
+    "fat": "HIGH",
+    "salt": "LOW",
+    "saturates": "HIGH",
+    "sugars": "HIGH"
+  },
+  "reasons": [
+    {
+      "basis": "PER_100",
+      "code": "SUGARS_HIGH",
+      "condition": "DIABETES_T2",
+      "level": "HIGH",
+      "nutrient": "sugars",
+      "per100": 56.3
+    },
+    {
+      "basis": "PER_100",
+      "code": "FAT_HIGH",
+      "level": "HIGH",
+      "nutrient": "fat",
+      "per100": 30.9
+    },
+    {
+      "basis": "PER_100",
+      "code": "SATURATES_HIGH",
+      "level": "HIGH",
+      "nutrient": "saturates",
+      "per100": 10.6
+    }
+  ],
+  "score": 0.8
+}
+''');
+      final model = ProductEvaluation.fromJson(
+        Map<String, Object?>.from(example as Map<String, dynamic>),
+      );
+      final back = model.toJson();
+      expect(canonicalize(back), canonicalize(example));
+    });
+
+    test('ProductOut example round-trips', () {
+      final example = jsonDecode(r'''
+{
+  "allergens": [
+    "MILK",
+    "SOY",
+    "TREE_NUTS"
+  ],
+  "barcode": "3017620422003",
+  "brand": "Ferrero",
+  "evaluation": {
+    "allergen_conflicts": [
+      "MILK"
+    ],
+    "criteria": "FOOD",
+    "grade": "D",
+    "light_basis": {
+      "fat": "PER_100",
+      "salt": "PER_100",
+      "saturates": "PER_100",
+      "sugars": "PER_100"
+    },
+    "lights": {
+      "fat": "HIGH",
+      "salt": "LOW",
+      "saturates": "HIGH",
+      "sugars": "HIGH"
+    },
+    "reasons": [
+      {
+        "basis": "PER_100",
+        "code": "SUGARS_HIGH",
+        "condition": "DIABETES_T2",
+        "level": "HIGH",
+        "nutrient": "sugars",
+        "per100": 56.3
+      },
+      {
+        "basis": "PER_100",
+        "code": "FAT_HIGH",
+        "level": "HIGH",
+        "nutrient": "fat",
+        "per100": 30.9
+      },
+      {
+        "basis": "PER_100",
+        "code": "SATURATES_HIGH",
+        "level": "HIGH",
+        "nutrient": "saturates",
+        "per100": 10.6
+      }
+    ],
+    "score": 0.8
+  },
+  "fetched_at": "2026-10-20T08:15:00Z",
+  "image_url": "https://images.openfoodfacts.org/images/products/301/762/042/2003/front_en.633.400.jpg",
+  "is_drink": false,
+  "name": "Nutella",
+  "name_ar": "نوتيلا",
+  "nutriscore": "E",
+  "per100": {
+    "carbs_g": 57.5,
+    "energy_kcal": 539.0,
+    "fat_g": 30.9,
+    "fiber_g": 0.0,
+    "protein_g": 6.3,
+    "salt_g": 0.107,
+    "sat_fat_g": 10.6,
+    "sodium_mg": 42.8,
+    "sugars_g": 56.3
+  },
+  "source": "OPEN_FOOD_FACTS"
+}
+''');
+      final model = ProductOut.fromJson(
         Map<String, Object?>.from(example as Map<String, dynamic>),
       );
       final back = model.toJson();
@@ -1345,6 +1659,32 @@ void main() {
 }
 ''');
       final model = ProfileState.fromJson(
+        Map<String, Object?>.from(example as Map<String, dynamic>),
+      );
+      final back = model.toJson();
+      expect(canonicalize(back), canonicalize(example));
+    });
+
+    test('ReadingInsightsOut example round-trips', () {
+      final example = jsonDecode(r'''
+{
+  "blood_pressure": {
+    "over_limit": {
+      "mean": 138.5,
+      "n": 6
+    },
+    "sodium_limit_mg": 2000,
+    "within_limit": {
+      "mean": 129.0,
+      "n": 9
+    }
+  },
+  "date_from": "2026-09-21",
+  "date_to": "2026-10-20",
+  "days": 30
+}
+''');
+      final model = ReadingInsightsOut.fromJson(
         Map<String, Object?>.from(example as Map<String, dynamic>),
       );
       final back = model.toJson();
@@ -1631,6 +1971,27 @@ void main() {
       expect(canonicalize(back), canonicalize(example));
     });
 
+    test('SodiumBloodPressureOut example round-trips', () {
+      final example = jsonDecode(r'''
+{
+  "over_limit": {
+    "mean": 138.5,
+    "n": 6
+  },
+  "sodium_limit_mg": 2000,
+  "within_limit": {
+    "mean": 129.0,
+    "n": 9
+  }
+}
+''');
+      final model = SodiumBloodPressureOut.fromJson(
+        Map<String, Object?>.from(example as Map<String, dynamic>),
+      );
+      final back = model.toJson();
+      expect(canonicalize(back), canonicalize(example));
+    });
+
     test('SyncChanges example round-trips', () {
       final example = jsonDecode(r'''
 {
@@ -1660,7 +2021,22 @@ void main() {
     }
   ],
   "deleted_consumption_log_ids": [],
+  "deleted_health_reading_uuids": [],
   "deleted_water_log_ids": [],
+  "health_readings": [
+    {
+      "category": "BP_STAGE_1",
+      "client_uuid": "22222222-2222-4222-8222-222222222222",
+      "diastolic": 86,
+      "kind": "BLOOD_PRESSURE",
+      "measured_at": "2026-10-20T07:30:00Z",
+      "pulse": 72,
+      "source": "MANUAL",
+      "systolic": 134,
+      "updated_at": "2026-10-20T07:30:00Z",
+      "urgent": false
+    }
+  ],
   "meal_prefs": [
     {
       "meal_id": 42,
@@ -1969,6 +2345,38 @@ void main() {
 }
 ''');
       final model = TokenPair.fromJson(
+        Map<String, Object?>.from(example as Map<String, dynamic>),
+      );
+      final back = model.toJson();
+      expect(canonicalize(back), canonicalize(example));
+    });
+
+    test('TrafficLightBasis example round-trips', () {
+      final example = jsonDecode(r'''
+{
+  "fat": "PER_100",
+  "salt": "PER_100",
+  "saturates": "PER_100",
+  "sugars": "PER_100"
+}
+''');
+      final model = TrafficLightBasis.fromJson(
+        Map<String, Object?>.from(example as Map<String, dynamic>),
+      );
+      final back = model.toJson();
+      expect(canonicalize(back), canonicalize(example));
+    });
+
+    test('TrafficLights example round-trips', () {
+      final example = jsonDecode(r'''
+{
+  "fat": "HIGH",
+  "salt": "LOW",
+  "saturates": "HIGH",
+  "sugars": "HIGH"
+}
+''');
+      final model = TrafficLights.fromJson(
         Map<String, Object?>.from(example as Map<String, dynamic>),
       );
       final back = model.toJson();
