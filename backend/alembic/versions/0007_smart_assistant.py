@@ -86,7 +86,7 @@ def upgrade() -> None:
         op.f("ck_consumption_logs_dish_requires_grams"),
         "consumption_logs",
         "meal_id IS NOT NULL OR food_id IS NOT NULL"
-        " OR (grams_consumed > 0 AND servings_consumed IS NULL)",
+        " OR (grams_consumed IS NOT NULL AND grams_consumed > 0 AND servings_consumed IS NULL)",
     )
     op.create_check_constraint(
         op.f("ck_consumption_logs_entry_group_not_meal"),

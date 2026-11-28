@@ -25,7 +25,7 @@ MIGRATION_SHA256: dict[str, str] = {
     "0006_drop_physiological_status.py": (
         "709abaaf42cbb59c9101bed6ba2d4b90f4a96ebbb686f4806663e00073f84e75"
     ),
-    "0007_smart_assistant.py": ("ad7b6050a96a240ebc03b101ffded8b60dad62f3939bbdb79fec9593b2c6cfa3"),
+    "0007_smart_assistant.py": ("c00366f9c43178feacfa1ec30efad54a06c70434b0c80c65293746deca7e2d29"),
 }
 
 EDITED_MESSAGE = (

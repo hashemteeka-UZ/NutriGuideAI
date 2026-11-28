@@ -783,7 +783,7 @@ def test_consumption_logs_columns_and_checks() -> None:
         "NOT (meal_id IS NOT NULL AND food_id IS NOT NULL)"
         " AND (meal_id IS NOT NULL OR food_id IS NOT NULL OR entry_label IS NOT NULL)",
         "meal_id IS NOT NULL OR food_id IS NOT NULL"
-        " OR (grams_consumed > 0 AND servings_consumed IS NULL)",
+        " OR (grams_consumed IS NOT NULL AND grams_consumed > 0 AND servings_consumed IS NULL)",
         "meal_id IS NULL OR (servings_consumed > 0 AND grams_consumed IS NULL)",
         "food_id IS NULL OR (grams_consumed > 0 AND servings_consumed IS NULL)",
         "plan_item_id IS NULL OR meal_id IS NOT NULL",

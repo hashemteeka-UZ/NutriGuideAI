@@ -307,7 +307,7 @@ class ConsumptionLog(Base):
         ),
         CheckConstraint(
             "meal_id IS NOT NULL OR food_id IS NOT NULL"
-            " OR (grams_consumed > 0 AND servings_consumed IS NULL)",
+            " OR (grams_consumed IS NOT NULL AND grams_consumed > 0 AND servings_consumed IS NULL)",
             name="dish_requires_grams",
         ),
         CheckConstraint(
