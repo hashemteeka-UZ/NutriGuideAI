@@ -70,3 +70,85 @@ uv run pytest -q tests/integrity tests/api/test_health.py tests/test_models_meta
 
 - A dish item without cholesterol leaves the dish's cholesterol unknown; for a heart-disease user, an unknown day value currently counts as "exceeded" in adherence. Keep it (cautious), or ignore unknown nutrients in adherence?
 - Use separate FSA drink thresholds (half the food values for sugar, fat and saturates) for products sold per 100 ml?
+
+Both questions and the NULL CHECK note were answered by the supervisor review; see "Phase A fixes".
+
+## Phase A fixes (2026-11-28)
+
+Supervisor review of Phase A, fixes 1 to 7, on `feature/smart-assistant`.
+
+### What changed
+
+- **Fix 1, unknown nutrients in adherence** (`8546023`): a `max_per_day` nutrient whose day total is unknown goes into `unknown_max_per_day` (sorted codes), not `exceeded_max_per_day`; new `incomplete_nutrients: bool`. The day status is computed from the known limits; unknown energy stays `NOT_ACHIEVED` (§30.5) and an unknown total is never zero (§9.8). Reason (supervisor): Open Food Facts products rarely declare cholesterol, so every heart-disease day with one scanned product became "not achieved", which punished honest logging and skewed the evaluation statistics.
+- **Fix 2, drink and portion criteria** (`ed2d5e6`, `41bd0ca`): source DH/FSA *Guide to creating a front of pack nutrition label*, November 2016, Tables 2 and 3, Steps 3.1–3.2. Drinks per 100 ml: fat 1.5 / 8.75, saturates 0.75 / 2.5, sugars 2.5 / 11.25, salt 0.3 / 0.75. Per-portion HIGH when the serving is above 100 g (food) or 150 ml (drink). Drink means the Open Food Facts category `en:beverages`; `product_cache.is_drink` (in 0007) and an optional `is_drink` on a label scan. Response adds `criteria` and `light_basis`. New real fixture `found_drink_cola.json`.
+- **Fix 3, no grade from partial data** (`41bd0ca`): a grade only when all four lights are known; otherwise `grade = null`, `grade_reason = "INSUFFICIENT_DATA"`, lights and reasons still returned.
+- **Fix 4, NULL-safe CHECKs** (`ed2d5e6`): 0007 drops and recreates `ck_consumption_logs_meal_requires_servings` and `ck_consumption_logs_food_requires_grams` with `IS NOT NULL`. Before that it counts rows where the new definition `IS NOT TRUE` and raises `RuntimeError` with the count and the constraint name. Downgrade restores the 0001 definitions. Integrity cases reject a NULL for each.
+- **Fix 5, project-wide AI cap** (`ed2d5e6`, `87a4e31`): table `ai_usage_global(day, chat_count, vision_count)` keyed by the America/Los_Angeles date; settings `AI_GLOBAL_CHAT_DAILY_LIMIT` 200 and `AI_GLOBAL_VISION_DAILY_LIMIT` 100 (placeholders, also in `.env.example`); `consume()` checks the global row first and answers 503 `AI_BUSY`.
+- **Fix 6, Gemini smoke** (`5ec899f`): `backend/scripts/gemini_smoke.py`, one call through the gateway with `Reply with the single word OK`, printing only model id, outcome and latency. Run once: `model=gemini-3.8-flash outcome=HTTP 503 seconds=5.56`. No 404, so the key and model id are accepted; `json_ok` stays hand-written.
+- **Fix 7, documentation** (`ceb4409`, `bca66cd`): blood-pressure categories cited as "AHA/ACC 2017, unchanged in the 2025 AHA/ACC guideline" in `health_readings.py`, `API_GUIDE.md` and here. `API_GUIDE.md` and `openapi.json` describe the adherence fields, the FSA criteria, `INSUFFICIENT_DATA` and the project cap.
+
+### Commands and counts
+
+- Fix loop: only the touched test files per fix.
+- Full backend suite once after all fixes: **2,026 passed** in 725.8 s (wall 730.2 s), exit 0.
+- ruff, ruff format, mypy strict and the OpenAPI export check clean at each commit (pre-commit).
+
+### Deviations
+
+- Fix 2 asks for `basis` "on each light". `lights` values are plain strings in 1.3.0, so the basis is a separate optional object `light_basis` with the same four keys (plus `basis` and `per_portion` on each reason). Changing `lights` to objects would break existing clients.
+- The `GET /products/{barcode}` description change (`bca66cd`) is covered by `test_openapi_contract` only.
+
+## Phase B — Mobile: smart add, readings, barcode scanner (2026-11-28)
+
+### What was built
+
+- **Client and storage** (`e1913f3`, `feafa9b`): Dart client regenerated for API 1.3.0. Drift schema 8 to 9: tables `health_readings` and `scanned_products` (last 20 scans), outbox operations `READING_CREATE`/`READING_UPDATE`/`READING_DELETE`, `DISH` logs from scanned products. The sync engine applies `health_readings` and `deleted_health_reading_uuids` from `/sync/changes`. Step migration `drift_schemas/drift_schema_v9.json` with migration tests from every older version.
+- **Smart add** (`79b1e1c`): the centre slot of the floating nav bar is a raised «إضافة ذكية» button (56 dp circle, 52 dp slot) that opens a sheet with five tiles: photo (soon, Phase C), scan, voice (soon), ask (soon, Phase C), reading. Long-press opens the same sheet until Phase C. The Water tab is removed; water stays on Today (card and `+250`) and at `/today/water` with a back button; `/water` redirects there.
+- **Readings** (`acbe75d`): `/health` list per kind (blood pressure, glucose), add/edit sheet with number wheels, category pill, edit and delete with undo, chart with sodium or carbohydrate bars when adherence days exist, insights from the server, urgent banner for crisis or urgent glucose. Today shows «آخر قراءة» for users with hypertension, diabetes (type 2 or insulin) or heart disease.
+- **Scanner and products** (`acbe75d`): `mobile_scanner` ^7.5.0 with a camera rationale before the system prompt, torch, history and manual entry. Product sheet with grade, up to 3 reasons, four lights, portion stepper and «أضف إلى سجلي» (a DISH log through the outbox). Not-found state with a manual label form (per 100 g or 100 ml, `is_drink`) that posts to `/products/{barcode}/label` and shows the graded result. Scan history of the last 20.
+- **Fix found on the emulator** (`2c2f7b4`): «إضافات اليوم» was missing on Today when there is no plan, so a scanned product logged without a plan was not visible. Added, with a widget test.
+
+### Why, and alternatives rejected
+
+- Reading wheels default to 115/75 and glucose 100: 120/80 is "elevated/stage 1" in the AHA/ACC table, so an untouched default would log a non-normal reading.
+- `DIABETES_INSULIN` counts for the Today readings card like `DIABETES_T2`.
+- DISH logs appear in «إضافات اليوم» with undo; the servings label shows only for MEAL logs.
+- The scanned-product history is local only (drift); nothing about scans is sent beyond the barcode lookup and the user's own label scan.
+
+### Problems and solutions
+
+- `drift_dev` generated a step class with a column getter named `text`, which clashes with `drift`'s `text()`; renamed to `stepText` in `app_database.steps.dart` and the schema test files (needed after every regeneration).
+- A reading tile overflowed at 400 dp width: value row changed to a `Wrap`.
+- The raised centre button made the nav bar taller and a snackbar covered the shopping card: slot fixed at 52 dp with `Clip.none`.
+- The water back button scrolled away in the lazy list: moved to an `AppBar`.
+- Windows C: drive had about 14 MB free; the APK build failed with "not enough space on the disk". Freed the mirror's build outputs and built x64 only (`--target-platform android-x64`). A later targeted test run hung when the drive fell to 153 MB free during emulator use; freed the mirror's `build/app` and re-ran.
+- adb text input: `!` and repeated characters needed the quoted form `adb shell "input text '...'"`.
+
+### Commands and counts
+
+```
+cd mobile
+flutter pub get && tool/regenerate_api.sh && git diff --exit-code -- mobile
+dart format <lib and test, excluding generated>
+flutter analyze
+flutter test
+flutter build apk --debug --target-platform android-x64 --dart-define=API_BASE_URL=http://localhost:8000
+```
+
+- `flutter analyze`: no issues. `flutter test`: **807 passed** (full run once, 2 min 47 s); then 19 passed for the extras fix (affected file only), 808 tests in total.
+- Stale-generated check: no diff after `tool/regenerate_api.sh`.
+- New test files: `health_screens_test` 7, `product_screens_test` 8, `product_domain_test` 6, `reading_domain_test` 4, `smart_add_test` 2; plus sync, contract, drift migration, nav bar and Today tests.
+- Backend suite not re-run in Phase B (no backend code changed).
+- Emulator: `Medium_Phone_API_37.0`, backend on the dev database (migrated 0006 to 0007), a demo account with a hypertension profile and readings seeded through `/sync/batch`. Real Open Food Facts lookup of `3017620422003` (Nutella, grade D); `6111000000014` not found, label form saved and graded.
+- Screenshots in `mobile/docs/screenshots/v2/`: `b_today_smart_add_nav`, `b_smart_add_sheet`, `b_reading_sheet`, `b_readings_list`, `b_readings_chart`, `b_camera_rationale`, `b_scanner_camera`, `b_product_sheet`, `b_scan_history`, `b_product_not_found`, `b_label_form`, `b_label_graded`, `b_water_from_today`.
+
+### Deviations from the spec
+
+- Photo, voice and ask tiles are shown as «قريبًا» (Phases C and D); long-press opens the sheet instead of voice.
+- The chart shows no intake bars when there are no adherence days for the range.
+- The urgent banner is covered by widget tests; no emulator screenshot.
+- The installed emulator APK predates `2c2f7b4`.
+
+### Open questions
+
+- A juice label with sugars 10.5 g/100 ml (just under the drink HIGH limit 11.25) and the other three lights LOW grades **A** (score 0.11 with one MEDIUM). This follows the Phase A rule; should one MEDIUM sugar on a drink cap the grade at B?
