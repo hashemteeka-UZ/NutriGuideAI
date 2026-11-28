@@ -53,6 +53,18 @@ MIGRATION_0005_COLUMNS = {
     ("consumption_logs", "entry_label"),
 }
 MIGRATION_0005_TABLES = {"meal_steps", "user_meal_prefs", "user_cuisine_prefs"}
+MIGRATION_0007_COLUMNS = {
+    ("user_profiles", "ai_consent_at"),
+    ("weight_logs", "external_id"),
+    ("weight_logs", "device_name"),
+}
+MIGRATION_0007_TABLES = {
+    "health_readings",
+    "product_cache",
+    "ai_usage",
+    "daily_activity",
+    "consumption_log_items",
+}
 
 
 def _alembic_config(conn: Connection) -> Config:
@@ -127,7 +139,7 @@ def test_round_trip_upgrade_downgrade_upgrade(migration_db: Engine) -> None:
     script = ScriptDirectory.from_config(Config(ALEMBIC_INI))
     head = script.get_current_head()
     revisions = [rev.revision for rev in reversed(list(script.walk_revisions()))]
-    assert revisions == ["0001", "0002", "0003", "0004", "0005", "0006"]
+    assert revisions == ["0001", "0002", "0003", "0004", "0005", "0006", "0007"]
     assert revisions[-1] == head
 
     for revision in revisions:
@@ -140,10 +152,15 @@ def test_round_trip_upgrade_downgrade_upgrade(migration_db: Engine) -> None:
     assert _tables(migration_db) >= MIGRATION_0005_TABLES
     assert VARIANT_GROUP_INDEX in _index_names(migration_db)
     assert ("user_profiles", "physiological_status") not in _columns(migration_db)
+    assert _columns(migration_db) >= MIGRATION_0007_COLUMNS
+    assert _tables(migration_db) >= MIGRATION_0007_TABLES
 
     for revision in reversed(revisions[:-1]):
         _downgrade(migration_db, revision)
         assert _current_revision(migration_db) == revision
+        if revision == "0006":
+            assert not MIGRATION_0007_COLUMNS & _columns(migration_db)
+            assert not MIGRATION_0007_TABLES & _tables(migration_db)
         if revision == "0005":
             assert ("user_profiles", "physiological_status") in _columns(migration_db)
         if revision == "0004":
@@ -363,7 +380,7 @@ def test_no_drift_between_migration_and_models(migration_db: Engine) -> None:
 def test_migrated_schema_shape(migration_db: Engine) -> None:
     _upgrade(migration_db)
 
-    assert len(PROJECT_TABLES) == 37
+    assert len(PROJECT_TABLES) == 42
     assert _tables(migration_db) == PROJECT_TABLES | {"alembic_version"}
     assert "pg_trgm" in _extensions(migration_db)
 
@@ -392,5 +409,5 @@ def test_migrated_schema_shape(migration_db: Engine) -> None:
     assert set(gin) == GIN_TRGM_INDEXES
     assert all("gin_trgm_ops" in indexdef for indexdef in gin.values()), gin
 
-    assert len(SURROGATE_PKS) == 23
+    assert len(SURROGATE_PKS) == 26
     assert identity_columns == {(table, column, "a", "bigint") for table, column in SURROGATE_PKS}

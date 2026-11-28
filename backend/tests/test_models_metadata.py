@@ -31,6 +31,7 @@ import app.db.models  # noqa: F401  (registers every model on Base.metadata)
 from app.db.base import Base
 from app.db.models import catalog as cat
 from app.db.models import reference as ref
+from app.db.models import smart
 from app.db.models import user as usr
 
 PG_MAX_IDENTIFIER = 63
@@ -79,6 +80,12 @@ USER_TABLES = {
     "user_targets",
     "refresh_tokens",
     "water_logs",
+    # v2 smart assistant (0007)
+    "health_readings",
+    "product_cache",
+    "ai_usage",
+    "daily_activity",
+    "consumption_log_items",
 }
 
 EXPECTED_TABLES = REFERENCE_TABLES | CATALOG_TABLES | USER_TABLES
@@ -105,6 +112,8 @@ COMPOSITE_PK = {
     "user_ingredient_prefs": ("user_id", "ingredient_id"),
     "user_meal_prefs": ("user_id", "meal_id"),
     "user_cuisine_prefs": ("user_id", "cuisine_id"),
+    "ai_usage": ("user_id", "day"),
+    "daily_activity": ("user_id", "day"),
 }
 # Composite-PK columns that are not foreign keys.
 NON_FK_PK_COLUMNS = {
@@ -112,6 +121,8 @@ NON_FK_PK_COLUMNS = {
     ("meal_translations", "lang"),
     ("meal_steps", "lang"),
     ("meal_steps", "position"),
+    ("ai_usage", "day"),
+    ("daily_activity", "day"),
 }
 # Single-column PKs that are also the FK to the parent (1:1, §11.2).
 FK_AS_PK = {"user_profiles": "user_id"}
@@ -140,9 +151,14 @@ MUTABLE_TABLES = {
     "meal_plans",
     "meal_plan_items",
     "weight_logs",
+    "health_readings",
+    "product_cache",
+    "ai_usage",
+    "daily_activity",
 }
 # weight_logs.updated_at is client-supplied (§11.10), so the ORM must not maintain it.
-CLIENT_UPDATED_AT_TABLES = {"weight_logs"}
+# health_readings and daily_activity follow the same last-write-wins rule (0007).
+CLIENT_UPDATED_AT_TABLES = {"weight_logs", "health_readings", "daily_activity"}
 APPEND_ONLY_TABLES = {
     "consumption_logs",
     "water_logs",
@@ -165,6 +181,8 @@ NO_AUDIT_TABLES = {
     "meal_allergens",
     "meal_tags",
     "meal_translations",
+    # Components of an immutable consumption log, written with it (0007).
+    "consumption_log_items",
 }
 
 # §17 enum-like columns: (table, column) -> allowed values.
@@ -192,6 +210,11 @@ ENUM_COLUMNS: dict[tuple[str, str], type[StrEnum]] = {
     ("consumption_logs", "slot"): usr.MealSlot,
     ("weight_logs", "source"): usr.WeightSource,
     ("user_targets", "reason"): usr.TargetReason,
+    ("health_readings", "kind"): smart.ReadingKind,
+    ("health_readings", "glucose_context"): smart.GlucoseContext,
+    ("health_readings", "source"): smart.DeviceSource,
+    ("product_cache", "source"): smart.ProductSource,
+    ("daily_activity", "source"): smart.ActivitySource,
 }
 
 # §15.2 precision exceptions; every other Numeric column is NUMERIC(12,3).
@@ -473,6 +496,12 @@ EXPECTED_ONDELETE = {
     ("refresh_tokens", "user_id"): "CASCADE",
     ("refresh_tokens", "replaced_by_token_id"): "SET NULL",
     ("water_logs", "user_id"): "CASCADE",
+    ("health_readings", "user_id"): "CASCADE",
+    ("product_cache", "owner_user_id"): "CASCADE",
+    ("ai_usage", "user_id"): "CASCADE",
+    ("daily_activity", "user_id"): "CASCADE",
+    ("consumption_log_items", "consumption_log_id"): "CASCADE",
+    ("consumption_log_items", "ingredient_id"): "RESTRICT",
 }
 
 
@@ -751,11 +780,14 @@ def test_consumption_logs_columns_and_checks() -> None:
     for column in ("consumed_at", "log_date", "nutrients_snapshot"):
         assert table.c[column].nullable is False, column
     assert {
-        "(meal_id IS NOT NULL) <> (food_id IS NOT NULL)",
+        "NOT (meal_id IS NOT NULL AND food_id IS NOT NULL)"
+        " AND (meal_id IS NOT NULL OR food_id IS NOT NULL OR entry_label IS NOT NULL)",
+        "meal_id IS NOT NULL OR food_id IS NOT NULL"
+        " OR (grams_consumed > 0 AND servings_consumed IS NULL)",
         "meal_id IS NULL OR (servings_consumed > 0 AND grams_consumed IS NULL)",
         "food_id IS NULL OR (grams_consumed > 0 AND servings_consumed IS NULL)",
         "plan_item_id IS NULL OR meal_id IS NOT NULL",
-        "entry_group IS NULL OR food_id IS NOT NULL",
+        "entry_group IS NULL OR meal_id IS NULL",
         "entry_label IS NULL OR (entry_group IS NOT NULL AND length(btrim(entry_label)) > 0)",
     } <= _checks("consumption_logs")
     assert (("entry_group",), False, None) in _indexes("consumption_logs")
@@ -772,6 +804,39 @@ def test_weight_logs_one_per_day() -> None:
     table = _table("weight_logs")
     assert ("user_id", "measured_on") in _unique_column_sets(table)
     assert "weight_kg BETWEEN 20 AND 400" in _checks("weight_logs")
+    assert "(source = 'HEALTH_CONNECT') = (external_id IS NOT NULL)" in _checks("weight_logs")
+
+
+def test_health_readings_columns_and_checks() -> None:
+    table = _table("health_readings")
+    assert ("client_uuid",) in _unique_column_sets(table)
+    assert ("user_id", "source", "external_id") in _unique_column_sets(table)
+    assert table.c.client_uuid.nullable is False
+    assert (("user_id", "measured_at"), False, None) in _indexes("health_readings")
+    checks = _checks("health_readings")
+    assert {
+        "systolic BETWEEN 60 AND 260",
+        "diastolic BETWEEN 30 AND 160",
+        "pulse BETWEEN 30 AND 220",
+        "glucose_mgdl BETWEEN 20 AND 600",
+        "(source = 'HEALTH_CONNECT') = (external_id IS NOT NULL)",
+    } <= checks
+    assert any("systolic > diastolic" in check for check in checks)
+
+
+def test_product_cache_owner_and_barcode() -> None:
+    table = _table("product_cache")
+    assert ("owner_user_id", "barcode") in _unique_column_sets(table)
+    assert (("barcode",), True, "owner_user_id IS NULL") in _indexes("product_cache")
+    assert "(source = 'OPEN_FOOD_FACTS') = (owner_user_id IS NULL)" in _checks("product_cache")
+    assert isinstance(table.c.per100.type, JSONB)
+
+
+def test_consumption_log_items_one_source() -> None:
+    assert {
+        "grams > 0",
+        "(ingredient_id IS NOT NULL) <> (product_barcode IS NOT NULL)",
+    } <= _checks("consumption_log_items")
 
 
 def test_user_targets_indexes_and_checks() -> None:
