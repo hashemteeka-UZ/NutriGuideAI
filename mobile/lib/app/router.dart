@@ -12,12 +12,18 @@ import '../features/auth/presentation/welcome_screen.dart';
 import '../features/catalog/presentation/favourites_screen.dart';
 import '../features/catalog/presentation/meal_detail_screen.dart';
 import '../features/catalog/presentation/meals_screen.dart';
+import '../features/health/domain/reading.dart';
+import '../features/health/presentation/readings_chart.dart';
+import '../features/health/presentation/readings_screen.dart';
 import '../features/logging/presentation/other_meal_screen.dart';
 import '../features/logging/presentation/view_event.dart';
 import '../features/plan/data/plan_providers.dart';
 import '../features/plan/presentation/plan_item_screen.dart';
 import '../features/plan/presentation/plan_screen.dart';
 import '../features/plan/presentation/showcase_screen.dart';
+import '../features/products/presentation/label_form_screen.dart';
+import '../features/products/presentation/scan_history_screen.dart';
+import '../features/products/presentation/scanner_screen.dart';
 import '../features/profile/presentation/edit_profile_screen.dart';
 import '../features/profile/presentation/onboarding_screen.dart';
 import '../features/progress/presentation/progress_screen.dart';
@@ -76,14 +82,19 @@ String? authRedirect({
 bool _signedInLocation(String location) {
   const exact = <String>{
     '/today',
+    '/today/water',
     '/plan',
     '/water',
     '/progress',
     '/me',
     '/generate',
     '/plan/shopping',
+    '/health',
+    '/health/chart',
+    '/scan',
+    '/scan/history',
   };
-  if (exact.contains(location)) {
+  if (exact.contains(location) || location.startsWith('/scan/label/')) {
     return true;
   }
   if (location == '/log/meal' || location.startsWith('/plan/item/')) {
@@ -182,6 +193,19 @@ final routerProvider = Provider<GoRouter>((ref) {
                 builder: (BuildContext context, GoRouterState state) {
                   return const TodayScreen();
                 },
+                routes: <RouteBase>[
+                  GoRoute(
+                    path: 'water',
+                    parentNavigatorKey: rootNavigatorKey,
+                    pageBuilder: (BuildContext context, GoRouterState state) {
+                      return sharedAxisPage(
+                        context,
+                        state,
+                        const WaterScreen(),
+                      );
+                    },
+                  ),
+                ],
               ),
             ],
           ),
@@ -225,16 +249,6 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(
             routes: <RouteBase>[
               GoRoute(
-                path: '/water',
-                builder: (BuildContext context, GoRouterState state) {
-                  return const WaterScreen();
-                },
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: <RouteBase>[
-              GoRoute(
                 path: '/progress',
                 builder: (BuildContext context, GoRouterState state) {
                   return const ProgressScreen();
@@ -251,6 +265,57 @@ final routerProvider = Provider<GoRouter>((ref) {
                 },
               ),
             ],
+          ),
+        ],
+      ),
+      // Water left the tab bar; reminders and old links still open it.
+      GoRoute(
+        path: '/water',
+        redirect: (BuildContext context, GoRouterState state) => '/today/water',
+      ),
+      GoRoute(
+        path: '/health',
+        pageBuilder: (BuildContext context, GoRouterState state) {
+          return sharedAxisPage(
+            context,
+            state,
+            ReadingsScreen(initialKind: _kindOf(state)),
+          );
+        },
+        routes: <RouteBase>[
+          GoRoute(
+            path: 'chart',
+            pageBuilder: (BuildContext context, GoRouterState state) {
+              return sharedAxisPage(
+                context,
+                state,
+                ReadingsChartScreen(initialKind: _kindOf(state)),
+              );
+            },
+          ),
+        ],
+      ),
+      GoRoute(
+        path: '/scan',
+        pageBuilder: (BuildContext context, GoRouterState state) {
+          return sharedAxisPage(context, state, const ScannerScreen());
+        },
+        routes: <RouteBase>[
+          GoRoute(
+            path: 'history',
+            pageBuilder: (BuildContext context, GoRouterState state) {
+              return sharedAxisPage(context, state, const ScanHistoryScreen());
+            },
+          ),
+          GoRoute(
+            path: 'label/:barcode',
+            pageBuilder: (BuildContext context, GoRouterState state) {
+              return sharedAxisPage(
+                context,
+                state,
+                LabelFormScreen(barcode: state.pathParameters['barcode'] ?? ''),
+              );
+            },
           ),
         ],
       ),
@@ -330,3 +395,7 @@ final routerProvider = Provider<GoRouter>((ref) {
   ref.onDispose(router.dispose);
   return router;
 });
+
+ReadingKind _kindOf(GoRouterState state) {
+  return ReadingKind.fromWire(state.uri.queryParameters['kind'] ?? '');
+}

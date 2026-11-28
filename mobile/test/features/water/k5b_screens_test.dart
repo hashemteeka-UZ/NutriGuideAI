@@ -91,7 +91,24 @@ void main() {
     return database;
   }
 
-  testNutriguide('water tab adds a glass and shows the provisional total', (
+  // Water left the tab bar in v2: its Today card opens it.
+  Future<void> openWater(WidgetTester tester) async {
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('water-card')),
+      200,
+      scrollable: find
+          .descendant(
+            of: find.byKey(const Key('today-screen')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('water-card')));
+    await tester.pumpAndSettle();
+  }
+
+  testNutriguide('water screen adds a glass and shows the provisional total', (
     tester,
   ) async {
     final database = await seeded();
@@ -102,8 +119,7 @@ void main() {
       database: database,
       extra: at(),
     );
-    await tester.tap(find.byKey(const Key('tab-water')));
-    await tester.pumpAndSettle();
+    await openWater(tester);
     expect(find.text('750 / 2,000 مل'), findsOneWidget);
     expect(find.text('هدف اليوم'), findsOneWidget);
     // V2: the quick buttons sit below the drinking sessions.
@@ -126,7 +142,7 @@ void main() {
     expect(find.byKey(const Key('water-wave-off')), findsOneWidget);
 
     // The Today card reads the same total.
-    await tester.tap(find.byKey(const Key('tab-today')));
+    await tester.tap(find.byKey(const Key('water-back')));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
       find.byKey(const Key('water-card')),
@@ -166,8 +182,7 @@ void main() {
       database: database,
       extra: at(),
     );
-    await tester.tap(find.byKey(const Key('tab-water')));
-    await tester.pumpAndSettle();
+    await openWater(tester);
     await tester.scrollUntilVisible(
       find.byKey(const Key('water-custom')),
       200,
@@ -211,8 +226,7 @@ void main() {
       waterApi: api,
       extra: at(),
     );
-    await tester.tap(find.byKey(const Key('tab-water')));
-    await tester.pumpAndSettle();
+    await openWater(tester);
     expect(find.byKey(const Key('water-clinician-card')), findsOneWidget);
     expect(find.text('كمية الماء يحددها طبيبك'), findsOneWidget);
     expect(find.textContaining('/'), findsNothing);
@@ -227,7 +241,9 @@ void main() {
     expect(find.text('الهدف الذي حدده طبيبك'), findsOneWidget);
   });
 
-  testNutriguide('english water tab at 1.3 does not overflow', (tester) async {
+  testNutriguide('english water screen at 1.3 does not overflow', (
+    tester,
+  ) async {
     final database = await seeded();
     addTearDown(database.close);
     await pumpNutriguide(
@@ -239,8 +255,7 @@ void main() {
       logicalSize: const Size(390, 844),
       extra: at(),
     );
-    await tester.tap(find.byKey(const Key('tab-water')));
-    await tester.pumpAndSettle();
+    await openWater(tester);
     expect(tester.takeException(), isNull);
     expect(find.text('750 / 2,000 ml'), findsOneWidget);
     await tester.scrollUntilVisible(

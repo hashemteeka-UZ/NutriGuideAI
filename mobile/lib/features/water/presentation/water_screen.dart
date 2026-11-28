@@ -58,15 +58,24 @@ class _WaterScreenState extends ConsumerState<WaterScreen> {
             wakeMinutes: user?.wakeMinutes,
             sleepMinutes: user?.sleepMinutes,
           );
+    // Opened from Today's water card, so it needs its own way back.
+    final canPop = Navigator.of(context).canPop();
     return Scaffold(
       key: const Key('water-screen'),
       backgroundColor: colors.bg,
+      appBar: canPop
+          ? AppBar(
+              backgroundColor: colors.bg,
+              scrolledUnderElevation: 0,
+              leading: const BackButton(key: Key('water-back')),
+            )
+          : null,
       body: SafeArea(
         child: RefreshIndicator(
           onRefresh: _refresh,
           child: ListView(
             physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.fromLTRB(18, 18, 18, 24),
+            padding: EdgeInsets.fromLTRB(18, canPop ? 0 : 18, 18, 24),
             children: staggered(<Widget>[
               Text(
                 l10n.tabWater,

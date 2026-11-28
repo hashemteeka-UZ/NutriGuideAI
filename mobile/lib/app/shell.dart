@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -5,9 +7,11 @@ import '../core/l10n/app_localizations.dart';
 import '../core/theme/app_colors.dart';
 import '../core/theme/motion.dart';
 import '../core/ui/kit.dart';
+import 'smart_add.dart';
 import 'tab_swipe.dart';
 
-/// The five tabs with the prototype's floating bar (P2h).
+/// Four tabs around the «إضافة ذكية» button, in the prototype's floating
+/// bar (P2h). Water is opened from its card on Today.
 class AppShell extends StatelessWidget {
   const AppShell({required this.navigationShell, super.key});
 
@@ -29,12 +33,6 @@ class AppShell extends StatelessWidget {
         Icons.calendar_month_outlined,
         Icons.calendar_month_rounded,
         'tab-plan',
-      ),
-      NavTab(
-        l10n.tabWater,
-        Icons.water_drop_outlined,
-        Icons.water_drop_rounded,
-        'tab-water',
       ),
       NavTab(
         l10n.tabProgress,
@@ -70,6 +68,10 @@ class AppShell extends StatelessWidget {
         ),
         bottomNavigationBar: FloatingNavBar(
           tabs: items,
+          center: SmartAddButton(
+            onTap: () => unawaited(showSmartAddSheet(context)),
+            onLongPress: () => unawaited(showSmartAddSheet(context)),
+          ),
           index: navigationShell.currentIndex,
           onSelect: (int index) {
             navigationShell.goBranch(
@@ -94,18 +96,25 @@ class NavTab {
 
 /// `.nav`: a floating rounded bar; a tinted pill slides behind the selected
 /// tab; its icon turns filled with a small bounce. No motion with reduced
-/// motion.
+/// motion. A [center] widget takes the middle slot between the tabs.
 class FloatingNavBar extends StatelessWidget {
   const FloatingNavBar({
     required this.tabs,
     required this.index,
     required this.onSelect,
+    this.center,
     super.key,
   });
 
   final List<NavTab> tabs;
   final int index;
   final ValueChanged<int> onSelect;
+  final Widget? center;
+
+  /// The slot of the centre widget; the tabs after it move one slot along.
+  int get _centerAt => tabs.length ~/ 2;
+
+  int _slotOf(int tab) => center != null && tab >= _centerAt ? tab + 1 : tab;
 
   static const double radius = 28;
   static const double margin = 12;
@@ -132,14 +141,16 @@ class FloatingNavBar extends StatelessWidget {
             padding: const EdgeInsets.all(inner),
             child: LayoutBuilder(
               builder: (BuildContext context, BoxConstraints constraints) {
-                final width = constraints.maxWidth / tabs.length;
+                final slots = tabs.length + (center == null ? 0 : 1);
+                final width = constraints.maxWidth / slots;
                 return Stack(
+                  clipBehavior: Clip.none,
                   children: <Widget>[
                     AnimatedPositionedDirectional(
                       key: const Key('nav-pill'),
                       duration: slide,
                       curve: Curves.easeOutCubic,
-                      start: width * index,
+                      start: width * _slotOf(index),
                       top: 0,
                       bottom: 0,
                       width: width,
@@ -152,7 +163,9 @@ class FloatingNavBar extends StatelessWidget {
                     ),
                     Row(
                       children: <Widget>[
-                        for (final (i, tab) in tabs.indexed)
+                        for (final (i, tab) in tabs.indexed) ...<Widget>[
+                          if (center != null && i == _centerAt)
+                            Expanded(child: center!),
                           Expanded(
                             child: _NavButton(
                               tab: tab,
@@ -161,6 +174,7 @@ class FloatingNavBar extends StatelessWidget {
                               onTap: () => onSelect(i),
                             ),
                           ),
+                        ],
                       ],
                     ),
                   ],

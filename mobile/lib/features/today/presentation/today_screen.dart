@@ -13,6 +13,8 @@ import '../../../core/ui/motion.dart';
 import '../../../core/ui/rise_in.dart';
 import '../../catalog/data/healthy_meals.dart';
 import '../../catalog/domain/meal.dart';
+import '../../health/data/health_providers.dart';
+import '../../health/presentation/readings_chart.dart';
 import '../../logging/data/logging_providers.dart';
 import '../../logging/domain/logging.dart';
 import '../../logging/presentation/eat_button.dart';
@@ -72,6 +74,13 @@ class TodayScreen extends ConsumerWidget {
     }
     final water = ref.watch(todayWaterProvider);
     final notice = ref.watch(targetNoticeProvider);
+    final readingsCard = ref.watch(showReadingsCardProvider);
+    final latestReading = <Widget>[
+      if (readingsCard) ...<Widget>[
+        const SizedBox(height: 14),
+        LatestReadingCard(onOpen: () => unawaited(context.push('/health'))),
+      ],
+    ];
     return Scaffold(
       key: const Key('today-screen'),
       backgroundColor: colors.bg,
@@ -124,6 +133,7 @@ class TodayScreen extends ConsumerWidget {
                       _GeneralCard(body: l10n.generalBody),
                       const SizedBox(height: 14),
                       _WaterCard(water: water),
+                      ...latestReading,
                       const SizedBox(height: 14),
                       const _HealthyRow(),
                       const ExtrasSection(),
@@ -139,6 +149,9 @@ class TodayScreen extends ConsumerWidget {
                         action: l10n.todayBuildWeek,
                         onPressed: () => openGeneration(context, ref),
                       ),
+                      const SizedBox(height: 14),
+                      _WaterCard(water: water),
+                      ...latestReading,
                     ] else ...<Widget>[
                       _CalorieCard(
                         plan: plan,
@@ -157,6 +170,7 @@ class TodayScreen extends ConsumerWidget {
                       ),
                       MissedMealCard(plan: plan, windows: windows, now: now),
                       _WaterCard(water: water),
+                      ...latestReading,
                       const SizedBox(height: 18),
                       _Timeline(
                         plan: plan,
@@ -935,7 +949,7 @@ class _WaterCard extends ConsumerWidget {
     final filled = total ~/ 250;
     return AppCard(
       key: const Key('water-card'),
-      onTap: () => context.go('/water'),
+      onTap: () => unawaited(context.push('/today/water')),
       padding: const EdgeInsets.all(14),
       child: Row(
         children: <Widget>[

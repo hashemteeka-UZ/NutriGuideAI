@@ -49,7 +49,8 @@ Future<void> showQuickSheet(BuildContext context, {required bool hasPlan}) {
                     key: const Key('quick-water'),
                     icon: Icons.water_drop_outlined,
                     label: l10n.quickWater,
-                    onTap: () => then(() => router.go('/water')),
+                    onTap: () =>
+                        then(() => unawaited(router.push('/today/water'))),
                   ),
                   _Tile(
                     key: const Key('quick-meal'),
