@@ -30,10 +30,19 @@ from app.services.consumption import (
     log_meal,
     log_plan_item,
 )
+from app.services.dish_logging import DishItemInput, log_dish
 from app.services.planner import create_day_plan
+from app.services.products import LabelInput, save_label
 from app.services.targets import create_user_target
-from tests.builders import make_user_profile, make_weight_log
-from tests.services.conftest import NOW, PLAN_DATE, htn_dm2_plan
+from tests.builders import make_consumption_log, make_user_profile, make_weight_log
+from tests.services.conftest import (
+    NOW,
+    PLAN_DATE,
+    add_conditions,
+    case_2_user,
+    htn_dm2_plan,
+    plan_target,
+)
 
 D = Decimal
 EATEN = datetime(2026, 10, 7, 12, 0, tzinfo=ZoneInfo("Africa/Tripoli"))
@@ -281,3 +290,82 @@ def test_no_target_returns_none_status(slice_session: Session, integrity_conn: C
     assert day.reason == NO_TARGET
     assert day.target_id is None
     assert day.completion is None
+
+
+# --- v2: unknown nutrient totals (dishes with scanned products) ---------------------------------
+
+LABEL_BARCODE = "12345670"
+MORNING = NOW - timedelta(hours=2)  # 09:00 in Tripoli on 6 October
+TODAY = date(2026, 10, 6)
+
+
+def heart_user_with_dish(
+    session: Session, conn: Connection, per100: dict[str, float | None]
+) -> int:
+    """Case 2 (1200 kcal) with HEART_DISEASE, eating 1200 g of a 100 kcal/100 g scanned product."""
+    user = case_2_user(conn)
+    add_conditions(session, conn, user, "HEART_DISEASE")
+    plan_target(session, user)
+    save_label(session, user, LABEL_BARCODE, LabelInput(per100=per100), NOW)
+    item = DishItemInput("rice pot", 1200, product_barcode=LABEL_BARCODE)
+    log_dish(session, user, "rice pot", [item], MORNING, None, uuid4(), NOW)
+    return user
+
+
+PLAIN_LABEL: dict[str, float | None] = {
+    "energy_kcal": 100,
+    "protein_g": 4,
+    "carbs_g": 20,
+    "sugars_g": 1,
+    "fat_g": 0.5,
+    "sat_fat_g": 0.1,
+    "fiber_g": 2,
+    "sodium_mg": 50,
+}
+
+
+def test_unknown_cholesterol_is_not_exceeded_and_the_known_limits_decide(
+    slice_session: Session, integrity_conn: Connection
+) -> None:
+    user = heart_user_with_dish(slice_session, integrity_conn, PLAIN_LABEL)
+    day = daily_adherence(slice_session, user, TODAY)
+    assert day.totals["cholesterol"] is None  # unknown, never zero
+    assert day.totals["energy_kcal"] == D("1200.000")
+    assert "cholesterol" in day.unknown_max_per_day
+    assert day.unknown_max_per_day == tuple(sorted(day.unknown_max_per_day))
+    assert day.incomplete_nutrients is True
+    assert day.exceeded_max_per_day == ()
+    assert day.status is DayStatus.ACHIEVED
+
+
+def test_known_cholesterol_above_the_limit_is_still_exceeded(
+    slice_session: Session, integrity_conn: Connection
+) -> None:
+    user = heart_user_with_dish(
+        slice_session, integrity_conn, {**PLAIN_LABEL, "cholesterol_mg": 20}
+    )
+    day = daily_adherence(slice_session, user, TODAY)
+    assert [(e.nutrient, e.total, e.limit) for e in day.exceeded_max_per_day] == [
+        ("cholesterol", D("240.000"), D(200))
+    ]
+    assert "cholesterol" not in day.unknown_max_per_day
+    assert day.status is DayStatus.PARTIAL  # energy on target, a known limit exceeded
+
+
+def test_unknown_energy_is_still_not_achieved(
+    slice_session: Session, integrity_conn: Connection
+) -> None:
+    user = case_2_user(integrity_conn)
+    add_conditions(slice_session, integrity_conn, user, "HEART_DISEASE")
+    plan_target(slice_session, user)
+    make_consumption_log(
+        integrity_conn,
+        user_id=user,
+        consumed_at=MORNING,
+        log_date=TODAY,
+        nutrients_snapshot={"computation_version": "calc_v1", SNAPSHOT_NUTRIENTS_KEY: {}},
+    )
+    day = daily_adherence(slice_session, user, TODAY)
+    assert day.totals["energy_kcal"] is None
+    assert day.exceeded_max_per_day == ()
+    assert day.status is DayStatus.NOT_ACHIEVED

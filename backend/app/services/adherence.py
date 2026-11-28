@@ -3,7 +3,10 @@
 Totals are the sums of the active logs' nutrients_snapshot (tombstones ignored, §11.9); a log
 whose snapshot lacks a mandatory nutrient makes that total unknown (None), never zero (§9.8).
 The day is compared with the user_targets row valid on that date (#72) and with the
-condition max_per_day values resolved for that target's kcal.
+condition max_per_day values resolved for that target's kcal. A limit whose total is unknown
+is reported in unknown_max_per_day, not as exceeded, and the status uses the known limits
+only (v2: scanned products rarely declare cholesterol; partial data must not fail a day).
+Unknown energy still makes the day NOT_ACHIEVED.
 
 Condition history is not stored (user_health_conditions has no validity dates, §11.3), so
 every day, past days included, is judged against the user's *current* conditions.
@@ -53,7 +56,7 @@ class DayStatus(StrEnum):
 @dataclass(frozen=True)
 class ExceededLimit:
     nutrient: str
-    total: Decimal | None
+    total: Decimal
     limit: Decimal
 
 
@@ -75,10 +78,15 @@ class DayAdherence:
     plan_items_total: int
     plan_items_consumed: int
     completion: Decimal | None
+    unknown_max_per_day: tuple[str, ...] = ()
 
     @property
     def energy_kcal(self) -> Decimal | None:
         return self.totals.get(ENERGY_NUTRIENT)
+
+    @property
+    def incomplete_nutrients(self) -> bool:
+        return bool(self.unknown_max_per_day)
 
 
 @dataclass(frozen=True)
@@ -179,6 +187,7 @@ def daily_adherence(session: Session, user_id: int, log_date: date) -> DayAdhere
     reason: str | None = None
     target_kcal: Decimal | None = None
     exceeded: tuple[ExceededLimit, ...] = ()
+    unknown: tuple[str, ...] = ()
     unmet: tuple[UnmetMinimum, ...] = ()
     if target is None:
         reason = NO_TARGET
@@ -190,9 +199,12 @@ def daily_adherence(session: Session, user_id: int, log_date: date) -> DayAdhere
             reason = LIMITS_CONFLICT
         else:
             exceeded = tuple(
-                ExceededLimit(nutrient, totals.get(nutrient), limit.value)
+                ExceededLimit(nutrient, total, limit.value)
                 for nutrient, limit in sorted(limits.max_per_day.items())
-                if (total := totals.get(nutrient)) is None or total > limit.value
+                if (total := totals.get(nutrient)) is not None and total > limit.value
+            )
+            unknown = tuple(
+                nutrient for nutrient in sorted(limits.max_per_day) if totals.get(nutrient) is None
             )
             unmet = unmet_minimums(totals, limits)
             status = day_status(totals.get(ENERGY_NUTRIENT), target_kcal, not exceeded)
@@ -214,6 +226,7 @@ def daily_adherence(session: Session, user_id: int, log_date: date) -> DayAdhere
         plan_items_total=items_total,
         plan_items_consumed=items_consumed,
         completion=completion,
+        unknown_max_per_day=unknown,
     )
 
 

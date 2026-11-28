@@ -364,6 +364,7 @@ def _log_section(persona: PersonaResult) -> list[str]:
                         else f"{day.adherence.completion:.3f}",
                     ),
                     ("exceeded_limits", exceeded),
+                    ("unknown_max_per_day", ", ".join(day.adherence.unknown_max_per_day) or "none"),
                     ("log_count", day.adherence.log_count),
                 ],
             ),

@@ -176,11 +176,13 @@ def day_adherence_out(day: DayAdherence) -> DayAdherenceOut:
         exceeded_limits=[
             ExceededLimitOut(
                 nutrient=row.nutrient,
-                total=None if row.total is None else float(row.total),
+                total=float(row.total),
                 limit=float(row.limit),
             )
             for row in day.exceeded_max_per_day
         ],
+        unknown_max_per_day=list(day.unknown_max_per_day),
+        incomplete_nutrients=day.incomplete_nutrients,
         unmet_minimums=[
             UnmetMinimumOut(
                 nutrient=row.nutrient,
