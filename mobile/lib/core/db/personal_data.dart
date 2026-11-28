@@ -101,6 +101,8 @@ class PersonalDataStore {
       await _database.delete(_database.consumptionLogs).go();
       await _database.delete(_database.waterLogs).go();
       await _database.delete(_database.weights).go();
+      await _database.delete(_database.healthReadings).go();
+      await _database.delete(_database.scannedProducts).go();
       await _database.delete(_database.adherenceDays).go();
       await _database.delete(_database.progressMeta).go();
       await _database.delete(_database.earnedBadges).go();

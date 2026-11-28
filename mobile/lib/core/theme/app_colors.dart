@@ -29,6 +29,10 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.miss,
     required this.warn,
     required this.danger,
+    required this.gradeA,
+    required this.gradeB,
+    required this.gradeC,
+    required this.gradeD,
     required this.heroStart,
     required this.heroMid,
     required this.heroEnd,
@@ -62,6 +66,12 @@ class AppColors extends ThemeExtension<AppColors> {
   final Color miss;
   final Color warn;
   final Color danger;
+
+  /// Product grade badges, A (best) to D.
+  final Color gradeA;
+  final Color gradeB;
+  final Color gradeC;
+  final Color gradeD;
   final Color heroStart;
   final Color heroMid;
   final Color heroEnd;
@@ -97,6 +107,10 @@ class AppColors extends ThemeExtension<AppColors> {
     miss: Color(0xFF8A97A3),
     warn: Color(0xFFE26A2C),
     danger: Color(0xFFD9434F),
+    gradeA: Color(0xFF138A5B),
+    gradeB: Color(0xFF7DAA1F),
+    gradeC: Color(0xFFD98A0B),
+    gradeD: Color(0xFFD9434F),
     heroStart: Color(0xFF0FA473),
     heroMid: Color(0xFF12B39A),
     heroEnd: Color(0xFF1AA7E0),
@@ -131,6 +145,10 @@ class AppColors extends ThemeExtension<AppColors> {
     miss: Color(0xFF7C8BA0),
     warn: Color(0xFFFB923C),
     danger: Color(0xFFF87171),
+    gradeA: Color(0xFF34D399),
+    gradeB: Color(0xFFA3D94A),
+    gradeC: Color(0xFFFBBF24),
+    gradeD: Color(0xFFF87171),
     heroStart: Color(0xFF0E8F68),
     heroMid: Color(0xFF0F8C86),
     heroEnd: Color(0xFF1478B8),
@@ -178,6 +196,10 @@ class AppColors extends ThemeExtension<AppColors> {
     Color? miss,
     Color? warn,
     Color? danger,
+    Color? gradeA,
+    Color? gradeB,
+    Color? gradeC,
+    Color? gradeD,
     Color? heroStart,
     Color? heroMid,
     Color? heroEnd,
@@ -211,6 +233,10 @@ class AppColors extends ThemeExtension<AppColors> {
       miss: miss ?? this.miss,
       warn: warn ?? this.warn,
       danger: danger ?? this.danger,
+      gradeA: gradeA ?? this.gradeA,
+      gradeB: gradeB ?? this.gradeB,
+      gradeC: gradeC ?? this.gradeC,
+      gradeD: gradeD ?? this.gradeD,
       heroStart: heroStart ?? this.heroStart,
       heroMid: heroMid ?? this.heroMid,
       heroEnd: heroEnd ?? this.heroEnd,
@@ -251,6 +277,10 @@ class AppColors extends ThemeExtension<AppColors> {
       miss: Color.lerp(miss, other.miss, t)!,
       warn: Color.lerp(warn, other.warn, t)!,
       danger: Color.lerp(danger, other.danger, t)!,
+      gradeA: Color.lerp(gradeA, other.gradeA, t)!,
+      gradeB: Color.lerp(gradeB, other.gradeB, t)!,
+      gradeC: Color.lerp(gradeC, other.gradeC, t)!,
+      gradeD: Color.lerp(gradeD, other.gradeD, t)!,
       heroStart: Color.lerp(heroStart, other.heroStart, t)!,
       heroMid: Color.lerp(heroMid, other.heroMid, t)!,
       heroEnd: Color.lerp(heroEnd, other.heroEnd, t)!,

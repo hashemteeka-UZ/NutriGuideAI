@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../api/generated/models/consumption_log_out.dart';
 import '../api/generated/models/day_plan_out.dart';
+import '../api/generated/models/health_reading_out.dart';
 import '../api/generated/models/meal_pref.dart';
 import '../api/generated/models/sync_changes.dart';
 import '../api/manual/sync_models.dart';
@@ -269,9 +270,11 @@ final class SyncEngine {
         if (result.stored) {
           await _stored(op, result);
           await _outbox.remove(<String>[op.opId]);
-        } else if ((op.opType == 'CONSUMPTION_DELETE' ||
-                op.opType == 'WATER_DELETE') &&
-            result.code == 'LOG_NOT_FOUND') {
+        } else if (((op.opType == 'CONSUMPTION_DELETE' ||
+                    op.opType == 'WATER_DELETE') &&
+                result.code == 'LOG_NOT_FOUND') ||
+            (op.opType == 'READING_DELETE' &&
+                result.code == 'READING_NOT_FOUND')) {
           // The server no longer has the log: the delete is done.
           await _deleteLogRow(op);
           await _outbox.remove(<String>[op.opId]);
@@ -308,8 +311,19 @@ final class SyncEngine {
             state: const Value(logConfirmed),
           ),
         );
-      case 'CONSUMPTION_DELETE' || 'WATER_DELETE':
+      case 'CONSUMPTION_DELETE' || 'WATER_DELETE' || 'READING_DELETE':
         await _deleteLogRow(op);
+      case 'READING_CREATE' || 'READING_UPDATE':
+        if (clientUuid == null) {
+          return;
+        }
+        // A reading the user is deleting stays hidden.
+        await (_database.update(_database.healthReadings)..where(
+              (t) =>
+                  t.clientUuid.equals(clientUuid) &
+                  t.state.equals(logDeleting).not(),
+            ))
+            .write(const HealthReadingsCompanion(state: Value(logConfirmed)));
       case 'WATER_CREATE':
         if (clientUuid == null) {
           return;
@@ -353,6 +367,12 @@ final class SyncEngine {
       )..where((t) => t.clientUuid.equals(clientUuid))).go();
       return;
     }
+    if (op.opType.startsWith('READING_')) {
+      await (_database.delete(
+        _database.healthReadings,
+      )..where((t) => t.clientUuid.equals(clientUuid))).go();
+      return;
+    }
     await (_database.delete(
       _database.consumptionLogs,
     )..where((t) => t.clientUuid.equals(clientUuid))).go();
@@ -370,12 +390,23 @@ final class SyncEngine {
       return;
     }
     final state = switch (op.opType) {
-      'CONSUMPTION_CREATE' || 'WATER_CREATE' => logRejected,
+      'CONSUMPTION_CREATE' ||
+      'WATER_CREATE' ||
+      'READING_CREATE' ||
+      'READING_UPDATE' => logRejected,
       // The delete failed: the log is still on the server.
-      'CONSUMPTION_DELETE' || 'WATER_DELETE' => logConfirmed,
+      'CONSUMPTION_DELETE' ||
+      'WATER_DELETE' ||
+      'READING_DELETE' => logConfirmed,
       _ => null,
     };
     if (state == null) {
+      return;
+    }
+    if (op.opType.startsWith('READING_')) {
+      await (_database.update(_database.healthReadings)
+            ..where((t) => t.clientUuid.equals(clientUuid)))
+          .write(HealthReadingsCompanion(state: Value(state)));
       return;
     }
     if (op.opType.startsWith('WATER_')) {
@@ -430,6 +461,15 @@ final class SyncEngine {
         }
         for (final weight in changes.weights) {
           await _upsertWeight(_isoDate(weight.measuredOn), weight.weightKg);
+        }
+        for (final reading in changes.healthReadings) {
+          await upsertServerReading(_database, reading);
+        }
+        final deletedReadings = changes.deletedHealthReadingUuids;
+        if (deletedReadings.isNotEmpty) {
+          await (_database.delete(
+            _database.healthReadings,
+          )..where((t) => t.clientUuid.isIn(deletedReadings))).go();
         }
       });
       await _hooks.replacePrefs(changes.mealPrefs);
@@ -575,6 +615,45 @@ Future<void> upsertServerWater(
         values.copyWith(
           clientUuid: Value('server-$logId'),
           state: const Value(logConfirmed),
+        ),
+      );
+}
+
+/// Stores a reading the server holds. A local edit not sent yet wins when it
+/// is newer, and a reading the user is deleting stays hidden.
+Future<void> upsertServerReading(
+  AppDatabase database,
+  HealthReadingOut reading,
+) async {
+  final existing = await (database.select(
+    database.healthReadings,
+  )..where((t) => t.clientUuid.equals(reading.clientUuid))).getSingleOrNull();
+  if (existing != null) {
+    if (existing.state == logDeleting) {
+      return;
+    }
+    if (existing.state == logPending &&
+        !existing.updatedAt.isBefore(reading.updatedAt.toUtc())) {
+      return;
+    }
+  }
+  await database
+      .into(database.healthReadings)
+      .insertOnConflictUpdate(
+        HealthReadingsCompanion.insert(
+          clientUuid: reading.clientUuid,
+          kind: reading.kind.json ?? 'BLOOD_PRESSURE',
+          systolic: Value(reading.systolic),
+          diastolic: Value(reading.diastolic),
+          pulse: Value(reading.pulse),
+          glucoseMgdl: Value(reading.glucoseMgdl),
+          glucoseContext: Value(reading.glucoseContext?.json),
+          note: Value(reading.note),
+          measuredAt: reading.measuredAt.toUtc(),
+          updatedAt: reading.updatedAt.toUtc(),
+          category: reading.category.json ?? '',
+          urgent: reading.urgent,
+          state: logConfirmed,
         ),
       );
 }

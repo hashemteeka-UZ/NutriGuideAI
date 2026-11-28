@@ -147,6 +147,69 @@ void main() {
     expect(json.containsKey('value'), isFalse);
   });
 
+  test('DISH create matches SyncConsumptionCreate, DishLog and DishItem', () {
+    final json = DishLogCreateOp(
+      opId: opId,
+      clientUuid: clientUuid,
+      label: 'لبن',
+      items: const <DishPart>[
+        DishPart(label: 'لبن', grams: 250, productBarcode: '6111000000014'),
+      ],
+      consumedAt: at,
+    ).toJson();
+    conforms(json, 'SyncConsumptionCreate');
+    final log = json['log']! as Map<String, Object?>;
+    conforms(log, 'DishLog');
+    for (final item in log['items']! as List<Object?>) {
+      conforms(item! as Map<String, Object?>, 'DishItem');
+    }
+  });
+
+  final bloodPressure = ReadingValues(
+    kind: 'BLOOD_PRESSURE',
+    measuredAt: at,
+    updatedAt: at,
+    systolic: 128,
+    diastolic: 82,
+    pulse: 70,
+  );
+  final glucose = ReadingValues(
+    kind: 'GLUCOSE',
+    measuredAt: at,
+    updatedAt: at,
+    glucoseMgdl: 104,
+    glucoseContext: 'FASTING',
+  );
+
+  test('READING_CREATE matches SyncReadingCreate and HealthReadingCreate', () {
+    for (final values in <ReadingValues>[bloodPressure, glucose]) {
+      final json = ReadingCreateOp(
+        opId: opId,
+        clientUuid: clientUuid,
+        values: values,
+      ).toJson();
+      conforms(json, 'SyncReadingCreate');
+      conforms(json['reading']! as Map<String, Object?>, 'HealthReadingCreate');
+    }
+  });
+
+  test('READING_UPDATE matches SyncReadingUpdate and HealthReadingUpdate', () {
+    final json = ReadingUpdateOp(
+      opId: opId,
+      clientUuid: clientUuid,
+      values: glucose,
+    ).toJson();
+    conforms(json, 'SyncReadingUpdate');
+    conforms(json['reading']! as Map<String, Object?>, 'HealthReadingUpdate');
+  });
+
+  test('READING_DELETE matches SyncReadingDelete', () {
+    conforms(
+      const ReadingDeleteOp(opId: opId, clientUuid: clientUuid).toJson(),
+      'SyncReadingDelete',
+    );
+  });
+
   test('every op type of the batch union has a model', () {
     final batch = schema('SyncBatch')['properties']! as Map<String, Object?>;
     final items =
@@ -183,6 +246,9 @@ void main() {
         mealId: 1,
         eventType: 'VIEW',
       ).op,
+      ReadingCreateOp(opId: opId, clientUuid: clientUuid, values: glucose).op,
+      ReadingUpdateOp(opId: opId, clientUuid: clientUuid, values: glucose).op,
+      const ReadingDeleteOp(opId: opId, clientUuid: clientUuid).op,
     };
     // CONSUMPTION_CORRECT is not used by the app yet.
     expect(
