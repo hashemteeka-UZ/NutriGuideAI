@@ -38,6 +38,9 @@ class Settings(BaseSettings):
     GEMINI_MAX_RETRIES: int = 2
     AI_CHAT_DAILY_LIMIT: int = 30
     AI_VISION_DAILY_LIMIT: int = 10
+    # Project-wide caps per Pacific day; set to about 80% of the Gemini project's daily limit.
+    AI_GLOBAL_CHAT_DAILY_LIMIT: int = 200
+    AI_GLOBAL_VISION_DAILY_LIMIT: int = 100
     # Open Food Facts product reads (v3.6 API, 15 reads/min/IP).
     OFF_BASE_URL: str = "https://world.openfoodfacts.org"
     OFF_API_VERSION: str = "v3.6"

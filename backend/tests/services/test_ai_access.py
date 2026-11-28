@@ -13,12 +13,13 @@ from sqlalchemy.orm import Session
 
 from app.ai.privacy import ALLOWED_CONTEXT_KEYS, build_context
 from app.core.config import Settings
-from app.db.models import Allergen, User
+from app.db.models import AiUsageGlobal, Allergen, User
 from app.services.ai_access import (
     AiAgeRestrictedError,
     AiConsentRequiredError,
     AiFeature,
     DailyQuotaExceededError,
+    ProjectQuotaExceededError,
     ai_enabled,
     ai_status,
     consume,
@@ -118,6 +119,48 @@ def test_a_failed_call_gives_its_slot_back(session: Session, integrity_conn: Con
     release(session, user, grant)
     release(session, user, grant)  # never below zero
     assert ai_status(session, user, NOW, SETTINGS).chat_remaining == 2
+
+
+GLOBAL_CAP = Settings(AI_CHAT_DAILY_LIMIT=5, AI_GLOBAL_CHAT_DAILY_LIMIT=2)
+
+
+def global_chats(session: Session, day: date) -> int | None:
+    return session.scalar(select(AiUsageGlobal.chat_count).where(AiUsageGlobal.day == day))
+
+
+def test_project_cap_refuses_without_using_the_users_own_quota(
+    session: Session, integrity_conn: Connection
+) -> None:
+    first = consenting_user(integrity_conn, session)
+    second = consenting_user(integrity_conn, session)
+    consume(session, first, AiFeature.CHAT, NOW, GLOBAL_CAP)
+    grant = consume(session, second, AiFeature.CHAT, NOW, GLOBAL_CAP)
+    assert grant.global_day == date(2026, 10, 6)  # 02:00 in Los Angeles
+    with pytest.raises(ProjectQuotaExceededError):
+        consume(session, second, AiFeature.CHAT, NOW, GLOBAL_CAP)
+    assert ai_status(session, second, NOW, GLOBAL_CAP).chat_remaining == 4
+    assert global_chats(session, grant.global_day) == 2
+
+
+def test_release_gives_back_both_slots(session: Session, integrity_conn: Connection) -> None:
+    user = consenting_user(integrity_conn, session)
+    grant = consume(session, user, AiFeature.CHAT, NOW, GLOBAL_CAP)
+    release(session, user, grant)
+    assert ai_status(session, user, NOW, GLOBAL_CAP).chat_remaining == 5
+    assert global_chats(session, grant.global_day) == 0
+
+
+def test_project_cap_resets_at_pacific_midnight(
+    session: Session, integrity_conn: Connection
+) -> None:
+    user = consenting_user(integrity_conn, session)
+    one_slot = Settings(AI_CHAT_DAILY_LIMIT=5, AI_GLOBAL_CHAT_DAILY_LIMIT=1)
+    before = datetime(2026, 10, 7, 6, 59, tzinfo=UTC)  # 23:59 PDT on 6 October
+    after = datetime(2026, 10, 7, 7, 1, tzinfo=UTC)  # 00:01 PDT on 7 October
+    consume(session, user, AiFeature.CHAT, before, one_slot)
+    with pytest.raises(ProjectQuotaExceededError):
+        consume(session, user, AiFeature.CHAT, before, one_slot)
+    assert consume(session, user, AiFeature.CHAT, after, one_slot).global_day == date(2026, 10, 7)
 
 
 def test_context_for_gemini_is_minimal_and_rounded(
