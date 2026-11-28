@@ -16,11 +16,14 @@ router = APIRouter(tags=["products"], dependencies=[Depends(get_current_user)])
 OffClientDep = Annotated[OffClient, Depends(get_off_client)]
 
 _EVALUATION = (
-    "evaluation uses the UK FSA front-of-pack thresholds per 100 g for fat, saturates, sugars "
-    "and salt (LOW 0, MEDIUM 1, HIGH 2 points). Salt weighs x2 for hypertension, sugars x2 for "
-    "type 2 diabetes, saturates x2 and salt x1.5 for heart disease (the largest weight wins). "
-    "grade is A below 0.2 of the possible points, B below 0.4, C below 0.6, else D; unknown "
-    "values are left out, and grade is null when all four are unknown. reasons are the top 3 "
+    "evaluation uses the UK FSA front-of-pack thresholds (2016) for fat, saturates, sugars "
+    "and salt (LOW 0, MEDIUM 1, HIGH 2 points): criteria is DRINK for Open Food Facts "
+    "beverages or a label marked is_drink, else FOOD; a light is HIGH per portion "
+    "(light_basis PER_PORTION) when a serving over 100 g (150 ml for drinks) passes the "
+    "portion limit. Salt weighs x2 for hypertension, sugars x2 for type 2 diabetes, saturates "
+    "x2 and salt x1.5 for heart disease (the largest weight wins). grade is A below 0.2 of the "
+    "possible points, B below 0.4, C below 0.6, else D, and only when all four values are "
+    "known; otherwise grade is null and grade_reason INSUFFICIENT_DATA. reasons are the top 3 "
     "by weighted points; allergen_conflicts are the user's avoided allergens on the label. "
 )
 
