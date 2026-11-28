@@ -470,6 +470,73 @@ def values_water_logs(conn: Connection, **overrides: Any) -> dict[str, Any]:
     return values
 
 
+# --- SMART ASSISTANT (0007) ---------------------------------------------------
+
+
+def values_health_readings(conn: Connection, **overrides: Any) -> dict[str, Any]:
+    ts = datetime(2026, 3, 1, 8, 0, tzinfo=UTC)
+    if overrides.get("kind") == "GLUCOSE":
+        fields: dict[str, Any] = {"glucose_mgdl": 100, "glucose_context": "FASTING"}
+    else:
+        fields = {"kind": "BLOOD_PRESSURE", "systolic": 120, "diastolic": 80}
+    if overrides.get("source") == "HEALTH_CONNECT":
+        fields["external_id"] = f"hc-{nxt()}"
+    values: dict[str, Any] = {
+        "client_uuid": uuid4(),
+        "measured_at": ts,
+        "updated_at": ts,
+        "received_at": ts,
+        **fields,
+        **overrides,
+    }
+    if "user_id" not in values:
+        values["user_id"] = make_user(conn)
+    return values
+
+
+def values_product_cache(conn: Connection, **overrides: Any) -> dict[str, Any]:
+    owned = overrides.get("owner_user_id") is not None
+    values: dict[str, Any] = {
+        "barcode": f"{nxt():013d}",
+        "source": "LABEL_SCAN" if owned else "OPEN_FOOD_FACTS",
+        "per100": {"energy_kcal": "100"},
+        "fetched_at": datetime(2026, 3, 1, tzinfo=UTC),
+        **overrides,
+    }
+    if values["source"] == "LABEL_SCAN" and "owner_user_id" not in values:
+        values["owner_user_id"] = make_user(conn)
+    return values
+
+
+def values_ai_usage(conn: Connection, **overrides: Any) -> dict[str, Any]:
+    values: dict[str, Any] = {"day": date(2026, 1, 1) + timedelta(days=nxt()), **overrides}
+    if "user_id" not in values:
+        values["user_id"] = make_user(conn)
+    return values
+
+
+def values_daily_activity(conn: Connection, **overrides: Any) -> dict[str, Any]:
+    values: dict[str, Any] = {
+        "day": date(2026, 1, 1) + timedelta(days=nxt()),
+        "steps": 5000,
+        "source": "HEALTH_CONNECT",
+        "updated_at": datetime(2026, 1, 1, tzinfo=UTC),
+        **overrides,
+    }
+    if "user_id" not in values:
+        values["user_id"] = make_user(conn)
+    return values
+
+
+def values_consumption_log_items(conn: Connection, **overrides: Any) -> dict[str, Any]:
+    values: dict[str, Any] = {"label": "rice", "grams": 50, **overrides}
+    if "consumption_log_id" not in values:
+        values["consumption_log_id"] = make_consumption_log(conn)
+    if "ingredient_id" not in values and "product_barcode" not in values:
+        values["ingredient_id"] = make_ingredient(conn)
+    return values
+
+
 VALUE_BUILDERS: dict[str, Callable[..., dict[str, Any]]] = {
     "categories": values_categories,
     "cuisines": values_cuisines,
@@ -508,6 +575,11 @@ VALUE_BUILDERS: dict[str, Callable[..., dict[str, Any]]] = {
     "weight_logs": values_weight_logs,
     "refresh_tokens": values_refresh_tokens,
     "water_logs": values_water_logs,
+    "health_readings": values_health_readings,
+    "product_cache": values_product_cache,
+    "ai_usage": values_ai_usage,
+    "daily_activity": values_daily_activity,
+    "consumption_log_items": values_consumption_log_items,
 }
 
 
@@ -659,6 +731,26 @@ def make_water_log(conn: Connection, **overrides: Any) -> int:
     return make_row(conn, "water_logs", **overrides)
 
 
+def make_health_reading(conn: Connection, **overrides: Any) -> int:
+    return make_row(conn, "health_readings", **overrides)
+
+
+def make_product_cache(conn: Connection, **overrides: Any) -> int:
+    return make_row(conn, "product_cache", **overrides)
+
+
+def make_ai_usage(conn: Connection, **overrides: Any) -> tuple[int, date]:
+    return make_row(conn, "ai_usage", **overrides)
+
+
+def make_daily_activity(conn: Connection, **overrides: Any) -> tuple[int, date]:
+    return make_row(conn, "daily_activity", **overrides)
+
+
+def make_consumption_log_item(conn: Connection, **overrides: Any) -> int:
+    return make_row(conn, "consumption_log_items", **overrides)
+
+
 MAKERS: dict[str, Callable[..., Any]] = {
     name: globals()[fn_name]
     for name, fn_name in {
@@ -699,5 +791,10 @@ MAKERS: dict[str, Callable[..., Any]] = {
         "weight_logs": "make_weight_log",
         "refresh_tokens": "make_refresh_token",
         "water_logs": "make_water_log",
+        "health_readings": "make_health_reading",
+        "product_cache": "make_product_cache",
+        "ai_usage": "make_ai_usage",
+        "daily_activity": "make_daily_activity",
+        "consumption_log_items": "make_consumption_log_item",
     }.items()
 }

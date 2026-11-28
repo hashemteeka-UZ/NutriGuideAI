@@ -80,16 +80,18 @@ def test_consumption_logs_both_meal_and_food_rejected(integrity_conn: Connection
     )
 
 
-def test_consumption_logs_neither_meal_nor_food_rejected(integrity_conn: Connection) -> None:
+def test_consumption_logs_neither_meal_food_nor_dish_label_rejected(
+    integrity_conn: Connection,
+) -> None:
     assert_rejects(
         integrity_conn,
-        "ck_consumption_logs_one_target",
+        "ck_consumption_logs_one_target_or_dish",
         lambda: make_consumption_log(
             integrity_conn,
             meal_id=None,
             food_id=None,
             servings_consumed=None,
-            grams_consumed=None,
+            grams_consumed=50,
         ),
     )
 

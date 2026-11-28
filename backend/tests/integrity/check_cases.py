@@ -40,9 +40,15 @@ def resolve(overrides: Overrides, conn: Connection) -> dict[str, Any]:
 
 ENUM_INVALID = "NOT_A_VALID_ENUM_VALUE"
 # Extra columns so an out-of-set enum doesn't fail a different CHECK first.
-ENUM_ROW_EXTRAS: dict[tuple[str, str], dict[str, Any]] = {
+ENUM_ROW_EXTRAS: dict[tuple[str, str], Overrides] = {
     ("user_profiles", "goal_type"): {"target_weight_kg": 70, "weekly_rate_kg": 0.5},
+    ("health_readings", "glucose_context"): {"kind": "GLUCOSE"},
+    ("product_cache", "source"): lambda conn: {"owner_user_id": make_user(conn)},
 }
+
+
+def _with_extras(column: str, value: str, extras: Overrides) -> Overrides:
+    return lambda conn: {column: value, **resolve(extras, conn)}
 
 
 def _enum_cases() -> dict[str, CheckCase]:
@@ -52,8 +58,8 @@ def _enum_cases() -> dict[str, CheckCase]:
         extras = ENUM_ROW_EXTRAS.get((table_name, column), {})
         cases[name] = CheckCase(
             table=table_name,
-            positive={column: next(iter(enum_cls)).value, **extras},
-            negative={column: ENUM_INVALID, **extras},
+            positive=_with_extras(column, next(iter(enum_cls)).value, extras),
+            negative=_with_extras(column, ENUM_INVALID, extras),
         )
     return cases
 
@@ -70,6 +76,22 @@ def _food_log(conn: Connection, **extra: Any) -> dict[str, Any]:
 
 def _plan_item_on_food(conn: Connection) -> dict[str, Any]:
     return _food_log(conn, plan_item_id=make_meal_plan_item(conn), meal_id=None)
+
+
+def _dish_log(**extra: Any) -> dict[str, Any]:
+    return {
+        "meal_id": None,
+        "food_id": None,
+        "servings_consumed": None,
+        "grams_consumed": 250,
+        "entry_group": uuid4(),
+        "entry_label": "طبق",
+        **extra,
+    }
+
+
+def _label_scan(conn: Connection, **extra: Any) -> dict[str, Any]:
+    return {"source": "LABEL_SCAN", "owner_user_id": make_user(conn), **extra}
 
 
 def _issued_and_expired_equal(_conn: Connection) -> dict[str, Any]:
@@ -284,15 +306,20 @@ CHECK_CASES: dict[str, CheckCase] = {
         positive={"servings_multiplier": 0.5},
         negative={"servings_multiplier": 0.7},
     ),
-    "ck_consumption_logs_one_target": CheckCase(
+    "ck_consumption_logs_one_target_or_dish": CheckCase(
         table="consumption_logs",
-        positive={},
+        positive=lambda _conn: _dish_log(),
         negative={
             "meal_id": None,
             "food_id": None,
             "servings_consumed": None,
-            "grams_consumed": None,
+            "grams_consumed": 50,
         },
+    ),
+    "ck_consumption_logs_dish_requires_grams": CheckCase(
+        table="consumption_logs",
+        positive=lambda _conn: _dish_log(grams_consumed=0.001),
+        negative=lambda _conn: _dish_log(grams_consumed=None),
     ),
     "ck_consumption_logs_meal_requires_servings": CheckCase(
         table="consumption_logs",
@@ -315,7 +342,7 @@ CHECK_CASES: dict[str, CheckCase] = {
         },
         negative=_plan_item_on_food,
     ),
-    "ck_consumption_logs_entry_group_food_only": CheckCase(
+    "ck_consumption_logs_entry_group_not_meal": CheckCase(
         table="consumption_logs",
         positive=lambda conn: _food_log(conn, entry_group=uuid4()),
         negative=lambda conn: {
@@ -364,6 +391,108 @@ CHECK_CASES: dict[str, CheckCase] = {
         table="water_logs",
         positive={"amount_ml": 1},
         negative={"amount_ml": 0},
+    ),
+    "ck_weight_logs_external_id_for_device": CheckCase(
+        table="weight_logs",
+        positive={"source": "HEALTH_CONNECT", "external_id": "hc-1"},
+        negative={"source": "MANUAL", "external_id": "hc-1"},
+    ),
+    "ck_health_readings_systolic_range": CheckCase(
+        table="health_readings",
+        positive={"systolic": 260},
+        negative={"systolic": 261},
+    ),
+    "ck_health_readings_diastolic_range": CheckCase(
+        table="health_readings",
+        positive={"diastolic": 30},
+        negative={"diastolic": 29},
+    ),
+    "ck_health_readings_pulse_range": CheckCase(
+        table="health_readings",
+        positive={"pulse": 220},
+        negative={"pulse": 221},
+    ),
+    "ck_health_readings_glucose_range": CheckCase(
+        table="health_readings",
+        positive={"kind": "GLUCOSE", "glucose_mgdl": 20},
+        negative={"kind": "GLUCOSE", "glucose_mgdl": 19},
+    ),
+    "ck_health_readings_blood_pressure_fields": CheckCase(
+        table="health_readings",
+        positive={"systolic": 81, "diastolic": 80},
+        negative={"systolic": 80, "diastolic": 80},
+    ),
+    "ck_health_readings_glucose_fields": CheckCase(
+        table="health_readings",
+        positive={"kind": "GLUCOSE", "pulse": None},
+        negative={"kind": "GLUCOSE", "pulse": 70},
+    ),
+    "ck_health_readings_external_id_for_device": CheckCase(
+        table="health_readings",
+        positive={"source": "HEALTH_CONNECT", "external_id": "hc-1"},
+        negative={"source": "MANUAL", "external_id": "hc-1"},
+    ),
+    # Replaces the generated case: an OPEN_FOOD_FACTS row cannot have the owner the
+    # invalid-value row needs, so the accepted boundary is LABEL_SCAN.
+    "ck_product_cache_source_valid": CheckCase(
+        table="product_cache",
+        positive=_label_scan,
+        negative=lambda conn: _label_scan(conn, source=ENUM_INVALID),
+    ),
+    "ck_product_cache_barcode_digits": CheckCase(
+        table="product_cache",
+        positive={"barcode": "12345678"},
+        negative={"barcode": "1234567"},
+    ),
+    "ck_product_cache_owner_matches_source": CheckCase(
+        table="product_cache",
+        positive=_label_scan,
+        negative={"source": "LABEL_SCAN", "owner_user_id": None},
+    ),
+    "ck_product_cache_nutriscore_valid": CheckCase(
+        table="product_cache",
+        positive={"nutriscore": "E"},
+        negative={"nutriscore": "F"},
+    ),
+    "ck_product_cache_serving_positive": CheckCase(
+        table="product_cache",
+        positive={"serving_g": 0.001},
+        negative={"serving_g": 0},
+    ),
+    "ck_ai_usage_counts_non_negative": CheckCase(
+        table="ai_usage",
+        positive={"chat_count": 0, "vision_count": 0},
+        negative={"vision_count": -1},
+    ),
+    "ck_daily_activity_steps_non_negative": CheckCase(
+        table="daily_activity",
+        positive={"steps": 0},
+        negative={"steps": -1},
+    ),
+    "ck_daily_activity_sleep_minutes_range": CheckCase(
+        table="daily_activity",
+        positive={"sleep_minutes": 1440},
+        negative={"sleep_minutes": 1441},
+    ),
+    "ck_daily_activity_resting_hr_range": CheckCase(
+        table="daily_activity",
+        positive={"resting_hr": 20},
+        negative={"resting_hr": 19},
+    ),
+    "ck_consumption_log_items_grams_positive": CheckCase(
+        table="consumption_log_items",
+        positive={"grams": 0.001},
+        negative={"grams": 0},
+    ),
+    "ck_consumption_log_items_one_source": CheckCase(
+        table="consumption_log_items",
+        positive={"ingredient_id": None, "product_barcode": "3017620422003"},
+        negative={"ingredient_id": None, "product_barcode": None},
+    ),
+    "ck_consumption_log_items_label_not_blank": CheckCase(
+        table="consumption_log_items",
+        positive={"label": "rice"},
+        negative={"label": "  "},
     ),
 }
 
@@ -438,6 +567,22 @@ UNIQUE_CASES: dict[str, UniqueCase] = {
     "uq_water_logs_client_uuid": UniqueCase(
         "water_logs", lambda _conn: {"client_uuid": uuid4()}, nullable=("client_uuid",)
     ),
+    "uq_health_readings_client_uuid": UniqueCase(
+        "health_readings", lambda _conn: {"client_uuid": uuid4()}
+    ),
+    "uq_health_readings_user_id_source_external_id": UniqueCase(
+        "health_readings",
+        lambda conn: {
+            "user_id": make_user(conn),
+            "source": "HEALTH_CONNECT",
+            "external_id": "hc-dup",
+        },
+        nullable=("external_id",),
+        nullable_equal=lambda conn: {"user_id": make_user(conn), "source": "MANUAL"},
+    ),
+    "uq_product_cache_owner_user_id_barcode": UniqueCase(
+        "product_cache", lambda conn: _label_scan(conn, barcode="12345670")
+    ),
 }
 
 
@@ -476,6 +621,11 @@ PARTIAL_UNIQUE_CASES: dict[str, PartialUniqueCase] = {
     "ix_meal_plan_items_plan_id_day_index_slot": PartialUniqueCase(
         "meal_plan_items", _plan_day_slot("BREAKFAST"), _plan_day_slot("SNACK")
     ),
+    "ix_product_cache_barcode": PartialUniqueCase(
+        "product_cache",
+        {"barcode": "12345670"},
+        {"barcode": "12345670", "source": "LABEL_SCAN"},
+    ),
 }
 
 
@@ -511,4 +661,7 @@ SECONDARY_INDEX_CASES: dict[str, IndexCase] = {
     ),
     "ix_user_targets_user_id_valid_from": IndexCase("user_targets", ("user_id", "valid_from")),
     "ix_refresh_tokens_family_id": IndexCase("refresh_tokens", ("family_id",)),
+    "ix_health_readings_user_id_measured_at": IndexCase(
+        "health_readings", ("user_id", "measured_at")
+    ),
 }
