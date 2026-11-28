@@ -55,6 +55,7 @@
               "date": "2026-10-20",
               "exceeded_limits": [],
               "fiber_target_g": 30,
+              "incomplete_nutrients": false,
               "log_count": 4,
               "plan_items_consumed": 4,
               "plan_items_total": 4,
@@ -70,6 +71,7 @@
                 "sodium_mg": 1550,
                 "sugars_g": 36
               },
+              "unknown_max_per_day": [],
               "unmet_minimums": [
                 {
                   "minimum": 30,
@@ -685,6 +687,7 @@
           "date": "2026-10-20",
           "exceeded_limits": [],
           "fiber_target_g": 30,
+          "incomplete_nutrients": false,
           "log_count": 4,
           "plan_items_consumed": 4,
           "plan_items_total": 4,
@@ -700,6 +703,7 @@
             "sodium_mg": 1550,
             "sugars_g": 36
           },
+          "unknown_max_per_day": [],
           "unmet_minimums": [
             {
               "minimum": 30,
@@ -742,6 +746,12 @@
               }
             ],
             "title": "Fiber Target G"
+          },
+          "incomplete_nutrients": {
+            "default": false,
+            "description": "True when unknown_max_per_day is not empty. Added in 1.3.0.",
+            "title": "Incomplete Nutrients",
+            "type": "boolean"
           },
           "log_count": {
             "title": "Log Count",
@@ -795,6 +805,14 @@
           },
           "totals": {
             "$ref": "#/components/schemas/NutrientTotals"
+          },
+          "unknown_max_per_day": {
+            "description": "Nutrient codes with a daily maximum whose total is unknown (a log lacks the value). Not exceeded; the status is decided by the known limits. Added in 1.3.0.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Unknown Max Per Day",
+            "type": "array"
           },
           "unmet_minimums": {
             "items": {
@@ -1060,6 +1078,7 @@
             "date": "2026-10-20",
             "exceeded_limits": [],
             "fiber_target_g": 30,
+            "incomplete_nutrients": false,
             "log_count": 4,
             "plan_items_consumed": 4,
             "plan_items_total": 4,
@@ -1075,6 +1094,7 @@
               "sodium_mg": 1550,
               "sugars_g": 36
             },
+            "unknown_max_per_day": [],
             "unmet_minimums": [
               {
                 "minimum": 30,
@@ -1493,6 +1513,7 @@
       "EvaluationReason": {
         "description": "`code` is a text key the app translates; `condition` names why it weighs more.",
         "example": {
+          "basis": "PER_100",
           "code": "SUGARS_HIGH",
           "condition": "DIABETES_T2",
           "level": "HIGH",
@@ -1500,6 +1521,15 @@
           "per100": 56.3
         },
         "properties": {
+          "basis": {
+            "default": "PER_100",
+            "enum": [
+              "PER_100",
+              "PER_PORTION"
+            ],
+            "title": "Basis",
+            "type": "string"
+          },
           "code": {
             "title": "Code",
             "type": "string"
@@ -1538,6 +1568,17 @@
           "per100": {
             "title": "Per100",
             "type": "number"
+          },
+          "per_portion": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Per Portion"
           }
         },
         "required": [
@@ -3815,7 +3856,14 @@
           "allergen_conflicts": [
             "MILK"
           ],
+          "criteria": "FOOD",
           "grade": "D",
+          "light_basis": {
+            "fat": "PER_100",
+            "salt": "PER_100",
+            "saturates": "PER_100",
+            "sugars": "PER_100"
+          },
           "lights": {
             "fat": "HIGH",
             "salt": "LOW",
@@ -3824,6 +3872,7 @@
           },
           "reasons": [
             {
+              "basis": "PER_100",
               "code": "SUGARS_HIGH",
               "condition": "DIABETES_T2",
               "level": "HIGH",
@@ -3831,12 +3880,14 @@
               "per100": 56.3
             },
             {
+              "basis": "PER_100",
               "code": "FAT_HIGH",
               "level": "HIGH",
               "nutrient": "fat",
               "per100": 30.9
             },
             {
+              "basis": "PER_100",
               "code": "SATURATES_HIGH",
               "level": "HIGH",
               "nutrient": "saturates",
@@ -3852,6 +3903,15 @@
             },
             "title": "Allergen Conflicts",
             "type": "array"
+          },
+          "criteria": {
+            "default": "FOOD",
+            "enum": [
+              "FOOD",
+              "DRINK"
+            ],
+            "title": "Criteria",
+            "type": "string"
           },
           "grade": {
             "anyOf": [
@@ -3869,6 +3929,28 @@
               }
             ],
             "title": "Grade"
+          },
+          "grade_reason": {
+            "anyOf": [
+              {
+                "const": "INSUFFICIENT_DATA",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Grade Reason"
+          },
+          "light_basis": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TrafficLightBasis"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "lights": {
             "$ref": "#/components/schemas/TrafficLights"
@@ -3916,6 +3998,11 @@
               }
             ],
             "title": "Brand"
+          },
+          "is_drink": {
+            "default": false,
+            "title": "Is Drink",
+            "type": "boolean"
           },
           "name": {
             "anyOf": [
@@ -3966,7 +4053,14 @@
             "allergen_conflicts": [
               "MILK"
             ],
+            "criteria": "FOOD",
             "grade": "D",
+            "light_basis": {
+              "fat": "PER_100",
+              "salt": "PER_100",
+              "saturates": "PER_100",
+              "sugars": "PER_100"
+            },
             "lights": {
               "fat": "HIGH",
               "salt": "LOW",
@@ -3975,6 +4069,7 @@
             },
             "reasons": [
               {
+                "basis": "PER_100",
                 "code": "SUGARS_HIGH",
                 "condition": "DIABETES_T2",
                 "level": "HIGH",
@@ -3982,12 +4077,14 @@
                 "per100": 56.3
               },
               {
+                "basis": "PER_100",
                 "code": "FAT_HIGH",
                 "level": "HIGH",
                 "nutrient": "fat",
                 "per100": 30.9
               },
               {
+                "basis": "PER_100",
                 "code": "SATURATES_HIGH",
                 "level": "HIGH",
                 "nutrient": "saturates",
@@ -3998,6 +4095,7 @@
           },
           "fetched_at": "2026-10-20T08:15:00Z",
           "image_url": "https://images.openfoodfacts.org/images/products/301/762/042/2003/front_en.633.400.jpg",
+          "is_drink": false,
           "name": "Nutella",
           "name_ar": "نوتيلا",
           "nutriscore": "E",
@@ -4055,6 +4153,11 @@
               }
             ],
             "title": "Image Url"
+          },
+          "is_drink": {
+            "default": false,
+            "title": "Is Drink",
+            "type": "boolean"
           },
           "name": {
             "anyOf": [
@@ -6292,6 +6395,57 @@
           "expires_in"
         ],
         "title": "TokenPair",
+        "type": "object"
+      },
+      "TrafficLightBasis": {
+        "description": "PER_PORTION: the light is HIGH because of the amount in one large serving.",
+        "example": {
+          "fat": "PER_100",
+          "salt": "PER_100",
+          "saturates": "PER_100",
+          "sugars": "PER_100"
+        },
+        "properties": {
+          "fat": {
+            "enum": [
+              "PER_100",
+              "PER_PORTION"
+            ],
+            "title": "Fat",
+            "type": "string"
+          },
+          "salt": {
+            "enum": [
+              "PER_100",
+              "PER_PORTION"
+            ],
+            "title": "Salt",
+            "type": "string"
+          },
+          "saturates": {
+            "enum": [
+              "PER_100",
+              "PER_PORTION"
+            ],
+            "title": "Saturates",
+            "type": "string"
+          },
+          "sugars": {
+            "enum": [
+              "PER_100",
+              "PER_PORTION"
+            ],
+            "title": "Sugars",
+            "type": "string"
+          }
+        },
+        "required": [
+          "fat",
+          "saturates",
+          "sugars",
+          "salt"
+        ],
+        "title": "TrafficLightBasis",
         "type": "object"
       },
       "TrafficLights": {

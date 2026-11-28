@@ -6,8 +6,9 @@ received_at is the server time of the last accepted write and drives the change 
 A Health Connect reading is also unique per (user, source, external_id): a re-synced record
 updates the row it created instead of adding one, and a reading the user deleted stays deleted.
 
-Categories: blood pressure per AHA/ACC 2017; glucose per ADA Standards of Care (fasting or
-before a meal 80-130 mg/dL, 2 h after a meal < 180, < 70 low, < 54 urgent, > 250 urgent).
+Categories: blood pressure per AHA/ACC 2017, unchanged in the 2025 AHA/ACC guideline; glucose
+per ADA Standards of Care (fasting or before a meal 80-130 mg/dL, 2 h after a meal < 180, < 70
+low, < 54 urgent, > 250 urgent).
 Insights are observational only: means and counts, never a cause.
 """
 
@@ -41,7 +42,7 @@ from app.services.screening import ProfileNotFoundError
 from app.services.weight import CLOCK_SKEW_TOLERANCE, ClockSkewError
 
 # --- categories ---------------------------------------------------------------------------------
-BP_CRISIS_SYSTOLIC: Final = 180  # AHA 2017: > 180 and/or > 120
+BP_CRISIS_SYSTOLIC: Final = 180  # AHA/ACC 2017 (unchanged in 2025): > 180 and/or > 120
 BP_CRISIS_DIASTOLIC: Final = 120
 BP_STAGE_2_SYSTOLIC: Final = 140
 BP_STAGE_2_DIASTOLIC: Final = 90
