@@ -22,6 +22,9 @@ from app.services.off_client import (
     TokenBucket,
 )
 from app.services.products import (
+    INSUFFICIENT_DATA,
+    Basis,
+    Criteria,
     InvalidBarcodeError,
     LabelInput,
     Light,
@@ -42,6 +45,7 @@ from tests.builders import (
 )
 from tests.off_fixtures import (
     ARABIC_SPREAD,
+    COLA,
     MUESLI,
     NO_NUTRITION,
     NOT_FOUND,
@@ -123,17 +127,23 @@ def test_missing_values_stay_missing_and_salt_follows_sodium() -> None:
 
 
 @pytest.mark.parametrize(
-    ("nutrient", "key", "low", "high"),
+    ("is_drink", "nutrient", "key", "low", "high"),
     [
-        ("fat", "fat_g", 3, 17.5),
-        ("saturates", "sat_fat_g", 1.5, 5),
-        ("sugars", "sugars_g", 5, 22.5),
-        ("salt", "salt_g", 0.3, 1.5),
+        (False, "fat", "fat_g", 3, 17.5),
+        (False, "saturates", "sat_fat_g", 1.5, 5),
+        (False, "sugars", "sugars_g", 5, 22.5),
+        (False, "salt", "salt_g", 0.3, 1.5),
+        (True, "fat", "fat_g", 1.5, 8.75),
+        (True, "saturates", "sat_fat_g", 0.75, 2.5),
+        (True, "sugars", "sugars_g", 2.5, 11.25),
+        (True, "salt", "salt_g", 0.3, 0.75),
     ],
 )
-def test_fsa_traffic_light_boundaries(nutrient: str, key: str, low: float, high: float) -> None:
+def test_fsa_traffic_light_boundaries(
+    is_drink: bool, nutrient: str, key: str, low: float, high: float
+) -> None:
     def light(value: float) -> Light:
-        return evaluate_product({key: value}, [], [], []).lights[nutrient]
+        return evaluate_product({key: value}, [], [], [], is_drink=is_drink).lights[nutrient]
 
     assert light(low) is Light.LOW
     assert light(low + 0.001) is Light.MEDIUM
@@ -199,10 +209,72 @@ def test_reasons_are_the_top_three_by_weighted_points() -> None:
     assert [r.code for r in result.reasons] == ["SUGARS_HIGH", "FAT_HIGH", "SATURATES_HIGH"]
 
 
-def test_unknown_nutrients_are_left_out_of_the_score() -> None:
-    result = evaluate_product({"fat_g": 38, "salt_g": 0.146}, [], [], [])
-    assert result.lights["sugars"] is Light.UNKNOWN
-    assert (result.score, result.grade) == (Decimal("0.500"), "C")
+def test_no_grade_unless_all_four_lights_are_known() -> None:
+    partial = evaluate_product(per100(38, 12, None, 0.146), [], [], [])
+    assert partial.lights["sugars"] is Light.UNKNOWN
+    assert (partial.grade, partial.score, partial.grade_reason) == (None, None, INSUFFICIENT_DATA)
+    assert [r.code for r in partial.reasons] == ["FAT_HIGH", "SATURATES_HIGH", "SALT_LOW"]
+    only_salt = evaluate_product({"salt_g": 0.1}, [], [], [])
+    assert (only_salt.grade, only_salt.grade_reason) == (None, INSUFFICIENT_DATA)
+    complete = evaluate_product(per100(38, 12, 1, 0.146), [], [], [])
+    assert (complete.grade, complete.score, complete.grade_reason) == ("C", Decimal("0.500"), None)
+
+
+def test_criteria_follow_the_drink_flag() -> None:
+    values = per100(1, 0.5, 10, 0.1)
+    food = evaluate_product(values, [], [], [])
+    drink = evaluate_product(values, [], [], [], is_drink=True)
+    assert (food.criteria, food.lights["sugars"]) == (Criteria.FOOD, Light.MEDIUM)
+    assert (drink.criteria, drink.lights["sugars"]) == (Criteria.DRINK, Light.MEDIUM)
+    assert drink.lights["fat"] is Light.LOW
+    assert (
+        evaluate_product(per100(1, 0.5, 12, 0.1), [], [], [], is_drink=True).lights["sugars"]
+        is Light.HIGH
+    )
+
+
+@pytest.mark.parametrize(
+    ("is_drink", "values", "serving", "nutrient", "light", "basis"),
+    [
+        # food: the per-portion criteria start above 100 g
+        (False, per100(1, 1, 26.9, 0.1), 100, "sugars", Light.HIGH, Basis.PER_100),
+        (False, per100(1, 1, 26.9, 0.1), 101, "sugars", Light.HIGH, Basis.PER_PORTION),
+        (False, per100(1, 1, 20, 0.1), 135, "sugars", Light.MEDIUM, Basis.PER_100),  # 27.0 g
+        (False, per100(1, 1, 20, 0.1), 136, "sugars", Light.HIGH, Basis.PER_PORTION),  # 27.2 g
+        (False, per100(15, 1, 1, 0.1), 141, "fat", Light.HIGH, Basis.PER_PORTION),  # 21.15 g
+        (False, per100(1, 4.5, 1, 0.1), 134, "saturates", Light.HIGH, Basis.PER_PORTION),
+        (False, per100(1, 1, 1, 1.2), 151, "salt", Light.HIGH, Basis.PER_PORTION),  # 1.812 g
+        # drinks: above 150 ml
+        (True, per100(0, 0, 9, 0), 150, "sugars", Light.MEDIUM, Basis.PER_100),  # 13.5 g
+        (True, per100(0, 0, 9, 0), 151, "sugars", Light.HIGH, Basis.PER_PORTION),  # 13.59 g
+        (True, per100(6, 0, 0, 0), 176, "fat", Light.HIGH, Basis.PER_PORTION),  # 10.56 g
+        (True, per100(0, 2, 0, 0), 151, "saturates", Light.HIGH, Basis.PER_PORTION),  # 3.02 g
+        (True, per100(0, 0, 0, 0.6), 151, "salt", Light.HIGH, Basis.PER_PORTION),  # 0.906 g
+    ],
+)
+def test_large_portions_can_make_a_light_high(
+    is_drink: bool,
+    values: dict[str, float | None],
+    serving: float,
+    nutrient: str,
+    light: Light,
+    basis: Basis,
+) -> None:
+    result = evaluate_product(values, [], [], [], is_drink=is_drink, serving_g=serving)
+    assert result.lights[nutrient] is light
+    assert result.light_basis is not None and result.light_basis[nutrient] is basis
+
+
+def test_portion_reason_carries_the_amount_per_serving() -> None:
+    result = evaluate_product(per100(0, 0, 9, 0), [], [], [], is_drink=True, serving_g=330)
+    sugars = result.reasons[0]
+    assert (sugars.code, sugars.basis, sugars.per_portion) == (
+        "SUGARS_HIGH",
+        Basis.PER_PORTION,
+        Decimal("29.700"),
+    )
+    small = evaluate_product(per100(0, 0, 9, 0), [], [], [], is_drink=True, serving_g=150)
+    assert all(r.per_portion is None for r in small.reasons)
 
 
 def test_allergen_conflicts_are_the_overlap() -> None:
@@ -245,6 +317,19 @@ def test_lookup_fetches_stores_and_evaluates_for_the_user(
     assert client.calls == [NUTELLA]
 
 
+def test_beverages_use_the_drink_criteria(session: Session, integrity_conn: Connection) -> None:
+    user = make_user_profile(integrity_conn)
+    view = lookup_product(session, user, COLA, NOW, FixtureOffClient(), CACHE_DAYS)
+    assert (view.product.is_drink, view.product.serving_g) == (True, 330)
+    evaluation = view.evaluation
+    assert evaluation.criteria is Criteria.DRINK
+    assert evaluation.lights["sugars"] is Light.HIGH  # 10.9 g/100 ml is MEDIUM; 36 g per can
+    assert evaluation.light_basis is not None
+    assert evaluation.light_basis["sugars"] is Basis.PER_PORTION
+    nutella = lookup_product(session, user, NUTELLA, NOW, FixtureOffClient(), CACHE_DAYS)
+    assert (nutella.product.is_drink, nutella.evaluation.criteria) == (False, Criteria.FOOD)
+
+
 def test_arabic_only_product_keeps_its_arabic_name(
     session: Session, integrity_conn: Connection
 ) -> None:
@@ -253,7 +338,8 @@ def test_arabic_only_product_keeps_its_arabic_name(
     assert view.product.name_ar == "كريمة بالبوفريوة و الكاكاو"
     assert view.product.nutriscore is None  # OFF "unknown"
     assert view.product.serving_g == 100
-    assert view.evaluation.grade == "C"
+    assert view.evaluation.lights["saturates"] is Light.UNKNOWN  # not on this label
+    assert (view.evaluation.grade, view.evaluation.grade_reason) == (None, INSUFFICIENT_DATA)
 
 
 def test_fresh_cache_is_served_without_a_request(
@@ -337,6 +423,11 @@ def test_a_label_scan_is_private_and_wins_over_off(
     again = save_label(session, user, MUESLI, LabelInput(per100={"energy_kcal": 390}), NOW)
     assert again.product.product_id == saved.product.product_id
     assert again.product.per100 == {"energy_kcal": 390.0}
+    assert again.product.is_drink is False
+    drink = save_label(
+        session, user, MUESLI, LabelInput(per100={"energy_kcal": 40}, is_drink=True), NOW
+    )
+    assert (drink.product.is_drink, drink.evaluation.criteria) == (True, Criteria.DRINK)
 
 
 def test_a_label_scan_needs_energy_and_known_keys(

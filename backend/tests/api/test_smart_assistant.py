@@ -217,8 +217,13 @@ def test_product_lookup_evaluates_for_the_user(
         "level": "HIGH",
         "condition": "DIABETES_T2",
         "per100": 56.3,
+        "basis": "PER_100",
+        "per_portion": None,
     }
     assert evaluation["allergen_conflicts"] == ["MILK"]
+    assert (evaluation["criteria"], evaluation["grade_reason"]) == ("FOOD", None)
+    assert set(evaluation["light_basis"].values()) == {"PER_100"}
+    assert product["is_drink"] is False
     client.get(f"/api/v1/products/{NUTELLA}", headers=user)
     assert off.calls == [NUTELLA]  # the second read came from the cache
 

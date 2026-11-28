@@ -3,6 +3,8 @@
 found_*.json and not_found.json are real responses (fetched 2026-11-28 with the fields the
 app requests). derived_no_nutrition.json is the muesli response with `nutrition` removed,
 because no live product without nutrition could be found while OFF search was down.
+found_drink_cola.json is a real response fetched 2026-11-28 with `categories_tags` added to the
+requested fields (the other files predate that field, so they read as food).
 """
 
 from __future__ import annotations
@@ -17,6 +19,7 @@ NUTELLA: Final = "3017620422003"
 ARABIC_SPREAD: Final = "6191402902420"
 MUESLI: Final = "6194003804810"
 NOT_FOUND: Final = "5000000000005"
+COLA: Final = "5449000000996"
 NO_NUTRITION: Final = "6194003804827"  # valid check digit; served by derived_no_nutrition.json
 
 _FILES: Final = {
@@ -24,6 +27,7 @@ _FILES: Final = {
     ARABIC_SPREAD: "found_arabic_spread.json",
     MUESLI: "found_partial_muesli.json",
     NOT_FOUND: "not_found.json",
+    COLA: "found_drink_cola.json",
     NO_NUTRITION: "derived_no_nutrition.json",
 }
 

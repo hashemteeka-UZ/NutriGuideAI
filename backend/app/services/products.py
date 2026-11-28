@@ -5,8 +5,13 @@ it is younger than PRODUCT_CACHE_DAYS, then a fresh read (a stale row is served 
 fails). Nutrition is stored per 100 g from the label/manufacturer values only; OFF estimates
 are ignored. Numbers shown to the user always come from here, never from an LLM.
 
-The evaluation uses the UK FSA front-of-pack thresholds per 100 g (food values; drinks are not
-treated separately) and weighs the nutrients that matter for the user's conditions.
+The evaluation uses the UK FSA front-of-pack criteria (Department of Health / FSA, "Guide to
+creating a front of pack (FoP) nutrition label for pre-packed products sold through retail
+outlets", November 2016, Tables 2-3 and Steps 3.1-3.2): food values per 100 g, drink values per
+100 ml for products in the Open Food Facts category en:beverages (food criteria apply to food
+"whether or not it is sold by volume"), and the per-portion HIGH limits when a serving is larger
+than 100 g (food) or 150 ml (drink). It weighs the nutrients that matter for the user's
+conditions, and gives a grade only when all four lights are known.
 """
 
 from __future__ import annotations
@@ -90,13 +95,55 @@ OFF_ALLERGENS: Final[Mapping[str, str]] = {
     "en:sesame-seeds": "SESAME",
     "en:soybeans": "SOY",
 }
-# --- UK FSA front-of-pack, per 100 g of food: (per100 key, low <=, high >) ---------------
-FSA_THRESHOLDS: Final[Mapping[str, tuple[str, Decimal, Decimal]]] = {
-    "fat": ("fat_g", Decimal(3), Decimal("17.5")),
-    "saturates": ("sat_fat_g", Decimal("1.5"), Decimal(5)),
-    "sugars": ("sugars_g", Decimal(5), Decimal("22.5")),
-    "salt": ("salt_g", Decimal("0.3"), Decimal("1.5")),
+DRINK_CATEGORY: Final = "en:beverages"
+
+
+class Criteria(StrEnum):
+    FOOD = "FOOD"
+    DRINK = "DRINK"
+
+
+class Basis(StrEnum):
+    PER_100 = "PER_100"
+    PER_PORTION = "PER_PORTION"
+
+
+# --- UK FSA front-of-pack (2016 guide, Tables 2-3): (per100 key, low <=, high >) ----------
+FSA_THRESHOLDS: Final[Mapping[Criteria, Mapping[str, tuple[str, Decimal, Decimal]]]] = {
+    Criteria.FOOD: {  # per 100 g
+        "fat": ("fat_g", Decimal(3), Decimal("17.5")),
+        "saturates": ("sat_fat_g", Decimal("1.5"), Decimal(5)),
+        "sugars": ("sugars_g", Decimal(5), Decimal("22.5")),
+        "salt": ("salt_g", Decimal("0.3"), Decimal("1.5")),
+    },
+    Criteria.DRINK: {  # per 100 ml
+        "fat": ("fat_g", Decimal("1.5"), Decimal("8.75")),
+        "saturates": ("sat_fat_g", Decimal("0.75"), Decimal("2.5")),
+        "sugars": ("sugars_g", Decimal("2.5"), Decimal("11.25")),
+        "salt": ("salt_g", Decimal("0.3"), Decimal("0.75")),
+    },
 }
+# A serving above this size (g or ml) is also judged per portion (Step 3.1-3.2).
+PORTION_TRIGGER: Final[Mapping[Criteria, Decimal]] = {
+    Criteria.FOOD: Decimal(100),
+    Criteria.DRINK: Decimal(150),
+}
+# Per-portion HIGH: amount per serving above this is HIGH whatever the per-100 value.
+PORTION_HIGH: Final[Mapping[Criteria, Mapping[str, Decimal]]] = {
+    Criteria.FOOD: {
+        "fat": Decimal(21),
+        "saturates": Decimal("6.0"),
+        "sugars": Decimal(27),
+        "salt": Decimal("1.8"),
+    },
+    Criteria.DRINK: {
+        "fat": Decimal("10.5"),
+        "saturates": Decimal("3.0"),
+        "sugars": Decimal("13.5"),
+        "salt": Decimal("0.9"),
+    },
+}
+INSUFFICIENT_DATA: Final = "INSUFFICIENT_DATA"
 CONDITION_WEIGHTS: Final[Mapping[str, Mapping[str, Decimal]]] = {
     "HYPERTENSION": {"salt": Decimal(2)},
     "DIABETES_T2": {"sugars": Decimal(2)},
@@ -133,6 +180,8 @@ class Reason:
     level: Light
     condition: str | None
     per100: Decimal
+    basis: Basis = Basis.PER_100
+    per_portion: Decimal | None = None
 
 
 @dataclass(frozen=True)
@@ -142,6 +191,9 @@ class Evaluation:
     lights: Mapping[str, Light]
     reasons: tuple[Reason, ...]
     allergen_conflicts: tuple[str, ...]
+    criteria: Criteria = Criteria.FOOD
+    light_basis: Mapping[str, Basis] | None = None
+    grade_reason: str | None = None
 
 
 @dataclass(frozen=True)
@@ -156,6 +208,7 @@ class LabelInput:
     name: str | None = None
     brand: str | None = None
     serving_g: float | None = None
+    is_drink: bool = False
 
 
 def validate_barcode(barcode: str) -> str:
@@ -238,7 +291,7 @@ def complete_salt_sodium(per100: Mapping[str, Decimal]) -> dict[str, float]:
 
 
 def has_usable_nutrition(per100: Mapping[str, float]) -> bool:
-    keys = ("energy_kcal", *(key for key, _low, _high in FSA_THRESHOLDS.values()))
+    keys = ("energy_kcal", *(key for key, _low, _high in FSA_THRESHOLDS[Criteria.FOOD].values()))
     return any(key in per100 for key in keys)
 
 
@@ -250,16 +303,30 @@ def _light(value: Decimal | None, low: Decimal, high: Decimal) -> Light:
     return Light.HIGH if value > high else Light.MEDIUM
 
 
+def _portion(serving_g: float | None, criteria: Criteria) -> Decimal | None:
+    """The serving size when it is large enough for the per-portion criteria, else None."""
+    if serving_g is None:
+        return None
+    serving = Decimal(str(serving_g))
+    return serving if serving > PORTION_TRIGGER[criteria] else None
+
+
 def evaluate_product(
     per100: Mapping[str, float | None],
     conditions: Iterable[str],
     avoided_allergens: Iterable[str],
     product_allergens: Iterable[str],
+    *,
+    is_drink: bool = False,
+    serving_g: float | None = None,
 ) -> Evaluation:
     """Grade A-D from FSA traffic lights weighted by the user's conditions."""
+    criteria = Criteria.DRINK if is_drink else Criteria.FOOD
+    thresholds = FSA_THRESHOLDS[criteria]
+    portion = _portion(serving_g, criteria)
     chosen = sorted(set(conditions))
     weights: dict[str, tuple[Decimal, str | None]] = {}
-    for nutrient in FSA_THRESHOLDS:
+    for nutrient in thresholds:
         weight, because = Decimal(1), None
         for condition in chosen:
             stated = CONDITION_WEIGHTS.get(condition, {}).get(nutrient)
@@ -267,13 +334,18 @@ def evaluate_product(
                 weight, because = stated, condition
         weights[nutrient] = (weight, because)
     lights: dict[str, Light] = {}
+    bases: dict[str, Basis] = {}
     reasons: list[tuple[Decimal, Decimal, int, Reason]] = []
     earned = possible = Decimal(0)
-    for order, (nutrient, (key, low, high)) in enumerate(FSA_THRESHOLDS.items()):
+    for order, (nutrient, (key, low, high)) in enumerate(thresholds.items()):
         raw = per100.get(key)
         value = None if raw is None else Decimal(str(raw))
-        light = _light(value, low, high)
-        lights[nutrient] = light
+        light, basis, per_portion = _light(value, low, high), Basis.PER_100, None
+        if value is not None and portion is not None:
+            per_portion = round_half_up(value * portion / 100, PER100_PLACES)
+            if per_portion > PORTION_HIGH[criteria][nutrient]:
+                light, basis = Light.HIGH, Basis.PER_PORTION
+        lights[nutrient], bases[nutrient] = light, basis
         if light is Light.UNKNOWN:
             continue
         assert value is not None
@@ -281,12 +353,14 @@ def evaluate_product(
         points = Decimal(_POINTS[light])
         earned += weight * points
         possible += weight * 2
-        reason = Reason(f"{nutrient.upper()}_{light.value}", nutrient, light, because, value)
+        code = f"{nutrient.upper()}_{light.value}"
+        reason = Reason(code, nutrient, light, because, value, basis, per_portion)
         reasons.append((weight * points, weight, -order, reason))
     reasons.sort(key=lambda item: (item[0], item[1], item[2]), reverse=True)
-    score = None if possible == 0 else round_half_up(earned / possible, SCORE_PLACES)
-    grade = None
-    if score is not None:
+    complete = all(light is not Light.UNKNOWN for light in lights.values())
+    score = grade = None
+    if complete:
+        score = round_half_up(earned / possible, SCORE_PLACES)
         grade = next((letter for bound, letter in GRADE_BOUNDS if score < bound), "D")
     conflicts = sorted(set(avoided_allergens) & set(product_allergens))
     return Evaluation(
@@ -295,6 +369,9 @@ def evaluate_product(
         lights=lights,
         reasons=tuple(item[3] for item in reasons[:MAX_REASONS]),
         allergen_conflicts=tuple(conflicts),
+        criteria=criteria,
+        light_basis=bases,
+        grade_reason=None if complete else INSUFFICIENT_DATA,
     )
 
 
@@ -327,6 +404,8 @@ def evaluate_for_user(session: Session, user_id: int, product: ProductCache) -> 
         _user_conditions(session, user_id),
         _user_allergens(session, user_id),
         product.allergens,
+        is_drink=product.is_drink,
+        serving_g=product.serving_g,
     )
 
 
@@ -360,6 +439,10 @@ def _allergen_codes(tags: object) -> list[str]:
     return sorted({OFF_ALLERGENS[tag] for tag in tags if tag in OFF_ALLERGENS})
 
 
+def _is_drink(categories: object) -> bool:
+    return isinstance(categories, list) and DRINK_CATEGORY in categories
+
+
 def _text(value: object) -> str | None:
     if not isinstance(value, str):
         return None
@@ -391,6 +474,7 @@ def _store_off(
         "per100": per100,
         "allergens": _allergen_codes(product.get("allergens_tags")),
         "nutriscore": _nutriscore(product.get("nutriscore_grade")),
+        "is_drink": _is_drink(product.get("categories_tags")),
         "fetched_at": now,
     }
     statement = insert(ProductCache).values(**values)
@@ -472,6 +556,7 @@ def save_label(
         "per100": per100,
         "allergens": shared.allergens if shared else [],
         "nutriscore": None,
+        "is_drink": label.is_drink,
         "fetched_at": now,
     }
     statement = insert(ProductCache).values(**values)

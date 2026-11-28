@@ -26,6 +26,7 @@ OFF_FIELDS: Final = (
     "nutrition",
     "allergens_tags",
     "nutriscore_grade",
+    "categories_tags",
 )
 USER_AGENT_PREFIX: Final = "NutriGuideAI/1.3 (graduation project; contact "
 

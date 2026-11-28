@@ -39,6 +39,7 @@ def product_out(view: ProductView) -> ProductOut:
             "per100": product.per100,
             "allergens": product.allergens,
             "nutriscore": product.nutriscore,
+            "is_drink": product.is_drink,
             "fetched_at": product.fetched_at,
             "evaluation": {
                 "grade": evaluation.grade,
@@ -51,10 +52,21 @@ def product_out(view: ProductView) -> ProductOut:
                         "level": reason.level.value,
                         "condition": reason.condition,
                         "per100": float(reason.per100),
+                        "basis": reason.basis.value,
+                        "per_portion": (
+                            None if reason.per_portion is None else float(reason.per_portion)
+                        ),
                     }
                     for reason in evaluation.reasons
                 ],
                 "allergen_conflicts": list(evaluation.allergen_conflicts),
+                "criteria": evaluation.criteria.value,
+                "light_basis": (
+                    None
+                    if evaluation.light_basis is None
+                    else {name: basis.value for name, basis in evaluation.light_basis.items()}
+                ),
+                "grade_reason": evaluation.grade_reason,
             },
         }
     )
@@ -126,6 +138,7 @@ def save_product_label(
         name=body.name,
         brand=body.brand,
         serving_g=body.serving_g,
+        is_drink=body.is_drink,
     )
     view = save_label(session, user_id, barcode, label, now)
     session.commit()
