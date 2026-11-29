@@ -30,10 +30,20 @@ def upgrade() -> None:
             server_default=sa.text("now()"),
             nullable=False,
         ),
-        sa.CheckConstraint("rating IN ('up', 'down')", name="rating_valid"),
-        sa.CheckConstraint("length(message_id) BETWEEN 1 AND 64", name="message_id_length"),
-        sa.ForeignKeyConstraint(["user_id"], ["users.user_id"], ondelete="CASCADE"),
-        sa.PrimaryKeyConstraint("id"),
+        sa.CheckConstraint(
+            "rating IN ('up', 'down')", name=op.f("ck_assistant_feedback_rating_valid")
+        ),
+        sa.CheckConstraint(
+            "length(message_id) BETWEEN 1 AND 64",
+            name=op.f("ck_assistant_feedback_message_id_length"),
+        ),
+        sa.ForeignKeyConstraint(
+            ["user_id"],
+            ["users.user_id"],
+            name=op.f("fk_assistant_feedback_user_id_users"),
+            ondelete="CASCADE",
+        ),
+        sa.PrimaryKeyConstraint("id", name=op.f("pk_assistant_feedback")),
     )
     op.create_index("ix_assistant_feedback_user_id", "assistant_feedback", ["user_id"])
 

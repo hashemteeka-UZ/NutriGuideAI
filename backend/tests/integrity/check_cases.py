@@ -494,6 +494,16 @@ CHECK_CASES: dict[str, CheckCase] = {
         positive={"ingredient_id": None, "product_barcode": "3017620422003"},
         negative={"ingredient_id": None, "product_barcode": None},
     ),
+    "ck_assistant_feedback_rating_valid": CheckCase(
+        table="assistant_feedback",
+        positive={"rating": "down"},
+        negative={"rating": "maybe"},
+    ),
+    "ck_assistant_feedback_message_id_length": CheckCase(
+        table="assistant_feedback",
+        positive={"message_id": "m"},
+        negative={"message_id": ""},
+    ),
     "ck_consumption_log_items_label_not_blank": CheckCase(
         table="consumption_log_items",
         positive={"label": "rice"},

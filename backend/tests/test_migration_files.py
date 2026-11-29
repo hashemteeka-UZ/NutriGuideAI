@@ -26,6 +26,9 @@ MIGRATION_SHA256: dict[str, str] = {
         "709abaaf42cbb59c9101bed6ba2d4b90f4a96ebbb686f4806663e00073f84e75"
     ),
     "0007_smart_assistant.py": ("ec0795278b8c6ecc1ceee20d973626fd0829d750b8affb95b605ec3d5b74ef36"),
+    "0008_assistant_feedback.py": (
+        "8287a0e028f56fd3b0160415bdbf0e0212618ecc1944ba11b1ce4a33129e086c"
+    ),
 }
 
 EDITED_MESSAGE = (

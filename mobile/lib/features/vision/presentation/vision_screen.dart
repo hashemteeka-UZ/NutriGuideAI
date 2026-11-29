@@ -458,17 +458,10 @@ class _Analysing extends StatelessWidget {
 }
 
 class _Message extends StatelessWidget {
-  const _Message({
-    required this.text,
-    required this.actionKey,
-    this.action,
-    this.onAction,
-  });
+  const _Message({required this.text, required this.actionKey});
 
   final String text;
   final Key actionKey;
-  final String? action;
-  final VoidCallback? onAction;
 
   @override
   Widget build(BuildContext context) {
@@ -483,14 +476,6 @@ class _Message extends StatelessWidget {
             textAlign: TextAlign.center,
             style: const TextStyle(fontSize: 17),
           ),
-          if (action != null) ...<Widget>[
-            const SizedBox(height: 16),
-            FilledButton(
-              style: FilledButton.styleFrom(minimumSize: const Size(48, 52)),
-              onPressed: onAction,
-              child: Text(action!),
-            ),
-          ],
         ],
       ),
     );

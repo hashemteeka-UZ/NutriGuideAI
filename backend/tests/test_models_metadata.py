@@ -87,6 +87,8 @@ USER_TABLES = {
     "ai_usage_global",
     "daily_activity",
     "consumption_log_items",
+    # v2 assistant feedback (0008)
+    "assistant_feedback",
 }
 
 EXPECTED_TABLES = REFERENCE_TABLES | CATALOG_TABLES | USER_TABLES
@@ -173,6 +175,7 @@ APPEND_ONLY_TABLES = {
     "refresh_tokens",
     # §11.15: inserted or deleted, never updated, so created_at only.
     "user_cuisine_prefs",
+    "assistant_feedback",
 }
 # refresh_tokens.issued_at serves as created_at (§15.10).
 CREATED_AT_COLUMN = {"refresh_tokens": "issued_at"}
@@ -517,6 +520,7 @@ EXPECTED_ONDELETE = {
     ("daily_activity", "user_id"): "CASCADE",
     ("consumption_log_items", "consumption_log_id"): "CASCADE",
     ("consumption_log_items", "ingredient_id"): "RESTRICT",
+    ("assistant_feedback", "user_id"): "CASCADE",
 }
 
 
