@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
@@ -241,6 +242,11 @@ class _Detail extends ConsumerWidget {
             ),
           ),
         const SizedBox(height: 8),
+        TextButton(
+          key: const Key('meal-ask-assistant'),
+          onPressed: () => unawaited(context.push('/assistant')),
+          child: Text(l10n.assistantAskMeal),
+        ),
         Text(
           l10n.mealSteps,
           style: text.titleMedium?.copyWith(fontWeight: FontWeight.w700),

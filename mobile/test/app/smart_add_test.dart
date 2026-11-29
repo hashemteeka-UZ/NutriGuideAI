@@ -22,7 +22,7 @@ void main() {
     );
   }
 
-  testNutriguide('the sheet lists five ways; later phases are marked soon', (
+  testNutriguide('the sheet lists five ways and opens chat and voice', (
     tester,
   ) async {
     await pumpScreen(tester, host());
@@ -44,11 +44,7 @@ void main() {
       expect(find.byKey(Key(key)), findsOneWidget);
     }
     expect(find.text('صوّر طبقك'), findsOneWidget);
-    expect(find.text('قريبًا'), findsNWidgets(2));
-    // A soon tile does nothing.
-    await tester.tap(find.byKey(const Key('smart-voice')));
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('smart-add-sheet')), findsOneWidget);
+    expect(find.text('قريبًا'), findsNothing);
 
     await tester.scrollUntilVisible(
       find.byKey(const Key('smart-reading')),

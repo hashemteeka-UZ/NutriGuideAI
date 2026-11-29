@@ -5262,6 +5262,120 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'حذف'**
   String get visionDelete;
+
+  /// No description provided for @assistantWelcome.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرحبًا، أنا المرشد'**
+  String get assistantWelcome;
+
+  /// No description provided for @assistantTyping.
+  ///
+  /// In ar, this message translates to:
+  /// **'يكتب الآن...'**
+  String get assistantTyping;
+
+  /// No description provided for @assistantHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب سؤالك'**
+  String get assistantHint;
+
+  /// No description provided for @assistantSend.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال'**
+  String get assistantSend;
+
+  /// No description provided for @assistantUrgent.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا يحتاج رعاية عاجلة.'**
+  String get assistantUrgent;
+
+  /// No description provided for @assistantSources.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصادر'**
+  String get assistantSources;
+
+  /// No description provided for @assistantConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد'**
+  String get assistantConfirm;
+
+  /// No description provided for @assistantCancel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء'**
+  String get assistantCancel;
+
+  /// No description provided for @assistantHistory.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحادثات السابقة'**
+  String get assistantHistory;
+
+  /// No description provided for @assistantDeleteAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف الكل'**
+  String get assistantDeleteAll;
+
+  /// No description provided for @assistantQuota.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصلت إلى حد اليوم. تتجدد المحاولات لاحقًا.'**
+  String get assistantQuota;
+
+  /// No description provided for @assistantMic.
+  ///
+  /// In ar, this message translates to:
+  /// **'صوت'**
+  String get assistantMic;
+
+  /// No description provided for @assistantSwapDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الاستبدال'**
+  String get assistantSwapDone;
+
+  /// No description provided for @assistantChipKcal.
+  ///
+  /// In ar, this message translates to:
+  /// **'كم باقي من سعراتي؟'**
+  String get assistantChipKcal;
+
+  /// No description provided for @assistantChipNext.
+  ///
+  /// In ar, this message translates to:
+  /// **'شن الوجبة الجاية؟'**
+  String get assistantChipNext;
+
+  /// No description provided for @assistantChipReading.
+  ///
+  /// In ar, this message translates to:
+  /// **'كيف قراءتي الأخيرة؟'**
+  String get assistantChipReading;
+
+  /// No description provided for @assistantChipSodium.
+  ///
+  /// In ar, this message translates to:
+  /// **'كم الصوديوم المسموح؟'**
+  String get assistantChipSodium;
+
+  /// No description provided for @assistantAskMeal.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسأل عن هذه الوجبة'**
+  String get assistantAskMeal;
+
+  /// No description provided for @assistantToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'رؤية اليوم'**
+  String get assistantToday;
 }
 
 class _AppLocalizationsDelegate

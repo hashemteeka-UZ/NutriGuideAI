@@ -92,14 +92,14 @@ Future<void> showSmartAddSheet(BuildContext context) {
                 icon: Icons.mic_rounded,
                 title: l10n.smartVoiceTitle,
                 hint: l10n.smartVoiceHint,
-                soon: true,
+                onTap: () => then(() => unawaited(router.push('/assistant'))),
               ),
               SmartTile(
                 key: const Key('smart-ask'),
                 icon: Icons.forum_rounded,
                 title: l10n.smartAskTitle,
                 hint: l10n.smartAskHint,
-                soon: true,
+                onTap: () => then(() => unawaited(router.push('/assistant'))),
               ),
               SmartTile(
                 key: const Key('smart-reading'),

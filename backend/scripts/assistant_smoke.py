@@ -62,21 +62,27 @@ def main() -> None:
                 )
             else:
                 stream = guarded(prompt)
-            for name, data in stream:
-                events.append(name)
-                if first is None and name in {"token", "card", "error"}:
-                    first = time.perf_counter() - started
-                if name == "token":
-                    text += str(data.get("text") or "")
-                if name == "card":
-                    cards.append(str(data.get("type")))
-                    tool = data.get("tool")
-                    if isinstance(tool, str):
-                        tools.append(tool)
-                if name == "sources":
-                    for source in data.get("sources") or []:
-                        if isinstance(source, dict) and isinstance(source.get("id"), str):
-                            sources.append(source["id"])
+            try:
+                for name, data in stream:
+                    events.append(name)
+                    if first is None and name in {"token", "card", "error"}:
+                        first = time.perf_counter() - started
+                    if name == "token":
+                        text += str(data.get("text") or "")
+                    if name == "card":
+                        cards.append(str(data.get("type")))
+                        tool = data.get("tool")
+                        if isinstance(tool, str):
+                            tools.append(tool)
+                    if name == "sources":
+                        for source in data.get("sources") or []:
+                            if isinstance(source, dict) and isinstance(source.get("id"), str):
+                                sources.append(source["id"])
+                    if name == "error":
+                        text = str(data.get("code") or "")
+            except Exception as exc:
+                events.append("error")
+                text = type(exc).__name__
             total = time.perf_counter() - started
             first_s = "" if first is None else f"{first:.2f}"
             print(

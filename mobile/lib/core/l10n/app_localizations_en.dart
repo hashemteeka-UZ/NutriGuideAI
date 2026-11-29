@@ -2978,4 +2978,62 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get visionDelete => 'Delete';
+
+  @override
+  String get assistantWelcome => 'Hello, I\'m the guide';
+
+  @override
+  String get assistantTyping => 'Writing...';
+
+  @override
+  String get assistantHint => 'Type your question';
+
+  @override
+  String get assistantSend => 'Send';
+
+  @override
+  String get assistantUrgent => 'This needs urgent care.';
+
+  @override
+  String get assistantSources => 'Sources';
+
+  @override
+  String get assistantConfirm => 'Confirm';
+
+  @override
+  String get assistantCancel => 'Cancel';
+
+  @override
+  String get assistantHistory => 'Past conversations';
+
+  @override
+  String get assistantDeleteAll => 'Delete all';
+
+  @override
+  String get assistantQuota =>
+      'You\'ve reached today\'s limit. Tries reset later.';
+
+  @override
+  String get assistantMic => 'Voice';
+
+  @override
+  String get assistantSwapDone => 'Swapped';
+
+  @override
+  String get assistantChipKcal => 'How many calories do I have left?';
+
+  @override
+  String get assistantChipNext => 'What\'s the next meal?';
+
+  @override
+  String get assistantChipReading => 'How was my latest reading?';
+
+  @override
+  String get assistantChipSodium => 'How much sodium is allowed?';
+
+  @override
+  String get assistantAskMeal => 'Ask about this meal';
+
+  @override
+  String get assistantToday => 'Today\'s view';
 }

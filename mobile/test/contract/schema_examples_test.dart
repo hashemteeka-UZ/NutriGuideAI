@@ -14,6 +14,7 @@ import 'package:nutriguide/core/api/generated/models/alternative.dart';
 import 'package:nutriguide/core/api/generated/models/carb_band_out.dart';
 import 'package:nutriguide/core/api/generated/models/catalog_candidate.dart';
 import 'package:nutriguide/core/api/generated/models/catalog_snapshot.dart';
+import 'package:nutriguide/core/api/generated/models/chat_in.dart';
 import 'package:nutriguide/core/api/generated/models/code_name.dart';
 import 'package:nutriguide/core/api/generated/models/condition_choice.dart';
 import 'package:nutriguide/core/api/generated/models/condition_ref.dart';
@@ -24,6 +25,8 @@ import 'package:nutriguide/core/api/generated/models/day_view.dart';
 import 'package:nutriguide/core/api/generated/models/dish_item_out.dart';
 import 'package:nutriguide/core/api/generated/models/evaluation_reason.dart';
 import 'package:nutriguide/core/api/generated/models/exceeded_limit_out.dart';
+import 'package:nutriguide/core/api/generated/models/feedback_in.dart';
+import 'package:nutriguide/core/api/generated/models/feedback_out.dart';
 import 'package:nutriguide/core/api/generated/models/group_mean_out.dart';
 import 'package:nutriguide/core/api/generated/models/health_reading_out.dart';
 import 'package:nutriguide/core/api/generated/models/health_response.dart';
@@ -68,6 +71,7 @@ import 'package:nutriguide/core/api/generated/models/targets_view.dart';
 import 'package:nutriguide/core/api/generated/models/token_pair.dart';
 import 'package:nutriguide/core/api/generated/models/traffic_light_basis.dart';
 import 'package:nutriguide/core/api/generated/models/traffic_lights.dart';
+import 'package:nutriguide/core/api/generated/models/transcript_out.dart';
 import 'package:nutriguide/core/api/generated/models/unmet_minimum_out.dart';
 import 'package:nutriguide/core/api/generated/models/vision_item.dart';
 import 'package:nutriguide/core/api/generated/models/water_day.dart';
@@ -394,6 +398,25 @@ void main() {
 }
 ''');
       final model = CatalogSnapshot.fromJson(
+        Map<String, Object?>.from(example as Map<String, dynamic>),
+      );
+      final back = model.toJson();
+      expect(canonicalize(back), canonicalize(example));
+    });
+
+    test('ChatIn example round-trips', () {
+      final example = jsonDecode(r'''
+{
+  "locale": "ar",
+  "messages": [
+    {
+      "role": "user",
+      "text": "كم الصوديوم المسموح؟"
+    }
+  ]
+}
+''');
+      final model = ChatIn.fromJson(
         Map<String, Object?>.from(example as Map<String, dynamic>),
       );
       final back = model.toJson();
@@ -992,6 +1015,33 @@ void main() {
 }
 ''');
       final model = ExceededLimitOut.fromJson(
+        Map<String, Object?>.from(example as Map<String, dynamic>),
+      );
+      final back = model.toJson();
+      expect(canonicalize(back), canonicalize(example));
+    });
+
+    test('FeedbackIn example round-trips', () {
+      final example = jsonDecode(r'''
+{
+  "message_id": "m1",
+  "rating": "up"
+}
+''');
+      final model = FeedbackIn.fromJson(
+        Map<String, Object?>.from(example as Map<String, dynamic>),
+      );
+      final back = model.toJson();
+      expect(canonicalize(back), canonicalize(example));
+    });
+
+    test('FeedbackOut example round-trips', () {
+      final example = jsonDecode(r'''
+{
+  "stored": true
+}
+''');
+      final model = FeedbackOut.fromJson(
         Map<String, Object?>.from(example as Map<String, dynamic>),
       );
       final back = model.toJson();
@@ -2588,6 +2638,19 @@ void main() {
 }
 ''');
       final model = TrafficLights.fromJson(
+        Map<String, Object?>.from(example as Map<String, dynamic>),
+      );
+      final back = model.toJson();
+      expect(canonicalize(back), canonicalize(example));
+    });
+
+    test('TranscriptOut example round-trips', () {
+      final example = jsonDecode(r'''
+{
+  "text": "شن نتعشى"
+}
+''');
+      final model = TranscriptOut.fromJson(
         Map<String, Object?>.from(example as Map<String, dynamic>),
       );
       final back = model.toJson();

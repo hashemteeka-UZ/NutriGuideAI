@@ -2963,4 +2963,61 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get visionDelete => 'حذف';
+
+  @override
+  String get assistantWelcome => 'مرحبًا، أنا المرشد';
+
+  @override
+  String get assistantTyping => 'يكتب الآن...';
+
+  @override
+  String get assistantHint => 'اكتب سؤالك';
+
+  @override
+  String get assistantSend => 'إرسال';
+
+  @override
+  String get assistantUrgent => 'هذا يحتاج رعاية عاجلة.';
+
+  @override
+  String get assistantSources => 'المصادر';
+
+  @override
+  String get assistantConfirm => 'تأكيد';
+
+  @override
+  String get assistantCancel => 'إلغاء';
+
+  @override
+  String get assistantHistory => 'المحادثات السابقة';
+
+  @override
+  String get assistantDeleteAll => 'حذف الكل';
+
+  @override
+  String get assistantQuota => 'وصلت إلى حد اليوم. تتجدد المحاولات لاحقًا.';
+
+  @override
+  String get assistantMic => 'صوت';
+
+  @override
+  String get assistantSwapDone => 'تم الاستبدال';
+
+  @override
+  String get assistantChipKcal => 'كم باقي من سعراتي؟';
+
+  @override
+  String get assistantChipNext => 'شن الوجبة الجاية؟';
+
+  @override
+  String get assistantChipReading => 'كيف قراءتي الأخيرة؟';
+
+  @override
+  String get assistantChipSodium => 'كم الصوديوم المسموح؟';
+
+  @override
+  String get assistantAskMeal => 'اسأل عن هذه الوجبة';
+
+  @override
+  String get assistantToday => 'رؤية اليوم';
 }

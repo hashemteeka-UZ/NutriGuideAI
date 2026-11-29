@@ -99,6 +99,14 @@ class TodayScreen extends ConsumerWidget {
                   padding: const EdgeInsets.fromLTRB(18, 14, 18, 96),
                   children: staggered(<Widget>[
                     _Header(today: today, now: now, sex: user?.sex),
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: TextButton(
+                        key: const Key('today-assistant'),
+                        onPressed: () => unawaited(context.push('/assistant')),
+                        child: Text(l10n.assistantToday),
+                      ),
+                    ),
                     const Align(
                       alignment: AlignmentDirectional.centerStart,
                       child: SyncStatusChip(),

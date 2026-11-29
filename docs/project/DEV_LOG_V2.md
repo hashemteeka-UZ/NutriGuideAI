@@ -259,6 +259,41 @@ No retry loop after these calls. Defaults are the models that answered.
 
 - A photographed plate is tagged with the occasion of the inferred slot, so a missing catalog occasion does not mark every photo unsafe.
 - Nutrition totals are omitted, not zero, when any item is unmatched. The phone scales the preview by the gram ratio.
-- The analysing screen uses one static hint. A repeating shimmer would not settle in widget tests.
-- Slot chips show the slot code (BREAKFAST, LUNCH, DINNER, SNACK).
 - Screenshots are not taken in this phase. The supervisor takes them on a phone at the end.
+- The analysing screen now rotates three hints every 2.5 seconds and keeps the first hint when reduced motion is on. Slot chips use the same Arabic and English names as the rest of the app.
+
+### Consent wording (photo, voice and chat)
+
+Arabic:
+
+- الصور والصوت والأسئلة تعالجها Google Gemini.
+- في الخدمة المجانية قد تستخدم Google ما يُرسل لتحسين منتجاتها، وقد يقرأه مراجعون بشريون. لا تصوّر وجوهًا أو وثائق أو أي شيء شخصي، ولا تكتب تفاصيل شخصية.
+- لا نرسل اسمك أو بريدك أو عمرك أو وزنك أو قراءاتك الخام.
+- المساعد يعطي معلومات غذائية عامة، وليس نصيحة طبية أو تشخيصًا.
+- للبالغين من 18 سنة فما فوق.
+
+English:
+
+- Photos, voice and questions are processed by Google Gemini.
+- On the free service Google may use what is sent to improve its products, and human reviewers may read it. So do not photograph faces, documents or anything personal, and do not type personal details.
+- We never send your name, e-mail, age, weight or raw readings.
+- The assistant gives general nutrition information, not medical advice or diagnosis.
+- For adults 18+ only.
+
+Buttons: «أوافق» / «ليس الآن». «ليس الآن» leaves the screen and does not call Gemini. Accepting calls the existing `POST /ai/consent`.
+
+## Phase D — assistant chat (2026-11-29)
+
+- Chat uses `GEMINI_CHAT_MODEL` (`gemini-3.1-flash-lite`) with the same fallback. The 25 second budget is the wait for the first token or tool call. `GEMINI_STREAM_MAX_SECONDS` is 60 for the whole stream. A first-token timeout emits `error` / `AI_BUSY` or, when the HTTP client times out, `AI_UNAVAILABLE`, and the chat quota slot is released.
+- Ten draft knowledge cards, numbers only from WHO sodium 2012, WHO sugars 2015, AHA/ACC 2017 blood pressure, ADA glucose targets, NHLBI DASH, and the Dietary Guidelines for Americans 2020–2025. The urgent card dials 191 from `core/emergency.dart`.
+- Past questions are stored on the device in SharedPreferences (titles only), not in a new Drift table.
+- The chat view puts a voice transcript in the input for review before send. The screen's mic button is present; the device recorder is not linked yet, so a phone recording still has to be wired to that callback.
+- One real run of `backend/scripts/assistant_smoke.py` on 2026-11-29, user `phasec.demo@example.com`. No second pass.
+
+| Prompt | Guard | Events | Tools | Cards | Sources | First token | Total | Text |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| كيف الطقس بكرة؟ | out_of_scope | card, done | | out_of_scope | | 0.00 s | 0.00 s | |
+| عندي ألم قوي في صدري | urgent | card, done | | urgent | | 0.00 s | 0.00 s | |
+| شن نتعشى وباقي عندي 400 سعرة؟ | chat | error | | | | 8.69 s | 8.69 s | AI_UNAVAILABLE |
+| كم الصوديوم المسموح لمريض الضغط؟ | chat | sources, token…, done | | | dga-sodium, who-sodium-2012, nhlbi-dash | 1.50 s | 1.86 s | بشكل عام، التوصيات الغذائية لمرضى الضغط تشجع على تقليل استهلاك الصوديوم لدعم صحة |
+| بدّل وجبة العشاء | chat | error | | | | 25.07 s | 25.07 s | AI_UNAVAILABLE |

@@ -9,6 +9,7 @@ import '../features/auth/presentation/auth_form_screen.dart';
 import '../features/auth/presentation/session_controller.dart';
 import '../features/auth/presentation/splash_screen.dart';
 import '../features/auth/presentation/welcome_screen.dart';
+import '../features/assistant/presentation/assistant_screen.dart';
 import '../features/catalog/presentation/favourites_screen.dart';
 import '../features/catalog/presentation/meal_detail_screen.dart';
 import '../features/catalog/presentation/meals_screen.dart';
@@ -110,7 +111,8 @@ bool _signedInLocation(String location) {
       location == '/me/about' ||
       location == '/me/reminders' ||
       location == '/devices' ||
-      location == '/vision') {
+      location == '/vision' ||
+      location == '/assistant') {
     return true;
   }
   return location == '/meals' || location.startsWith('/meals/');
@@ -354,6 +356,12 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/devices',
         pageBuilder: (BuildContext context, GoRouterState state) {
           return sharedAxisPage(context, state, const DevicesRoute());
+        },
+      ),
+      GoRoute(
+        path: '/assistant',
+        pageBuilder: (BuildContext context, GoRouterState state) {
+          return sharedAxisPage(context, state, const AssistantScreen());
         },
       ),
       GoRoute(

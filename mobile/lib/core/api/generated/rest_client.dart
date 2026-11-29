@@ -6,6 +6,7 @@ import 'package:dio/dio.dart';
 
 import 'clients/adherence_client.dart';
 import 'clients/ai_client.dart';
+import 'clients/assistant_client.dart';
 import 'clients/auth_client.dart';
 import 'clients/catalog_client.dart';
 import 'clients/consumption_client.dart';
@@ -41,6 +42,7 @@ class RestClient {
 
   AdherenceClient? _adherence;
   AiClient? _ai;
+  AssistantClient? _assistant;
   AuthClient? _auth;
   CatalogClient? _catalog;
   ConsumptionClient? _consumption;
@@ -64,6 +66,8 @@ class RestClient {
   AdherenceClient get adherence => _adherence ??= AdherenceClient(_dio, baseUrl: _baseUrl);
 
   AiClient get ai => _ai ??= AiClient(_dio, baseUrl: _baseUrl);
+
+  AssistantClient get assistant => _assistant ??= AssistantClient(_dio, baseUrl: _baseUrl);
 
   AuthClient get auth => _auth ??= AuthClient(_dio, baseUrl: _baseUrl);
 

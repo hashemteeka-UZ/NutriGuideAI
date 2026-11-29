@@ -57,6 +57,7 @@ class ProductSheet extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
     final known = product;
     final Widget body;
     if (known != null) {
@@ -75,7 +76,17 @@ class ProductSheet extends ConsumerWidget {
       key: const Key('product-sheet'),
       controller: scroll,
       padding: const EdgeInsetsDirectional.fromSTEB(18, 4, 18, 24),
-      children: <Widget>[body],
+      children: <Widget>[
+        body,
+        TextButton(
+          key: const Key('product-ask-assistant'),
+          onPressed: () {
+            Navigator.pop(context);
+            unawaited(context.push('/assistant'));
+          },
+          child: Text(l10n.smartAskTitle),
+        ),
+      ],
     );
   }
 }

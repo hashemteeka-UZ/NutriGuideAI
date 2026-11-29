@@ -338,6 +338,11 @@ class GeminiGateway:
             raise AiUnavailable(f"Gemini stream error {exc.code}") from exc
         except (httpx.TimeoutException, httpx.TransportError) as exc:
             raise AiUnavailable(f"Gemini stream broke: {type(exc).__name__}") from exc
+        except Exception as exc:
+            # The installed client raises httpx2 timeouts, which are not httpx errors.
+            if "Timeout" not in type(exc).__name__ and "Transport" not in type(exc).__name__:
+                raise
+            raise AiUnavailable(f"Gemini stream broke: {type(exc).__name__}") from exc
 
 
 _SWITCH_STATUSES: Final = frozenset({404, 503, 504})
