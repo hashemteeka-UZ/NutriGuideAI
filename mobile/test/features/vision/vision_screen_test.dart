@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:nutriguide/core/theme/app_theme.dart';
 import 'package:nutriguide/features/vision/data/vision_api.dart';
 import 'package:nutriguide/features/vision/presentation/vision_screen.dart';
 
@@ -76,6 +77,7 @@ void main() {
       tester,
       VisionScreen(pick: () async => Uint8List.fromList(<int>[1, 2, 3])),
       overrides: <Override>[visionApiProvider.overrideWithValue(api)],
+      logicalSize: const Size(320, 640),
     );
     await tester.pump();
     expect(find.byKey(const Key('vision-guide')), findsOneWidget);
@@ -108,11 +110,14 @@ void main() {
       tester,
       VisionScreen(pick: () async => Uint8List.fromList(<int>[1])),
       overrides: <Override>[visionApiProvider.overrideWithValue(api)],
+      locale: const Locale('en'),
+      theme: AppTheme.dark(),
+      logicalSize: const Size(320, 640),
     );
     await tester.pump();
     await tester.tap(find.byKey(const Key('vision-gallery')));
     await tester.pump();
     await tester.pump();
-    expect(find.byKey(const Key('vision-not-food')), findsOneWidget);
+    expect(find.text('This photo is not a plate of food'), findsOneWidget);
   });
 }

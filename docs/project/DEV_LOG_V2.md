@@ -220,3 +220,45 @@ cd mobile && flutter test && flutter analyze
 - Regular heart-rate samples are not stored. Resting heart rate goes to `daily_activity`.
 - The Phase B screenshots were not replaced in this pass. The debug APK (sample gateway, API 37) installed, the saved session was rejected (`POST /auth/refresh` 401), and a cold start with no focused window was reported as not responding before the first frame. `adb input text` dropped `!`, so the demo password could not be entered and the new shots were not taken.
 - `compileSdk` is 37 because `health` 14 and `androidx.health.connect:connect-client:1.2.0-alpha06` refuse to compile against 36. `targetSdk` stays the Flutter default. `minSdk` is 26.
+- `health` 14.0.0 pulls `androidx.health.connect:connect-client` 1.2.0-alpha06 (an alpha library) and forces compileSdk 37; minSdk 26 drops Android 7.0/7.1. Known limitation.
+- GitHub Actions on `15cf864`: the `mobile` workflow (including "Build debug APK" with compileSdk 37) and the `CI` workflow (backend) both passed.
+- The ambulance number is **191** (Libya, confirmed by the user; 193 was not verified). One constant, `emergencyNumber`, overridable with `--dart-define=EMERGENCY_NUMBER=...`. The notification action and the in-app banner both use it, and the button label shows the number. The action opens the dialer; it does not place the call.
+
+## Phase C — dish photo (2026-11-29)
+
+### What was built
+
+- `POST /api/v1/vision/meal` and `POST /api/v1/vision/label`. The image is checked for type and the 2 MB limit, EXIF is stripped, and the long edge is capped at 1024 px before Gemini sees it. The meal answer is matched to the catalog (0.6 name similarity + 0.4 ingredient Jaccard, keep scores at or above 0.35, top 3) and to ingredients. A plate that is not food, or that scores under 0.35, returns no catalog candidate so the app opens the ingredient editor.
+- The phone compresses to a 1024 px JPEG at quality 80, drops EXIF, and shows the guide, the result, the editor (gram slider, portion chips, slot), and the label confirmation form. «صوّر طبقك» and «صوّر جدول القيم الغذائية» are enabled.
+
+### Gemini, this key, 2026-11-29
+
+No retry loop after these calls. Defaults are the models that answered.
+
+| Model | Call | Outcome | Seconds |
+| --- | --- | --- | --- |
+| gemini-3.8-flash | smoke, text | HTTP 503 | 81.45 |
+| gemini-3.8-flash | smoke, text, again | HTTP 404 | 88.22 |
+| gemini-2.5-flash | text | HTTP 404, no longer available to new users | 0.36 |
+| gemini-2.5-flash-lite | text | HTTP 404, same reason | immediate |
+| gemini-3.5-flash | text "OK" | HTTP 200 | answered before the next probe |
+| gemini-3.5-flash | desk photo | HTTP 200, is_food false | 50.39 |
+| gemini-3.5-flash | breakfast photo | HTTP 504 | 61.02 |
+| gemini-3.5-flash | label photo | HTTP 504 | 59.90 |
+| gemini-3.6-flash | breakfast photo | HTTP 504 | 30.27 |
+| gemini-3.6-flash | label photo | HTTP 200, is_food false | 8.03 |
+| gemini-3.1-flash-lite | breakfast photo | HTTP 200, is_food true, "Breakfast burrito", 4 items | 2.09 |
+
+- is_food was right on all three photos: the breakfast plate is food, the desk and the nutrition label are not a plate.
+- Top catalog candidate for the breakfast photo: meal 115 "Fresh orange juice", score **0.200** (name similarity 0, ingredient overlap 0.5). Under 0.35, so the API returns no candidate. The desk and the label were not food, so they were not scored.
+- `GEMINI_CHAT_MODEL` and `GEMINI_VISION_MODEL` default to `gemini-3.1-flash-lite` (fastest real answer). `GEMINI_FALLBACK_MODEL` defaults to `gemini-3.5-flash` (it answered the desk photo). A 404, 503 or 504 switches to the fallback. The whole request, retries included, stops at `GEMINI_REQUEST_BUDGET_SECONDS` (25) and the route answers 503 `AI_BUSY` and releases the vision quota slot.
+- The key can list these flash names: gemini-2.5-flash, gemini-2.5-flash-lite, gemini-2.5-flash-image, gemini-3.1-flash-lite, gemini-3.1-flash-image, gemini-3.1-flash-lite-image, gemini-3.5-flash, gemini-3.5-flash-lite, gemini-omni-flash-preview, gemini-3.6-flash, gemini-3.7-flash, gemini-3.8-flash.
+- Recorded responses: `backend/tests/fixtures/gemini/vision_plate.json`, `vision_not_food.json`, `vision_label.json`. Photos: USDA MyPlate breakfast (public domain), NARA White House desk photograph (public domain), FDA Nutrition Facts label 2014 (public domain), under `backend/tests/fixtures/vision/`.
+
+### Deviations
+
+- A photographed plate is tagged with the occasion of the inferred slot, so a missing catalog occasion does not mark every photo unsafe.
+- Nutrition totals are omitted, not zero, when any item is unmatched. The phone scales the preview by the gram ratio.
+- The analysing screen uses one static hint. A repeating shimmer would not settle in widget tests.
+- Slot chips show the slot code (BREAKFAST, LUNCH, DINNER, SNACK).
+- Screenshots are not taken in this phase. The supervisor takes them on a phone at the end.
