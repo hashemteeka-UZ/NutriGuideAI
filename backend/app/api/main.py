@@ -30,6 +30,7 @@ from app.api.routers import (
     profile,
     reference,
     sync,
+    vision,
     water,
     weights,
 )
@@ -96,6 +97,7 @@ def create_app() -> FastAPI:
         health_readings,
         products,
         ai,
+        vision,
     ):
         application.include_router(module.router, prefix=API_PREFIX)
     _prefer_problem_json(application)

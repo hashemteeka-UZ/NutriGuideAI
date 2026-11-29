@@ -159,8 +159,12 @@ def error_codes(*codes: str) -> str:
 # service exceptions: PLANNER_BUSY, RATE_LIMITED, UNAUTHORIZED.
 PLANNED_ERROR_CODES: Final[tuple[str, ...]] = (
     "AI_AGE_RESTRICTED",
+    "AI_BLOCKED",
+    "AI_BUSY",
     "AI_CONSENT_REQUIRED",
     "AI_DISABLED",
+    "AI_QUOTA_EXCEEDED",
+    "AI_UNAVAILABLE",
     "CLIENT_UUID_CONFLICT",
     "CLOCK_SKEW",
     "CONDITION_CONFLICT",

@@ -1,0 +1,43 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\"is_food\":false,\"dish_name_ar\":\"\",\"dish_name_en\":\"\",\"confidence\":\"high\",\"items\":[]}",
+            "thoughtSignature": "EtkDCtYDAVjVB3uOw5kdS-ptJ1w1Y18GN-u0CJJFfBoWJxIl9mM6n166z7BQanGrqNGN-OSrfLyr6HcuFxlIhMUJmAxgOXpqYL35TzvqyupxsS-SOt2jiGP9C7ysPZ4CV6xW1QokfPkAU_0kMk2tVVi_V8SwhR5yWLDh7aR2BzkLUfHOoqqw_xnWWBAVYWWiNG7lnOtBgxyseIyRgTxK6o8kCm7RE_ikO1eqzsNHP5yABCf0Eq2QPAqRu_Gcc3JNQmAOGkGpO9NmCAt9BnQ7XNVJP8130KXtw3CdqzxLXroe1vvme6Rmo9VzohXoWKmMJ30AiwfsINSURgxQnIXWPy8Mcbx2Xa7N0MLMRGRu2FKlwy9NHt5eiwtWlt9xU6UqZNeR-nO2pD4gfasghxRAXAGndgvaed3ga6-UrKAf_RqpF7mjBS4YdxlYDPMdTpOmQuSbv2tsQ3HpgVm5N_i6Q3arR6V9PwQNgFEY8jxfKO9V87puziezLkElcul4myo4NXYvFlq6osL5p0a61K7HyKlxgeiF-gkQ67env37OvHJIo6vIiSzOi6ujl3Xitone_NddVSNT-NSQsPBvGGLdo-g5gzA9XW6QsnJUUKnM5TE8kXTyq48pN3Qv7q8="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "modelVersion": "gemini-3.6-flash",
+  "responseId": "3BMMa47uKsXcxs0P5KPvgQc",
+  "usageMetadata": {
+    "candidatesTokenCount": 26,
+    "promptTokenCount": 1155,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 45
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1110
+      }
+    ],
+    "thoughtsTokenCount": 93,
+    "totalTokenCount": 1274
+  },
+  "automaticFunctionCallingHistory": [],
+  "parsed": {
+    "is_food": false,
+    "dish_name_ar": "",
+    "dish_name_en": "",
+    "confidence": "high",
+    "items": []
+  }
+}

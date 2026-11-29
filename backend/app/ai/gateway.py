@@ -284,6 +284,36 @@ class GeminiGateway:
             raise AiUnavailable(f"Gemini stream broke: {type(exc).__name__}") from exc
 
 
+_OVERLOAD_STATUSES: Final = frozenset({503, 504})
+
+
+def _overload(exc: AiUnavailable) -> bool:
+    cause = exc.__cause__
+    return isinstance(cause, genai_errors.APIError) and cause.code in _OVERLOAD_STATUSES
+
+
+def generate_with_fallback(
+    gateway: AiGateway,
+    *,
+    model: str,
+    fallback: str,
+    system: str,
+    parts: Sequence[Part],
+    response_schema: Mapping[str, Any],
+) -> tuple[dict[str, Any], str]:
+    """The primary model, then `fallback` only after its retries ended in 503 or 504.
+
+    Returns the parsed object and the model id that actually answered.
+    """
+    try:
+        return gateway.generate_json(model, system, parts, response_schema), model
+    except AiUnavailable as exc:
+        if not fallback or fallback == model or not _overload(exc):
+            raise
+        logger.info("gemini fallback from=%s to=%s", model, fallback)
+        return gateway.generate_json(fallback, system, parts, response_schema), fallback
+
+
 @lru_cache
 def _default_gateway() -> GeminiGateway:
     return GeminiGateway.from_settings(get_settings())

@@ -455,6 +455,54 @@
         "title": "CarbBandOut",
         "type": "object"
       },
+      "CatalogCandidate": {
+        "example": {
+          "meal_id": 42,
+          "name": "شكشوكة",
+          "nutrition": {
+            "carbs_g": 22.0,
+            "complete": true,
+            "energy_kcal": 320.0,
+            "fat_g": 16.0,
+            "protein_g": 18.0,
+            "sodium_mg": 410.0
+          },
+          "safety": {
+            "codes": [],
+            "eligible": true
+          },
+          "score": 0.82
+        },
+        "properties": {
+          "meal_id": {
+            "title": "Meal Id",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "nutrition": {
+            "$ref": "#/components/schemas/NutritionPreview"
+          },
+          "safety": {
+            "$ref": "#/components/schemas/SafetyVerdict"
+          },
+          "score": {
+            "title": "Score",
+            "type": "number"
+          }
+        },
+        "required": [
+          "meal_id",
+          "name",
+          "score",
+          "nutrition",
+          "safety"
+        ],
+        "title": "CatalogCandidate",
+        "type": "object"
+      },
       "CatalogSnapshot": {
         "example": {
           "dataset_version": "catalog_v3",
@@ -2382,6 +2430,28 @@
         "title": "HealthResponse",
         "type": "object"
       },
+      "IngredientAlternative": {
+        "example": {
+          "ingredient_id": 8,
+          "label": "بياض البيض"
+        },
+        "properties": {
+          "ingredient_id": {
+            "title": "Ingredient Id",
+            "type": "integer"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ingredient_id",
+          "label"
+        ],
+        "title": "IngredientAlternative",
+        "type": "object"
+      },
       "IngredientChoice": {
         "additionalProperties": false,
         "example": {
@@ -2579,6 +2649,193 @@
           "status"
         ],
         "title": "InteractionOut",
+        "type": "object"
+      },
+      "LabelPer100": {
+        "description": "Per 100 g as read from a label. Null means the label did not print it.",
+        "example": {
+          "carbs_g": 57.5,
+          "energy_kcal": 539.0,
+          "fat_g": 30.9,
+          "protein_g": 6.3,
+          "salt_g": 0.107,
+          "sat_fat_g": 10.6,
+          "sodium_mg": 42.8,
+          "sugars_g": 56.3
+        },
+        "properties": {
+          "carbs_g": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Carbs G"
+          },
+          "cholesterol_mg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cholesterol Mg"
+          },
+          "energy_kcal": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Energy Kcal"
+          },
+          "fat_g": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fat G"
+          },
+          "fiber_g": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fiber G"
+          },
+          "potassium_mg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Potassium Mg"
+          },
+          "protein_g": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Protein G"
+          },
+          "salt_g": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Salt G"
+          },
+          "sat_fat_g": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sat Fat G"
+          },
+          "sodium_mg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sodium Mg"
+          },
+          "sugars_g": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sugars G"
+          }
+        },
+        "title": "LabelPer100",
+        "type": "object"
+      },
+      "LabelVisionOut": {
+        "description": "A label reading for the user to confirm. Saving is a separate call.",
+        "example": {
+          "is_drink": false,
+          "model": "gemini-3.8-flash",
+          "name": "نوتيلا",
+          "per100": {
+            "carbs_g": 57.5,
+            "energy_kcal": 539.0,
+            "fat_g": 30.9,
+            "protein_g": 6.3,
+            "salt_g": 0.107,
+            "sat_fat_g": 10.6,
+            "sodium_mg": 42.8,
+            "sugars_g": 56.3
+          }
+        },
+        "properties": {
+          "is_drink": {
+            "default": false,
+            "title": "Is Drink",
+            "type": "boolean"
+          },
+          "model": {
+            "title": "Model",
+            "type": "string"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "per100": {
+            "$ref": "#/components/schemas/LabelPer100"
+          }
+        },
+        "required": [
+          "per100",
+          "model"
+        ],
+        "title": "LabelVisionOut",
         "type": "object"
       },
       "LogCorrection": {
@@ -3198,6 +3455,135 @@
         "title": "MealSummary",
         "type": "object"
       },
+      "MealVisionOut": {
+        "description": "What the photo shows, the catalog matches, and a nutrition preview. `model` answered.",
+        "example": {
+          "candidates": [
+            {
+              "meal_id": 42,
+              "name": "شكشوكة",
+              "nutrition": {
+                "carbs_g": 22.0,
+                "complete": true,
+                "energy_kcal": 320.0,
+                "fat_g": 16.0,
+                "protein_g": 18.0,
+                "sodium_mg": 410.0
+              },
+              "safety": {
+                "codes": [],
+                "eligible": true
+              },
+              "score": 0.82
+            }
+          ],
+          "confidence": "high",
+          "dish_name_ar": "شكشوكة",
+          "dish_name_en": "shakshuka",
+          "is_food": true,
+          "items": [
+            {
+              "alternatives": [
+                {
+                  "ingredient_id": 8,
+                  "label": "بياض البيض"
+                }
+              ],
+              "confidence": "medium",
+              "grams": 100.0,
+              "ingredient_id": 7,
+              "ingredient_label": "بيض",
+              "name_ar": "بيض",
+              "name_en": "egg"
+            }
+          ],
+          "model": "gemini-3.8-flash",
+          "nutrition": {
+            "carbs_g": 22.0,
+            "complete": true,
+            "energy_kcal": 320.0,
+            "fat_g": 16.0,
+            "protein_g": 18.0,
+            "sodium_mg": 410.0
+          },
+          "safety": {
+            "codes": [],
+            "eligible": true
+          },
+          "slot": "LUNCH"
+        },
+        "properties": {
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/CatalogCandidate"
+            },
+            "title": "Candidates",
+            "type": "array"
+          },
+          "confidence": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "title": "Confidence",
+            "type": "string"
+          },
+          "dish_name_ar": {
+            "title": "Dish Name Ar",
+            "type": "string"
+          },
+          "dish_name_en": {
+            "title": "Dish Name En",
+            "type": "string"
+          },
+          "is_food": {
+            "title": "Is Food",
+            "type": "boolean"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/VisionItem"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "model": {
+            "title": "Model",
+            "type": "string"
+          },
+          "nutrition": {
+            "$ref": "#/components/schemas/NutritionPreview"
+          },
+          "safety": {
+            "$ref": "#/components/schemas/SafetyVerdict"
+          },
+          "slot": {
+            "enum": [
+              "BREAKFAST",
+              "LUNCH",
+              "DINNER",
+              "SNACK"
+            ],
+            "title": "Slot",
+            "type": "string"
+          }
+        },
+        "required": [
+          "is_food",
+          "dish_name_ar",
+          "dish_name_en",
+          "confidence",
+          "items",
+          "candidates",
+          "nutrition",
+          "safety",
+          "slot",
+          "model"
+        ],
+        "title": "MealVisionOut",
+        "type": "object"
+      },
       "MealWindow": {
         "example": {
           "end": "10:00",
@@ -3392,6 +3778,81 @@
         ],
         "title": "NutrientUnit",
         "type": "string"
+      },
+      "NutritionPreview": {
+        "description": "Totals for the plate. A missing nutrient is null, never zero.",
+        "example": {
+          "carbs_g": 22.0,
+          "complete": true,
+          "energy_kcal": 320.0,
+          "fat_g": 16.0,
+          "protein_g": 18.0,
+          "sodium_mg": 410.0
+        },
+        "properties": {
+          "carbs_g": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Carbs G"
+          },
+          "complete": {
+            "default": false,
+            "title": "Complete",
+            "type": "boolean"
+          },
+          "energy_kcal": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Energy Kcal"
+          },
+          "fat_g": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fat G"
+          },
+          "protein_g": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Protein G"
+          },
+          "sodium_mg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sodium Mg"
+          }
+        },
+        "title": "NutritionPreview",
+        "type": "object"
       },
       "Per100": {
         "description": "Per 100 g (100 ml counted as 100 g). None means the label does not say.",
@@ -5078,6 +5539,32 @@
           "password"
         ],
         "title": "RegisterRequest",
+        "type": "object"
+      },
+      "SafetyVerdict": {
+        "description": "Layer 1 rules for this plate or catalog meal. `codes` is empty when it passes.",
+        "example": {
+          "codes": [],
+          "eligible": true
+        },
+        "properties": {
+          "codes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Codes",
+            "type": "array"
+          },
+          "eligible": {
+            "title": "Eligible",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "eligible",
+          "codes"
+        ],
+        "title": "SafetyVerdict",
         "type": "object"
       },
       "Screening": {
@@ -6838,6 +7325,82 @@
           "type"
         ],
         "title": "ValidationIssue",
+        "type": "object"
+      },
+      "VisionItem": {
+        "example": {
+          "alternatives": [
+            {
+              "ingredient_id": 8,
+              "label": "بياض البيض"
+            }
+          ],
+          "confidence": "medium",
+          "grams": 100.0,
+          "ingredient_id": 7,
+          "ingredient_label": "بيض",
+          "name_ar": "بيض",
+          "name_en": "egg"
+        },
+        "properties": {
+          "alternatives": {
+            "items": {
+              "$ref": "#/components/schemas/IngredientAlternative"
+            },
+            "title": "Alternatives",
+            "type": "array"
+          },
+          "confidence": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "title": "Confidence",
+            "type": "string"
+          },
+          "grams": {
+            "title": "Grams",
+            "type": "number"
+          },
+          "ingredient_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ingredient Id"
+          },
+          "ingredient_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ingredient Label"
+          },
+          "name_ar": {
+            "title": "Name Ar",
+            "type": "string"
+          },
+          "name_en": {
+            "title": "Name En",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name_en",
+          "name_ar",
+          "grams",
+          "confidence"
+        ],
+        "title": "VisionItem",
         "type": "object"
       },
       "WaterDay": {
@@ -9796,6 +10359,100 @@
         "summary": "Get Sync Changes",
         "tags": [
           "sync"
+        ]
+      }
+    },
+    "/api/v1/vision/label": {
+      "post": {
+        "description": "Read per-100 g values from a nutrition-label photo (jpeg, png or webp, at most 2 MB). Null means the label did not print that value. The user confirms, then POST /products/{barcode}/label saves it. The image is not stored. `model` is the id that answered.\nError codes: UNAUTHORIZED, PROFILE_NOT_FOUND, VALIDATION_ERROR, AI_DISABLED, AI_CONSENT_REQUIRED, AI_AGE_RESTRICTED, AI_QUOTA_EXCEEDED, AI_BUSY, AI_UNAVAILABLE, AI_BLOCKED",
+        "operationId": "recognize_label_photo",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LabelVisionOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Validation error"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Problem"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Recognize Label Photo",
+        "tags": [
+          "vision"
+        ]
+      }
+    },
+    "/api/v1/vision/meal": {
+      "post": {
+        "description": "Identify a plate from one jpeg, png or webp image of at most 2 MB. The server strips EXIF and downscales to 1024 px, then asks the vision model to name foods and estimate grams only. Nutrition and the safety verdict are computed here. The image is not stored. `model` is the id that answered (the fallback model when the primary ended in 503 or 504). candidates are the top 3 catalog meals with score at least 0.35.\nError codes: UNAUTHORIZED, PROFILE_NOT_FOUND, VALIDATION_ERROR, AI_DISABLED, AI_CONSENT_REQUIRED, AI_AGE_RESTRICTED, AI_QUOTA_EXCEEDED, AI_BUSY, AI_UNAVAILABLE, AI_BLOCKED",
+        "operationId": "recognize_meal_photo",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MealVisionOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Validation error"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Problem"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Recognize Meal Photo",
+        "tags": [
+          "vision"
         ]
       }
     },

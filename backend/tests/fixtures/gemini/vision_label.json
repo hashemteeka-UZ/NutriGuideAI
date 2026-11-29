@@ -1,0 +1,43 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\"is_food\":false,\"dish_name_ar\":\"\",\"dish_name_en\":\"\",\"confidence\":\"high\",\"items\":[]}",
+            "thoughtSignature": "EvYGCvMGAVjVB3sUbyRBOx2xBpO1wBS14fuGdf8sP2p9NLoCkLyJxWC_Iay3rD4rarx_lBilGexzoWv2W9XwT_XgPpqfz0-nx0aYxFr5iW4F81T6VW_Pk6_xaOWO_CgJKTVNKB3iSzDSF_30F2m8OkvwioMarFSCqEhwO2FlV1l-NfFnVATPBfC4VE1wFKp1fTDsqgetO6GfusXdJuNwbaPdHLlp3xGKY-aK_ubtSQZggnhg-8OmRvDA8Z7h7p5hVHNWc6i00w-z4IhBPD-pr6YH5YLzilWc6kRXB3pmsHG_PBHygVGsnlzvltU-r3DWHTNBnw0GF1JaSv4-3syK2BtIdipnqljmxQkkvGWQ3BIfreAI_fAwTM5rV17rauvc2HcY4kCu0yh3SDFkn8sIc6iSphKoLpiaWpV16uVkoBYOt_rQUriuwB4s-_GgfilDMY7uCVjAk9TOoMgSJqKFk8xHP_7iatxECqrf00gSkJuikFp0gWGhFmVp17lKHgr1vdEEyvJcpnj2qBKztYwFXEr5KVvDhgTwCUS_890FdAAYD8ntyiPeihm8Uxtw36H8aRK6QNfOcJXDQTcr3SoYQcOB9PT62PT0SP9lNTafA5_W8u8zeXwewad0fQZXfAjaks1UYoSLOC1swjqL5Xnn8GV0TmjISvkSQBRyA7zOigcyJNG87_1exCRX4e1roL52d0lu7tYVQBKYYDOUEVtRy2b3KTFA4m86ZtUrkqrJeVlQmN0M3_6xZ4SrS1_NXLmmHgOyjlt-aM5pVeoVjF-5UcVqXi1-8DhMJ3FqQyFs_Hc3IlD6Ka1NV6m1q-B6f3SkRBORCcfQfQUMD0VRsyFro7vFHln2VQhiE18VqDrQRqBJgf9oEoSmF9mwpwJyzyFY3ERBHvw9jDPsG8VCw1sBr1BSfkSRqHz_cAQ16E4YPZu6E9kXp-Yjn8tr1GJeiUmoMVvpRQe89WfcDHIm9zjjK4egAdPPTFrxhfhxO1sbtPsZ7MNN4o4zkiZmMVxSWIt0VWNIL9nxe81ANxKuout7L3XIwWmvZTa0WqCgEQq5FXVe1o2b4hDzRGEgdbL9bvMpBQRkr8uDfT8uGUe1Aq8Nzb2_pubNjfqMxgMjS0Qq3vNfYX1IuRPgOXuDPzXUf8GPcTprEkHZmoUtZNtNk4Q6PybuXKULKTqGIw=="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "modelVersion": "gemini-3.6-flash",
+  "responseId": "VBQMa4qCHdDvxs0PiO7x2Ag",
+  "usageMetadata": {
+    "candidatesTokenCount": 26,
+    "promptTokenCount": 1126,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 45
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1081
+      }
+    ],
+    "thoughtsTokenCount": 215,
+    "totalTokenCount": 1367
+  },
+  "automaticFunctionCallingHistory": [],
+  "parsed": {
+    "is_food": false,
+    "dish_name_ar": "",
+    "dish_name_en": "",
+    "confidence": "high",
+    "items": []
+  }
+}

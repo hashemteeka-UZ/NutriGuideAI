@@ -118,6 +118,8 @@ _CALLS: dict[str, tuple[dict[str, Any] | None, dict[str, str] | None]] = {
     "get_ai_status": (None, None),
     "give_ai_consent": (None, None),
     "withdraw_ai_consent": (None, None),
+    "recognize_meal_photo": (None, None),
+    "recognize_label_photo": (None, None),
 }
 
 _PUBLIC = {
@@ -160,6 +162,7 @@ _SCHEMA_MODULES = (
     "health_readings",
     "products",
     "ai",
+    "vision",
 )
 
 _LIVE = {
@@ -210,6 +213,8 @@ _LIVE = {
     "get_ai_status",
     "give_ai_consent",
     "withdraw_ai_consent",
+    "recognize_meal_photo",
+    "recognize_label_photo",
 }
 
 _FUTURE_CODES = (
@@ -287,6 +292,8 @@ def test_paths_are_exactly_the_contract() -> None:
         ("GET", "/api/v1/ai/status"),
         ("POST", "/api/v1/ai/consent"),
         ("DELETE", "/api/v1/ai/consent"),
+        ("POST", "/api/v1/vision/meal"),
+        ("POST", "/api/v1/vision/label"),
     }
     assert found == expected
 

@@ -1,8 +1,8 @@
 """Gemini gateway: retries with backoff, typed errors, JSON answers, streamed text and tool calls.
 
 The SDK client is replaced by a fake that replays JSON fixtures in tests/fixtures/gemini/
-(error_503/error_504 are real bodies returned by Gemini on 2026-11-28; the success fixtures
-follow the documented REST response shape and are parsed by the SDK's own model).
+(error_503/error_504 are real bodies returned by Gemini on 2026-11-28; vision_plate.json and
+vision_not_food.json are real GenerateContent responses from 2026-11-29).
 """
 
 from __future__ import annotations
@@ -30,6 +30,7 @@ from app.ai.gateway import (
     ToolCall,
     ToolResult,
     ToolSpec,
+    generate_with_fallback,
 )
 from app.core.config import Settings
 
@@ -101,6 +102,17 @@ def test_generate_json_returns_the_parsed_object_and_sends_the_schema() -> None:
     assert parts[1].inline_data.data == b"\xff\xd8jpeg"
     assert parts[1].inline_data.mime_type == "image/jpeg"
     assert sleeps == []
+
+
+def test_generate_json_parses_a_recorded_vision_response() -> None:
+    gw, _client, _sleeps = gateway(response("vision_plate.json"))
+    result = gw.generate_json("gemini-3.1-flash-lite", "Identify food.", ["photo"], SCHEMA)
+    assert result["is_food"] is True
+    assert result["dish_name_en"] == "Breakfast burrito"
+
+    gw, _client, _sleeps = gateway(response("vision_not_food.json"))
+    result = gw.generate_json("gemini-3.5-flash", "Identify food.", ["photo"], SCHEMA)
+    assert result["is_food"] is False
 
 
 def test_5xx_is_retried_with_exponential_backoff() -> None:
@@ -210,3 +222,34 @@ def test_a_stream_that_breaks_midway_is_unavailable() -> None:
 def test_gateway_is_disabled_without_flag_or_key(overrides: dict[str, Any]) -> None:
     with pytest.raises(AiDisabled):
         GeminiGateway.from_settings(Settings(**overrides))
+
+
+def _once(*outcomes: Any) -> tuple[GeminiGateway, FakeClient]:
+    client = FakeClient(*outcomes)
+    return GeminiGateway(client, max_retries=0, sleep=lambda _seconds: None), client
+
+
+def test_fallback_runs_only_after_the_primary_retries_end_in_503_or_504() -> None:
+    gw, client = _once(api_error(503), response("json_ok.json"))
+    parsed, model = generate_with_fallback(
+        gw, model="primary", fallback="backup", system="s", parts=["x"], response_schema=SCHEMA
+    )
+    assert model == "backup"
+    assert parsed["dish"]
+    assert [call["model"] for call in client.models.calls] == ["primary", "backup"]
+
+
+def test_fallback_is_skipped_for_other_failures_and_when_unset() -> None:
+    gw, client = _once(api_error(500))
+    with pytest.raises(AiUnavailable):
+        generate_with_fallback(
+            gw, model="primary", fallback="backup", system="s", parts=["x"], response_schema=SCHEMA
+        )
+    assert [call["model"] for call in client.models.calls] == ["primary"]
+
+    gw, client = _once(api_error(503))
+    with pytest.raises(AiUnavailable):
+        generate_with_fallback(
+            gw, model="primary", fallback="", system="s", parts=["x"], response_schema=SCHEMA
+        )
+    assert len(client.models.calls) == 1

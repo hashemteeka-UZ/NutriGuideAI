@@ -34,6 +34,8 @@ class Settings(BaseSettings):
     GEMINI_API_KEY: SecretStr | None = None
     GEMINI_CHAT_MODEL: str = "gemini-3.8-flash"
     GEMINI_VISION_MODEL: str = "gemini-3.8-flash"
+    # Used only after the primary model's retries end in 503 or 504. Empty means no fallback.
+    GEMINI_FALLBACK_MODEL: str = ""
     GEMINI_TIMEOUT_SECONDS: float = 30.0
     GEMINI_MAX_RETRIES: int = 2
     AI_CHAT_DAILY_LIMIT: int = 30
