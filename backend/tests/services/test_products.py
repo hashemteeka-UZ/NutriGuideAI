@@ -167,6 +167,31 @@ def test_grade_bands_follow_the_weighted_score() -> None:
     assert evaluate_product({}, [], [], []).grade is None
 
 
+def test_grade_caps_never_look_better_than_the_worst_light() -> None:
+    """WHO 2015: sugars in fruit juice are free sugars, so a sugary drink is not an A."""
+    juice = per100(0, 0, 10.5, 0.02)
+    plain = evaluate_product(juice, [], [], [], is_drink=True)
+    assert (plain.grade, plain.grade_capped_by) == ("B", "DRINK_SUGARS_MEDIUM")
+    diabetic = evaluate_product(juice, ["DIABETES_T2"], [], [], is_drink=True)
+    assert diabetic.grade == "B"
+
+    cola = evaluate_product(per100(0, 0, 9, 0), [], [], [], is_drink=True, serving_g=330)
+    assert (cola.lights["sugars"], cola.grade, cola.grade_capped_by) == (
+        Light.HIGH,
+        "C",
+        "HIGH_LIGHT",
+    )
+    cola_diabetic = evaluate_product(
+        per100(0, 0, 9, 0), ["DIABETES_T2"], [], [], is_drink=True, serving_g=330
+    )
+    assert (cola_diabetic.grade, cola_diabetic.grade_capped_by) == ("D", "HIGH_CONDITION_NUTRIENT")
+
+    nutella = evaluate_product(per100(30.9, 10.6, 56.3, 0.107), [], [], [])
+    assert (nutella.grade, nutella.grade_capped_by) == ("D", None)
+    untouched = evaluate_product(per100(1, 1, 1, 0.1), [], [], [])
+    assert (untouched.grade, untouched.grade_capped_by) == ("A", None)
+
+
 def test_hypertension_doubles_salt() -> None:
     values = per100(1, 1, 1, 1.0)  # only salt is MEDIUM
     plain = evaluate_product(values, [], [], [])
@@ -182,7 +207,8 @@ def test_diabetes_doubles_sugars() -> None:
     values = per100(1, 1, 30, 0.1)
     result = evaluate_product(values, ["DIABETES_T2"], [], [])
     assert result.score == Decimal("0.400")  # 4 of 10
-    assert result.grade == "C"
+    assert result.grade == "D"  # HIGH sugars on a weighted nutrient caps C at D
+    assert result.grade_capped_by == "HIGH_CONDITION_NUTRIENT"
     assert (result.reasons[0].code, result.reasons[0].condition) == ("SUGARS_HIGH", "DIABETES_T2")
 
 

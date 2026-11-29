@@ -63,6 +63,7 @@ EVALUATION_EXAMPLE = {
     "criteria": "FOOD",
     "light_basis": BASIS_EXAMPLE,
     "grade_reason": None,
+    "grade_capped_by": None,
 }
 
 
@@ -127,6 +128,15 @@ class ProductEvaluation(BaseModel):
     criteria: Literal["FOOD", "DRINK"] = "FOOD"
     light_basis: TrafficLightBasis | None = None
     grade_reason: Literal["INSUFFICIENT_DATA"] | None = None
+    grade_capped_by: (
+        Literal[
+            "HIGH_LIGHT",
+            "HIGH_CONDITION_NUTRIENT",
+            "MEDIUM_CONDITION_NUTRIENT",
+            "DRINK_SUGARS_MEDIUM",
+        ]
+        | None
+    ) = None
 
     model_config = with_example(EVALUATION_EXAMPLE)
 

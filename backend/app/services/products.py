@@ -150,6 +150,13 @@ CONDITION_WEIGHTS: Final[Mapping[str, Mapping[str, Decimal]]] = {
     "HEART_DISEASE": {"saturates": Decimal(2), "salt": Decimal("1.5")},
 }
 GRADE_BOUNDS: Final = ((Decimal("0.2"), "A"), (Decimal("0.4"), "B"), (Decimal("0.6"), "C"))
+# A grade never looks better than its worst relevant light (WHO 2015: sugars in
+# fruit juice count as free sugars). The cap only ever lowers the score letter.
+_WORSE: Final = {"A": 0, "B": 1, "C": 2, "D": 3}
+HIGH_LIGHT: Final = "HIGH_LIGHT"
+HIGH_CONDITION_NUTRIENT: Final = "HIGH_CONDITION_NUTRIENT"
+MEDIUM_CONDITION_NUTRIENT: Final = "MEDIUM_CONDITION_NUTRIENT"
+DRINK_SUGARS_MEDIUM: Final = "DRINK_SUGARS_MEDIUM"
 MAX_REASONS: Final = 3
 SCORE_PLACES: Final = 3
 # ------------------------------------------------------------------------------------------
@@ -194,6 +201,7 @@ class Evaluation:
     criteria: Criteria = Criteria.FOOD
     light_basis: Mapping[str, Basis] | None = None
     grade_reason: str | None = None
+    grade_capped_by: str | None = None
 
 
 @dataclass(frozen=True)
@@ -358,10 +366,11 @@ def evaluate_product(
         reasons.append((weight * points, weight, -order, reason))
     reasons.sort(key=lambda item: (item[0], item[1], item[2]), reverse=True)
     complete = all(light is not Light.UNKNOWN for light in lights.values())
-    score = grade = None
+    score = grade = capped_by = None
     if complete:
         score = round_half_up(earned / possible, SCORE_PLACES)
         grade = next((letter for bound, letter in GRADE_BOUNDS if score < bound), "D")
+        grade, capped_by = _cap_grade(grade, lights, weights, criteria)
     conflicts = sorted(set(avoided_allergens) & set(product_allergens))
     return Evaluation(
         grade=grade,
@@ -372,7 +381,32 @@ def evaluate_product(
         criteria=criteria,
         light_basis=bases,
         grade_reason=None if complete else INSUFFICIENT_DATA,
+        grade_capped_by=capped_by,
     )
+
+
+def _cap_grade(
+    grade: str,
+    lights: Mapping[str, Light],
+    weights: Mapping[str, tuple[Decimal, str | None]],
+    criteria: Criteria,
+) -> tuple[str, str | None]:
+    """The worse of the score letter and each light cap. The reason is the cap that bound."""
+    caps: list[tuple[str, str]] = []
+    any_high = any(light is Light.HIGH for light in lights.values())
+    if any(light is Light.HIGH and weights[name][0] > 1 for name, light in lights.items()):
+        caps.append(("D", HIGH_CONDITION_NUTRIENT))
+    if any_high:
+        caps.append(("C", HIGH_LIGHT))
+    if any(light is Light.MEDIUM and weights[name][0] > 1 for name, light in lights.items()):
+        caps.append(("B", MEDIUM_CONDITION_NUTRIENT))
+    if criteria is Criteria.DRINK and lights.get("sugars") is Light.MEDIUM:
+        caps.append(("B", DRINK_SUGARS_MEDIUM))
+    capped_by = None
+    for letter, reason in caps:
+        if _WORSE[letter] > _WORSE[grade]:
+            grade, capped_by = letter, reason
+    return grade, capped_by
 
 
 def _user_conditions(session: Session, user_id: int) -> list[str]:

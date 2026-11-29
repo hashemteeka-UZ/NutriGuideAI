@@ -102,6 +102,27 @@ class SyncWeightPut(BaseModel):
     measured_on: date
     weight_kg: float = Field(ge=20, le=400)
     updated_at: AwareDatetime
+    source: Literal["MANUAL", "HEALTH_CONNECT"] = "MANUAL"
+    external_id: str | None = Field(default=None, min_length=1, max_length=128)
+    device_name: str | None = Field(default=None, max_length=120)
+
+    @model_validator(mode="after")
+    def device_id(self) -> Self:
+        if (self.source == "HEALTH_CONNECT") != (self.external_id is not None):
+            raise ValueError("external_id is required for, and only for, HEALTH_CONNECT")
+        return self
+
+
+class SyncActivityPut(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    op: Literal["ACTIVITY_PUT"]
+    op_id: UUID
+    day: date
+    steps: int | None = Field(default=None, ge=0)
+    sleep_minutes: int | None = Field(default=None, ge=0, le=1440)
+    resting_hr: int | None = Field(default=None, ge=20, le=220)
+    updated_at: AwareDatetime
 
 
 class SyncInteractionCreate(InteractionCreate):
@@ -143,6 +164,7 @@ SyncOperation = Annotated[
     | SyncWaterCreate
     | SyncWaterDelete
     | SyncWeightPut
+    | SyncActivityPut
     | SyncInteractionCreate
     | SyncReadingCreate
     | SyncReadingUpdate

@@ -74,9 +74,28 @@ def upsert_weight(
     weight_kg: Decimal | int | float,
     updated_at: datetime,
     now: datetime,
+    *,
+    source: str = WeightSource.MANUAL.value,
+    external_id: str | None = None,
+    device_name: str | None = None,
 ) -> tuple[WeightLog, WeightStatus]:
     """Validate weight_kg and write that day's row. Last write with the newer updated_at wins."""
-    return _upsert(session, user_id, measured_on, _weight(weight_kg), updated_at, now)
+    return _upsert(
+        session,
+        user_id,
+        measured_on,
+        _weight(weight_kg),
+        updated_at,
+        now,
+        source=source,
+        external_id=external_id,
+        device_name=device_name,
+    )
+
+
+def _device(source: str, external_id: str | None) -> None:
+    if (source == WeightSource.HEALTH_CONNECT) != (external_id is not None):
+        raise InputRejectedError("external_id is required for, and only for, HEALTH_CONNECT")
 
 
 def _upsert(
@@ -86,14 +105,44 @@ def _upsert(
     weight: Decimal,
     updated_at: datetime,
     now: datetime,
+    *,
+    source: str,
+    external_id: str | None,
+    device_name: str | None,
 ) -> tuple[WeightLog, WeightStatus]:
+    _device(source, external_id)
+    # The same Health Connect record is one row, even when a later sync names another day.
+    if external_id is not None:
+        same = session.execute(
+            select(WeightLog)
+            .where(WeightLog.user_id == user_id, WeightLog.external_id == external_id)
+            .with_for_update()
+        ).scalar_one_or_none()
+        if same is not None and same.measured_on != measured_on:
+            taken = session.execute(
+                select(WeightLog.id).where(
+                    WeightLog.user_id == user_id, WeightLog.measured_on == measured_on
+                )
+            ).scalar_one_or_none()
+            if taken is not None:
+                raise InputRejectedError(f"measured_on {measured_on} already has a weight")
+            if same.updated_at >= updated_at:
+                return same, WeightStatus.STALE_IGNORED
+            same.measured_on = measured_on
+            same.weight_kg = float(weight)
+            same.device_name = device_name
+            same.updated_at = updated_at
+            session.flush()
+            return same, WeightStatus.UPDATED
     inserted = session.execute(
         insert(WeightLog)
         .values(
             user_id=user_id,
             measured_on=measured_on,
             weight_kg=float(weight),
-            source=WeightSource.MANUAL,
+            source=source,
+            external_id=external_id,
+            device_name=device_name,
             created_at=now,
             updated_at=updated_at,
         )
@@ -111,6 +160,9 @@ def _upsert(
     if row.updated_at >= updated_at:
         return row, WeightStatus.STALE_IGNORED
     row.weight_kg = float(weight)
+    row.source = source
+    row.external_id = external_id
+    row.device_name = device_name
     row.updated_at = updated_at
     session.flush()
     return row, WeightStatus.UPDATED
@@ -155,6 +207,10 @@ def record_weight(
     weight_kg: Decimal | int | float,
     updated_at: datetime,
     now: datetime,
+    *,
+    source: str = WeightSource.MANUAL.value,
+    external_id: str | None = None,
+    device_name: str | None = None,
 ) -> WeightResult:
     weight = _weight(weight_kg)
     require_aware(updated_at, "updated_at")
@@ -173,7 +229,17 @@ def record_weight(
             f"measured_on {measured_on} is after the user's local date {local_today}"
         )
 
-    row, status = upsert_weight(session, user_id, measured_on, weight, updated_at, now)
+    row, status = upsert_weight(
+        session,
+        user_id,
+        measured_on,
+        weight,
+        updated_at,
+        now,
+        source=source,
+        external_id=external_id,
+        device_name=device_name,
+    )
     latest_on, latest_weight = _latest_weight(session, user_id)
     target_status, new_target_id = TargetStatus.NOT_TRIGGERED, None
     if status is not WeightStatus.STALE_IGNORED and latest_on == measured_on:

@@ -15,6 +15,7 @@ from sqlalchemy.orm import Session
 
 from app.db.models import ConsumptionLog, WaterLog
 from app.services.consumption import LogStatus
+from app.services.daily_activity import ActivityInput, ActivityStatus, upsert_activity
 from app.services.dish_logging import DishItemInput
 from app.services.health_readings import (
     ReadingInput,
@@ -93,6 +94,19 @@ class WeightPutOp:
     measured_on: date
     weight_kg: float
     updated_at: datetime
+    source: str = "MANUAL"
+    external_id: str | None = None
+    device_name: str | None = None
+
+
+@dataclass(frozen=True)
+class ActivityPutOp:
+    op_id: UUID
+    day: date
+    steps: int | None
+    sleep_minutes: int | None
+    resting_hr: int | None
+    updated_at: datetime
 
 
 @dataclass(frozen=True)
@@ -133,6 +147,7 @@ BatchOp = (
     | WaterCreateOp
     | WaterDeleteOp
     | WeightPutOp
+    | ActivityPutOp
     | InteractionCreateOp
     | ReadingCreateOp
     | ReadingUpdateOp
@@ -254,8 +269,30 @@ def _apply(
             operation.weight_kg,
             operation.updated_at,
             now,
+            source=operation.source,
+            external_id=operation.external_id,
+            device_name=operation.device_name,
         )
         return _done(operation.op_id, _weight_status(result.status), None)
+    if isinstance(operation, ActivityPutOp):
+        activity = upsert_activity(
+            session,
+            user_id,
+            operation.day,
+            ActivityInput(
+                operation.steps,
+                operation.sleep_minutes,
+                operation.resting_hr,
+                operation.updated_at,
+            ),
+            now,
+        )
+        status = (
+            OpStatus.DUPLICATE
+            if activity.status is ActivityStatus.STALE_IGNORED
+            else OpStatus(activity.status.value)
+        )
+        return _done(operation.op_id, status, None)
     if not isinstance(operation, InteractionCreateOp):
         raise TypeError(f"unknown sync operation {type(operation).__name__}")
     saved, interaction_status = record_interaction(

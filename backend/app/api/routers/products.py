@@ -23,7 +23,13 @@ _EVALUATION = (
     "portion limit. Salt weighs x2 for hypertension, sugars x2 for type 2 diabetes, saturates "
     "x2 and salt x1.5 for heart disease (the largest weight wins). grade is A below 0.2 of the "
     "possible points, B below 0.4, C below 0.6, else D, and only when all four values are "
-    "known; otherwise grade is null and grade_reason INSUFFICIENT_DATA. reasons are the top 3 "
+    "known; otherwise grade is null and grade_reason INSUFFICIENT_DATA. The letter is then "
+    "capped so it is never better than the worst relevant light: any HIGH light caps at C "
+    "(grade_capped_by HIGH_LIGHT), a HIGH light on a nutrient weighted for a condition caps "
+    "at D (HIGH_CONDITION_NUTRIENT), a MEDIUM light on a weighted nutrient caps at B "
+    "(MEDIUM_CONDITION_NUTRIENT), and a drink with sugars MEDIUM caps at B for every user "
+    "(DRINK_SUGARS_MEDIUM; WHO 2015 counts fruit-juice sugars as free sugars). The reason "
+    "names the cap that actually lowered the letter. reasons are the top 3 "
     "by weighted points; allergen_conflicts are the user's avoided allergens on the label. "
 )
 
@@ -70,6 +76,7 @@ def product_out(view: ProductView) -> ProductOut:
                     else {name: basis.value for name, basis in evaluation.light_basis.items()}
                 ),
                 "grade_reason": evaluation.grade_reason,
+                "grade_capped_by": evaluation.grade_capped_by,
             },
         }
     )

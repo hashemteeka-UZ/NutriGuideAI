@@ -47,6 +47,147 @@
         "title": "ActivityLevel",
         "type": "string"
       },
+      "ActivityOut": {
+        "example": {
+          "day": "2026-10-20",
+          "resting_hr": 62,
+          "sleep_minutes": 430,
+          "source": "HEALTH_CONNECT",
+          "status": "UPDATED",
+          "steps": 6400,
+          "updated_at": "2026-10-20T21:00:00Z"
+        },
+        "properties": {
+          "day": {
+            "format": "date",
+            "title": "Day",
+            "type": "string"
+          },
+          "resting_hr": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resting Hr"
+          },
+          "sleep_minutes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sleep Minutes"
+          },
+          "source": {
+            "const": "HEALTH_CONNECT",
+            "title": "Source",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "CREATED",
+              "UPDATED",
+              "STALE_IGNORED"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "steps": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Steps"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "day",
+          "steps",
+          "sleep_minutes",
+          "resting_hr",
+          "source",
+          "status",
+          "updated_at"
+        ],
+        "title": "ActivityOut",
+        "type": "object"
+      },
+      "ActivityPut": {
+        "additionalProperties": false,
+        "description": "Replace that day's totals. Null leaves a metric unknown, not zero.",
+        "properties": {
+          "resting_hr": {
+            "anyOf": [
+              {
+                "maximum": 220.0,
+                "minimum": 20.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resting Hr"
+          },
+          "sleep_minutes": {
+            "anyOf": [
+              {
+                "maximum": 1440.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sleep Minutes"
+          },
+          "source": {
+            "const": "HEALTH_CONNECT",
+            "default": "HEALTH_CONNECT",
+            "title": "Source",
+            "type": "string"
+          },
+          "steps": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Steps"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "updated_at"
+        ],
+        "title": "ActivityPut",
+        "type": "object"
+      },
       "AdherenceRangeOut": {
         "example": {
           "days": [
@@ -3930,6 +4071,23 @@
             ],
             "title": "Grade"
           },
+          "grade_capped_by": {
+            "anyOf": [
+              {
+                "enum": [
+                  "HIGH_LIGHT",
+                  "HIGH_CONDITION_NUTRIENT",
+                  "MEDIUM_CONDITION_NUTRIENT",
+                  "DRINK_SUGARS_MEDIUM"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Grade Capped By"
+          },
           "grade_reason": {
             "anyOf": [
               {
@@ -5309,6 +5467,77 @@
         "title": "SwapRequest",
         "type": "object"
       },
+      "SyncActivityPut": {
+        "additionalProperties": false,
+        "properties": {
+          "day": {
+            "format": "date",
+            "title": "Day",
+            "type": "string"
+          },
+          "op": {
+            "const": "ACTIVITY_PUT",
+            "title": "Op",
+            "type": "string"
+          },
+          "op_id": {
+            "format": "uuid",
+            "title": "Op Id",
+            "type": "string"
+          },
+          "resting_hr": {
+            "anyOf": [
+              {
+                "maximum": 220.0,
+                "minimum": 20.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resting Hr"
+          },
+          "sleep_minutes": {
+            "anyOf": [
+              {
+                "maximum": 1440.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sleep Minutes"
+          },
+          "steps": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Steps"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "op",
+          "op_id",
+          "day",
+          "updated_at"
+        ],
+        "title": "SyncActivityPut",
+        "type": "object"
+      },
       "SyncBatch": {
         "additionalProperties": false,
         "properties": {
@@ -5316,6 +5545,7 @@
             "items": {
               "discriminator": {
                 "mapping": {
+                  "ACTIVITY_PUT": "#/components/schemas/SyncActivityPut",
                   "CONSUMPTION_CORRECT": "#/components/schemas/SyncConsumptionCorrect",
                   "CONSUMPTION_CREATE": "#/components/schemas/SyncConsumptionCreate",
                   "CONSUMPTION_DELETE": "#/components/schemas/SyncConsumptionDelete",
@@ -5347,6 +5577,9 @@
                 },
                 {
                   "$ref": "#/components/schemas/SyncWeightPut"
+                },
+                {
+                  "$ref": "#/components/schemas/SyncActivityPut"
                 },
                 {
                   "$ref": "#/components/schemas/SyncInteractionCreate"
@@ -6173,6 +6406,31 @@
       "SyncWeightPut": {
         "additionalProperties": false,
         "properties": {
+          "device_name": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Device Name"
+          },
+          "external_id": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "External Id"
+          },
           "measured_on": {
             "format": "date",
             "title": "Measured On",
@@ -6186,6 +6444,15 @@
           "op_id": {
             "format": "uuid",
             "title": "Op Id",
+            "type": "string"
+          },
+          "source": {
+            "default": "MANUAL",
+            "enum": [
+              "MANUAL",
+              "HEALTH_CONNECT"
+            ],
+            "title": "Source",
             "type": "string"
           },
           "updated_at": {
@@ -6858,6 +7125,40 @@
       "WeightUpdate": {
         "additionalProperties": false,
         "properties": {
+          "device_name": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Device Name"
+          },
+          "external_id": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "External Id"
+          },
+          "source": {
+            "default": "MANUAL",
+            "enum": [
+              "MANUAL",
+              "HEALTH_CONNECT"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
           "updated_at": {
             "format": "date-time",
             "title": "Updated At",
@@ -7644,6 +7945,75 @@
         "summary": "Correct Consumption Log",
         "tags": [
           "consumption"
+        ]
+      }
+    },
+    "/api/v1/daily-activity/{day}": {
+      "put": {
+        "description": "Create or replace the Health Connect totals of that local date: steps, sleep minutes and resting heart rate. A null metric is unknown, not zero. STALE_IGNORED keeps the stored row when updated_at is older. Sending the same day again with a newer updated_at replaces it (idempotent for a repeated sync).\nError codes: UNAUTHORIZED, CLOCK_SKEW, VALIDATION_ERROR",
+        "operationId": "put_activity",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "day",
+            "required": true,
+            "schema": {
+              "format": "date",
+              "title": "Day",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ActivityPut"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActivityOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Validation error"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Problem"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Put Activity",
+        "tags": [
+          "activity"
         ]
       }
     },
@@ -9078,7 +9448,7 @@
     },
     "/api/v1/products/{barcode}": {
       "get": {
-        "description": "A packaged product by EAN/UPC barcode (8 to 14 digits with a valid check digit). The user's own label scan wins; otherwise the cached Open Food Facts product, refreshed after 30 days (a stale copy is served when Open Food Facts fails). Nutrition is the label's per 100 g; salt = sodium x 2.5 when only one is given. PRODUCT_NOT_FOUND when Open Food Facts has no product or no usable nutrition: scan the label instead. PRODUCT_LOOKUP_BUSY when this server's share of the Open Food Facts limit (15 per minute) is used up. evaluation uses the UK FSA front-of-pack thresholds (2016) for fat, saturates, sugars and salt (LOW 0, MEDIUM 1, HIGH 2 points): criteria is DRINK for Open Food Facts beverages or a label marked is_drink, else FOOD; a light is HIGH per portion (light_basis PER_PORTION) when a serving over 100 g (150 ml for drinks) passes the portion limit. Salt weighs x2 for hypertension, sugars x2 for type 2 diabetes, saturates x2 and salt x1.5 for heart disease (the largest weight wins). grade is A below 0.2 of the possible points, B below 0.4, C below 0.6, else D, and only when all four values are known; otherwise grade is null and grade_reason INSUFFICIENT_DATA. reasons are the top 3 by weighted points; allergen_conflicts are the user's avoided allergens on the label. \nError codes: UNAUTHORIZED, VALIDATION_ERROR, PRODUCT_NOT_FOUND, PRODUCT_LOOKUP_BUSY, PRODUCT_LOOKUP_UNAVAILABLE",
+        "description": "A packaged product by EAN/UPC barcode (8 to 14 digits with a valid check digit). The user's own label scan wins; otherwise the cached Open Food Facts product, refreshed after 30 days (a stale copy is served when Open Food Facts fails). Nutrition is the label's per 100 g; salt = sodium x 2.5 when only one is given. PRODUCT_NOT_FOUND when Open Food Facts has no product or no usable nutrition: scan the label instead. PRODUCT_LOOKUP_BUSY when this server's share of the Open Food Facts limit (15 per minute) is used up. evaluation uses the UK FSA front-of-pack thresholds (2016) for fat, saturates, sugars and salt (LOW 0, MEDIUM 1, HIGH 2 points): criteria is DRINK for Open Food Facts beverages or a label marked is_drink, else FOOD; a light is HIGH per portion (light_basis PER_PORTION) when a serving over 100 g (150 ml for drinks) passes the portion limit. Salt weighs x2 for hypertension, sugars x2 for type 2 diabetes, saturates x2 and salt x1.5 for heart disease (the largest weight wins). grade is A below 0.2 of the possible points, B below 0.4, C below 0.6, else D, and only when all four values are known; otherwise grade is null and grade_reason INSUFFICIENT_DATA. The letter is then capped so it is never better than the worst relevant light: any HIGH light caps at C (grade_capped_by HIGH_LIGHT), a HIGH light on a nutrient weighted for a condition caps at D (HIGH_CONDITION_NUTRIENT), a MEDIUM light on a weighted nutrient caps at B (MEDIUM_CONDITION_NUTRIENT), and a drink with sugars MEDIUM caps at B for every user (DRINK_SUGARS_MEDIUM; WHO 2015 counts fruit-juice sugars as free sugars). The reason names the cap that actually lowered the letter. reasons are the top 3 by weighted points; allergen_conflicts are the user's avoided allergens on the label. \nError codes: UNAUTHORIZED, VALIDATION_ERROR, PRODUCT_NOT_FOUND, PRODUCT_LOOKUP_BUSY, PRODUCT_LOOKUP_UNAVAILABLE",
         "operationId": "get_product",
         "parameters": [
           {
@@ -9136,7 +9506,7 @@
     },
     "/api/v1/products/{barcode}/label": {
       "post": {
-        "description": "Store the label values the user confirmed (read on the phone), for this user only. Sending it again replaces them. energy_kcal is required. evaluation uses the UK FSA front-of-pack thresholds (2016) for fat, saturates, sugars and salt (LOW 0, MEDIUM 1, HIGH 2 points): criteria is DRINK for Open Food Facts beverages or a label marked is_drink, else FOOD; a light is HIGH per portion (light_basis PER_PORTION) when a serving over 100 g (150 ml for drinks) passes the portion limit. Salt weighs x2 for hypertension, sugars x2 for type 2 diabetes, saturates x2 and salt x1.5 for heart disease (the largest weight wins). grade is A below 0.2 of the possible points, B below 0.4, C below 0.6, else D, and only when all four values are known; otherwise grade is null and grade_reason INSUFFICIENT_DATA. reasons are the top 3 by weighted points; allergen_conflicts are the user's avoided allergens on the label. \nError codes: UNAUTHORIZED, VALIDATION_ERROR",
+        "description": "Store the label values the user confirmed (read on the phone), for this user only. Sending it again replaces them. energy_kcal is required. evaluation uses the UK FSA front-of-pack thresholds (2016) for fat, saturates, sugars and salt (LOW 0, MEDIUM 1, HIGH 2 points): criteria is DRINK for Open Food Facts beverages or a label marked is_drink, else FOOD; a light is HIGH per portion (light_basis PER_PORTION) when a serving over 100 g (150 ml for drinks) passes the portion limit. Salt weighs x2 for hypertension, sugars x2 for type 2 diabetes, saturates x2 and salt x1.5 for heart disease (the largest weight wins). grade is A below 0.2 of the possible points, B below 0.4, C below 0.6, else D, and only when all four values are known; otherwise grade is null and grade_reason INSUFFICIENT_DATA. The letter is then capped so it is never better than the worst relevant light: any HIGH light caps at C (grade_capped_by HIGH_LIGHT), a HIGH light on a nutrient weighted for a condition caps at D (HIGH_CONDITION_NUTRIENT), a MEDIUM light on a weighted nutrient caps at B (MEDIUM_CONDITION_NUTRIENT), and a drink with sugars MEDIUM caps at B for every user (DRINK_SUGARS_MEDIUM; WHO 2015 counts fruit-juice sugars as free sugars). The reason names the cap that actually lowered the letter. reasons are the top 3 by weighted points; allergen_conflicts are the user's avoided allergens on the label. \nError codes: UNAUTHORIZED, VALIDATION_ERROR",
         "operationId": "save_product_label",
         "parameters": [
           {
@@ -9315,7 +9685,7 @@
     },
     "/api/v1/sync/batch": {
       "post": {
-        "description": "Apply 1 to 500 operations in the order given. Each operation runs in its own savepoint and the request commits once. A known error sets that operation to REJECTED with its code and the rest continue. An unexpected error returns 500 and stores nothing; resending the same batch is safe. A create or a correction whose client id and content are already stored, and a delete of a log this user already deleted, come back DUPLICATE. A weight with an older updated_at is DUPLICATE; a weight that replaced the stored value is UPDATED. READING_CREATE, READING_UPDATE and READING_DELETE follow the health-reading routes; a stale or repeated reading write is DUPLICATE, an applied update or delete is UPDATED. server_time is the instant to send as the next since.\nError codes: UNAUTHORIZED, VALIDATION_ERROR, RATE_LIMITED",
+        "description": "Apply 1 to 500 operations in the order given. Each operation runs in its own savepoint and the request commits once. A known error sets that operation to REJECTED with its code and the rest continue. An unexpected error returns 500 and stores nothing; resending the same batch is safe. A create or a correction whose client id and content are already stored, and a delete of a log this user already deleted, come back DUPLICATE. A weight with an older updated_at is DUPLICATE; a weight that replaced the stored value is UPDATED. READING_CREATE, READING_UPDATE and READING_DELETE follow the health-reading routes; a stale or repeated reading write is DUPLICATE, an applied update or delete is UPDATED. ACTIVITY_PUT writes one day's Health Connect totals; a stale updated_at is DUPLICATE and a replacement is UPDATED. A WEIGHT_PUT with source HEALTH_CONNECT is deduped by external_id. server_time is the instant to send as the next since.\nError codes: UNAUTHORIZED, VALIDATION_ERROR, RATE_LIMITED",
         "operationId": "sync_batch",
         "requestBody": {
           "content": {
@@ -9681,7 +10051,7 @@
     },
     "/api/v1/weights/{measured_on}": {
       "put": {
-        "description": "Create or replace the weight of that local date. STALE_IGNORED keeps the stored row when updated_at is older. A new target created by the weight is stored in the same transaction.\nError codes: UNAUTHORIZED, PROFILE_NOT_FOUND, CLOCK_SKEW, VALIDATION_ERROR",
+        "description": "Create or replace the weight of that local date. STALE_IGNORED keeps the stored row when updated_at is older. A Health Connect weight (source HEALTH_CONNECT, external_id set) is deduped by that record id: sending it again updates the same row. A new target created by the weight is stored in the same transaction.\nError codes: UNAUTHORIZED, PROFILE_NOT_FOUND, CLOCK_SKEW, VALIDATION_ERROR",
         "operationId": "put_weight",
         "parameters": [
           {

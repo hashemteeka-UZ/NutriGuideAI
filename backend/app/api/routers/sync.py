@@ -14,6 +14,7 @@ from app.api.routers.plans import _plan
 from app.api.schemas.consumption import DishLog, FoodLog, MealLog, PlanItemLog
 from app.api.schemas.meal_prefs import MealPref
 from app.api.schemas.sync import (
+    SyncActivityPut,
     SyncBatch,
     SyncChanges,
     SyncConsumptionCorrect,
@@ -34,6 +35,7 @@ from app.api.schemas.water import WaterLogOut
 from app.api.schemas.weights import WeightPoint
 from app.db.models.user import MealStance
 from app.services.sync_batch import (
+    ActivityPutOp,
     BatchOp,
     ConsumptionCorrectOp,
     ConsumptionCreateOp,
@@ -61,6 +63,8 @@ _BATCH = (
     "updated_at is DUPLICATE; a weight that replaced the stored value is UPDATED. "
     "READING_CREATE, READING_UPDATE and READING_DELETE follow the health-reading routes; a stale "
     "or repeated reading write is DUPLICATE, an applied update or delete is UPDATED. "
+    "ACTIVITY_PUT writes one day's Health Connect totals; a stale updated_at is DUPLICATE and a "
+    "replacement is UPDATED. A WEIGHT_PUT with source HEALTH_CONNECT is deduped by external_id. "
     "server_time is the instant to send as the next since.\n"
     + error_codes("UNAUTHORIZED", "VALIDATION_ERROR", "RATE_LIMITED")
 )
@@ -127,7 +131,24 @@ def _operation(op: SyncOperation) -> BatchOp:
     if isinstance(op, SyncWaterDelete):
         return WaterDeleteOp(op.op_id, op.log_id)
     if isinstance(op, SyncWeightPut):
-        return WeightPutOp(op.op_id, op.measured_on, op.weight_kg, op.updated_at)
+        return WeightPutOp(
+            op.op_id,
+            op.measured_on,
+            op.weight_kg,
+            op.updated_at,
+            op.source,
+            op.external_id,
+            op.device_name,
+        )
+    if isinstance(op, SyncActivityPut):
+        return ActivityPutOp(
+            op.op_id,
+            op.day,
+            op.steps,
+            op.sleep_minutes,
+            op.resting_hr,
+            op.updated_at,
+        )
     if not isinstance(op, SyncInteractionCreate):
         raise TypeError(f"unknown sync operation {type(op).__name__}")
     return InteractionCreateOp(

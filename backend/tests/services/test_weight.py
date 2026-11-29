@@ -219,3 +219,50 @@ def test_out_of_range_weight_is_rejected_before_the_check(
     with pytest.raises(ValueError, match="weight_kg"):
         record_weight(session, user, TODAY, 401, NOW, NOW)
     assert session.execute(select(func.count()).select_from(WeightLog)).scalar_one() == 0
+
+
+def test_health_connect_weight_is_deduped_by_external_id(
+    session: Session, integrity_conn: Connection
+) -> None:
+    user = make_user_profile(integrity_conn)
+    first = record_weight(
+        session,
+        user,
+        TODAY,
+        81,
+        NOW,
+        NOW,
+        source="HEALTH_CONNECT",
+        external_id="hc-w-1",
+        device_name="Watch",
+    )
+    assert first.status is WeightStatus.CREATED
+    assert first.weight_log.source == "HEALTH_CONNECT"
+    again = record_weight(
+        session,
+        user,
+        TODAY,
+        81,
+        NOW,
+        NOW,
+        source="HEALTH_CONNECT",
+        external_id="hc-w-1",
+        device_name="Watch",
+    )
+    assert again.status is WeightStatus.STALE_IGNORED
+    newer = record_weight(
+        session,
+        user,
+        TODAY,
+        80.4,
+        LATER,
+        LATER,
+        source="HEALTH_CONNECT",
+        external_id="hc-w-1",
+        device_name="Watch",
+    )
+    assert newer.status is WeightStatus.UPDATED
+    assert _weight_on(session, user, TODAY) == D("80.4")
+    assert session.execute(select(func.count()).select_from(WeightLog)).scalar_one() == 1
+    with pytest.raises(ValueError, match="external_id"):
+        record_weight(session, user, TODAY, 80, LATER, LATER, source="HEALTH_CONNECT")
