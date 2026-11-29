@@ -92,7 +92,16 @@ class ToolResult:
 @dataclass(frozen=True)
 class ChatMessage:
     role: Literal["user", "model"]
-    parts: Sequence[Part | ToolCall | ToolResult]
+    parts: Sequence[Part | ToolCall | ToolResult] = ()
+    # The model's own content, kept so a thought_signature is sent back unchanged.
+    content: Any = None
+
+
+@dataclass(frozen=True)
+class ModelContent:
+    """The content object the model streamed, parts included, not a rebuild."""
+
+    content: Any
 
 
 @dataclass(frozen=True)
@@ -107,7 +116,7 @@ class TextDelta:
     text: str
 
 
-ChatEvent = TextDelta | ToolCall
+ChatEvent = TextDelta | ToolCall | ModelContent
 
 
 class AiGateway(Protocol):
@@ -148,10 +157,15 @@ def _sdk_part(part: Part | ToolCall | ToolResult) -> types.Part:
 
 
 def _contents(history: Sequence[ChatMessage]) -> list[types.Content]:
-    return [
-        types.Content(role=message.role, parts=[_sdk_part(part) for part in message.parts])
-        for message in history
-    ]
+    built: list[types.Content] = []
+    for message in history:
+        if message.content is not None:
+            built.append(message.content)
+            continue
+        built.append(
+            types.Content(role=message.role, parts=[_sdk_part(part) for part in message.parts])
+        )
+    return built
 
 
 def _tools(specs: Sequence[ToolSpec]) -> list[types.Tool] | None:
@@ -313,6 +327,7 @@ class GeminiGateway:
         finally:
             self._deadline = previous
         seen = False
+        echoed: list[Any] = []
         try:
             for chunk in stream:
                 now = self._clock()
@@ -324,6 +339,7 @@ class GeminiGateway:
                 for candidate in chunk.candidates or []:
                     content = candidate.content
                     for part in (content.parts if content is not None else None) or []:
+                        echoed.append(part)
                         if part.function_call is not None and part.function_call.name:
                             seen = True
                             yield ToolCall(
@@ -334,6 +350,8 @@ class GeminiGateway:
                         elif part.text and not part.thought:
                             seen = True
                             yield TextDelta(part.text)
+            if echoed:
+                yield ModelContent(types.Content(role="model", parts=echoed))
         except genai_errors.APIError as exc:
             raise AiUnavailable(f"Gemini stream error {exc.code}") from exc
         except (httpx.TimeoutException, httpx.TransportError) as exc:

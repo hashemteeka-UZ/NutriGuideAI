@@ -27,6 +27,7 @@ from app.ai.gateway import (
     ChatMessage,
     GeminiGateway,
     MediaPart,
+    ModelContent,
     TextDelta,
     ToolCall,
     ToolResult,
@@ -170,7 +171,7 @@ def test_stream_yields_text_and_skips_thoughts() -> None:
     gw, client, _sleeps = gateway(stream("stream_text.json"))
     history = [ChatMessage("user", ["Why does salt matter?"])]
     events = list(gw.stream_chat("m", "Be brief.", history, []))
-    assert events == [
+    assert [event for event in events if isinstance(event, TextDelta)] == [
         TextDelta("Salt makes the body hold more water, "),
         TextDelta("which raises the pressure inside blood vessels."),
     ]
@@ -189,7 +190,9 @@ def test_stream_yields_tool_calls_and_sends_tool_results_back() -> None:
         ChatMessage("user", [ToolResult("get_remaining_targets", {"sodium_mg": 900}, "call-0")]),
     ]
     events = list(gw.stream_chat("m", "s", history, [spec]))
-    assert events == [ToolCall("get_remaining_targets", {}, "call-1")]
+    assert [event for event in events if isinstance(event, ToolCall)] == [
+        ToolCall("get_remaining_targets", {}, "call-1")
+    ]
     call = client.models.calls[0]
     declaration = call["config"].tools[0].function_declarations[0]
     assert (declaration.name, declaration.parameters_json_schema) == (
@@ -200,6 +203,32 @@ def test_stream_yields_tool_calls_and_sends_tool_results_back() -> None:
     assert [c.role for c in contents] == ["user", "model", "user"]
     assert contents[1].parts[0].function_call.id == "call-0"
     assert contents[2].parts[0].function_response.response == {"sodium_mg": 900}
+
+
+def test_thought_signature_is_sent_back_unchanged() -> None:
+    signature = b"opaque-signature"
+    part = types.Part(
+        function_call=types.FunctionCall(name="find_meals", args={"slot": "DINNER"}, id="c1"),
+        thought_signature=signature,
+    )
+    first = types.GenerateContentResponse(
+        candidates=[types.Candidate(content=types.Content(role="model", parts=[part]))]
+    )
+    follow_up = types.Content(role="model", parts=[types.Part(text="ok")])
+    second = types.GenerateContentResponse(candidates=[types.Candidate(content=follow_up)])
+    gw, client, _sleeps = gateway(iter([first]), iter([second]))
+    events = list(gw.stream_chat("m", "s", [ChatMessage("user", ["what for dinner"])], []))
+    echoed = next(event for event in events if isinstance(event, ModelContent))
+    assert echoed.content.parts[0].thought_signature == signature
+    history = [
+        ChatMessage("user", ["what for dinner"]),
+        ChatMessage("model", content=echoed.content),
+        ChatMessage("user", [ToolResult("find_meals", {"meals": []}, "c1")]),
+    ]
+    list(gw.stream_chat("m", "s", history, []))
+    sent: list[types.Content] = client.models.calls[1]["contents"]
+    assert sent[1].parts[0] is part
+    assert sent[1].parts[0].thought_signature == signature
 
 
 def test_a_stream_that_breaks_midway_is_unavailable() -> None:

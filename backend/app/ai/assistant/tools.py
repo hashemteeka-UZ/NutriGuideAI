@@ -16,9 +16,14 @@ from app.services.meal_filter import evaluate_meal, load_meal_facts, load_user_p
 from app.services.plan_requests import list_alternatives
 from app.services.products import lookup_product
 
+_SLOT = {"type": "string", "enum": ["BREAKFAST", "LUNCH", "DINNER", "SNACK"]}
 
-def _schema(properties: dict[str, Any]) -> dict[str, Any]:
-    return {"type": "object", "properties": properties}
+
+def _schema(properties: dict[str, Any], required: list[str] | None = None) -> dict[str, Any]:
+    schema: dict[str, Any] = {"type": "object", "properties": properties}
+    if required:
+        schema["required"] = required
+    return schema
 
 
 SPECS: tuple[ToolSpec, ...] = (
@@ -31,14 +36,14 @@ SPECS: tuple[ToolSpec, ...] = (
     ToolSpec(
         "explain_plan_item",
         "Why a planned meal is there.",
-        _schema({"plan_item_id": {"type": "integer"}}),
+        _schema({"plan_item_id": {"type": "integer"}}, ["plan_item_id"]),
     ),
     ToolSpec(
         "find_meals",
         "Up to five meals that pass the safety filter.",
         _schema(
             {
-                "slot": {"type": "string"},
+                "slot": _SLOT,
                 "max_kcal": {"type": "number"},
                 "query": {"type": "string"},
             }
@@ -47,22 +52,22 @@ SPECS: tuple[ToolSpec, ...] = (
     ToolSpec(
         "propose_swap",
         "Suggest a swap. Does not change the plan.",
-        _schema({"plan_item_id": {"type": "integer"}, "meal_id": {"type": "integer"}}),
+        _schema({"plan_item_id": {"type": "integer"}}, ["plan_item_id"]),
     ),
     ToolSpec(
         "propose_log",
         "Suggest logging a meal. Does not write a log.",
-        _schema({"meal_id": {"type": "integer"}, "slot": {"type": "string"}}),
+        _schema({"meal_id": {"type": "integer"}, "slot": _SLOT}, ["meal_id"]),
     ),
     ToolSpec(
         "get_product",
         "A product already in the cache.",
-        _schema({"barcode": {"type": "string"}}),
+        _schema({"barcode": {"type": "string"}}, ["barcode"]),
     ),
     ToolSpec(
         "get_readings_summary",
         "Category counts and rounded means. No raw readings.",
-        _schema({"days": {"type": "integer"}}),
+        _schema({"days": {"type": "integer"}}, ["days"]),
     ),
 )
 

@@ -79,7 +79,16 @@ def main() -> None:
                             if isinstance(source, dict) and isinstance(source.get("id"), str):
                                 sources.append(source["id"])
                     if name == "error":
-                        text = str(data.get("code") or "")
+                        text = " ".join(
+                            str(part)
+                            for part in (
+                                data.get("code"),
+                                data.get("http"),
+                                data.get("status"),
+                                data.get("message"),
+                            )
+                            if part
+                        )
             except Exception as exc:
                 events.append("error")
                 text = type(exc).__name__

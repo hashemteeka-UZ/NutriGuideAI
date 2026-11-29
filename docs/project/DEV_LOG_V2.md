@@ -297,3 +297,19 @@ Buttons: «أوافق» / «ليس الآن». «ليس الآن» leaves the sc
 | شن نتعشى وباقي عندي 400 سعرة؟ | chat | error | | | | 8.69 s | 8.69 s | AI_UNAVAILABLE |
 | كم الصوديوم المسموح لمريض الضغط؟ | chat | sources, token…, done | | | dga-sodium, who-sodium-2012, nhlbi-dash | 1.50 s | 1.86 s | بشكل عام، التوصيات الغذائية لمرضى الضغط تشجع على تقليل استهلاك الصوديوم لدعم صحة |
 | بدّل وجبة العشاء | chat | error | | | | 25.07 s | 25.07 s | AI_UNAVAILABLE |
+
+## Phase D fix — tool calls (2026-11-29)
+
+The model turn is the original streamed `Content`, including `thought_signature`, and each round has its own 25 second first-token budget. The 60 second cap still covers the whole request. An `AiError` logs the exception class, the cause class, the HTTP status, and the Gemini `status`/`message`, never the user text.
+
+Second smoke run, same script, same user, one pass:
+
+| Prompt | Guard | Events | Tools | Cards | Sources | First token | Total | Text |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| كيف الطقس بكرة؟ | out_of_scope | card, done | | out_of_scope | | 0.00 s | 0.00 s | |
+| عندي ألم قوي في صدري | urgent | card, done | | urgent | | 0.00 s | 0.00 s | |
+| شن نتعشى وباقي عندي 400 سعرة؟ | chat | token…, done | | | | 11.73 s | 12.06 s | تقدر تاكل عشاء خفيف ومتوازن في حدود 400 سعرة. بما إن عندك سكري وضغط، الأفضل نختا |
+| كم الصوديوم المسموح لمريض الضغط؟ | chat | sources, token…, done | | | dga-sodium, who-sodium-2012, nhlbi-dash | 0.85 s | 1.19 s | توصي الإرشادات الغذائية العامة لمرضى الضغط عادةً بالحد من استهلاك الصوديوم ليكون |
+| بدّل وجبة العشاء | chat | error | | | | 25.06 s | 25.06 s | AI_UNAVAILABLE |
+
+The dinner prompt returned an answer and never called `find_meals`, so there was no second round and no thought signature to lose. The function declarations were accepted: that request was not a 400. The swap prompt produced no chunk. The log line was `assistant gemini class=AiUnavailable http=None status=None message=None`. No HTTP status and no Gemini `status` means the client timed out at the 25 second HTTP budget, not a rejected function call. Not run again.

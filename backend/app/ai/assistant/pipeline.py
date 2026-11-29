@@ -18,7 +18,9 @@ from app.ai.gateway import (
     AiBusy,
     AiError,
     AiGateway,
+    ChatEvent,
     ChatMessage,
+    ModelContent,
     TextDelta,
     ToolCall,
     ToolResult,
@@ -102,11 +104,13 @@ def answer(
     ctx = ToolContext(session, user_id, now, locale)
     started = False
     clock = getattr(gateway, "_clock", time.perf_counter)
-    first_deadline = clock() + settings.GEMINI_REQUEST_BUDGET_SECONDS
     stream_end = clock() + settings.GEMINI_STREAM_MAX_SECONDS
     try:
         for _round in range(2):
+            # Each round waits its own 25 s for the first token. The 60 s cap is the whole request.
+            first_deadline = clock() + settings.GEMINI_REQUEST_BUDGET_SECONDS
             calls: list[ToolCall] = []
+            model_content = None
             for event in _events(
                 gateway, settings, system, history, first_deadline, stream_end, clock
             ):
@@ -116,6 +120,8 @@ def answer(
                 elif isinstance(event, ToolCall):
                     started = True
                     calls.append(event)
+                elif isinstance(event, ModelContent):
+                    model_content = event.content
             if not calls:
                 break
             results: list[ToolResult] = []
@@ -125,15 +131,20 @@ def answer(
                 if card_type is not None:
                     yield "card", {"type": card_type, "tool": call.name, **result}
                 results.append(ToolResult(call.name, result, call.call_id))
-            history.append(ChatMessage("model", calls))
+            if model_content is not None:
+                history.append(ChatMessage("model", content=model_content))
+            else:
+                history.append(ChatMessage("model", calls))
             history.append(ChatMessage("user", results))
         yield "done", {}
-    except AiBusy:
+    except AiBusy as exc:
+        _log_gemini(exc)
         _fail(session, user_id, grant, started)
-        yield "error", {"code": "AI_BUSY"}
-    except AiError:
+        yield "error", _error_fields(exc, "AI_BUSY")
+    except AiError as exc:
+        _log_gemini(exc)
         _fail(session, user_id, grant, started)
-        yield "error", {"code": "AI_UNAVAILABLE"}
+        yield "error", _error_fields(exc, "AI_UNAVAILABLE")
 
 
 def _events(
@@ -144,7 +155,7 @@ def _events(
     first_deadline: float,
     stream_end: float,
     clock: Any,
-) -> Iterator[TextDelta | ToolCall]:
+) -> Iterator[ChatEvent]:
     """Primary model, then the fallback, sharing the time left until the first token."""
     models = [settings.GEMINI_CHAT_MODEL]
     if settings.GEMINI_FALLBACK_MODEL:
@@ -173,6 +184,29 @@ def _events(
             log.info("gemini fallback from=%s to=%s", model, models[index + 1])
     if last is not None:
         raise last
+
+
+def _error_fields(exc: AiError, code: str) -> dict[str, Any]:
+    cause = exc.__cause__
+    return {
+        "code": code,
+        "http": getattr(cause, "code", None),
+        "status": getattr(cause, "status", None),
+        "message": getattr(cause, "message", None),
+    }
+
+
+def _log_gemini(exc: AiError) -> None:
+    fields = _error_fields(exc, type(exc).__name__)
+    cause = exc.__cause__
+    log.warning(
+        "assistant gemini class=%s cause=%s http=%s status=%s message=%s",
+        fields["code"],
+        type(cause).__name__ if cause is not None else None,
+        fields["http"],
+        fields["status"],
+        fields["message"] or str(exc),
+    )
 
 
 def _fail(session: Session, user_id: int, grant: QuotaGrant, started: bool) -> None:
