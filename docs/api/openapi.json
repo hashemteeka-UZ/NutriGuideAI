@@ -621,6 +621,62 @@
         "title": "CatalogSnapshot",
         "type": "object"
       },
+      "ChatIn": {
+        "example": {
+          "locale": "ar",
+          "messages": [
+            {
+              "role": "user",
+              "text": "كم الصوديوم المسموح؟"
+            }
+          ]
+        },
+        "properties": {
+          "locale": {
+            "default": "ar",
+            "title": "Locale",
+            "type": "string"
+          },
+          "messages": {
+            "items": {
+              "$ref": "#/components/schemas/ChatMessageIn"
+            },
+            "maxItems": 8,
+            "minItems": 1,
+            "title": "Messages",
+            "type": "array"
+          }
+        },
+        "required": [
+          "messages"
+        ],
+        "title": "ChatIn",
+        "type": "object"
+      },
+      "ChatMessageIn": {
+        "properties": {
+          "role": {
+            "enum": [
+              "user",
+              "model"
+            ],
+            "title": "Role",
+            "type": "string"
+          },
+          "text": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "role",
+          "text"
+        ],
+        "title": "ChatMessageIn",
+        "type": "object"
+      },
       "CodeName": {
         "example": {
           "code": "GLUTEN",
@@ -1811,6 +1867,62 @@
           "limit"
         ],
         "title": "ExceededLimitOut",
+        "type": "object"
+      },
+      "FeedbackIn": {
+        "example": {
+          "message_id": "m1",
+          "rating": "up"
+        },
+        "properties": {
+          "message_id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Message Id",
+            "type": "string"
+          },
+          "rating": {
+            "enum": [
+              "up",
+              "down"
+            ],
+            "title": "Rating",
+            "type": "string"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          }
+        },
+        "required": [
+          "message_id",
+          "rating"
+        ],
+        "title": "FeedbackIn",
+        "type": "object"
+      },
+      "FeedbackOut": {
+        "example": {
+          "stored": true
+        },
+        "properties": {
+          "stored": {
+            "title": "Stored",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "stored"
+        ],
+        "title": "FeedbackOut",
         "type": "object"
       },
       "FoodLog": {
@@ -7260,6 +7372,22 @@
         "title": "TrafficLights",
         "type": "object"
       },
+      "TranscriptOut": {
+        "example": {
+          "text": "شن نتعشى"
+        },
+        "properties": {
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "title": "TranscriptOut",
+        "type": "object"
+      },
       "UnmetMinimumOut": {
         "example": {
           "minimum": 30,
@@ -7953,6 +8081,165 @@
         "summary": "Get Ai Status",
         "tags": [
           "ai"
+        ]
+      }
+    },
+    "/api/v1/assistant/chat": {
+      "post": {
+        "description": "Server-sent events: token, card, sources, done, error. Red-flag and out-of-scope turns do not call the model. The 25s budget is the wait for the first token or tool call. Message text is not stored.\nError codes: UNAUTHORIZED, PROFILE_NOT_FOUND, VALIDATION_ERROR, AI_DISABLED, AI_CONSENT_REQUIRED, AI_AGE_RESTRICTED, AI_QUOTA_EXCEEDED, AI_BUSY, AI_UNAVAILABLE, AI_BLOCKED",
+        "operationId": "chat",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Validation error"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Problem"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Chat",
+        "tags": [
+          "assistant"
+        ]
+      }
+    },
+    "/api/v1/assistant/feedback": {
+      "post": {
+        "description": "Store a thumbs rating. The message text is not sent and not stored.\nError codes: UNAUTHORIZED, PROFILE_NOT_FOUND, VALIDATION_ERROR, AI_DISABLED, AI_CONSENT_REQUIRED, AI_AGE_RESTRICTED, AI_QUOTA_EXCEEDED, AI_BUSY, AI_UNAVAILABLE, AI_BLOCKED",
+        "operationId": "submit_feedback",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FeedbackIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedbackOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Validation error"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Problem"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Submit Feedback",
+        "tags": [
+          "assistant"
+        ]
+      }
+    },
+    "/api/v1/assistant/transcribe": {
+      "post": {
+        "description": "Turn one short recording into text for the user to review. Counted as a chat. The audio is not stored. At most 60 seconds and 1 MB.\nError codes: UNAUTHORIZED, PROFILE_NOT_FOUND, VALIDATION_ERROR, AI_DISABLED, AI_CONSENT_REQUIRED, AI_AGE_RESTRICTED, AI_QUOTA_EXCEEDED, AI_BUSY, AI_UNAVAILABLE, AI_BLOCKED",
+        "operationId": "transcribe",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TranscriptOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Validation error"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Problem"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Transcribe",
+        "tags": [
+          "assistant"
         ]
       }
     },

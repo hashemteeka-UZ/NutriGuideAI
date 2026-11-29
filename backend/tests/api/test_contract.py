@@ -120,6 +120,12 @@ _CALLS: dict[str, tuple[dict[str, Any] | None, dict[str, str] | None]] = {
     "withdraw_ai_consent": (None, None),
     "recognize_meal_photo": (None, None),
     "recognize_label_photo": (None, None),
+    "chat": (
+        {"messages": [{"role": "user", "text": "كم الصوديوم المسموح؟"}], "locale": "ar"},
+        None,
+    ),
+    "submit_feedback": ({"message_id": "m1", "rating": "up"}, None),
+    "transcribe": (None, None),
 }
 
 _PUBLIC = {
@@ -163,6 +169,7 @@ _SCHEMA_MODULES = (
     "products",
     "ai",
     "vision",
+    "assistant",
 )
 
 _LIVE = {
@@ -215,6 +222,9 @@ _LIVE = {
     "withdraw_ai_consent",
     "recognize_meal_photo",
     "recognize_label_photo",
+    "chat",
+    "submit_feedback",
+    "transcribe",
 }
 
 _FUTURE_CODES = (
@@ -294,6 +304,9 @@ def test_paths_are_exactly_the_contract() -> None:
         ("DELETE", "/api/v1/ai/consent"),
         ("POST", "/api/v1/vision/meal"),
         ("POST", "/api/v1/vision/label"),
+        ("POST", "/api/v1/assistant/chat"),
+        ("POST", "/api/v1/assistant/feedback"),
+        ("POST", "/api/v1/assistant/transcribe"),
     }
     assert found == expected
 

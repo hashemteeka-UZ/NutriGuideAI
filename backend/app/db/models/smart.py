@@ -228,3 +228,20 @@ class ConsumptionLogItem(Base):
     product_barcode: Mapped[str | None] = mapped_column(String(32), nullable=True)
     label: Mapped[str] = mapped_column(Text, nullable=False)
     grams: Mapped[float] = mapped_column(MEASURE, nullable=False)
+
+
+class AssistantFeedback(Base):
+    """A thumbs rating. The chat text is never stored."""
+
+    __tablename__ = "assistant_feedback"
+    __table_args__ = (
+        CheckConstraint("rating IN ('up', 'down')", name="rating_valid"),
+        CheckConstraint("length(message_id) BETWEEN 1 AND 64", name="message_id_length"),
+    )
+
+    id: Mapped[int] = pk_column()
+    user_id: Mapped[int] = fk_column("users.user_id", ondelete="CASCADE", index=True)
+    message_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    rating: Mapped[str] = mapped_column(String(8), nullable=False)
+    reason: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    created_at: Mapped[datetime] = created_at_column()

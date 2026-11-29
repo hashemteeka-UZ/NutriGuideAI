@@ -39,7 +39,9 @@ class Settings(BaseSettings):
     GEMINI_TIMEOUT_SECONDS: float = 30.0
     GEMINI_MAX_RETRIES: int = 2
     # One user request, including retries and the fallback model.
+    # For chat this is the wait until the first token or tool call.
     GEMINI_REQUEST_BUDGET_SECONDS: float = 25.0
+    GEMINI_STREAM_MAX_SECONDS: float = 60.0
     AI_CHAT_DAILY_LIMIT: int = 30
     AI_VISION_DAILY_LIMIT: int = 10
     # Project-wide caps per Pacific day; set to about 80% of the Gemini project's daily limit.

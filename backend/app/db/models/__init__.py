@@ -29,6 +29,7 @@ from app.db.models.reference import (
 from app.db.models.smart import (
     AiUsage,
     AiUsageGlobal,
+    AssistantFeedback,
     ConsumptionLogItem,
     DailyActivity,
     HealthReading,
@@ -56,6 +57,7 @@ __all__ = [
     "AiUsage",
     "AiUsageGlobal",
     "Allergen",
+    "AssistantFeedback",
     "Category",
     "ConditionNutrientLimit",
     "ConditionTagRestriction",

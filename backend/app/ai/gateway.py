@@ -126,6 +126,8 @@ class AiGateway(Protocol):
         system: str,
         history: Sequence[ChatMessage],
         tools: Sequence[ToolSpec],
+        first_token_seconds: float | None = None,
+        max_seconds: float | None = None,
     ) -> Iterator[ChatEvent]: ...
 
 
@@ -284,31 +286,53 @@ class GeminiGateway:
         system: str,
         history: Sequence[ChatMessage],
         tools: Sequence[ToolSpec],
+        first_token_seconds: float | None = None,
+        max_seconds: float | None = None,
     ) -> Iterator[ChatEvent]:
-        """Text deltas and tool calls as they arrive. Automatic function calling is off."""
+        """Text deltas and tool calls as they arrive. Automatic function calling is off.
+
+        `first_token_seconds` bounds the wait until the first text or tool call.
+        `max_seconds` bounds the whole stream.
+        """
         config = types.GenerateContentConfig(
             system_instruction=system,
             tools=_tools(tools),  # type: ignore[arg-type]
             automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
         )
-        stream = self._with_retries(
-            lambda: self._client.models.generate_content_stream(
-                model=model, contents=_contents(history), config=config
+        opened = self._clock()
+        first_deadline = None if first_token_seconds is None else opened + first_token_seconds
+        stream_end = None if max_seconds is None else opened + max_seconds
+        previous = self._deadline
+        self._deadline = first_deadline
+        try:
+            stream = self._with_retries(
+                lambda: self._client.models.generate_content_stream(
+                    model=model, contents=_contents(history), config=config
+                )
             )
-        )
+        finally:
+            self._deadline = previous
+        seen = False
         try:
             for chunk in stream:
+                now = self._clock()
+                if stream_end is not None and now > stream_end:
+                    raise AiBusy("Gemini stream cap exhausted")
+                if not seen and first_deadline is not None and now > first_deadline:
+                    raise AiBusy("Gemini request budget exhausted")
                 _raise_if_blocked(chunk)
                 for candidate in chunk.candidates or []:
                     content = candidate.content
                     for part in (content.parts if content is not None else None) or []:
                         if part.function_call is not None and part.function_call.name:
+                            seen = True
                             yield ToolCall(
                                 name=part.function_call.name,
                                 args=dict(part.function_call.args or {}),
                                 call_id=part.function_call.id,
                             )
                         elif part.text and not part.thought:
+                            seen = True
                             yield TextDelta(part.text)
         except genai_errors.APIError as exc:
             raise AiUnavailable(f"Gemini stream error {exc.code}") from exc

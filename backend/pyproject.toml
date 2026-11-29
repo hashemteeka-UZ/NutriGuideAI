@@ -24,6 +24,7 @@ dependencies = [
     "slowapi>=0.1.10",
     "sqlalchemy>=2.0,<2.1",
     "uvicorn[standard]>=0.54.0",
+    "rank-bm25>=0.2.2",
 ]
 
 [dependency-groups]
@@ -100,6 +101,10 @@ ignore_missing_imports = true
 
 [[tool.mypy.overrides]]
 module = "sklearn.*"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "rank_bm25.*"
 ignore_missing_imports = true
 
 [tool.pydantic-mypy]

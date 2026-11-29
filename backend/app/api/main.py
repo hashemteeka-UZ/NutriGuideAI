@@ -15,6 +15,7 @@ from app.api.routers import (
     account,
     adherence,
     ai,
+    assistant,
     auth,
     catalog,
     consumption,
@@ -98,6 +99,7 @@ def create_app() -> FastAPI:
         products,
         ai,
         vision,
+        assistant,
     ):
         application.include_router(module.router, prefix=API_PREFIX)
     _prefer_problem_json(application)

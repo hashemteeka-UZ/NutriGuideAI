@@ -1,0 +1,188 @@
+"""Chat pipeline: red flags, scope, retrieval, then Gemini with tools."""
+
+import logging
+import time
+from collections.abc import Iterator, Sequence
+from dataclasses import dataclass
+from datetime import datetime
+from pathlib import Path
+from typing import Any, Literal, cast
+
+from sqlalchemy.orm import Session
+
+from app.ai.assistant.red_flags import red_flag
+from app.ai.assistant.retrieval import search
+from app.ai.assistant.scope_guard import SUGGESTIONS, classify
+from app.ai.assistant.tools import CARD_TYPES, SPECS, ToolContext, run_tool
+from app.ai.gateway import (
+    AiBusy,
+    AiError,
+    AiGateway,
+    ChatMessage,
+    TextDelta,
+    ToolCall,
+    ToolResult,
+)
+from app.ai.privacy import build_context
+from app.core.config import Settings
+from app.services.ai_access import AiFeature, QuotaGrant, consume, release
+
+log = logging.getLogger(__name__)
+_PROMPT = (Path(__file__).resolve().parents[1] / "prompts" / "system.md").read_text(
+    encoding="utf-8"
+)
+
+
+@dataclass(frozen=True)
+class Turn:
+    kind: str
+    reason: str | None = None
+
+
+def decide(text: str) -> Turn:
+    reason = red_flag(text)
+    if reason is not None:
+        return Turn("urgent", reason)
+    in_scope, _score = classify(text)
+    if not in_scope:
+        return Turn("out_of_scope")
+    return Turn("chat")
+
+
+def _system(session: Session, user_id: int, now: datetime, name: str) -> str:
+    context = build_context(session, user_id, now).to_prompt()
+    return _PROMPT.format(assistant_name=name) + "\n\nContext: " + str(context)
+
+
+def guarded(text: str) -> Iterator[tuple[str, dict[str, Any]]]:
+    """Cards for a turn that must not call the model."""
+    turn = decide(text)
+    log.info("assistant guard=%s", turn.kind)
+    if turn.kind == "urgent":
+        yield "card", {"type": "urgent", "reason": turn.reason}
+        yield "done", {}
+    elif turn.kind == "out_of_scope":
+        yield "card", {"type": "out_of_scope", "suggestions": list(SUGGESTIONS)}
+        yield "done", {}
+
+
+def answer(
+    session: Session,
+    user_id: int,
+    messages: Sequence[tuple[str, str]],
+    locale: str,
+    now: datetime,
+    gateway: AiGateway,
+    settings: Settings,
+    grant: QuotaGrant,
+) -> Iterator[tuple[str, dict[str, Any]]]:
+    """Stream one in-scope answer. Releases the quota if nothing comes back."""
+    text = messages[-1][1]
+    cards = search(text)
+    if cards:
+        yield (
+            "sources",
+            {
+                "sources": [
+                    {
+                        "id": card.id,
+                        "title": card.title_ar if locale.startswith("ar") else card.title_en,
+                        "excerpt": card.body_ar if locale.startswith("ar") else card.body_en,
+                        "source_name": card.source_name,
+                        "source_url": card.source_url,
+                    }
+                    for card in cards
+                ]
+            },
+        )
+    system = _system(session, user_id, now, "المرشد")
+    history: list[ChatMessage] = [
+        ChatMessage(cast(Literal["user", "model"], role), [part]) for role, part in messages
+    ]
+    ctx = ToolContext(session, user_id, now, locale)
+    started = False
+    clock = getattr(gateway, "_clock", time.perf_counter)
+    first_deadline = clock() + settings.GEMINI_REQUEST_BUDGET_SECONDS
+    stream_end = clock() + settings.GEMINI_STREAM_MAX_SECONDS
+    try:
+        for _round in range(2):
+            calls: list[ToolCall] = []
+            for event in _events(
+                gateway, settings, system, history, first_deadline, stream_end, clock
+            ):
+                if isinstance(event, TextDelta):
+                    started = True
+                    yield "token", {"text": event.text}
+                elif isinstance(event, ToolCall):
+                    started = True
+                    calls.append(event)
+            if not calls:
+                break
+            results: list[ToolResult] = []
+            for call in calls:
+                result = run_tool(ctx, call.name, dict(call.args))
+                card_type = CARD_TYPES.get(call.name)
+                if card_type is not None:
+                    yield "card", {"type": card_type, "tool": call.name, **result}
+                results.append(ToolResult(call.name, result, call.call_id))
+            history.append(ChatMessage("model", calls))
+            history.append(ChatMessage("user", results))
+        yield "done", {}
+    except AiBusy:
+        _fail(session, user_id, grant, started)
+        yield "error", {"code": "AI_BUSY"}
+    except AiError:
+        _fail(session, user_id, grant, started)
+        yield "error", {"code": "AI_UNAVAILABLE"}
+
+
+def _events(
+    gateway: AiGateway,
+    settings: Settings,
+    system: str,
+    history: list[ChatMessage],
+    first_deadline: float,
+    stream_end: float,
+    clock: Any,
+) -> Iterator[TextDelta | ToolCall]:
+    """Primary model, then the fallback, sharing the time left until the first token."""
+    models = [settings.GEMINI_CHAT_MODEL]
+    if settings.GEMINI_FALLBACK_MODEL:
+        models.append(settings.GEMINI_FALLBACK_MODEL)
+    last: AiError | None = None
+    for index, model in enumerate(models):
+        remaining = first_deadline - clock()
+        cap = stream_end - clock()
+        if remaining <= 0 or cap <= 0:
+            raise AiBusy("Gemini request budget exhausted")
+        try:
+            yield from gateway.stream_chat(
+                model,
+                system,
+                history,
+                SPECS,
+                first_token_seconds=remaining,
+                max_seconds=cap,
+            )
+            return
+        except AiError as exc:
+            last = exc
+            switched = any(code in str(exc) for code in ("404", "503", "504"))
+            if index + 1 == len(models) or not switched:
+                raise
+            log.info("gemini fallback from=%s to=%s", model, models[index + 1])
+    if last is not None:
+        raise last
+
+
+def _fail(session: Session, user_id: int, grant: QuotaGrant, started: bool) -> None:
+    if started:
+        return
+    release(session, user_id, grant)
+    session.commit()
+
+
+def open_quota(session: Session, user_id: int, now: datetime, settings: Settings) -> QuotaGrant:
+    grant = consume(session, user_id, AiFeature.CHAT, now, settings)
+    session.commit()
+    return grant

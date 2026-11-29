@@ -1,0 +1,190 @@
+"""Assistant chat (SSE), feedback, and transcription. Message text is not logged."""
+
+import json
+from collections.abc import Iterator
+from typing import Annotated, Any
+
+from fastapi import APIRouter, Depends, Request
+from starlette.responses import StreamingResponse
+
+from app.ai.assistant.pipeline import answer, decide, guarded, open_quota
+from app.ai.gateway import AiDisabled, AiGateway, MediaPart, generate_with_fallback, get_ai_gateway
+from app.api.deps import AppSettings, CurrentUser, DbSession, Now, get_current_user
+from app.api.errors import PROBLEM_RESPONSES, error_codes
+from app.api.limiting import DEFAULT_RATE_LIMIT, limiter, plan_generation_key
+from app.api.schemas.assistant import ChatIn, FeedbackIn, FeedbackOut, TranscriptOut
+from app.db.models import AssistantFeedback
+from app.services.ai_access import AiFeature, consume
+from app.services.common import InputRejectedError
+
+router = APIRouter(tags=["assistant"], dependencies=[Depends(get_current_user)])
+
+_AUDIO = frozenset({"audio/mp4", "audio/m4a", "audio/wav", "audio/webm", "audio/mpeg"})
+_MAX_AUDIO = 1_000_000
+_MAX_SECONDS = 60
+
+_ERRORS = error_codes(
+    "UNAUTHORIZED",
+    "PROFILE_NOT_FOUND",
+    "VALIDATION_ERROR",
+    "AI_DISABLED",
+    "AI_CONSENT_REQUIRED",
+    "AI_AGE_RESTRICTED",
+    "AI_QUOTA_EXCEEDED",
+    "AI_BUSY",
+    "AI_UNAVAILABLE",
+    "AI_BLOCKED",
+)
+
+
+class _AiOff:
+    def generate_json(self, *_args: object, **_kwargs: object) -> dict[str, object]:
+        raise AiDisabled("AI features are turned off on this server")
+
+    def stream_chat(self, *_args: object, **_kwargs: object) -> Iterator[object]:
+        raise AiDisabled("AI features are turned off on this server")
+        yield  # pragma: no cover
+
+
+def get_assistant_gateway(settings: AppSettings) -> AiGateway:
+    from app.services.ai_access import ai_enabled
+
+    if not ai_enabled(settings):
+        return _AiOff()  # type: ignore[return-value]
+    try:
+        return get_ai_gateway()
+    except AiDisabled:
+        return _AiOff()  # type: ignore[return-value]
+
+
+Gateway = Annotated[AiGateway, Depends(get_assistant_gateway)]
+
+
+def _sse(events: Iterator[tuple[str, dict[str, Any]]]) -> Iterator[str]:
+    for name, data in events:
+        yield f"event: {name}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n"
+
+
+@router.post(
+    "/assistant/chat",
+    responses=PROBLEM_RESPONSES,
+    description=(
+        "Server-sent events: token, card, sources, done, error. "
+        "Red-flag and out-of-scope turns do not call the model. "
+        "The 25s budget is the wait for the first token or tool call. "
+        "Message text is not stored.\n" + _ERRORS
+    ),
+)
+@limiter.limit(DEFAULT_RATE_LIMIT, key_func=plan_generation_key)
+def chat(
+    body: ChatIn,
+    request: Request,
+    session: DbSession,
+    user_id: CurrentUser,
+    now: Now,
+    settings: AppSettings,
+    gateway: Gateway,
+) -> StreamingResponse:
+    del request
+    text = body.messages[-1].text
+    if decide(text).kind != "chat":
+        return StreamingResponse(_sse(guarded(text)), media_type="text/event-stream")
+    from app.services.ai_access import ai_enabled
+
+    if not ai_enabled(settings):
+        raise AiDisabled("AI features are turned off on this server")
+    grant = open_quota(session, user_id, now, settings)
+    history = [(message.role, message.text) for message in body.messages]
+    return StreamingResponse(
+        _sse(answer(session, user_id, history, body.locale, now, gateway, settings, grant)),
+        media_type="text/event-stream",
+    )
+
+
+@router.post(
+    "/assistant/feedback",
+    response_model=FeedbackOut,
+    responses=PROBLEM_RESPONSES,
+    description="Store a thumbs rating. The message text is not sent and not stored.\n" + _ERRORS,
+)
+@limiter.limit(DEFAULT_RATE_LIMIT, key_func=plan_generation_key)
+def submit_feedback(
+    body: FeedbackIn,
+    request: Request,
+    session: DbSession,
+    user_id: CurrentUser,
+) -> FeedbackOut:
+    del request
+    session.add(
+        AssistantFeedback(
+            user_id=user_id,
+            message_id=body.message_id,
+            rating=body.rating,
+            reason=body.reason,
+        )
+    )
+    session.commit()
+    return FeedbackOut(stored=True)
+
+
+@router.post(
+    "/assistant/transcribe",
+    response_model=TranscriptOut,
+    responses=PROBLEM_RESPONSES,
+    description=(
+        "Turn one short recording into text for the user to review. "
+        "Counted as a chat. The audio is not stored. At most 60 seconds and 1 MB.\n" + _ERRORS
+    ),
+)
+@limiter.limit(DEFAULT_RATE_LIMIT, key_func=plan_generation_key)
+async def transcribe(
+    request: Request,
+    session: DbSession,
+    user_id: CurrentUser,
+    now: Now,
+    settings: AppSettings,
+    gateway: Gateway,
+) -> TranscriptOut:
+    form = await request.form()
+    try:
+        upload = form.get("audio")
+        read = getattr(upload, "read", None)
+        if upload is None or isinstance(upload, str) or read is None:
+            raise InputRejectedError("audio file is required")
+        content_type = str(getattr(upload, "content_type", "") or "").split(";")[0]
+        if content_type not in _AUDIO:
+            raise InputRejectedError("audio must be mp4, m4a, wav, webm or mpeg")
+        data = await read()
+        if not isinstance(data, bytes) or not data or len(data) > _MAX_AUDIO:
+            raise InputRejectedError("audio must be between 1 byte and 1 MB")
+        duration = form.get("duration_seconds")
+        if duration is None or float(str(duration)) <= 0 or float(str(duration)) > _MAX_SECONDS:
+            raise InputRejectedError("audio must be at most 60 seconds")
+    finally:
+        await form.close()
+    grant = consume(session, user_id, AiFeature.CHAT, now, settings)
+    session.commit()
+    try:
+        payload, _model = generate_with_fallback(
+            gateway,
+            model=settings.GEMINI_CHAT_MODEL,
+            fallback=settings.GEMINI_FALLBACK_MODEL,
+            system="Transcribe the speech. Return JSON.",
+            parts=[MediaPart(data, content_type)],
+            response_schema={
+                "type": "object",
+                "properties": {"text": {"type": "string"}},
+                "required": ["text"],
+            },
+            budget_seconds=settings.GEMINI_REQUEST_BUDGET_SECONDS,
+        )
+    except Exception:
+        from app.services.ai_access import release
+
+        release(session, user_id, grant)
+        session.commit()
+        raise
+    text = payload.get("text")
+    if not isinstance(text, str):
+        raise InputRejectedError("the transcription was empty")
+    return TranscriptOut(text=text)

@@ -300,3 +300,23 @@ def test_request_budget_stops_retries_and_the_fallback() -> None:
             budget_seconds=25,
         )
     assert [call["model"] for call in client.models.calls] == ["primary"]
+
+
+def test_stream_budget_is_the_wait_for_the_first_token() -> None:
+    clock = {"now": 0.0}
+
+    class _Models:
+        def generate_content_stream(self, **_kwargs: object) -> Iterator[Any]:
+            clock["now"] = 30
+            yield types.GenerateContentResponse()
+
+    class _Client:
+        models = _Models()
+
+    gateway = GeminiGateway(
+        _Client(), max_retries=0, sleep=lambda _seconds: None, clock=lambda: clock["now"]
+    )
+    with pytest.raises(AiBusy):
+        list(
+            gateway.stream_chat("primary", "system", [], [], first_token_seconds=25, max_seconds=60)
+        )
