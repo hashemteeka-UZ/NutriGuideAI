@@ -20,6 +20,7 @@ from pydantic import SecretStr
 
 from app.ai.gateway import (
     AiBlocked,
+    AiBusy,
     AiDisabled,
     AiQuotaExceeded,
     AiUnavailable,
@@ -229,7 +230,7 @@ def _once(*outcomes: Any) -> tuple[GeminiGateway, FakeClient]:
     return GeminiGateway(client, max_retries=0, sleep=lambda _seconds: None), client
 
 
-def test_fallback_runs_only_after_the_primary_retries_end_in_503_or_504() -> None:
+def test_fallback_runs_after_503_504_or_404() -> None:
     gw, client = _once(api_error(503), response("json_ok.json"))
     parsed, model = generate_with_fallback(
         gw, model="primary", fallback="backup", system="s", parts=["x"], response_schema=SCHEMA
@@ -253,3 +254,49 @@ def test_fallback_is_skipped_for_other_failures_and_when_unset() -> None:
             gw, model="primary", fallback="", system="s", parts=["x"], response_schema=SCHEMA
         )
     assert len(client.models.calls) == 1
+
+
+def test_404_switches_to_the_fallback() -> None:
+    gw, client = _once(api_error(404), response("json_ok.json"))
+    _parsed, model = generate_with_fallback(
+        gw, model="primary", fallback="backup", system="s", parts=["x"], response_schema=SCHEMA
+    )
+    assert model == "backup"
+    assert [call["model"] for call in client.models.calls] == ["primary", "backup"]
+
+
+def test_request_budget_stops_retries_and_the_fallback() -> None:
+    clock = {"now": 0.0}
+
+    class _Slow(FakeClient):
+        def __init__(self) -> None:
+            super().__init__(api_error(503), response("json_ok.json"))
+
+        def generate(self) -> None:
+            clock["now"] += 30
+
+    client = _Slow()
+    original = client.models.generate_content
+
+    def generate_content(**kwargs: Any) -> Any:
+        client.generate()
+        return original(**kwargs)
+
+    client.models.generate_content = generate_content  # type: ignore[method-assign]
+    gateway = GeminiGateway(
+        client,
+        max_retries=2,
+        sleep=lambda seconds: clock.__setitem__("now", clock["now"] + seconds),
+        clock=lambda: clock["now"],
+    )
+    with pytest.raises(AiBusy):
+        generate_with_fallback(
+            gateway,
+            model="primary",
+            fallback="backup",
+            system="s",
+            parts=["x"],
+            response_schema=SCHEMA,
+            budget_seconds=25,
+        )
+    assert [call["model"] for call in client.models.calls] == ["primary"]

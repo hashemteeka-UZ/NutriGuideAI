@@ -13,7 +13,7 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 from starlette.types import ASGIApp, Receive, Scope, Send
 
-from app.ai.gateway import AiBlocked, AiDisabled, AiQuotaExceeded, AiUnavailable
+from app.ai.gateway import AiBlocked, AiBusy, AiDisabled, AiQuotaExceeded, AiUnavailable
 from app.api.observability import API_LOGGER_NAME, request_id_var
 from app.api.schemas.common import ProblemDetail, ValidationIssue
 from app.services.ai_access import (
@@ -93,6 +93,7 @@ SERVICE_ERRORS: Mapping[type[Exception], tuple[int, str]] = {
     AiAgeRestrictedError: (403, "AI_AGE_RESTRICTED"),
     DailyQuotaExceededError: (429, "AI_QUOTA_EXCEEDED"),
     AiQuotaExceeded: (503, "AI_BUSY"),
+    AiBusy: (503, "AI_BUSY"),
     ProjectQuotaExceededError: (503, "AI_BUSY"),
     AiUnavailable: (503, "AI_UNAVAILABLE"),
     AiBlocked: (422, "AI_BLOCKED"),

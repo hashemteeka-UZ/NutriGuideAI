@@ -10,6 +10,7 @@ from PIL import Image
 from pydantic import SecretStr
 from sqlalchemy.orm import Session
 
+from app.ai.gateway import AiBusy
 from app.api.routers.vision import get_vision_gateway
 from app.core.config import Settings, get_settings
 from app.db.models import Ingredient, IngredientAlias, Meal, MealIngredient
@@ -148,7 +149,7 @@ def test_not_food(client: TestClient) -> None:
     assert body["is_food"] is False
     assert body["items"] == []
     assert body["candidates"] == []
-    assert body["model"] == "gemini-3.8-flash"
+    assert body["model"] == "gemini-3.1-flash-lite"
 
 
 def test_catalog_hit_and_unmatched_item(client: TestClient, api_session: Session) -> None:
@@ -211,3 +212,22 @@ def test_catalog_hit_and_unmatched_item(client: TestClient, api_session: Session
     missed = _post(client, headers, _jpeg())
     assert missed.status_code == 200, missed.text
     assert missed.json()["items"][0]["ingredient_id"] is None
+
+
+class _BusyGateway:
+    def generate_json(self, *_args: object, **_kwargs: object) -> dict[str, object]:
+        raise AiBusy("Gemini request budget exhausted")
+
+
+def test_request_budget_is_busy_and_releases_the_quota(client: TestClient) -> None:
+    _enable(client.app, FOOD, limit=1)
+    client.app.dependency_overrides[get_vision_gateway] = lambda: _BusyGateway()
+    headers = _auth(client, "vision-busy@example.com")
+    _profile(client, headers)
+    assert client.post("/api/v1/ai/consent", headers=headers).status_code == 200
+    first = _post(client, headers, _jpeg())
+    second = _post(client, headers, _jpeg())
+    assert first.status_code == 503
+    assert first.json()["code"] == "AI_BUSY"
+    assert second.status_code == 503
+    assert second.json()["code"] == "AI_BUSY"

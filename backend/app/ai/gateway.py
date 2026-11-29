@@ -56,6 +56,10 @@ class AiQuotaExceeded(AiError):  # noqa: N818 - names fixed by the v2 spec
     """Gemini kept answering 429 (the project's upstream quota, not the user's daily one)."""
 
 
+class AiBusy(AiError):  # noqa: N818 - the request budget ran out
+    """Retries and the fallback model used the whole request budget."""
+
+
 class AiBlocked(AiError):  # noqa: N818 - names fixed by the v2 spec
     """The model refused the prompt or stopped its answer for safety."""
 
@@ -113,6 +117,7 @@ class AiGateway(Protocol):
         system: str,
         parts: Sequence[Part],
         response_schema: Mapping[str, Any],
+        deadline: float | None = None,
     ) -> dict[str, Any]: ...
 
     def stream_chat(
@@ -181,10 +186,13 @@ class GeminiGateway:
         *,
         max_retries: int,
         sleep: Callable[[float], None] = time.sleep,
+        clock: Callable[[], float] = time.perf_counter,
     ) -> None:
         self._client = client
         self._max_retries = max_retries
         self._sleep = sleep
+        self._clock = clock
+        self._deadline: float | None = None
 
     @classmethod
     def from_settings(cls, settings: Settings) -> GeminiGateway:
@@ -193,17 +201,31 @@ class GeminiGateway:
         key = settings.GEMINI_API_KEY.get_secret_value()
         if not key:
             raise AiDisabled("GEMINI_API_KEY is empty")
+        per_call = min(settings.GEMINI_TIMEOUT_SECONDS, settings.GEMINI_REQUEST_BUDGET_SECONDS)
         client = genai.Client(
             api_key=key,
-            http_options=types.HttpOptions(timeout=int(settings.GEMINI_TIMEOUT_SECONDS * 1000)),
+            http_options=types.HttpOptions(timeout=int(per_call * 1000)),
         )
         return cls(client, max_retries=settings.GEMINI_MAX_RETRIES)
+
+    def _remaining(self) -> float | None:
+        if self._deadline is None:
+            return None
+        return self._deadline - self._clock()
+
+    def _ensure_time(self) -> None:
+        remaining = self._remaining()
+        if remaining is not None and remaining <= 0:
+            raise AiBusy("Gemini request budget exhausted")
 
     def _with_retries[T](self, call: Callable[[], T]) -> T:
         attempt = 0
         while True:
+            self._ensure_time()
             try:
                 return call()
+            except AiBusy:
+                raise
             except genai_errors.APIError as exc:
                 retryable = exc.code in RETRY_STATUSES
                 if not retryable or attempt >= self._max_retries:
@@ -213,7 +235,11 @@ class GeminiGateway:
             except (httpx.TimeoutException, httpx.TransportError) as exc:
                 if attempt >= self._max_retries:
                     raise AiUnavailable(f"Gemini unreachable: {type(exc).__name__}") from exc
-            self._sleep(BACKOFF_SECONDS * (2**attempt))
+            delay = BACKOFF_SECONDS * (2**attempt)
+            remaining = self._remaining()
+            if remaining is not None and delay >= remaining:
+                raise AiBusy("Gemini request budget exhausted")
+            self._sleep(delay)
             attempt += 1
 
     def generate_json(
@@ -222,6 +248,7 @@ class GeminiGateway:
         system: str,
         parts: Sequence[Part],
         response_schema: Mapping[str, Any],
+        deadline: float | None = None,
     ) -> dict[str, Any]:
         """One structured answer that matches response_schema (a JSON schema)."""
         config = types.GenerateContentConfig(
@@ -230,13 +257,18 @@ class GeminiGateway:
             response_json_schema=dict(response_schema),
         )
         contents = [types.Content(role="user", parts=[_sdk_part(part) for part in parts])]
-        started = time.perf_counter()
-        response = self._with_retries(
-            lambda: self._client.models.generate_content(
-                model=model, contents=contents, config=config
+        started = self._clock()
+        previous = self._deadline
+        self._deadline = deadline
+        try:
+            response = self._with_retries(
+                lambda: self._client.models.generate_content(
+                    model=model, contents=contents, config=config
+                )
             )
-        )
-        logger.info("gemini json model=%s seconds=%.3f", model, time.perf_counter() - started)
+        finally:
+            self._deadline = previous
+        logger.info("gemini json model=%s seconds=%.3f", model, self._clock() - started)
         _raise_if_blocked(response)
         try:
             parsed = json.loads(response.text or "")
@@ -284,12 +316,12 @@ class GeminiGateway:
             raise AiUnavailable(f"Gemini stream broke: {type(exc).__name__}") from exc
 
 
-_OVERLOAD_STATUSES: Final = frozenset({503, 504})
+_SWITCH_STATUSES: Final = frozenset({404, 503, 504})
 
 
-def _overload(exc: AiUnavailable) -> bool:
+def _should_switch(exc: AiUnavailable) -> bool:
     cause = exc.__cause__
-    return isinstance(cause, genai_errors.APIError) and cause.code in _OVERLOAD_STATUSES
+    return isinstance(cause, genai_errors.APIError) and cause.code in _SWITCH_STATUSES
 
 
 def generate_with_fallback(
@@ -300,18 +332,31 @@ def generate_with_fallback(
     system: str,
     parts: Sequence[Part],
     response_schema: Mapping[str, Any],
+    budget_seconds: float = 25,
 ) -> tuple[dict[str, Any], str]:
-    """The primary model, then `fallback` only after its retries ended in 503 or 504.
+    """The primary model, then `fallback` after 404, 503 or 504, inside one time budget.
 
     Returns the parsed object and the model id that actually answered.
     """
+    clock = getattr(gateway, "_clock", time.perf_counter)
+    deadline = clock() + budget_seconds
     try:
-        return gateway.generate_json(model, system, parts, response_schema), model
+        return (
+            gateway.generate_json(model, system, parts, response_schema, deadline=deadline),
+            model,
+        )
+    except AiBusy:
+        raise
     except AiUnavailable as exc:
-        if not fallback or fallback == model or not _overload(exc):
+        if not fallback or fallback == model or not _should_switch(exc):
             raise
+        if clock() >= deadline:
+            raise AiBusy("Gemini request budget exhausted") from exc
         logger.info("gemini fallback from=%s to=%s", model, fallback)
-        return gateway.generate_json(fallback, system, parts, response_schema), fallback
+        return (
+            gateway.generate_json(fallback, system, parts, response_schema, deadline=deadline),
+            fallback,
+        )
 
 
 @lru_cache

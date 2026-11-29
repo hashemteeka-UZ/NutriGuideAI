@@ -430,6 +430,7 @@ def _ask(
         gateway,
         model=settings.GEMINI_VISION_MODEL,
         fallback=settings.GEMINI_FALLBACK_MODEL.strip(),
+        budget_seconds=settings.GEMINI_REQUEST_BUDGET_SECONDS,
         system=system,
         parts=[MediaPart(image, "image/jpeg")],
         response_schema=schema,

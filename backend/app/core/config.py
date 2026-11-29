@@ -32,12 +32,14 @@ class Settings(BaseSettings):
     # v2 smart assistant. The key lives only here (backend .env), never in the app or git.
     AI_ENABLED: bool = True
     GEMINI_API_KEY: SecretStr | None = None
-    GEMINI_CHAT_MODEL: str = "gemini-3.8-flash"
-    GEMINI_VISION_MODEL: str = "gemini-3.8-flash"
-    # Used only after the primary model's retries end in 503 or 504. Empty means no fallback.
-    GEMINI_FALLBACK_MODEL: str = ""
+    GEMINI_CHAT_MODEL: str = "gemini-3.1-flash-lite"
+    GEMINI_VISION_MODEL: str = "gemini-3.1-flash-lite"
+    # Used after the primary model answers 404, 503 or 504. Empty means no fallback.
+    GEMINI_FALLBACK_MODEL: str = "gemini-3.5-flash"
     GEMINI_TIMEOUT_SECONDS: float = 30.0
     GEMINI_MAX_RETRIES: int = 2
+    # One user request, including retries and the fallback model.
+    GEMINI_REQUEST_BUDGET_SECONDS: float = 25.0
     AI_CHAT_DAILY_LIMIT: int = 30
     AI_VISION_DAILY_LIMIT: int = 10
     # Project-wide caps per Pacific day; set to about 80% of the Gemini project's daily limit.

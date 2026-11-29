@@ -148,8 +148,8 @@ def test_service_error_codes_are_unique() -> None:
         counts[code] = counts.get(code, 0) + 1
     # Empty search, a plan date outside the window, and InputRejectedError use VALIDATION_ERROR.
     assert counts["VALIDATION_ERROR"] == 3
-    # Gemini's own 429 and our project-wide cap both mean AI is busy for everyone.
-    assert counts["AI_BUSY"] == 2
+    # Gemini's own 429, the request budget, and our project-wide cap mean AI is busy.
+    assert counts["AI_BUSY"] == 3
     assert {code for code, count in counts.items() if count > 1} == {"VALIDATION_ERROR", "AI_BUSY"}
 
 
