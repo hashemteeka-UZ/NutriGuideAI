@@ -2399,8 +2399,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get healthEmptyBody => 'سجّل قراءتك الأولى لتتابع تغيّرها مع أكلك';
 
   @override
-  String get healthUrgentBanner =>
-      'راجع طبيبك أو اتصل بالإسعاف إذا شعرت بأعراض';
+  String healthUrgentBanner(String number) {
+    return 'راجع طبيبك أو اتصل بالإسعاف $number إذا شعرت بأعراض';
+  }
 
   @override
   String get healthPending => 'بانتظار الرفع';
@@ -2836,8 +2837,97 @@ class AppLocalizationsAr extends AppLocalizations {
       'أعد القياس بعد 5 دقائق وأنت مرتاح. إذا استمرت أو شعرت بأعراض، راجع طبيبك.';
 
   @override
-  String get devicesCallAmbulance => 'اتصال بالإسعاف';
+  String devicesCallAmbulance(String number) {
+    return 'اتصال بالإسعاف $number';
+  }
 
   @override
   String get devicesMorning => 'ملخص الصباح عند الاستيقاظ';
+
+  @override
+  String get visionGuideTitle => 'صوّر الطبق من الأعلى';
+
+  @override
+  String get visionGuideBody => 'صوّر الطبق من الأعلى وفي إضاءة جيدة';
+
+  @override
+  String get visionCamera => 'الكاميرا';
+
+  @override
+  String get visionGallery => 'المعرض';
+
+  @override
+  String get visionAnalysing => 'نتعرف على المكونات...';
+
+  @override
+  String get visionCancel => 'إلغاء';
+
+  @override
+  String get visionNotFood => 'هذه الصورة ليست طبق طعام';
+
+  @override
+  String get visionDisabled => 'التعرف بالصورة متوقف على هذا الخادم';
+
+  @override
+  String visionQuota(String when) {
+    return 'انتهت محاولات اليوم. تتجدد عند $when';
+  }
+
+  @override
+  String get visionOffline => 'التعرّف على الصورة يحتاج اتصالاً بالشبكة';
+
+  @override
+  String get visionConsent =>
+      'نرسل الصورة إلى نموذج للتعرّف على الطعام، بلا اسمك أو بريدك';
+
+  @override
+  String get visionConsentAccept => 'أوافق';
+
+  @override
+  String get visionNoneOfThese => 'ليست أيًا منها';
+
+  @override
+  String get visionAddIngredient => 'أضف مكونًا';
+
+  @override
+  String get visionLogMeal => 'سجّل الوجبة';
+
+  @override
+  String get visionPortionSmall => 'صغيرة';
+
+  @override
+  String get visionPortionMedium => 'متوسطة';
+
+  @override
+  String get visionPortionLarge => 'كبيرة';
+
+  @override
+  String get visionAnchorFist => 'قبضة يد ≈ 150 غ';
+
+  @override
+  String get visionAnchorCup => 'كوب ≈ 240 غ';
+
+  @override
+  String get visionAnchorSpoon => 'ملعقة كبيرة ≈ 15 غ';
+
+  @override
+  String get visionConfidenceLow => 'ثقة منخفضة';
+
+  @override
+  String get visionConfidenceMedium => 'ثقة متوسطة';
+
+  @override
+  String get visionConfidenceHigh => 'ثقة عالية';
+
+  @override
+  String get visionUnmatched => 'اختر المكوّن من البحث قبل التسجيل';
+
+  @override
+  String get visionSafe => 'مناسبة لخطتك';
+
+  @override
+  String get visionReview => 'راجعها قبل التسجيل';
+
+  @override
+  String get visionDelete => 'حذف';
 }

@@ -14,6 +14,7 @@ import '../../../core/db/app_database.dart';
 import '../../../core/db/database_key_store.dart';
 import '../../../core/db/database_opener.dart';
 import '../../../core/db/database_provider.dart';
+import '../../../core/emergency.dart';
 import '../../../core/locale/locale_controller.dart';
 import '../../../core/storage/secure_store.dart';
 import '../../../core/sync/outbox_store.dart';
@@ -288,9 +289,7 @@ class HealthSync {
             : 'Measure again after 5 minutes while resting. If it stays high or you feel symptoms, see your doctor.',
         route: '/health',
         actionId: urgent ? 'ambulance' : null,
-        actionLabel: urgent
-            ? (arabic ? 'اتصال بالإسعاف' : 'Call an ambulance')
-            : null,
+        actionLabel: urgent ? ambulanceActionLabel(arabic: arabic) : null,
       );
     }
     if (!morning) {

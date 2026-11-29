@@ -4216,8 +4216,8 @@ abstract class AppLocalizations {
   /// No description provided for @healthUrgentBanner.
   ///
   /// In ar, this message translates to:
-  /// **'راجع طبيبك أو اتصل بالإسعاف إذا شعرت بأعراض'**
-  String get healthUrgentBanner;
+  /// **'راجع طبيبك أو اتصل بالإسعاف {number} إذا شعرت بأعراض'**
+  String healthUrgentBanner(String number);
 
   /// No description provided for @healthPending.
   ///
@@ -5026,14 +5026,182 @@ abstract class AppLocalizations {
   /// No description provided for @devicesCallAmbulance.
   ///
   /// In ar, this message translates to:
-  /// **'اتصال بالإسعاف'**
-  String get devicesCallAmbulance;
+  /// **'اتصال بالإسعاف {number}'**
+  String devicesCallAmbulance(String number);
 
   /// No description provided for @devicesMorning.
   ///
   /// In ar, this message translates to:
   /// **'ملخص الصباح عند الاستيقاظ'**
   String get devicesMorning;
+
+  /// No description provided for @visionGuideTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'صوّر الطبق من الأعلى'**
+  String get visionGuideTitle;
+
+  /// No description provided for @visionGuideBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'صوّر الطبق من الأعلى وفي إضاءة جيدة'**
+  String get visionGuideBody;
+
+  /// No description provided for @visionCamera.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكاميرا'**
+  String get visionCamera;
+
+  /// No description provided for @visionGallery.
+  ///
+  /// In ar, this message translates to:
+  /// **'المعرض'**
+  String get visionGallery;
+
+  /// No description provided for @visionAnalysing.
+  ///
+  /// In ar, this message translates to:
+  /// **'نتعرف على المكونات...'**
+  String get visionAnalysing;
+
+  /// No description provided for @visionCancel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء'**
+  String get visionCancel;
+
+  /// No description provided for @visionNotFood.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه الصورة ليست طبق طعام'**
+  String get visionNotFood;
+
+  /// No description provided for @visionDisabled.
+  ///
+  /// In ar, this message translates to:
+  /// **'التعرف بالصورة متوقف على هذا الخادم'**
+  String get visionDisabled;
+
+  /// No description provided for @visionQuota.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهت محاولات اليوم. تتجدد عند {when}'**
+  String visionQuota(String when);
+
+  /// No description provided for @visionOffline.
+  ///
+  /// In ar, this message translates to:
+  /// **'التعرّف على الصورة يحتاج اتصالاً بالشبكة'**
+  String get visionOffline;
+
+  /// No description provided for @visionConsent.
+  ///
+  /// In ar, this message translates to:
+  /// **'نرسل الصورة إلى نموذج للتعرّف على الطعام، بلا اسمك أو بريدك'**
+  String get visionConsent;
+
+  /// No description provided for @visionConsentAccept.
+  ///
+  /// In ar, this message translates to:
+  /// **'أوافق'**
+  String get visionConsentAccept;
+
+  /// No description provided for @visionNoneOfThese.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليست أيًا منها'**
+  String get visionNoneOfThese;
+
+  /// No description provided for @visionAddIngredient.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف مكونًا'**
+  String get visionAddIngredient;
+
+  /// No description provided for @visionLogMeal.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل الوجبة'**
+  String get visionLogMeal;
+
+  /// No description provided for @visionPortionSmall.
+  ///
+  /// In ar, this message translates to:
+  /// **'صغيرة'**
+  String get visionPortionSmall;
+
+  /// No description provided for @visionPortionMedium.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسطة'**
+  String get visionPortionMedium;
+
+  /// No description provided for @visionPortionLarge.
+  ///
+  /// In ar, this message translates to:
+  /// **'كبيرة'**
+  String get visionPortionLarge;
+
+  /// No description provided for @visionAnchorFist.
+  ///
+  /// In ar, this message translates to:
+  /// **'قبضة يد ≈ 150 غ'**
+  String get visionAnchorFist;
+
+  /// No description provided for @visionAnchorCup.
+  ///
+  /// In ar, this message translates to:
+  /// **'كوب ≈ 240 غ'**
+  String get visionAnchorCup;
+
+  /// No description provided for @visionAnchorSpoon.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملعقة كبيرة ≈ 15 غ'**
+  String get visionAnchorSpoon;
+
+  /// No description provided for @visionConfidenceLow.
+  ///
+  /// In ar, this message translates to:
+  /// **'ثقة منخفضة'**
+  String get visionConfidenceLow;
+
+  /// No description provided for @visionConfidenceMedium.
+  ///
+  /// In ar, this message translates to:
+  /// **'ثقة متوسطة'**
+  String get visionConfidenceMedium;
+
+  /// No description provided for @visionConfidenceHigh.
+  ///
+  /// In ar, this message translates to:
+  /// **'ثقة عالية'**
+  String get visionConfidenceHigh;
+
+  /// No description provided for @visionUnmatched.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر المكوّن من البحث قبل التسجيل'**
+  String get visionUnmatched;
+
+  /// No description provided for @visionSafe.
+  ///
+  /// In ar, this message translates to:
+  /// **'مناسبة لخطتك'**
+  String get visionSafe;
+
+  /// No description provided for @visionReview.
+  ///
+  /// In ar, this message translates to:
+  /// **'راجعها قبل التسجيل'**
+  String get visionReview;
+
+  /// No description provided for @visionDelete.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف'**
+  String get visionDelete;
 }
 
 class _AppLocalizationsDelegate

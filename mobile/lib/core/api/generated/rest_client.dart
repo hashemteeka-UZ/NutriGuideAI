@@ -22,6 +22,7 @@ import 'clients/meals_client.dart';
 import 'clients/products_client.dart';
 import 'clients/reference_client.dart';
 import 'clients/sync_client.dart';
+import 'clients/vision_client.dart';
 import 'clients/water_client.dart';
 import 'clients/weights_client.dart';
 
@@ -56,6 +57,7 @@ class RestClient {
   ProductsClient? _products;
   ReferenceClient? _reference;
   SyncClient? _sync;
+  VisionClient? _vision;
   WaterClient? _water;
   WeightsClient? _weights;
 
@@ -94,6 +96,8 @@ class RestClient {
   ReferenceClient get reference => _reference ??= ReferenceClient(_dio, baseUrl: _baseUrl);
 
   SyncClient get sync => _sync ??= SyncClient(_dio, baseUrl: _baseUrl);
+
+  VisionClient get vision => _vision ??= VisionClient(_dio, baseUrl: _baseUrl);
 
   WaterClient get water => _water ??= WaterClient(_dio, baseUrl: _baseUrl);
 

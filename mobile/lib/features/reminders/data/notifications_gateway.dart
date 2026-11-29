@@ -6,6 +6,7 @@ import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest_all.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 
+import '../../../core/emergency.dart';
 import '../../../core/time/timezone_source.dart';
 
 /// What the reminders need from the platform; faked in tests.
@@ -238,7 +239,7 @@ final class PluginNotificationsGateway implements NotificationsGateway {
 
   Future<void> _dial() async {
     try {
-      await _settings.invokeMethod<void>('dial', '193');
+      await dialEmergency(_settings);
     } on Object {
       // The notification stays; the user can still call from the phone app.
     }

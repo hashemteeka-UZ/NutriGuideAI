@@ -13,12 +13,19 @@ import '../domain/product.dart';
 /// Values typed from the nutrition table of a product the lookup did not
 /// find. Pops with the graded product.
 class LabelFormScreen extends ConsumerStatefulWidget {
-  const LabelFormScreen({required this.barcode, super.key});
+  const LabelFormScreen({required this.barcode, this.initial, super.key});
 
   final String barcode;
+  final LabelDraft? initial;
 
   @override
   ConsumerState<LabelFormScreen> createState() => _LabelFormScreenState();
+}
+
+void _fill(TextEditingController controller, double? value) {
+  if (value != null) {
+    controller.text = value.toString();
+  }
 }
 
 class _LabelFormScreenState extends ConsumerState<LabelFormScreen> {
@@ -39,6 +46,25 @@ class _LabelFormScreenState extends ConsumerState<LabelFormScreen> {
   var _drink = false;
   var _busy = false;
   String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    final initial = widget.initial;
+    if (initial == null) {
+      return;
+    }
+    _name.text = initial.name ?? '';
+    _drink = initial.isDrink;
+    _fill(_values['kcal']!, initial.kcal);
+    _fill(_values['fat']!, initial.fatG);
+    _fill(_values['sat']!, initial.satFatG);
+    _fill(_values['sugars']!, initial.sugarsG);
+    _fill(_values['salt']!, initial.saltG);
+    _fill(_values['carbs']!, initial.carbsG);
+    _fill(_values['protein']!, initial.proteinG);
+    _fill(_values['serving']!, initial.servingG);
+  }
 
   @override
   void dispose() {

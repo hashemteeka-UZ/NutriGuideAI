@@ -2411,8 +2411,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Log your first reading to follow it alongside your food';
 
   @override
-  String get healthUrgentBanner =>
-      'See your doctor or call an ambulance if you have symptoms';
+  String healthUrgentBanner(String number) {
+    return 'See your doctor or call an ambulance on $number if you have symptoms';
+  }
 
   @override
   String get healthPending => 'Waiting to upload';
@@ -2849,8 +2850,98 @@ class AppLocalizationsEn extends AppLocalizations {
       'Measure again after 5 minutes while you are resting. If it stays high or you feel symptoms, see your doctor.';
 
   @override
-  String get devicesCallAmbulance => 'Call an ambulance';
+  String devicesCallAmbulance(String number) {
+    return 'Call an ambulance $number';
+  }
 
   @override
   String get devicesMorning => 'Morning summary at wake time';
+
+  @override
+  String get visionGuideTitle => 'Photograph the plate from above';
+
+  @override
+  String get visionGuideBody => 'Photograph the plate from above in good light';
+
+  @override
+  String get visionCamera => 'Camera';
+
+  @override
+  String get visionGallery => 'Gallery';
+
+  @override
+  String get visionAnalysing => 'Recognising the ingredients...';
+
+  @override
+  String get visionCancel => 'Cancel';
+
+  @override
+  String get visionNotFood => 'This photo is not a plate of food';
+
+  @override
+  String get visionDisabled => 'Photo recognition is turned off on this server';
+
+  @override
+  String visionQuota(String when) {
+    return 'Today\'s tries are used up. They reset at $when';
+  }
+
+  @override
+  String get visionOffline => 'Recognising a photo needs a network connection';
+
+  @override
+  String get visionConsent =>
+      'We send the photo to a model to recognise food, without your name or email';
+
+  @override
+  String get visionConsentAccept => 'I agree';
+
+  @override
+  String get visionNoneOfThese => 'None of these';
+
+  @override
+  String get visionAddIngredient => 'Add an ingredient';
+
+  @override
+  String get visionLogMeal => 'Log the meal';
+
+  @override
+  String get visionPortionSmall => 'Small';
+
+  @override
+  String get visionPortionMedium => 'Medium';
+
+  @override
+  String get visionPortionLarge => 'Large';
+
+  @override
+  String get visionAnchorFist => 'A fist ≈ 150 g';
+
+  @override
+  String get visionAnchorCup => 'A cup ≈ 240 g';
+
+  @override
+  String get visionAnchorSpoon => 'A tablespoon ≈ 15 g';
+
+  @override
+  String get visionConfidenceLow => 'Low confidence';
+
+  @override
+  String get visionConfidenceMedium => 'Medium confidence';
+
+  @override
+  String get visionConfidenceHigh => 'High confidence';
+
+  @override
+  String get visionUnmatched =>
+      'Choose the ingredient from search before logging';
+
+  @override
+  String get visionSafe => 'Fits your plan';
+
+  @override
+  String get visionReview => 'Review it before logging';
+
+  @override
+  String get visionDelete => 'Delete';
 }

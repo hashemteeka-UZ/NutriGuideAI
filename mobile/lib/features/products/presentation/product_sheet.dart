@@ -219,9 +219,13 @@ class ProductNotFound extends StatelessWidget {
         OutlinedButton.icon(
           key: const Key('product-photo-label'),
           style: OutlinedButton.styleFrom(minimumSize: const Size(48, 52)),
-          onPressed: null,
+          onPressed: () {
+            final router = GoRouter.of(context);
+            Navigator.of(context).pop();
+            unawaited(router.push('/scan/label-photo/$barcode'));
+          },
           icon: const Icon(Icons.photo_camera_outlined),
-          label: Text('${l10n.productPhotoLabel} · ${l10n.smartSoon}'),
+          label: Text(l10n.productPhotoLabel),
         ),
         const SizedBox(height: 10),
         FilledButton.icon(

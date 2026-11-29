@@ -12,6 +12,7 @@ import 'package:nutriguide/core/api/generated/models/ai_status_out.dart';
 import 'package:nutriguide/core/api/generated/models/allergen_choice.dart';
 import 'package:nutriguide/core/api/generated/models/alternative.dart';
 import 'package:nutriguide/core/api/generated/models/carb_band_out.dart';
+import 'package:nutriguide/core/api/generated/models/catalog_candidate.dart';
 import 'package:nutriguide/core/api/generated/models/catalog_snapshot.dart';
 import 'package:nutriguide/core/api/generated/models/code_name.dart';
 import 'package:nutriguide/core/api/generated/models/condition_choice.dart';
@@ -26,18 +27,23 @@ import 'package:nutriguide/core/api/generated/models/exceeded_limit_out.dart';
 import 'package:nutriguide/core/api/generated/models/group_mean_out.dart';
 import 'package:nutriguide/core/api/generated/models/health_reading_out.dart';
 import 'package:nutriguide/core/api/generated/models/health_response.dart';
+import 'package:nutriguide/core/api/generated/models/ingredient_alternative.dart';
 import 'package:nutriguide/core/api/generated/models/ingredient_choice.dart';
 import 'package:nutriguide/core/api/generated/models/ingredient_hit.dart';
 import 'package:nutriguide/core/api/generated/models/ingredient_page.dart';
 import 'package:nutriguide/core/api/generated/models/interaction_out.dart';
+import 'package:nutriguide/core/api/generated/models/label_per100.dart';
+import 'package:nutriguide/core/api/generated/models/label_vision_out.dart';
 import 'package:nutriguide/core/api/generated/models/meal_detail.dart';
 import 'package:nutriguide/core/api/generated/models/meal_ingredient_out.dart';
 import 'package:nutriguide/core/api/generated/models/meal_page.dart';
 import 'package:nutriguide/core/api/generated/models/meal_pref.dart';
 import 'package:nutriguide/core/api/generated/models/meal_summary.dart';
+import 'package:nutriguide/core/api/generated/models/meal_vision_out.dart';
 import 'package:nutriguide/core/api/generated/models/meal_window.dart';
 import 'package:nutriguide/core/api/generated/models/nutrient_amount.dart';
 import 'package:nutriguide/core/api/generated/models/nutrient_totals.dart';
+import 'package:nutriguide/core/api/generated/models/nutrition_preview.dart';
 import 'package:nutriguide/core/api/generated/models/per100.dart';
 import 'package:nutriguide/core/api/generated/models/plan_item_out.dart';
 import 'package:nutriguide/core/api/generated/models/plan_stats.dart';
@@ -48,6 +54,7 @@ import 'package:nutriguide/core/api/generated/models/profile.dart';
 import 'package:nutriguide/core/api/generated/models/profile_state.dart';
 import 'package:nutriguide/core/api/generated/models/reading_insights_out.dart';
 import 'package:nutriguide/core/api/generated/models/reference.dart';
+import 'package:nutriguide/core/api/generated/models/safety_verdict.dart';
 import 'package:nutriguide/core/api/generated/models/screening.dart';
 import 'package:nutriguide/core/api/generated/models/shopping_item.dart';
 import 'package:nutriguide/core/api/generated/models/shopping_list.dart';
@@ -62,6 +69,7 @@ import 'package:nutriguide/core/api/generated/models/token_pair.dart';
 import 'package:nutriguide/core/api/generated/models/traffic_light_basis.dart';
 import 'package:nutriguide/core/api/generated/models/traffic_lights.dart';
 import 'package:nutriguide/core/api/generated/models/unmet_minimum_out.dart';
+import 'package:nutriguide/core/api/generated/models/vision_item.dart';
 import 'package:nutriguide/core/api/generated/models/water_day.dart';
 import 'package:nutriguide/core/api/generated/models/water_goal.dart';
 import 'package:nutriguide/core/api/generated/models/water_log_out.dart';
@@ -258,6 +266,33 @@ void main() {
 }
 ''');
       final model = CarbBandOut.fromJson(
+        Map<String, Object?>.from(example as Map<String, dynamic>),
+      );
+      final back = model.toJson();
+      expect(canonicalize(back), canonicalize(example));
+    });
+
+    test('CatalogCandidate example round-trips', () {
+      final example = jsonDecode(r'''
+{
+  "meal_id": 42,
+  "name": "شكشوكة",
+  "nutrition": {
+    "carbs_g": 22.0,
+    "complete": true,
+    "energy_kcal": 320.0,
+    "fat_g": 16.0,
+    "protein_g": 18.0,
+    "sodium_mg": 410.0
+  },
+  "safety": {
+    "codes": [],
+    "eligible": true
+  },
+  "score": 0.82
+}
+''');
+      final model = CatalogCandidate.fromJson(
         Map<String, Object?>.from(example as Map<String, dynamic>),
       );
       final back = model.toJson();
@@ -1017,6 +1052,20 @@ void main() {
       expect(canonicalize(back), canonicalize(example));
     });
 
+    test('IngredientAlternative example round-trips', () {
+      final example = jsonDecode(r'''
+{
+  "ingredient_id": 8,
+  "label": "بياض البيض"
+}
+''');
+      final model = IngredientAlternative.fromJson(
+        Map<String, Object?>.from(example as Map<String, dynamic>),
+      );
+      final back = model.toJson();
+      expect(canonicalize(back), canonicalize(example));
+    });
+
     test('IngredientChoice example round-trips', () {
       final example = jsonDecode(r'''
 {
@@ -1076,6 +1125,51 @@ void main() {
 }
 ''');
       final model = InteractionOut.fromJson(
+        Map<String, Object?>.from(example as Map<String, dynamic>),
+      );
+      final back = model.toJson();
+      expect(canonicalize(back), canonicalize(example));
+    });
+
+    test('LabelPer100 example round-trips', () {
+      final example = jsonDecode(r'''
+{
+  "carbs_g": 57.5,
+  "energy_kcal": 539.0,
+  "fat_g": 30.9,
+  "protein_g": 6.3,
+  "salt_g": 0.107,
+  "sat_fat_g": 10.6,
+  "sodium_mg": 42.8,
+  "sugars_g": 56.3
+}
+''');
+      final model = LabelPer100.fromJson(
+        Map<String, Object?>.from(example as Map<String, dynamic>),
+      );
+      final back = model.toJson();
+      expect(canonicalize(back), canonicalize(example));
+    });
+
+    test('LabelVisionOut example round-trips', () {
+      final example = jsonDecode(r'''
+{
+  "is_drink": false,
+  "model": "gemini-3.8-flash",
+  "name": "نوتيلا",
+  "per100": {
+    "carbs_g": 57.5,
+    "energy_kcal": 539.0,
+    "fat_g": 30.9,
+    "protein_g": 6.3,
+    "salt_g": 0.107,
+    "sat_fat_g": 10.6,
+    "sodium_mg": 42.8,
+    "sugars_g": 56.3
+  }
+}
+''');
+      final model = LabelVisionOut.fromJson(
         Map<String, Object?>.from(example as Map<String, dynamic>),
       );
       final back = model.toJson();
@@ -1287,6 +1381,71 @@ void main() {
       expect(canonicalize(back), canonicalize(example));
     });
 
+    test('MealVisionOut example round-trips', () {
+      final example = jsonDecode(r'''
+{
+  "candidates": [
+    {
+      "meal_id": 42,
+      "name": "شكشوكة",
+      "nutrition": {
+        "carbs_g": 22.0,
+        "complete": true,
+        "energy_kcal": 320.0,
+        "fat_g": 16.0,
+        "protein_g": 18.0,
+        "sodium_mg": 410.0
+      },
+      "safety": {
+        "codes": [],
+        "eligible": true
+      },
+      "score": 0.82
+    }
+  ],
+  "confidence": "high",
+  "dish_name_ar": "شكشوكة",
+  "dish_name_en": "shakshuka",
+  "is_food": true,
+  "items": [
+    {
+      "alternatives": [
+        {
+          "ingredient_id": 8,
+          "label": "بياض البيض"
+        }
+      ],
+      "confidence": "medium",
+      "grams": 100.0,
+      "ingredient_id": 7,
+      "ingredient_label": "بيض",
+      "name_ar": "بيض",
+      "name_en": "egg"
+    }
+  ],
+  "model": "gemini-3.8-flash",
+  "nutrition": {
+    "carbs_g": 22.0,
+    "complete": true,
+    "energy_kcal": 320.0,
+    "fat_g": 16.0,
+    "protein_g": 18.0,
+    "sodium_mg": 410.0
+  },
+  "safety": {
+    "codes": [],
+    "eligible": true
+  },
+  "slot": "LUNCH"
+}
+''');
+      final model = MealVisionOut.fromJson(
+        Map<String, Object?>.from(example as Map<String, dynamic>),
+      );
+      final back = model.toJson();
+      expect(canonicalize(back), canonicalize(example));
+    });
+
     test('MealWindow example round-trips', () {
       final example = jsonDecode(r'''
 {
@@ -1332,6 +1491,24 @@ void main() {
 }
 ''');
       final model = NutrientTotals.fromJson(
+        Map<String, Object?>.from(example as Map<String, dynamic>),
+      );
+      final back = model.toJson();
+      expect(canonicalize(back), canonicalize(example));
+    });
+
+    test('NutritionPreview example round-trips', () {
+      final example = jsonDecode(r'''
+{
+  "carbs_g": 22.0,
+  "complete": true,
+  "energy_kcal": 320.0,
+  "fat_g": 16.0,
+  "protein_g": 18.0,
+  "sodium_mg": 410.0
+}
+''');
+      final model = NutritionPreview.fromJson(
         Map<String, Object?>.from(example as Map<String, dynamic>),
       );
       final back = model.toJson();
@@ -1826,6 +2003,20 @@ void main() {
 }
 ''');
       final model = Reference.fromJson(
+        Map<String, Object?>.from(example as Map<String, dynamic>),
+      );
+      final back = model.toJson();
+      expect(canonicalize(back), canonicalize(example));
+    });
+
+    test('SafetyVerdict example round-trips', () {
+      final example = jsonDecode(r'''
+{
+  "codes": [],
+  "eligible": true
+}
+''');
+      final model = SafetyVerdict.fromJson(
         Map<String, Object?>.from(example as Map<String, dynamic>),
       );
       final back = model.toJson();
@@ -2412,6 +2603,30 @@ void main() {
 }
 ''');
       final model = UnmetMinimumOut.fromJson(
+        Map<String, Object?>.from(example as Map<String, dynamic>),
+      );
+      final back = model.toJson();
+      expect(canonicalize(back), canonicalize(example));
+    });
+
+    test('VisionItem example round-trips', () {
+      final example = jsonDecode(r'''
+{
+  "alternatives": [
+    {
+      "ingredient_id": 8,
+      "label": "بياض البيض"
+    }
+  ],
+  "confidence": "medium",
+  "grams": 100.0,
+  "ingredient_id": 7,
+  "ingredient_label": "بيض",
+  "name_ar": "بيض",
+  "name_en": "egg"
+}
+''');
+      final model = VisionItem.fromJson(
         Map<String, Object?>.from(example as Map<String, dynamic>),
       );
       final back = model.toJson();

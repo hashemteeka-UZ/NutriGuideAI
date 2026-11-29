@@ -78,7 +78,7 @@ Future<void> showSmartAddSheet(BuildContext context) {
                 icon: Icons.photo_camera_rounded,
                 title: l10n.smartPhotoTitle,
                 hint: l10n.smartPhotoHint,
-                soon: true,
+                onTap: () => then(() => unawaited(router.push('/vision'))),
               ),
               SmartTile(
                 key: const Key('smart-scan'),

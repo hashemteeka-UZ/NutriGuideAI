@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/emergency.dart';
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/ui/kit.dart';
@@ -95,7 +96,8 @@ class UrgentBanner extends StatelessWidget {
             const SizedBox(width: 10),
             Expanded(
               child: Text(
-                AppLocalizations.of(context).healthUrgentBanner,
+                AppLocalizations.of(context)
+                    .healthUrgentBanner(emergencyNumber),
                 style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w700,

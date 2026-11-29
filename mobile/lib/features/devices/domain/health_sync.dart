@@ -180,7 +180,6 @@ String sleepLabel(int minutes, {bool arabic = true}) {
 
 /// Libyan emergency number. Phase D will make this configurable; the
 /// notification action uses the same constant.
-const ambulanceNumber = '193';
 
 /// One weight sample ready for `WEIGHT_PUT`.
 class PlannedWeight {

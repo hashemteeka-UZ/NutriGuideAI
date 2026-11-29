@@ -35,6 +35,8 @@ import '../features/today/presentation/about_screen.dart';
 import '../features/today/presentation/account_screen.dart';
 import '../features/today/presentation/delete_account_screen.dart';
 import '../features/today/presentation/today_screen.dart';
+import '../features/vision/presentation/label_photo_screen.dart';
+import '../features/vision/presentation/vision_screen.dart';
 import '../features/water/presentation/water_screen.dart';
 import 'shell.dart';
 
@@ -95,7 +97,9 @@ bool _signedInLocation(String location) {
     '/scan',
     '/scan/history',
   };
-  if (exact.contains(location) || location.startsWith('/scan/label/')) {
+  if (exact.contains(location) ||
+      location.startsWith('/scan/label/') ||
+      location.startsWith('/scan/label-photo/')) {
     return true;
   }
   if (location == '/log/meal' || location.startsWith('/plan/item/')) {
@@ -105,7 +109,8 @@ bool _signedInLocation(String location) {
       location == '/me/delete' ||
       location == '/me/about' ||
       location == '/me/reminders' ||
-      location == '/devices') {
+      location == '/devices' ||
+      location == '/vision') {
     return true;
   }
   return location == '/meals' || location.startsWith('/meals/');
@@ -310,6 +315,18 @@ final routerProvider = Provider<GoRouter>((ref) {
             },
           ),
           GoRoute(
+            path: 'label-photo/:barcode',
+            pageBuilder: (BuildContext context, GoRouterState state) {
+              return sharedAxisPage(
+                context,
+                state,
+                LabelPhotoScreen(
+                  barcode: state.pathParameters['barcode'] ?? '',
+                ),
+              );
+            },
+          ),
+          GoRoute(
             path: 'label/:barcode',
             pageBuilder: (BuildContext context, GoRouterState state) {
               return sharedAxisPage(
@@ -337,6 +354,12 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/devices',
         pageBuilder: (BuildContext context, GoRouterState state) {
           return sharedAxisPage(context, state, const DevicesRoute());
+        },
+      ),
+      GoRoute(
+        path: '/vision',
+        pageBuilder: (BuildContext context, GoRouterState state) {
+          return sharedAxisPage(context, state, const VisionScreen());
         },
       ),
       GoRoute(

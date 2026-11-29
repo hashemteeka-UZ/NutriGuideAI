@@ -70,7 +70,7 @@ void main() {
     expect(find.text('مرتفع جدًا'), findsOneWidget);
     expect(find.byKey(const Key('urgent-banner')), findsOneWidget);
     expect(
-      find.text('راجع طبيبك أو اتصل بالإسعاف إذا شعرت بأعراض'),
+      find.text('راجع طبيبك أو اتصل بالإسعاف 191 إذا شعرت بأعراض'),
       findsOneWidget,
     );
 

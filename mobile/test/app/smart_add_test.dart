@@ -44,7 +44,7 @@ void main() {
       expect(find.byKey(Key(key)), findsOneWidget);
     }
     expect(find.text('صوّر طبقك'), findsOneWidget);
-    expect(find.text('قريبًا'), findsNWidgets(3));
+    expect(find.text('قريبًا'), findsNWidgets(2));
     // A soon tile does nothing.
     await tester.tap(find.byKey(const Key('smart-voice')));
     await tester.pumpAndSettle();

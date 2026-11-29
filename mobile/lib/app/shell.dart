@@ -70,7 +70,7 @@ class AppShell extends StatelessWidget {
           tabs: items,
           center: SmartAddButton(
             onTap: () => unawaited(showSmartAddSheet(context)),
-            onLongPress: () => unawaited(showSmartAddSheet(context)),
+            onLongPress: () => unawaited(context.push('/vision')),
           ),
           index: navigationShell.currentIndex,
           onSelect: (int index) {

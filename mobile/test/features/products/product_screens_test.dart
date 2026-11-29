@@ -105,7 +105,7 @@ void main() {
     final photo = tester.widget<ButtonStyleButton>(
       find.byKey(const Key('product-photo-label')),
     );
-    expect(photo.onPressed, isNull);
+    expect(photo.onPressed, isNotNull);
 
     await tapVisible(tester, find.byKey(const Key('product-manual')));
     expect(find.byKey(const Key('label-form')), findsOneWidget);
