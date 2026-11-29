@@ -152,3 +152,71 @@ flutter build apk --debug --target-platform android-x64 --dart-define=API_BASE_U
 ### Open questions
 
 - A juice label with sugars 10.5 g/100 ml (just under the drink HIGH limit 11.25) and the other three lights LOW grades **A** (score 0.11 with one MEDIUM). This follows the Phase A rule; should one MEDIUM sugar on a drink cap the grade at B?
+
+Answered in "Phase B fixes": yes, and more generally the grade never looks better than its worst relevant light.
+
+## Phase B fixes (2026-11-29)
+
+Supervisor review of Phase B. Phase B itself was accepted.
+
+### What changed
+
+- **Grade caps** (`backend/app/services/products.py`). After the weighted score letter, the final grade is the worse of that letter and every cap: any HIGH light caps at C (`HIGH_LIGHT`); a HIGH light on a nutrient weighted for one of the user's conditions (weight > 1) caps at D (`HIGH_CONDITION_NUTRIENT`); a MEDIUM light on a weighted nutrient caps at B (`MEDIUM_CONDITION_NUTRIENT`); a drink with sugars MEDIUM caps at B for every user (`DRINK_SUGARS_MEDIUM`). `grade_capped_by` is set only when a cap is strictly worse than the score letter. The product sheet shows one short line under the grade (Arabic and English).
+- **One add button.** The Today FAB (`today-fab`) is gone. «إضافة ذكية» opens one sheet with «سجّل بسرعة» (the four quick-sheet actions, shopping only when there is a plan) and «بالذكاء» (photo, scan, voice, ask, reading). `showQuickSheet` still builds the quick actions.
+
+### Why
+
+- WHO, *Guideline: Sugars intake for adults and children* (2015): sugars in fruit juices count as free sugars, and sugary drinks are the main source. A juice at 10.5 g sugars/100 ml is MEDIUM (drink HIGH starts above 11.25) and must not be A.
+- Two add buttons (the old FAB and the centre button) break consistency (Nielsen heuristic 4).
+
+### Commands and counts
+
+- `uv run pytest -q tests/services/test_products.py` covered the caps while working. The full backend suite is recorded under Phase B2 (the same tree).
+- Mobile: `flutter test` of `smart_add_test`, `k5b_screens_test` and `product_screens_test` passed while working (23 tests). The full mobile suite is recorded under Phase B2.
+
+### Deviations
+
+- A diabetic user's juice (sugars weight 2, score 0.200) is already B from the score (A is strictly below 0.2), so `grade_capped_by` stays null. The required assertion is the grade B.
+- Nutella and an all-LOW product are unchanged and `grade_capped_by` is null, because a cap is recorded only when it lowers the letter.
+
+## Phase B2 — Health Connect (2026-11-29)
+
+### What was built
+
+- **Backend.** `PUT /api/v1/daily-activity/{day}` and sync op `ACTIVITY_PUT` store steps, sleep minutes and resting heart rate (source `HEALTH_CONNECT` only; a null metric is unknown, not zero; last-write-wins, 5-minute clock skew). A Health Connect weight is deduped by `external_id` on the existing weights API: the same id moves to a free day, and a day already held by a different row is rejected. Health readings already upserted on `(user_id, source, external_id)` in Phase A. No new migration (the columns and `daily_activity` are in 0007).
+- **Mobile.** `health` 14.0.0 and `workmanager` 0.10.10. Android `minSdk` 26. Read permissions for blood pressure, glucose, heart rate, sleep, steps and weight, plus `READ_HEALTH_DATA_IN_BACKGROUND`, the permissions-rationale intent filter, and `ViewPermissionUsageActivity`. Drift schema 9 to 10 adds `source`, `external_id` and `device_name` on `health_readings`.
+- **«الأجهزة الذكية»** from Account and from the readings screen. Explanation card, connect, per-type switches, last sync, «مزامنة الآن», disconnect, morning-summary switch (default on), and the notice that the app is not a medical alarm. If Health Connect is missing, a card links to its Play Store page.
+- **Sync** on app open, on resume, on «مزامنة الآن», and a periodic worker about every 60 minutes that does not require a low battery. Records go through the outbox (`READING_CREATE`, `WEIGHT_PUT`, `ACTIVITY_PUT`) and are deduped by the Health Connect id. Glucose mmol/L is multiplied by 18.016. Blood pressure is paired from the systolic and diastolic samples that share a time. A new urgent, stage-2 or high reading notifies once per kind per 6 hours, and never when the reading is older than 24 hours. The urgent notification adds «اتصال بالإسعاف», which opens the dialer on 193. The morning summary is scheduled at the profile wake time with last night's sleep and overnight readings from the last sync.
+- **Today and the readings list** show the device name on a synced reading.
+
+### Why, and alternatives rejected
+
+- The worker writes the outbox and the existing sync engine sends it when the app is next open, rather than a second HTTP client in the background isolate.
+- A debug gateway (`--dart-define=HEALTH_SAMPLES=true`) writes one stable high reading (164/102) and a sleep sample, so the emulator can show the flow without the Health Connect toolbox.
+
+### Problems and solutions
+
+- `drift_dev` again generated a meal-step getter named `text`. Renamed to `stepText` in `app_database.steps.dart` and `schema_v10.dart`.
+- The full backend suite failed 3 contract tests because `PUT /daily-activity/{day}` was not in the path list, the call table or the schema-module list. Registered it; `tests/api/test_contract.py` then passed (15).
+- The full mobile suite failed 1 test: the batch-union check did not list `ACTIVITY_PUT`. Added it; that file then passed (13).
+
+### Commands and counts
+
+```
+cd backend && uv run pytest -q
+cd mobile && flutter test && flutter analyze
+```
+
+- Backend full suite, once: **2027 passed, 3 failed** in 984 s. After the contract registration, `tests/api/test_contract.py`: 15 passed. Not repeated in full.
+- Mobile full suite, once: **826 passed, 1 failed** in 3 min 27 s. After the op-list fix, `sync_models_contract_test.dart`: 13 passed. `flutter analyze` then clean. Not repeated in full.
+- Affected tests while working: product caps, weight and daily-activity database tests, devices domain and screen tests, smart-add and Today tests.
+
+### Deviations from the spec
+
+- `health` 14 does not put a meal relation on a glucose point. The app reads `metadata['relationToMeal']` when present and otherwise stores RANDOM.
+- The morning summary body is the last sync's text, rescheduled at the wake time. It is not recomputed in the background at the moment the notification fires.
+- The ambulance number is the constant 193 (Libya), the same value Phase D will make configurable. The action opens the dialer; it does not place the call.
+- One notification is shown when several kinds alert in the same sync. Each kind still has its own 6-hour clock.
+- Regular heart-rate samples are not stored. Resting heart rate goes to `daily_activity`.
+- The Phase B screenshots were not replaced in this pass. The debug APK (sample gateway, API 37) installed, the saved session was rejected (`POST /auth/refresh` 401), and a cold start with no focused window was reported as not responding before the first frame. `adb input text` dropped `!`, so the demo password could not be entered and the new shots were not taken.
+- `compileSdk` is 37 because `health` 14 and `androidx.health.connect:connect-client:1.2.0-alpha06` refuse to compile against 36. `targetSdk` stays the Flutter default. `minSdk` is 26.

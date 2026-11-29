@@ -12,6 +12,7 @@ import '../features/auth/presentation/welcome_screen.dart';
 import '../features/catalog/presentation/favourites_screen.dart';
 import '../features/catalog/presentation/meal_detail_screen.dart';
 import '../features/catalog/presentation/meals_screen.dart';
+import '../features/devices/presentation/devices_screen.dart';
 import '../features/health/domain/reading.dart';
 import '../features/health/presentation/readings_chart.dart';
 import '../features/health/presentation/readings_screen.dart';
@@ -103,7 +104,8 @@ bool _signedInLocation(String location) {
   if (location == '/me/edit' ||
       location == '/me/delete' ||
       location == '/me/about' ||
-      location == '/me/reminders') {
+      location == '/me/reminders' ||
+      location == '/devices') {
     return true;
   }
   return location == '/meals' || location.startsWith('/meals/');
@@ -329,6 +331,12 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/me/delete',
         pageBuilder: (BuildContext context, GoRouterState state) {
           return sharedAxisPage(context, state, const DeleteAccountScreen());
+        },
+      ),
+      GoRoute(
+        path: '/devices',
+        pageBuilder: (BuildContext context, GoRouterState state) {
+          return sharedAxisPage(context, state, const DevicesRoute());
         },
       ),
       GoRoute(

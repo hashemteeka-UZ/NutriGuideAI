@@ -40,7 +40,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 9;
+  int get schemaVersion => 10;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -107,6 +107,17 @@ class AppDatabase extends _$AppDatabase {
       from8To9: (Migrator m, Schema9 schema) async {
         await m.createTable(schema.healthReadings);
         await m.createTable(schema.scannedProducts);
+      },
+      from9To10: (Migrator m, Schema10 schema) async {
+        await m.addColumn(schema.healthReadings, schema.healthReadings.source);
+        await m.addColumn(
+          schema.healthReadings,
+          schema.healthReadings.externalId,
+        );
+        await m.addColumn(
+          schema.healthReadings,
+          schema.healthReadings.deviceName,
+        );
       },
     ),
     beforeOpen: (OpeningDetails details) async {

@@ -246,6 +246,17 @@ class ProductNotFound extends StatelessWidget {
   }
 }
 
+/// One short line under the grade when a cap lowered the score letter.
+String? gradeCapLine(AppLocalizations l10n, String? code) {
+  return switch (code) {
+    'HIGH_LIGHT' => l10n.gradeCapHighLight,
+    'HIGH_CONDITION_NUTRIENT' => l10n.gradeCapHighCondition,
+    'MEDIUM_CONDITION_NUTRIENT' => l10n.gradeCapMediumCondition,
+    'DRINK_SUGARS_MEDIUM' => l10n.gradeCapDrinkSugars,
+    _ => null,
+  };
+}
+
 Color gradeColor(AppColors colors, String? grade) {
   return switch (grade) {
     'A' => colors.gradeA,
@@ -423,6 +434,13 @@ class _ProductBodyState extends ConsumerState<ProductBody> {
                           fontSize: 16,
                           fontWeight: FontWeight.w700,
                         ),
+                      ),
+                    if (gradeCapLine(l10n, product.gradeCappedBy)
+                        case final line?)
+                      Text(
+                        line,
+                        key: const Key('grade-cap'),
+                        style: const TextStyle(fontSize: 15),
                       ),
                   ],
                 ),

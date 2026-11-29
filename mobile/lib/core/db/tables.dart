@@ -587,6 +587,13 @@ class HealthReadings extends Table {
   /// PENDING, CONFIRMED, REJECTED or DELETING.
   TextColumn get state => text()();
 
+  /// MANUAL or HEALTH_CONNECT. Default keeps rows written before version 10.
+  TextColumn get source => text().withDefault(const Constant('MANUAL'))();
+
+  TextColumn get externalId => text().nullable()();
+
+  TextColumn get deviceName => text().nullable()();
+
   @override
   Set<Column<Object>> get primaryKey => {clientUuid};
 }

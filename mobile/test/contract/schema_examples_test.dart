@@ -4,6 +4,7 @@ import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nutriguide/core/api/generated/models/account.dart';
+import 'package:nutriguide/core/api/generated/models/activity_out.dart';
 import 'package:nutriguide/core/api/generated/models/adherence_range_out.dart';
 import 'package:nutriguide/core/api/generated/models/ai_consent_out.dart';
 import 'package:nutriguide/core/api/generated/models/ai_quota.dart';
@@ -80,6 +81,25 @@ void main() {
 }
 ''');
       final model = Account.fromJson(
+        Map<String, Object?>.from(example as Map<String, dynamic>),
+      );
+      final back = model.toJson();
+      expect(canonicalize(back), canonicalize(example));
+    });
+
+    test('ActivityOut example round-trips', () {
+      final example = jsonDecode(r'''
+{
+  "day": "2026-10-20",
+  "resting_hr": 62,
+  "sleep_minutes": 430,
+  "source": "HEALTH_CONNECT",
+  "status": "UPDATED",
+  "steps": 6400,
+  "updated_at": "2026-10-20T21:00:00Z"
+}
+''');
+      final model = ActivityOut.fromJson(
         Map<String, Object?>.from(example as Map<String, dynamic>),
       );
       final back = model.toJson();

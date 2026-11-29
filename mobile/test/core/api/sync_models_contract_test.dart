@@ -249,6 +249,7 @@ void main() {
       ReadingCreateOp(opId: opId, clientUuid: clientUuid, values: glucose).op,
       ReadingUpdateOp(opId: opId, clientUuid: clientUuid, values: glucose).op,
       const ReadingDeleteOp(opId: opId, clientUuid: clientUuid).op,
+      ActivityPutOp(opId: opId, day: '2026-10-25', updatedAt: at).op,
     };
     // CONSUMPTION_CORRECT is not used by the app yet.
     expect(

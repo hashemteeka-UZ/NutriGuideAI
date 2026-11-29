@@ -16,7 +16,8 @@ if (keyPropertiesFile.exists()) {
 
 android {
     namespace = "com.nutriguideai.nutriguide"
-    compileSdk = flutter.compileSdkVersion
+    // health 14 and Health Connect client 1.2 require compiling against API 37.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
@@ -28,7 +29,8 @@ android {
 
     defaultConfig {
         applicationId = "com.nutriguideai.app"
-        minSdk = 24
+        // health 14 (Health Connect) requires 26.
+        minSdk = 26
         targetSdk = flutter.targetSdkVersion
         // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION
         // is added automatically by Flutter. (https://developer.android.com/studio/build/configure-apk-splits#configure-APK-versions)

@@ -38,12 +38,14 @@ Future<AppDatabase> pumpScreen(
   Map<String, Object> preferences = const <String, Object>{},
   List<Override> overrides = const <Override>[],
   Locale locale = const Locale('ar'),
+  ThemeData? theme,
+  Size logicalSize = const Size(400, 900),
 }) async {
   SharedPreferences.setMockInitialValues(preferences);
   tester.platformDispatcher.accessibilityFeaturesTestValue =
       const FakeAccessibilityFeatures(disableAnimations: true);
   addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
-  tester.view.physicalSize = const Size(400, 900);
+  tester.view.physicalSize = logicalSize;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.resetPhysicalSize);
   addTearDown(tester.view.resetDevicePixelRatio);
@@ -113,7 +115,7 @@ Future<AppDatabase> pumpScreen(
       ],
       child: MaterialApp.router(
         locale: locale,
-        theme: AppTheme.light(),
+        theme: theme ?? AppTheme.light(),
         supportedLocales: AppLocalizations.supportedLocales,
         localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
           AppLocalizations.delegate,
@@ -197,6 +199,7 @@ const sampleProduct = Product(
   servingG: 250,
   isDrink: true,
   grade: 'C',
+  gradeCappedBy: 'HIGH_LIGHT',
   per100: Per100(kcal: 44, fatG: 0.1, satFatG: 0, sugarsG: 9.2, saltG: 0.02),
   lights: <Nutrient, LightLevel>{
     Nutrient.fat: LightLevel.low,

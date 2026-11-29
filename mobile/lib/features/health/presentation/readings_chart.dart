@@ -425,6 +425,12 @@ class LatestReadingCard extends ConsumerWidget {
                     formatReadingTime(context, latest.measuredAt),
                     style: TextStyle(fontSize: 13, color: colors.fg3),
                   ),
+                  if (latest.deviceName != null)
+                    Text(
+                      latest.deviceName!,
+                      key: const Key('latest-reading-source'),
+                      style: TextStyle(fontSize: 13, color: colors.fg3),
+                    ),
                 ],
               ],
             ),

@@ -12234,6 +12234,38 @@ class $HealthReadingsTable extends HealthReadings
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _sourceMeta = const VerificationMeta('source');
+  @override
+  late final GeneratedColumn<String> source = GeneratedColumn<String>(
+    'source',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('MANUAL'),
+  );
+  static const VerificationMeta _externalIdMeta = const VerificationMeta(
+    'externalId',
+  );
+  @override
+  late final GeneratedColumn<String> externalId = GeneratedColumn<String>(
+    'external_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _deviceNameMeta = const VerificationMeta(
+    'deviceName',
+  );
+  @override
+  late final GeneratedColumn<String> deviceName = GeneratedColumn<String>(
+    'device_name',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     clientUuid,
@@ -12249,6 +12281,9 @@ class $HealthReadingsTable extends HealthReadings
     category,
     urgent,
     state,
+    source,
+    externalId,
+    deviceName,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -12360,6 +12395,24 @@ class $HealthReadingsTable extends HealthReadings
     } else if (isInserting) {
       context.missing(_stateMeta);
     }
+    if (data.containsKey('source')) {
+      context.handle(
+        _sourceMeta,
+        source.isAcceptableOrUnknown(data['source']!, _sourceMeta),
+      );
+    }
+    if (data.containsKey('external_id')) {
+      context.handle(
+        _externalIdMeta,
+        externalId.isAcceptableOrUnknown(data['external_id']!, _externalIdMeta),
+      );
+    }
+    if (data.containsKey('device_name')) {
+      context.handle(
+        _deviceNameMeta,
+        deviceName.isAcceptableOrUnknown(data['device_name']!, _deviceNameMeta),
+      );
+    }
     return context;
   }
 
@@ -12421,6 +12474,18 @@ class $HealthReadingsTable extends HealthReadings
         DriftSqlType.string,
         data['${effectivePrefix}state'],
       )!,
+      source: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source'],
+      )!,
+      externalId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}external_id'],
+      ),
+      deviceName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}device_name'],
+      ),
     );
   }
 
@@ -12448,6 +12513,11 @@ class HealthReading extends DataClass implements Insertable<HealthReading> {
 
   /// PENDING, CONFIRMED, REJECTED or DELETING.
   final String state;
+
+  /// MANUAL or HEALTH_CONNECT. Default keeps rows written before version 10.
+  final String source;
+  final String? externalId;
+  final String? deviceName;
   const HealthReading({
     required this.clientUuid,
     required this.kind,
@@ -12462,6 +12532,9 @@ class HealthReading extends DataClass implements Insertable<HealthReading> {
     required this.category,
     required this.urgent,
     required this.state,
+    required this.source,
+    this.externalId,
+    this.deviceName,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -12491,6 +12564,13 @@ class HealthReading extends DataClass implements Insertable<HealthReading> {
     map['category'] = Variable<String>(category);
     map['urgent'] = Variable<bool>(urgent);
     map['state'] = Variable<String>(state);
+    map['source'] = Variable<String>(source);
+    if (!nullToAbsent || externalId != null) {
+      map['external_id'] = Variable<String>(externalId);
+    }
+    if (!nullToAbsent || deviceName != null) {
+      map['device_name'] = Variable<String>(deviceName);
+    }
     return map;
   }
 
@@ -12519,6 +12599,13 @@ class HealthReading extends DataClass implements Insertable<HealthReading> {
       category: Value(category),
       urgent: Value(urgent),
       state: Value(state),
+      source: Value(source),
+      externalId: externalId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(externalId),
+      deviceName: deviceName == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deviceName),
     );
   }
 
@@ -12541,6 +12628,9 @@ class HealthReading extends DataClass implements Insertable<HealthReading> {
       category: serializer.fromJson<String>(json['category']),
       urgent: serializer.fromJson<bool>(json['urgent']),
       state: serializer.fromJson<String>(json['state']),
+      source: serializer.fromJson<String>(json['source']),
+      externalId: serializer.fromJson<String?>(json['externalId']),
+      deviceName: serializer.fromJson<String?>(json['deviceName']),
     );
   }
   @override
@@ -12560,6 +12650,9 @@ class HealthReading extends DataClass implements Insertable<HealthReading> {
       'category': serializer.toJson<String>(category),
       'urgent': serializer.toJson<bool>(urgent),
       'state': serializer.toJson<String>(state),
+      'source': serializer.toJson<String>(source),
+      'externalId': serializer.toJson<String?>(externalId),
+      'deviceName': serializer.toJson<String?>(deviceName),
     };
   }
 
@@ -12577,6 +12670,9 @@ class HealthReading extends DataClass implements Insertable<HealthReading> {
     String? category,
     bool? urgent,
     String? state,
+    String? source,
+    Value<String?> externalId = const Value.absent(),
+    Value<String?> deviceName = const Value.absent(),
   }) => HealthReading(
     clientUuid: clientUuid ?? this.clientUuid,
     kind: kind ?? this.kind,
@@ -12593,6 +12689,9 @@ class HealthReading extends DataClass implements Insertable<HealthReading> {
     category: category ?? this.category,
     urgent: urgent ?? this.urgent,
     state: state ?? this.state,
+    source: source ?? this.source,
+    externalId: externalId.present ? externalId.value : this.externalId,
+    deviceName: deviceName.present ? deviceName.value : this.deviceName,
   );
   HealthReading copyWithCompanion(HealthReadingsCompanion data) {
     return HealthReading(
@@ -12617,6 +12716,13 @@ class HealthReading extends DataClass implements Insertable<HealthReading> {
       category: data.category.present ? data.category.value : this.category,
       urgent: data.urgent.present ? data.urgent.value : this.urgent,
       state: data.state.present ? data.state.value : this.state,
+      source: data.source.present ? data.source.value : this.source,
+      externalId: data.externalId.present
+          ? data.externalId.value
+          : this.externalId,
+      deviceName: data.deviceName.present
+          ? data.deviceName.value
+          : this.deviceName,
     );
   }
 
@@ -12635,7 +12741,10 @@ class HealthReading extends DataClass implements Insertable<HealthReading> {
           ..write('updatedAt: $updatedAt, ')
           ..write('category: $category, ')
           ..write('urgent: $urgent, ')
-          ..write('state: $state')
+          ..write('state: $state, ')
+          ..write('source: $source, ')
+          ..write('externalId: $externalId, ')
+          ..write('deviceName: $deviceName')
           ..write(')'))
         .toString();
   }
@@ -12655,6 +12764,9 @@ class HealthReading extends DataClass implements Insertable<HealthReading> {
     category,
     urgent,
     state,
+    source,
+    externalId,
+    deviceName,
   );
   @override
   bool operator ==(Object other) =>
@@ -12672,7 +12784,10 @@ class HealthReading extends DataClass implements Insertable<HealthReading> {
           other.updatedAt == this.updatedAt &&
           other.category == this.category &&
           other.urgent == this.urgent &&
-          other.state == this.state);
+          other.state == this.state &&
+          other.source == this.source &&
+          other.externalId == this.externalId &&
+          other.deviceName == this.deviceName);
 }
 
 class HealthReadingsCompanion extends UpdateCompanion<HealthReading> {
@@ -12689,6 +12804,9 @@ class HealthReadingsCompanion extends UpdateCompanion<HealthReading> {
   final Value<String> category;
   final Value<bool> urgent;
   final Value<String> state;
+  final Value<String> source;
+  final Value<String?> externalId;
+  final Value<String?> deviceName;
   final Value<int> rowid;
   const HealthReadingsCompanion({
     this.clientUuid = const Value.absent(),
@@ -12704,6 +12822,9 @@ class HealthReadingsCompanion extends UpdateCompanion<HealthReading> {
     this.category = const Value.absent(),
     this.urgent = const Value.absent(),
     this.state = const Value.absent(),
+    this.source = const Value.absent(),
+    this.externalId = const Value.absent(),
+    this.deviceName = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   HealthReadingsCompanion.insert({
@@ -12720,6 +12841,9 @@ class HealthReadingsCompanion extends UpdateCompanion<HealthReading> {
     required String category,
     required bool urgent,
     required String state,
+    this.source = const Value.absent(),
+    this.externalId = const Value.absent(),
+    this.deviceName = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : clientUuid = Value(clientUuid),
        kind = Value(kind),
@@ -12742,6 +12866,9 @@ class HealthReadingsCompanion extends UpdateCompanion<HealthReading> {
     Expression<String>? category,
     Expression<bool>? urgent,
     Expression<String>? state,
+    Expression<String>? source,
+    Expression<String>? externalId,
+    Expression<String>? deviceName,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -12758,6 +12885,9 @@ class HealthReadingsCompanion extends UpdateCompanion<HealthReading> {
       if (category != null) 'category': category,
       if (urgent != null) 'urgent': urgent,
       if (state != null) 'state': state,
+      if (source != null) 'source': source,
+      if (externalId != null) 'external_id': externalId,
+      if (deviceName != null) 'device_name': deviceName,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -12776,6 +12906,9 @@ class HealthReadingsCompanion extends UpdateCompanion<HealthReading> {
     Value<String>? category,
     Value<bool>? urgent,
     Value<String>? state,
+    Value<String>? source,
+    Value<String?>? externalId,
+    Value<String?>? deviceName,
     Value<int>? rowid,
   }) {
     return HealthReadingsCompanion(
@@ -12792,6 +12925,9 @@ class HealthReadingsCompanion extends UpdateCompanion<HealthReading> {
       category: category ?? this.category,
       urgent: urgent ?? this.urgent,
       state: state ?? this.state,
+      source: source ?? this.source,
+      externalId: externalId ?? this.externalId,
+      deviceName: deviceName ?? this.deviceName,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -12838,6 +12974,15 @@ class HealthReadingsCompanion extends UpdateCompanion<HealthReading> {
     if (state.present) {
       map['state'] = Variable<String>(state.value);
     }
+    if (source.present) {
+      map['source'] = Variable<String>(source.value);
+    }
+    if (externalId.present) {
+      map['external_id'] = Variable<String>(externalId.value);
+    }
+    if (deviceName.present) {
+      map['device_name'] = Variable<String>(deviceName.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -12860,6 +13005,9 @@ class HealthReadingsCompanion extends UpdateCompanion<HealthReading> {
           ..write('category: $category, ')
           ..write('urgent: $urgent, ')
           ..write('state: $state, ')
+          ..write('source: $source, ')
+          ..write('externalId: $externalId, ')
+          ..write('deviceName: $deviceName, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -20349,6 +20497,9 @@ typedef $$HealthReadingsTableCreateCompanionBuilder =
       required String category,
       required bool urgent,
       required String state,
+      Value<String> source,
+      Value<String?> externalId,
+      Value<String?> deviceName,
       Value<int> rowid,
     });
 typedef $$HealthReadingsTableUpdateCompanionBuilder =
@@ -20366,6 +20517,9 @@ typedef $$HealthReadingsTableUpdateCompanionBuilder =
       Value<String> category,
       Value<bool> urgent,
       Value<String> state,
+      Value<String> source,
+      Value<String?> externalId,
+      Value<String?> deviceName,
       Value<int> rowid,
     });
 
@@ -20440,6 +20594,21 @@ class $$HealthReadingsTableFilterComposer
 
   ColumnFilters<String> get state => $composableBuilder(
     column: $table.state,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get source => $composableBuilder(
+    column: $table.source,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get externalId => $composableBuilder(
+    column: $table.externalId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get deviceName => $composableBuilder(
+    column: $table.deviceName,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -20517,6 +20686,21 @@ class $$HealthReadingsTableOrderingComposer
     column: $table.state,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get source => $composableBuilder(
+    column: $table.source,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get externalId => $composableBuilder(
+    column: $table.externalId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get deviceName => $composableBuilder(
+    column: $table.deviceName,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$HealthReadingsTableAnnotationComposer
@@ -20574,6 +20758,19 @@ class $$HealthReadingsTableAnnotationComposer
 
   GeneratedColumn<String> get state =>
       $composableBuilder(column: $table.state, builder: (column) => column);
+
+  GeneratedColumn<String> get source =>
+      $composableBuilder(column: $table.source, builder: (column) => column);
+
+  GeneratedColumn<String> get externalId => $composableBuilder(
+    column: $table.externalId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get deviceName => $composableBuilder(
+    column: $table.deviceName,
+    builder: (column) => column,
+  );
 }
 
 class $$HealthReadingsTableTableManager
@@ -20622,6 +20819,9 @@ class $$HealthReadingsTableTableManager
                 Value<String> category = const Value.absent(),
                 Value<bool> urgent = const Value.absent(),
                 Value<String> state = const Value.absent(),
+                Value<String> source = const Value.absent(),
+                Value<String?> externalId = const Value.absent(),
+                Value<String?> deviceName = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => HealthReadingsCompanion(
                 clientUuid: clientUuid,
@@ -20637,6 +20837,9 @@ class $$HealthReadingsTableTableManager
                 category: category,
                 urgent: urgent,
                 state: state,
+                source: source,
+                externalId: externalId,
+                deviceName: deviceName,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -20654,6 +20857,9 @@ class $$HealthReadingsTableTableManager
                 required String category,
                 required bool urgent,
                 required String state,
+                Value<String> source = const Value.absent(),
+                Value<String?> externalId = const Value.absent(),
+                Value<String?> deviceName = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => HealthReadingsCompanion.insert(
                 clientUuid: clientUuid,
@@ -20669,6 +20875,9 @@ class $$HealthReadingsTableTableManager
                 category: category,
                 urgent: urgent,
                 state: state,
+                source: source,
+                externalId: externalId,
+                deviceName: deviceName,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

@@ -82,6 +82,7 @@ Product productFromOut(ProductOut out) {
     servingG: number(out.servingG),
     isDrink: out.isDrink,
     grade: evaluation.grade?.json,
+    gradeCappedBy: evaluation.gradeCappedBy?.json,
     per100: Per100(
       kcal: number(out.per100.energyKcal) ?? 0,
       fatG: number(out.per100.fatG),

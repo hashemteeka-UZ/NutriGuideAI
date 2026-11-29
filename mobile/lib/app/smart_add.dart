@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/l10n/app_localizations.dart';
@@ -9,6 +10,9 @@ import '../core/theme/motion.dart';
 import '../core/ui/kit.dart';
 import '../core/ui/motion.dart';
 import '../features/health/presentation/reading_sheet.dart';
+import '../features/plan/data/plan_providers.dart';
+import '../features/plan/data/user_context.dart';
+import '../features/today/presentation/quick_sheet.dart';
 
 /// «إضافة ذكية»: the ways to log. Photo, voice and the assistant come in
 /// later phases and show «قريبًا» until then.
@@ -43,7 +47,32 @@ Future<void> showSmartAddSheet(BuildContext context) {
                   color: sheetContext.appColors.fg2,
                 ),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 16),
+              Text(
+                l10n.smartQuickSection,
+                style: Theme.of(sheetContext).textTheme.titleMedium
+                    ?.copyWith(fontWeight: FontWeight.w700),
+              ),
+              const SizedBox(height: 8),
+              Consumer(
+                builder: (BuildContext context, WidgetRef ref, Widget? _) {
+                  final plan = ref.watch(todayPlanProvider).asData?.value;
+                  final user = ref.watch(userContextProvider);
+                  final general = user != null && !user.eligible;
+                  return QuickActions(
+                    hasPlan: plan != null && !general,
+                    host: context,
+                    onChosen: then,
+                  );
+                },
+              ),
+              const SizedBox(height: 8),
+              Text(
+                l10n.smartSmartSection,
+                style: Theme.of(sheetContext).textTheme.titleMedium
+                    ?.copyWith(fontWeight: FontWeight.w700),
+              ),
+              const SizedBox(height: 8),
               SmartTile(
                 key: const Key('smart-photo'),
                 icon: Icons.photo_camera_rounded,

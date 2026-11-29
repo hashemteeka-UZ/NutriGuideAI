@@ -27,7 +27,7 @@ abstract class WeightsClient {
 
   /// Put Weight.
   ///
-  /// Create or replace the weight of that local date. STALE_IGNORED keeps the stored row when updated_at is older. A new target created by the weight is stored in the same transaction.
+  /// Create or replace the weight of that local date. STALE_IGNORED keeps the stored row when updated_at is older. A Health Connect weight (source HEALTH_CONNECT, external_id set) is deduped by that record id: sending it again updates the same row. A new target created by the weight is stored in the same transaction.
   /// Error codes: UNAUTHORIZED, PROFILE_NOT_FOUND, CLOCK_SKEW, VALIDATION_ERROR.
   @PUT('/api/v1/weights/{measured_on}')
   Future<WeightOut> putWeight({

@@ -45,6 +45,12 @@ class _ReadingsScreenState extends ConsumerState<ReadingsScreen> {
         backgroundColor: colors.bg,
         actions: <Widget>[
           IconButton(
+            key: const Key('readings-devices'),
+            tooltip: l10n.devicesTitle,
+            icon: const Icon(Icons.watch_rounded),
+            onPressed: () => context.push('/devices'),
+          ),
+          IconButton(
             key: const Key('readings-chart'),
             tooltip: l10n.healthChartOpen,
             icon: const Icon(Icons.show_chart_rounded),
@@ -128,6 +134,7 @@ class ReadingTile extends StatelessWidget {
       if (context0 != null) contextLabel(l10n, context0),
       if (reading.pending) l10n.healthPending,
       if (reading.rejected) l10n.healthRejected,
+      if (reading.deviceName != null) reading.deviceName!,
     ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

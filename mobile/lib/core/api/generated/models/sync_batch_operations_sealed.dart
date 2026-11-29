@@ -7,6 +7,7 @@ import 'package:json_annotation/json_annotation.dart';
 import 'health_reading_create.dart';
 import 'health_reading_update.dart';
 import 'meal_slot.dart';
+import 'sync_activity_put.dart';
 import 'sync_consumption_correct.dart';
 import 'sync_consumption_create.dart';
 import 'sync_consumption_delete.dart';
@@ -18,6 +19,7 @@ import 'sync_reading_update.dart';
 import 'sync_water_create.dart';
 import 'sync_water_delete.dart';
 import 'sync_weight_put.dart';
+import 'sync_weight_put_source.dart';
 
 
 part 'sync_batch_operations_sealed.g.dart';
@@ -39,6 +41,7 @@ extension SyncBatchOperationsSealedDeserializer on SyncBatchOperationsSealed {
     Map<Type, Object?>? mapping,
   }) {
     final mappingFallback = const <Type, Object?>{
+      SyncBatchOperationsSealedSyncActivityPut: 'ACTIVITY_PUT',
       SyncBatchOperationsSealedSyncConsumptionCorrect: 'CONSUMPTION_CORRECT',
       SyncBatchOperationsSealedSyncConsumptionCreate: 'CONSUMPTION_CREATE',
       SyncBatchOperationsSealedSyncConsumptionDelete: 'CONSUMPTION_DELETE',
@@ -53,6 +56,7 @@ extension SyncBatchOperationsSealedDeserializer on SyncBatchOperationsSealed {
     final value = json[key];
     final effective = mapping ?? mappingFallback;
     return switch (value) {
+      _ when value == effective[SyncBatchOperationsSealedSyncActivityPut] => SyncBatchOperationsSealedSyncActivityPut.fromJson(json),
       _ when value == effective[SyncBatchOperationsSealedSyncConsumptionCorrect] => SyncBatchOperationsSealedSyncConsumptionCorrect.fromJson(json),
       _ when value == effective[SyncBatchOperationsSealedSyncConsumptionCreate] => SyncBatchOperationsSealedSyncConsumptionCreate.fromJson(json),
       _ when value == effective[SyncBatchOperationsSealedSyncConsumptionDelete] => SyncBatchOperationsSealedSyncConsumptionDelete.fromJson(json),
@@ -68,6 +72,39 @@ extension SyncBatchOperationsSealedDeserializer on SyncBatchOperationsSealed {
   }
 }
 
+@JsonSerializable()
+class SyncBatchOperationsSealedSyncActivityPut extends SyncBatchOperationsSealed implements SyncActivityPut {
+  @override
+  final DateTime day;
+  @override
+  final String op;
+  @override
+  final String opId;
+  @override
+  final int? restingHr;
+  @override
+  final int? sleepMinutes;
+  @override
+  final int? steps;
+  @override
+  final DateTime updatedAt;
+
+  const SyncBatchOperationsSealedSyncActivityPut({
+    required this.day,
+    required this.op,
+    required this.opId,
+    required this.restingHr,
+    required this.sleepMinutes,
+    required this.steps,
+    required this.updatedAt,
+  });
+  
+  factory SyncBatchOperationsSealedSyncActivityPut.fromJson(Map<String, dynamic> json) =>
+      _$SyncBatchOperationsSealedSyncActivityPutFromJson(json);
+      
+  @override
+  Map<String, dynamic> toJson() => _$SyncBatchOperationsSealedSyncActivityPutToJson(this);
+}
 @JsonSerializable()
 class SyncBatchOperationsSealedSyncConsumptionCorrect extends SyncBatchOperationsSealed implements SyncConsumptionCorrect {
   @override
@@ -299,20 +336,29 @@ class SyncBatchOperationsSealedSyncWaterDelete extends SyncBatchOperationsSealed
 @JsonSerializable()
 class SyncBatchOperationsSealedSyncWeightPut extends SyncBatchOperationsSealed implements SyncWeightPut {
   @override
+  final String? deviceName;
+  @override
+  final String? externalId;
+  @override
   final DateTime measuredOn;
   @override
   final String op;
   @override
   final String opId;
   @override
+  final SyncWeightPutSource source;
+  @override
   final DateTime updatedAt;
   @override
   final num weightKg;
 
   const SyncBatchOperationsSealedSyncWeightPut({
+    required this.deviceName,
+    required this.externalId,
     required this.measuredOn,
     required this.op,
     required this.opId,
+    required this.source,
     required this.updatedAt,
     required this.weightKg,
   });

@@ -244,6 +244,12 @@ class AccountScreen extends ConsumerWidget {
                   onTap: () => unawaited(showWeightSheet(context)),
                 ),
                 _Row(
+                  key: const Key('account-devices'),
+                  emoji: 'stopwatch',
+                  label: l10n.devicesTitle,
+                  onTap: () => context.push('/devices'),
+                ),
+                _Row(
                   key: const Key('account-reminders'),
                   emoji: 'bell',
                   label: l10n.accountReminders,

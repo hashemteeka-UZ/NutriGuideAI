@@ -2368,6 +2368,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get smartSoon => 'Soon';
 
   @override
+  String get smartQuickSection => 'Log quickly';
+
+  @override
+  String get smartSmartSection => 'Smart tools';
+
+  @override
+  String get gradeCapHighLight => 'A high nutrient caps the grade at C';
+
+  @override
+  String get gradeCapHighCondition =>
+      'A high nutrient that matters for your condition caps the grade at D';
+
+  @override
+  String get gradeCapMediumCondition =>
+      'A medium nutrient that matters for your condition caps the grade at B';
+
+  @override
+  String get gradeCapDrinkSugars =>
+      'Medium sugar in a drink caps the grade at B';
+
+  @override
   String get healthTitle => 'My readings';
 
   @override
@@ -2781,4 +2802,55 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get labelInvalid => 'Check the values';
+
+  @override
+  String get devicesTitle => 'Smart devices';
+
+  @override
+  String get devicesExplain =>
+      'We read your data from Health Connect, where your watch, blood-pressure monitor or glucose sensor writes it.';
+
+  @override
+  String get devicesMissing => 'Health Connect is not installed on this phone.';
+
+  @override
+  String get devicesInstall => 'Install Health Connect';
+
+  @override
+  String get devicesConnect => 'Connect';
+
+  @override
+  String get devicesSyncNow => 'Sync now';
+
+  @override
+  String get devicesDisconnect => 'Disconnect';
+
+  @override
+  String get devicesLastSync => 'Last sync just now';
+
+  @override
+  String get devicesNotice =>
+      'This app is not a medical alarm and does not watch you in real time. In an emergency, call an ambulance.';
+
+  @override
+  String get devicesHeart => 'Heart rate';
+
+  @override
+  String get devicesSleep => 'Sleep';
+
+  @override
+  String get devicesSteps => 'Steps';
+
+  @override
+  String get devicesReadingAlert => 'Your reading is high';
+
+  @override
+  String get devicesReadingBody =>
+      'Measure again after 5 minutes while you are resting. If it stays high or you feel symptoms, see your doctor.';
+
+  @override
+  String get devicesCallAmbulance => 'Call an ambulance';
+
+  @override
+  String get devicesMorning => 'Morning summary at wake time';
 }

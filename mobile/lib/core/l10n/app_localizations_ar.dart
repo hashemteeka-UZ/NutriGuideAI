@@ -2358,6 +2358,26 @@ class AppLocalizationsAr extends AppLocalizations {
   String get smartSoon => 'قريبًا';
 
   @override
+  String get smartQuickSection => 'سجّل بسرعة';
+
+  @override
+  String get smartSmartSection => 'بالذكاء';
+
+  @override
+  String get gradeCapHighLight => 'يوجد عنصر مرتفع، لذا الدرجة لا تتجاوز ج';
+
+  @override
+  String get gradeCapHighCondition => 'عنصر مهم لحالتك مرتفع، لذا الدرجة د';
+
+  @override
+  String get gradeCapMediumCondition =>
+      'عنصر مهم لحالتك متوسط، لذا الدرجة لا تتجاوز ب';
+
+  @override
+  String get gradeCapDrinkSugars =>
+      'سكريات المشروب متوسطة، لذا الدرجة لا تتجاوز ب';
+
+  @override
   String get healthTitle => 'قراءاتي';
 
   @override
@@ -2769,4 +2789,55 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get labelInvalid => 'تحقق من القيم';
+
+  @override
+  String get devicesTitle => 'الأجهزة الذكية';
+
+  @override
+  String get devicesExplain =>
+      'نقرأ بياناتك من Health Connect، الذي تكتب فيه ساعتك أو جهاز الضغط أو حساس السكر.';
+
+  @override
+  String get devicesMissing => 'Health Connect غير مثبّت على هذا الهاتف.';
+
+  @override
+  String get devicesInstall => 'ثبّت Health Connect';
+
+  @override
+  String get devicesConnect => 'اتصال';
+
+  @override
+  String get devicesSyncNow => 'مزامنة الآن';
+
+  @override
+  String get devicesDisconnect => 'قطع الاتصال';
+
+  @override
+  String get devicesLastSync => 'آخر مزامنة الآن';
+
+  @override
+  String get devicesNotice =>
+      'التطبيق ليس جهاز إنذار طبي ولا يراقبك لحظيًا. في الطوارئ اتصل بالإسعاف.';
+
+  @override
+  String get devicesHeart => 'نبض القلب';
+
+  @override
+  String get devicesSleep => 'النوم';
+
+  @override
+  String get devicesSteps => 'الخطوات';
+
+  @override
+  String get devicesReadingAlert => 'قراءتك مرتفعة';
+
+  @override
+  String get devicesReadingBody =>
+      'أعد القياس بعد 5 دقائق وأنت مرتاح. إذا استمرت أو شعرت بأعراض، راجع طبيبك.';
+
+  @override
+  String get devicesCallAmbulance => 'اتصال بالإسعاف';
+
+  @override
+  String get devicesMorning => 'ملخص الصباح عند الاستيقاظ';
 }

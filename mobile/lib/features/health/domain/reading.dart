@@ -144,6 +144,9 @@ class ReadingDraft {
     required this.measuredAt,
     this.pulse,
     this.note,
+    this.source = 'MANUAL',
+    this.externalId,
+    this.deviceName,
   }) : kind = ReadingKind.bloodPressure,
        glucoseMgdl = null,
        glucoseContext = null;
@@ -153,6 +156,9 @@ class ReadingDraft {
     required GlucoseContext this.glucoseContext,
     required this.measuredAt,
     this.note,
+    this.source = 'MANUAL',
+    this.externalId,
+    this.deviceName,
   }) : kind = ReadingKind.glucose,
        systolic = null,
        diastolic = null,
@@ -166,6 +172,11 @@ class ReadingDraft {
   final GlucoseContext? glucoseContext;
   final DateTime measuredAt;
   final String? note;
+
+  /// MANUAL or HEALTH_CONNECT.
+  final String source;
+  final String? externalId;
+  final String? deviceName;
 
   /// The server's checks, so a reading is never queued only to be refused.
   /// Null when valid, else a code the sheet translates.
@@ -222,6 +233,8 @@ class HealthReading {
     this.glucoseMgdl,
     this.glucoseContext,
     this.note,
+    this.source = 'MANUAL',
+    this.deviceName,
   });
 
   final String clientUuid;
@@ -241,6 +254,8 @@ class HealthReading {
   final int? glucoseMgdl;
   final GlucoseContext? glucoseContext;
   final String? note;
+  final String source;
+  final String? deviceName;
 
   /// The main figure: «128/82» or «110».
   String get value => kind == ReadingKind.bloodPressure

@@ -7,7 +7,9 @@ class FakeNotificationsGateway implements NotificationsGateway {
   bool granted;
   int permissionRequests = 0;
   int cancelAllCalls = 0;
+  final cancelled = <int>[];
   int settingsOpened = 0;
+  final shown = <({int id, String title, String body, String? actionId})>[];
   final scheduled =
       <
         int,
@@ -30,6 +32,24 @@ class FakeNotificationsGateway implements NotificationsGateway {
   Future<void> cancelAll() async {
     cancelAllCalls += 1;
     scheduled.clear();
+  }
+
+  @override
+  Future<void> cancel(int id) async {
+    cancelled.add(id);
+    scheduled.remove(id);
+  }
+
+  @override
+  Future<void> showNow({
+    required int id,
+    required String title,
+    required String body,
+    required String route,
+    String? actionId,
+    String? actionLabel,
+  }) async {
+    shown.add((id: id, title: title, body: body, actionId: actionId));
   }
 
   @override

@@ -285,9 +285,9 @@ void main() {
       database: database,
       extra: at(),
     );
-    await tester.tap(find.byKey(const Key('today-fab')));
+    await tester.tap(find.byKey(const Key('smart-add')));
     await tester.pumpAndSettle();
-    expect(find.text('ماذا تريد أن تضيف؟'), findsOneWidget);
+    expect(find.text('سجّل بسرعة'), findsOneWidget);
     for (final key in <String>[
       'quick-water',
       'quick-meal',
@@ -298,7 +298,7 @@ void main() {
     }
   });
 
-  testNutriguide('the + button never covers the water +250 button', (
+  testNutriguide('Today has one add button, the centre smart add', (
     tester,
   ) async {
     final database = await seeded();
@@ -309,17 +309,8 @@ void main() {
       database: database,
       extra: at(),
     );
-    final fab = tester.getRect(find.byKey(const Key('today-fab')));
-    final scrollable = find.byType(Scrollable).first;
-    for (var step = 0; step < 12; step += 1) {
-      final water = find.byKey(const Key('today-water-add'));
-      if (water.evaluate().isNotEmpty) {
-        final rect = tester.getRect(water);
-        expect(rect.overlaps(fab), isFalse, reason: 'scroll step $step');
-      }
-      await tester.drag(scrollable, const Offset(0, -120));
-      await tester.pumpAndSettle();
-    }
+    expect(find.byKey(const Key('today-fab')), findsNothing);
+    expect(find.byKey(const Key('smart-add')), findsOneWidget);
   });
 
   testNutriguide('quick sheet hides the shopping list without a plan', (
@@ -333,7 +324,7 @@ void main() {
       database: database,
       extra: at(),
     );
-    await tester.tap(find.byKey(const Key('today-fab')));
+    await tester.tap(find.byKey(const Key('smart-add')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('quick-weight')), findsOneWidget);
     expect(find.byKey(const Key('quick-shopping')), findsNothing);
@@ -351,7 +342,7 @@ void main() {
       weightApi: _GoalWeightApi(),
       extra: at(),
     );
-    await tester.tap(find.byKey(const Key('today-fab')));
+    await tester.tap(find.byKey(const Key('smart-add')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('quick-weight')));
     await tester.pumpAndSettle();

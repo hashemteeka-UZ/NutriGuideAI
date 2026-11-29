@@ -4135,6 +4135,42 @@ abstract class AppLocalizations {
   /// **'قريبًا'**
   String get smartSoon;
 
+  /// No description provided for @smartQuickSection.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل بسرعة'**
+  String get smartQuickSection;
+
+  /// No description provided for @smartSmartSection.
+  ///
+  /// In ar, this message translates to:
+  /// **'بالذكاء'**
+  String get smartSmartSection;
+
+  /// No description provided for @gradeCapHighLight.
+  ///
+  /// In ar, this message translates to:
+  /// **'يوجد عنصر مرتفع، لذا الدرجة لا تتجاوز ج'**
+  String get gradeCapHighLight;
+
+  /// No description provided for @gradeCapHighCondition.
+  ///
+  /// In ar, this message translates to:
+  /// **'عنصر مهم لحالتك مرتفع، لذا الدرجة د'**
+  String get gradeCapHighCondition;
+
+  /// No description provided for @gradeCapMediumCondition.
+  ///
+  /// In ar, this message translates to:
+  /// **'عنصر مهم لحالتك متوسط، لذا الدرجة لا تتجاوز ب'**
+  String get gradeCapMediumCondition;
+
+  /// No description provided for @gradeCapDrinkSugars.
+  ///
+  /// In ar, this message translates to:
+  /// **'سكريات المشروب متوسطة، لذا الدرجة لا تتجاوز ب'**
+  String get gradeCapDrinkSugars;
+
   /// No description provided for @healthTitle.
   ///
   /// In ar, this message translates to:
@@ -4902,6 +4938,102 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تحقق من القيم'**
   String get labelInvalid;
+
+  /// No description provided for @devicesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأجهزة الذكية'**
+  String get devicesTitle;
+
+  /// No description provided for @devicesExplain.
+  ///
+  /// In ar, this message translates to:
+  /// **'نقرأ بياناتك من Health Connect، الذي تكتب فيه ساعتك أو جهاز الضغط أو حساس السكر.'**
+  String get devicesExplain;
+
+  /// No description provided for @devicesMissing.
+  ///
+  /// In ar, this message translates to:
+  /// **'Health Connect غير مثبّت على هذا الهاتف.'**
+  String get devicesMissing;
+
+  /// No description provided for @devicesInstall.
+  ///
+  /// In ar, this message translates to:
+  /// **'ثبّت Health Connect'**
+  String get devicesInstall;
+
+  /// No description provided for @devicesConnect.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتصال'**
+  String get devicesConnect;
+
+  /// No description provided for @devicesSyncNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'مزامنة الآن'**
+  String get devicesSyncNow;
+
+  /// No description provided for @devicesDisconnect.
+  ///
+  /// In ar, this message translates to:
+  /// **'قطع الاتصال'**
+  String get devicesDisconnect;
+
+  /// No description provided for @devicesLastSync.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر مزامنة الآن'**
+  String get devicesLastSync;
+
+  /// No description provided for @devicesNotice.
+  ///
+  /// In ar, this message translates to:
+  /// **'التطبيق ليس جهاز إنذار طبي ولا يراقبك لحظيًا. في الطوارئ اتصل بالإسعاف.'**
+  String get devicesNotice;
+
+  /// No description provided for @devicesHeart.
+  ///
+  /// In ar, this message translates to:
+  /// **'نبض القلب'**
+  String get devicesHeart;
+
+  /// No description provided for @devicesSleep.
+  ///
+  /// In ar, this message translates to:
+  /// **'النوم'**
+  String get devicesSleep;
+
+  /// No description provided for @devicesSteps.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخطوات'**
+  String get devicesSteps;
+
+  /// No description provided for @devicesReadingAlert.
+  ///
+  /// In ar, this message translates to:
+  /// **'قراءتك مرتفعة'**
+  String get devicesReadingAlert;
+
+  /// No description provided for @devicesReadingBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'أعد القياس بعد 5 دقائق وأنت مرتاح. إذا استمرت أو شعرت بأعراض، راجع طبيبك.'**
+  String get devicesReadingBody;
+
+  /// No description provided for @devicesCallAmbulance.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتصال بالإسعاف'**
+  String get devicesCallAmbulance;
+
+  /// No description provided for @devicesMorning.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملخص الصباح عند الاستيقاظ'**
+  String get devicesMorning;
 }
 
 class _AppLocalizationsDelegate

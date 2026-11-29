@@ -296,6 +296,9 @@ class HealthRepository {
             category: verdict.category.wire,
             urgent: verdict.urgent,
             state: logPending,
+            source: Value(draft.source),
+            externalId: Value(draft.externalId),
+            deviceName: Value(draft.deviceName),
           ),
         );
   }
@@ -311,6 +314,9 @@ class HealthRepository {
       glucoseMgdl: draft.glucoseMgdl,
       glucoseContext: draft.glucoseContext?.wire,
       note: draft.note,
+      source: draft.source,
+      externalId: draft.externalId,
+      deviceName: draft.deviceName,
     );
   }
 
@@ -329,6 +335,8 @@ class HealthRepository {
       glucoseMgdl: row.glucoseMgdl,
       glucoseContext: GlucoseContext.fromWire(row.glucoseContext),
       note: row.note,
+      source: row.source,
+      deviceName: row.deviceName,
     );
   }
 }

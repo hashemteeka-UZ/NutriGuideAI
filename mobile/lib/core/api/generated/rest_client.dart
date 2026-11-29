@@ -9,6 +9,7 @@ import 'clients/ai_client.dart';
 import 'clients/auth_client.dart';
 import 'clients/catalog_client.dart';
 import 'clients/consumption_client.dart';
+import 'clients/activity_client.dart';
 import 'clients/plans_client.dart';
 import 'clients/health_client.dart';
 import 'clients/health_readings_client.dart';
@@ -42,6 +43,7 @@ class RestClient {
   AuthClient? _auth;
   CatalogClient? _catalog;
   ConsumptionClient? _consumption;
+  ActivityClient? _activity;
   PlansClient? _plans;
   HealthClient? _health;
   HealthReadingsClient? _healthReadings;
@@ -66,6 +68,8 @@ class RestClient {
   CatalogClient get catalog => _catalog ??= CatalogClient(_dio, baseUrl: _baseUrl);
 
   ConsumptionClient get consumption => _consumption ??= ConsumptionClient(_dio, baseUrl: _baseUrl);
+
+  ActivityClient get activity => _activity ??= ActivityClient(_dio, baseUrl: _baseUrl);
 
   PlansClient get plans => _plans ??= PlansClient(_dio, baseUrl: _baseUrl);
 

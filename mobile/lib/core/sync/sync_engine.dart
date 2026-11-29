@@ -353,6 +353,8 @@ final class SyncEngine {
               .write(const WeightsCompanion(state: Value(logConfirmed)));
         }
         _weightStored = true;
+      case 'ACTIVITY_PUT':
+        break;
     }
   }
 
@@ -654,6 +656,9 @@ Future<void> upsertServerReading(
           category: reading.category.json ?? '',
           urgent: reading.urgent,
           state: logConfirmed,
+          source: Value(reading.source.json ?? 'MANUAL'),
+          externalId: Value(reading.externalId),
+          deviceName: Value(reading.deviceName),
         ),
       );
 }

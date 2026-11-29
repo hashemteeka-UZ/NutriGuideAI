@@ -69,6 +69,7 @@ class Product {
     this.imageUrl,
     this.servingG,
     this.grade,
+    this.gradeCappedBy,
   });
 
   final String barcode;
@@ -81,6 +82,9 @@ class Product {
 
   /// A to D; null when a light is unknown (INSUFFICIENT_DATA).
   final String? grade;
+
+  /// Why a cap lowered the score letter; null when the score letter stood.
+  final String? gradeCappedBy;
   final Map<Nutrient, LightLevel> lights;
 
   /// Lights that are HIGH because of the portion, not per 100.

@@ -56,6 +56,10 @@ void main() {
     expect(find.byKey(const Key('product-name')), findsOneWidget);
     expect(find.text('عصير برتقال'), findsOneWidget);
     expect(find.byKey(const Key('grade-C')), findsOneWidget);
+    expect(
+      find.text('يوجد عنصر مرتفع، لذا الدرجة لا تتجاوز ج'),
+      findsOneWidget,
+    );
     expect(find.byKey(const Key('product-allergens')), findsOneWidget);
     expect(find.byKey(const Key('light-sugars')), findsOneWidget);
     expect(

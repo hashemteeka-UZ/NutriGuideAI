@@ -159,6 +159,9 @@ final class ReadingValues {
     this.glucoseMgdl,
     this.glucoseContext,
     this.note,
+    this.source = 'MANUAL',
+    this.externalId,
+    this.deviceName,
   });
 
   /// BLOOD_PRESSURE or GLUCOSE.
@@ -174,6 +177,11 @@ final class ReadingValues {
   final String? glucoseContext;
   final String? note;
 
+  /// MANUAL or HEALTH_CONNECT. Sent only when it is not the manual default.
+  final String source;
+  final String? externalId;
+  final String? deviceName;
+
   Map<String, Object?> toJson() => <String, Object?>{
     'kind': kind,
     'measured_at': wireInstant(measuredAt),
@@ -184,6 +192,9 @@ final class ReadingValues {
     'glucose_mgdl': ?glucoseMgdl,
     'glucose_context': ?glucoseContext,
     'note': ?note,
+    if (source != 'MANUAL') 'source': source,
+    if (source != 'MANUAL') 'external_id': externalId,
+    if (source != 'MANUAL') 'device_name': ?deviceName,
   };
 }
 
@@ -311,12 +322,18 @@ final class WeightPutOp extends SyncOperation {
     required this.measuredOn,
     required this.weightKg,
     required this.updatedAt,
+    this.source = 'MANUAL',
+    this.externalId,
+    this.deviceName,
   });
 
   /// Local calendar date, YYYY-MM-DD.
   final String measuredOn;
   final double weightKg;
   final DateTime updatedAt;
+  final String source;
+  final String? externalId;
+  final String? deviceName;
 
   @override
   String get op => 'WEIGHT_PUT';
@@ -328,6 +345,42 @@ final class WeightPutOp extends SyncOperation {
     'measured_on': measuredOn,
     'weight_kg': weightKg,
     'updated_at': wireInstant(updatedAt),
+    if (source != 'MANUAL') 'source': source,
+    if (source != 'MANUAL') 'external_id': externalId,
+    if (source != 'MANUAL') 'device_name': ?deviceName,
+  };
+}
+
+/// One local day's steps, sleep and resting heart rate.
+/// A null metric is unknown, not zero.
+final class ActivityPutOp extends SyncOperation {
+  const ActivityPutOp({
+    required super.opId,
+    required this.day,
+    required this.updatedAt,
+    this.steps,
+    this.sleepMinutes,
+    this.restingHr,
+  });
+
+  final String day;
+  final DateTime updatedAt;
+  final int? steps;
+  final int? sleepMinutes;
+  final int? restingHr;
+
+  @override
+  String get op => 'ACTIVITY_PUT';
+
+  @override
+  Map<String, Object?> toJson() => <String, Object?>{
+    'op': op,
+    'op_id': opId,
+    'day': day,
+    'updated_at': wireInstant(updatedAt),
+    'steps': ?steps,
+    'sleep_minutes': ?sleepMinutes,
+    'resting_hr': ?restingHr,
   };
 }
 

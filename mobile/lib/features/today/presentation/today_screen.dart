@@ -40,7 +40,6 @@ import '../../water/domain/water.dart';
 import '../../water/presentation/water_screen.dart' show addWater;
 import '../../weight/data/weight_providers.dart';
 import '../../weight/presentation/weight_sheet.dart';
-import 'quick_sheet.dart';
 import 'today_look.dart';
 
 class TodayScreen extends ConsumerWidget {
@@ -84,20 +83,6 @@ class TodayScreen extends ConsumerWidget {
     return Scaffold(
       key: const Key('today-screen'),
       backgroundColor: colors.bg,
-      // The water +250 button and a logged meal's undo sit on the end side,
-      // so the + button floats on the start side to stay clear of them.
-      floatingActionButtonLocation: FloatingActionButtonLocation.startFloat,
-      floatingActionButton: FloatingActionButton(
-        key: const Key('today-fab'),
-        tooltip: l10n.fabLabel,
-        backgroundColor: colors.brand,
-        foregroundColor: colors.onBrand,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        onPressed: () {
-          unawaited(showQuickSheet(context, hasPlan: plan != null && !general));
-        },
-        child: const Icon(Icons.add, size: 28),
-      ),
       body: SafeArea(
         child: Column(
           children: <Widget>[
