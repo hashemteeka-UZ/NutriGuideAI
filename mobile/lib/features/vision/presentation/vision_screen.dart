@@ -11,10 +11,12 @@ import '../../../core/network/dio_provider.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/ui/kit.dart';
 import '../../../core/ui/motion.dart';
+import '../../assistant/presentation/ai_consent_screen.dart';
 import '../../catalog/domain/dish_icon.dart';
 import '../../catalog/domain/meal.dart';
 import '../../catalog/presentation/meal_card.dart';
 import '../../logging/data/logging_providers.dart';
+import '../../plan/presentation/plan_format.dart';
 import '../data/vision_api.dart';
 import '../data/vision_log.dart';
 import '../domain/plate.dart';
@@ -222,11 +224,9 @@ class _VisionScreenState extends ConsumerState<VisionScreen> {
           photo: _photo,
           onCancel: () => Navigator.pop(context),
         ),
-        _Phase.consent => _Message(
-          text: l10n.visionConsent,
-          action: l10n.visionConsentAccept,
-          onAction: _accept,
-          actionKey: const Key('vision-consent'),
+        _Phase.consent => AiConsentScreen(
+          onAccept: _accept,
+          onLater: () => Navigator.pop(context),
         ),
         _Phase.guide => _Guide(
           onCamera: () => _capture(ImageSource.camera),
@@ -363,6 +363,60 @@ class _Guide extends StatelessWidget {
   }
 }
 
+/// Rotates three hints. Reduced motion keeps the first one.
+class VisionHints extends StatefulWidget {
+  const VisionHints({super.key});
+
+  @override
+  State<VisionHints> createState() => _VisionHintsState();
+}
+
+class _VisionHintsState extends State<VisionHints> {
+  Timer? _timer;
+  var _index = 0;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final reduced = MediaQuery.disableAnimationsOf(context);
+    if (reduced || _timer != null) {
+      if (reduced) {
+        _timer?.cancel();
+        _timer = null;
+        _index = 0;
+      }
+      return;
+    }
+    _timer = Timer.periodic(const Duration(milliseconds: 2500), (_) {
+      if (!mounted) {
+        return;
+      }
+      setState(() => _index = (_index + 1) % 3);
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final hints = <String>[
+      l10n.visionHintIngredients,
+      l10n.visionHintAmounts,
+      l10n.visionHintMatch,
+    ];
+    return Text(
+      hints[_index],
+      key: const Key('vision-hint'),
+      style: const TextStyle(fontSize: 17),
+    );
+  }
+}
+
 class _Analysing extends StatelessWidget {
   const _Analysing({required this.photo, required this.onCancel});
 
@@ -390,7 +444,7 @@ class _Analysing extends StatelessWidget {
               ),
             ),
           const SizedBox(height: 16),
-          Text(l10n.visionAnalysing, style: const TextStyle(fontSize: 17)),
+          const VisionHints(),
           const Spacer(),
           TextButton(
             key: const Key('vision-cancel'),
@@ -598,7 +652,7 @@ class _Result extends StatelessWidget {
                   ])
                     ChoiceChip(
                       key: Key('vision-slot-$value'),
-                      label: Text(value),
+                      label: Text(slotLabel(l10n, value)),
                       selected: slot == value,
                       onSelected: (_) => onSlot(value),
                     ),

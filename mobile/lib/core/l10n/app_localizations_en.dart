@@ -2873,6 +2873,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get visionAnalysing => 'Recognising the ingredients...';
 
   @override
+  String get visionHintIngredients => 'Recognising the ingredients...';
+
+  @override
+  String get visionHintAmounts => 'Estimating the amounts...';
+
+  @override
+  String get visionHintMatch => 'Matching them with our meals...';
+
+  @override
   String get visionCancel => 'Cancel';
 
   @override
@@ -2895,6 +2904,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get visionConsentAccept => 'I agree';
+
+  @override
+  String get aiConsentTitle => 'Before we start';
+
+  @override
+  String get aiConsentGemini =>
+      'Photos, voice and questions are processed by Google Gemini.';
+
+  @override
+  String get aiConsentReviewers =>
+      'On the free service Google may use what is sent to improve its products, and human reviewers may read it. So do not photograph faces, documents or anything personal, and do not type personal details.';
+
+  @override
+  String get aiConsentNever =>
+      'We never send your name, e-mail, age, weight or raw readings.';
+
+  @override
+  String get aiConsentNotMedical =>
+      'The assistant gives general nutrition information, not medical advice or diagnosis.';
+
+  @override
+  String get aiConsentAdults => 'For adults 18+ only.';
+
+  @override
+  String get aiConsentLater => 'Not now';
 
   @override
   String get visionNoneOfThese => 'None of these';

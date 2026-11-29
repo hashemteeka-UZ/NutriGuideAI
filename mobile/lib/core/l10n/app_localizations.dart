@@ -5065,6 +5065,24 @@ abstract class AppLocalizations {
   /// **'نتعرف على المكونات...'**
   String get visionAnalysing;
 
+  /// No description provided for @visionHintIngredients.
+  ///
+  /// In ar, this message translates to:
+  /// **'نتعرف على المكونات...'**
+  String get visionHintIngredients;
+
+  /// No description provided for @visionHintAmounts.
+  ///
+  /// In ar, this message translates to:
+  /// **'نقدّر الكميات...'**
+  String get visionHintAmounts;
+
+  /// No description provided for @visionHintMatch.
+  ///
+  /// In ar, this message translates to:
+  /// **'نطابقها مع وجباتنا...'**
+  String get visionHintMatch;
+
   /// No description provided for @visionCancel.
   ///
   /// In ar, this message translates to:
@@ -5106,6 +5124,48 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'أوافق'**
   String get visionConsentAccept;
+
+  /// No description provided for @aiConsentTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'قبل أن نبدأ'**
+  String get aiConsentTitle;
+
+  /// No description provided for @aiConsentGemini.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصور والصوت والأسئلة تعالجها Google Gemini.'**
+  String get aiConsentGemini;
+
+  /// No description provided for @aiConsentReviewers.
+  ///
+  /// In ar, this message translates to:
+  /// **'في الخدمة المجانية قد تستخدم Google ما يُرسل لتحسين منتجاتها، وقد يقرأه مراجعون بشريون. لا تصوّر وجوهًا أو وثائق أو أي شيء شخصي، ولا تكتب تفاصيل شخصية.'**
+  String get aiConsentReviewers;
+
+  /// No description provided for @aiConsentNever.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا نرسل اسمك أو بريدك أو عمرك أو وزنك أو قراءاتك الخام.'**
+  String get aiConsentNever;
+
+  /// No description provided for @aiConsentNotMedical.
+  ///
+  /// In ar, this message translates to:
+  /// **'المساعد يعطي معلومات غذائية عامة، وليس نصيحة طبية أو تشخيصًا.'**
+  String get aiConsentNotMedical;
+
+  /// No description provided for @aiConsentAdults.
+  ///
+  /// In ar, this message translates to:
+  /// **'للبالغين من 18 سنة فما فوق.'**
+  String get aiConsentAdults;
+
+  /// No description provided for @aiConsentLater.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليس الآن'**
+  String get aiConsentLater;
 
   /// No description provided for @visionNoneOfThese.
   ///
