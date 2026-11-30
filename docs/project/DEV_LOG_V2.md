@@ -446,3 +446,34 @@ Done by Cursor in `ead78fc` (record package, rationale before the system prompt,
 ### Counts
 
 - Backend: `test_cook_with.py` 3 passed plus the API and contract tests. Mobile: `cook_with_test.dart` 2 passed; plan and Today tests 55 passed; `flutter analyze` clean.
+
+## Phase J — usability, look and motion (2026-11-30)
+
+### Method
+
+- Screens were rendered from the code itself in widget tests with the real fonts (IBM Plex Sans Arabic, Readex Pro, Material icons) at 393×852 and reviewed against Nielsen's heuristics, Material 3 motion and WCAG 2.2. Flutter's accessibility guidelines (`androidTapTargetGuideline`, `labeledTapTargetGuideline`, `textContrastGuideline`) were run on the four tabs at 130 % text. Plan: `/mnt/project-files/deliveries/ux/UX_IMPROVEMENT_PLAN_AR.md`.
+
+### What changed
+
+- **Assistant chat** (`00148bc`). It had no app bar, no back button, unstyled bubbles and an unstyled composer, and the in-chat consent screen had no Material, so its text showed the fallback style with yellow underlines. Now: app bar with the guide's avatar, typing state, new chat and history; bubbles in the app style that rise in; three animated typing dots; welcome with emoji suggestions; a rounded composer whose send button wakes only with text; auto-scroll to the newest message. Meal cards list the found meals (they only showed a title before) and open the meal; swap cards list each option and confirm through the plan repository with success or failure feedback (before: a fire-and-forget POST with no feedback and no plan refresh). The thumbs buttons now reach `POST /assistant/feedback` (they did nothing). The history view has a back button and an empty state.
+- **Spelling-tolerant guards** (`0b97a0b`). The emergency and scope guards matched exact spelling, so «عندي الم في صدري» without hamza was missed. Messages are normalized (diacritics, tatweel, alef/yaa/taa marbuta/hamza forms, Arabic-Indic digits, a letter typed three times), then key words match with a bounded Levenshtein distance (0 under 4 letters, 1 up to 6, 2 from 7) plus light affix stripping. Out-of-scope words stay exact so a typo never refuses a food question. The system prompt asks the model to read typos and dialect as intended and to ask one «هل تقصد ...؟» question when a message is cut off or ambiguous.
+- **Press feedback and haptics** (`d73e6d6`). Tappable cards settle to 97 % while pressed (released by a drag past 12 px); selection click on tab and toggle changes, light tap on water add, medium on a confirmed swap. Tab labels used the system font because `AnimatedDefaultTextStyle` replaced the inherited style.
+- **Swipe to delete with undo** (`e1c5f87`) on water glasses and readings: the row hides, a 4-second undo bar shows, and the delete runs only when the bar closes without undo.
+- **Skeleton placeholders** (`cd64d21`) instead of spinners on Today, readings, the catalog, favourites and scan history.
+- **Contrast and targets** (`435e739`). Light brand #0FA473 → #077F57 (3.2:1 → 5.0:1 on white), secondary text #7E8F8B → #64746F (3.4:1 → 4.9:1), dark secondary #6F7E94 → #8593A8 (4.1:1 → 5.4:1); deeper tab label tones; segmented toggle and the Today water button are 48 dp; plan day buttons reach 48 dp at 393 px.
+
+### Alternatives rejected
+
+- Figma: there is no Figma design to match, and screenshots rendered from the code are exact; the Figma connector also failed to connect in the cloud session.
+- A client-side spell checker on the chat box: Android's Arabic spell checking is limited and the keyboard already suggests words; correction belongs where the decision is made (the guards and the model).
+- Swipe to log a meal on Today: an accidental swipe would record food the user did not eat; logging keeps an explicit tap.
+- Fuzzy matching for out-of-scope words: a false refusal of a food question costs more than letting the model refuse.
+
+### Known limitations
+
+- The contrast guideline still flags the «الخطة» tab label beside the raised centre button (the button's glow falls in the sampled area). Plan day buttons are under 48 dp wide on screens narrower than about 370 px.
+- Rendered screenshots are a review tool, not golden tests; the real-phone pass still has to confirm the motion.
+
+### Counts
+
+- Mobile full suite after the shared changes: 917, 922 and 925 passed (three runs: after press feedback, skeletons, contrast). New tests: press scale (3), swipe with undo (2), skeleton (2), accessibility (1). Backend: `tests/ai` 56 passed (3 new guard tests), assistant API tests 25 passed.
