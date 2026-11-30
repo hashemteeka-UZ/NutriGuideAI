@@ -129,6 +129,8 @@ _CALLS: dict[str, tuple[dict[str, Any] | None, dict[str, str] | None]] = {
     "get_adaptive_suggestion": (None, None),
     "accept_adaptive_suggestion": (None, None),
     "put_ramadan_mode": ({"enabled": True}, None),
+    "get_lesson_today": (None, None),
+    "post_lesson_progress": ({"quiz_answer": 0}, None),
 }
 
 _PUBLIC = {
@@ -159,6 +161,7 @@ _SCHEMA_MODULES = (
     "reference",
     "profile",
     "adaptive",
+    "lessons",
     "meal_prefs",
     "meals",
     "plans",
@@ -207,6 +210,8 @@ _LIVE = {
     "get_adaptive_suggestion",
     "accept_adaptive_suggestion",
     "put_ramadan_mode",
+    "get_lesson_today",
+    "post_lesson_progress",
     "put_weight",
     "list_weights",
     "put_activity",
@@ -276,6 +281,8 @@ def test_paths_are_exactly_the_contract() -> None:
         ("GET", "/api/v1/me/targets/adaptive-suggestion"),
         ("POST", "/api/v1/me/targets/adaptive-suggestion/accept"),
         ("PUT", "/api/v1/me/ramadan-mode"),
+        ("GET", "/api/v1/lessons/today"),
+        ("POST", "/api/v1/lessons/{lesson_id}/progress"),
         ("GET", "/api/v1/me/meal-prefs"),
         ("PUT", "/api/v1/me/meal-prefs/{meal_id}"),
         ("DELETE", "/api/v1/me/meal-prefs/{meal_id}"),

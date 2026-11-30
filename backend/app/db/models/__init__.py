@@ -34,6 +34,7 @@ from app.db.models.smart import (
     DailyActivity,
     HealthReading,
     ProductCache,
+    UserLesson,
 )
 from app.db.models.user import (
     ConsumptionLog,
@@ -93,6 +94,7 @@ __all__ = [
     "UserHealthCondition",
     "UserIngredientPref",
     "UserInteraction",
+    "UserLesson",
     "UserMealPref",
     "UserProfile",
     "UserTarget",

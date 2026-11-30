@@ -89,6 +89,8 @@ USER_TABLES = {
     "consumption_log_items",
     # v2 assistant feedback (0008)
     "assistant_feedback",
+    # v2 daily lessons (0010)
+    "user_lessons",
 }
 
 EXPECTED_TABLES = REFERENCE_TABLES | CATALOG_TABLES | USER_TABLES
@@ -117,6 +119,7 @@ COMPOSITE_PK = {
     "user_cuisine_prefs": ("user_id", "cuisine_id"),
     "ai_usage": ("user_id", "day"),
     "daily_activity": ("user_id", "day"),
+    "user_lessons": ("user_id", "lesson_id"),
 }
 # Composite-PK columns that are not foreign keys.
 NON_FK_PK_COLUMNS = {
@@ -126,6 +129,7 @@ NON_FK_PK_COLUMNS = {
     ("meal_steps", "position"),
     ("ai_usage", "day"),
     ("daily_activity", "day"),
+    ("user_lessons", "lesson_id"),
 }
 # Single-column PKs that are also the FK to the parent (1:1, §11.2).
 FK_AS_PK = {"user_profiles": "user_id"}
@@ -163,6 +167,7 @@ MUTABLE_TABLES = {
     "ai_usage",
     "ai_usage_global",
     "daily_activity",
+    "user_lessons",
 }
 # weight_logs.updated_at is client-supplied (§11.10), so the ORM must not maintain it.
 # health_readings and daily_activity follow the same last-write-wins rule (0007).
@@ -521,6 +526,7 @@ EXPECTED_ONDELETE = {
     ("consumption_log_items", "consumption_log_id"): "CASCADE",
     ("consumption_log_items", "ingredient_id"): "RESTRICT",
     ("assistant_feedback", "user_id"): "CASCADE",
+    ("user_lessons", "user_id"): "CASCADE",
 }
 
 

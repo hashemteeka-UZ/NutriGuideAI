@@ -539,6 +539,17 @@ def values_assistant_feedback(conn: Connection, **overrides: Any) -> dict[str, A
     return values
 
 
+def values_user_lessons(conn: Connection, **overrides: Any) -> dict[str, Any]:
+    values: dict[str, Any] = {
+        "lesson_id": f"lesson_{nxt()}",
+        "shown_on": date(2026, 1, 1),
+        **overrides,
+    }
+    if "user_id" not in values:
+        values["user_id"] = make_user(conn)
+    return values
+
+
 def values_consumption_log_items(conn: Connection, **overrides: Any) -> dict[str, Any]:
     values: dict[str, Any] = {"label": "rice", "grams": 50, **overrides}
     if "consumption_log_id" not in values:
@@ -593,6 +604,7 @@ VALUE_BUILDERS: dict[str, Callable[..., dict[str, Any]]] = {
     "daily_activity": values_daily_activity,
     "consumption_log_items": values_consumption_log_items,
     "assistant_feedback": values_assistant_feedback,
+    "user_lessons": values_user_lessons,
 }
 
 
@@ -768,6 +780,10 @@ def make_assistant_feedback(conn: Connection, **overrides: Any) -> int:
     return make_row(conn, "assistant_feedback", **overrides)
 
 
+def make_user_lesson(conn: Connection, **overrides: Any) -> tuple[int, str]:
+    return make_row(conn, "user_lessons", **overrides)
+
+
 def make_consumption_log_item(conn: Connection, **overrides: Any) -> int:
     return make_row(conn, "consumption_log_items", **overrides)
 
@@ -819,5 +835,6 @@ MAKERS: dict[str, Callable[..., Any]] = {
         "daily_activity": "make_daily_activity",
         "consumption_log_items": "make_consumption_log_item",
         "assistant_feedback": "make_assistant_feedback",
+        "user_lessons": "make_user_lesson",
     }.items()
 }

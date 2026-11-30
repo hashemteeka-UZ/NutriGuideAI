@@ -32,6 +32,7 @@ MIGRATION_SHA256: dict[str, str] = {
     "0009_adaptive_calories_ramadan.py": (
         "7b2d1fc6ce33f3457631911272e96f2965a01092734ece3bbc89345d494df528"
     ),
+    "0010_daily_lessons.py": ("f0a3b340d853544df6e7b681bd9b7156e461aab274c9be799371e23ba29cdbd2"),
 }
 
 EDITED_MESSAGE = (

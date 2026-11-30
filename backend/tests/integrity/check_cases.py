@@ -509,6 +509,16 @@ CHECK_CASES: dict[str, CheckCase] = {
         positive={"message_id": "m"},
         negative={"message_id": ""},
     ),
+    "ck_user_lessons_lesson_id_format": CheckCase(
+        table="user_lessons",
+        positive={"lesson_id": "htn_hidden_salt"},
+        negative={"lesson_id": "Hidden Salt"},
+    ),
+    "ck_user_lessons_quiz_after_completion": CheckCase(
+        table="user_lessons",
+        positive={"quiz_correct": True, "completed_at": "2026-01-01T10:00:00+00:00"},
+        negative={"quiz_correct": True, "completed_at": None},
+    ),
     "ck_consumption_log_items_label_not_blank": CheckCase(
         table="consumption_log_items",
         positive={"label": "rice"},

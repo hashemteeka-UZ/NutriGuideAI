@@ -41,6 +41,7 @@ from app.services.consumption import (
 )
 from app.services.dish_logging import IngredientNotFoundError
 from app.services.health_readings import ReadingNotFoundError
+from app.services.lessons import LessonNotFoundError
 from app.services.off_client import ProductLookupBusyError, ProductLookupUnavailableError
 from app.services.plan_requests import PlanDateOutOfRangeError
 from app.services.plan_swap import SwapRejectedError
@@ -60,6 +61,7 @@ PROBLEM_MEDIA_TYPE: Final = "application/problem+json"
 SERVICE_ERRORS: Mapping[type[Exception], tuple[int, str]] = {
     ProfileNotFoundError: (404, "PROFILE_NOT_FOUND"),
     MealNotFoundError: (404, "MEAL_NOT_FOUND"),
+    LessonNotFoundError: (404, "LESSON_NOT_FOUND"),
     FoodNotFoundError: (404, "FOOD_NOT_FOUND"),
     LogNotFoundError: (404, "LOG_NOT_FOUND"),
     PlanItemNotFoundError: (404, "PLAN_ITEM_NOT_FOUND"),
@@ -177,6 +179,7 @@ PLANNED_ERROR_CODES: Final[tuple[str, ...]] = (
     "INGREDIENT_NOT_FOUND",
     "INVALID_CREDENTIALS",
     "INVALID_TIMEZONE",
+    "LESSON_NOT_FOUND",
     "LOG_NOT_FOUND",
     "MEAL_NOT_FOUND",
     "NOT_ELIGIBLE",

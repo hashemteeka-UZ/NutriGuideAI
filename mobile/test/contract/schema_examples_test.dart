@@ -38,6 +38,12 @@ import 'package:nutriguide/core/api/generated/models/ingredient_page.dart';
 import 'package:nutriguide/core/api/generated/models/interaction_out.dart';
 import 'package:nutriguide/core/api/generated/models/label_per100.dart';
 import 'package:nutriguide/core/api/generated/models/label_vision_out.dart';
+import 'package:nutriguide/core/api/generated/models/lesson_card_view.dart';
+import 'package:nutriguide/core/api/generated/models/lesson_progress.dart';
+import 'package:nutriguide/core/api/generated/models/lesson_quiz_view.dart';
+import 'package:nutriguide/core/api/generated/models/lesson_task_view.dart';
+import 'package:nutriguide/core/api/generated/models/lesson_today.dart';
+import 'package:nutriguide/core/api/generated/models/lesson_view.dart';
 import 'package:nutriguide/core/api/generated/models/meal_detail.dart';
 import 'package:nutriguide/core/api/generated/models/meal_ingredient_out.dart';
 import 'package:nutriguide/core/api/generated/models/meal_page.dart';
@@ -1255,6 +1261,154 @@ void main() {
 }
 ''');
       final model = LabelVisionOut.fromJson(
+        Map<String, Object?>.from(example as Map<String, dynamic>),
+      );
+      final back = model.toJson();
+      expect(canonicalize(back), canonicalize(example));
+    });
+
+    test('LessonCardView example round-trips', () {
+      final example = jsonDecode(r'''
+{
+  "icon": "salt",
+  "text": "توصي منظمة الصحة العالمية البالغين بأقل من 2 غرام صوديوم في اليوم."
+}
+''');
+      final model = LessonCardView.fromJson(
+        Map<String, Object?>.from(example as Map<String, dynamic>),
+      );
+      final back = model.toJson();
+      expect(canonicalize(back), canonicalize(example));
+    });
+
+    test('LessonProgress example round-trips', () {
+      final example = jsonDecode(r'''
+{
+  "quiz_answer": 0
+}
+''');
+      final model = LessonProgress.fromJson(
+        Map<String, Object?>.from(example as Map<String, dynamic>),
+      );
+      final back = model.toJson();
+      expect(canonicalize(back), canonicalize(example));
+    });
+
+    test('LessonQuizView example round-trips', () {
+      final example = jsonDecode(r'''
+{
+  "correct": 0,
+  "explain": "أقل من 2 غرام صوديوم تساوي أقل من 5 غرام ملح.",
+  "options": [
+    "أقل من 5 غرام",
+    "أقل من 10 غرام",
+    "أقل من 2 غرام"
+  ],
+  "question": "كم غرام ملح يقابل حد الصوديوم عند منظمة الصحة العالمية؟"
+}
+''');
+      final model = LessonQuizView.fromJson(
+        Map<String, Object?>.from(example as Map<String, dynamic>),
+      );
+      final back = model.toJson();
+      expect(canonicalize(back), canonicalize(example));
+    });
+
+    test('LessonTaskView example round-trips', () {
+      final example = jsonDecode(r'''
+{
+  "done": false,
+  "max_mg": 2000,
+  "type": "SODIUM_UNDER"
+}
+''');
+      final model = LessonTaskView.fromJson(
+        Map<String, Object?>.from(example as Map<String, dynamic>),
+      );
+      final back = model.toJson();
+      expect(canonicalize(back), canonicalize(example));
+    });
+
+    test('LessonToday example round-trips', () {
+      final example = jsonDecode(r'''
+{
+  "day": "2026-11-30",
+  "lesson": {
+    "cards": [
+      {
+        "icon": "salt",
+        "text": "توصي منظمة الصحة العالمية البالغين بأقل من 2 غرام صوديوم في اليوم."
+      }
+    ],
+    "completed": false,
+    "id": "htn_hidden_salt",
+    "quiz": {
+      "correct": 0,
+      "explain": "أقل من 2 غرام صوديوم تساوي أقل من 5 غرام ملح.",
+      "options": [
+        "أقل من 5 غرام",
+        "أقل من 10 غرام",
+        "أقل من 2 غرام"
+      ],
+      "question": "كم غرام ملح يقابل حد الصوديوم عند منظمة الصحة العالمية؟"
+    },
+    "source_name": "WHO guideline on sodium intake for adults and children (2012)",
+    "source_url": "https://www.who.int/publications/i/item/9789241504836",
+    "status": "draft",
+    "takeaway": "اجعل صوديوم اليوم أقل من 2,000 mg.",
+    "task": {
+      "done": false,
+      "max_mg": 2000,
+      "type": "SODIUM_UNDER"
+    },
+    "title": "الملح الذي لا تراه",
+    "track": "HYPERTENSION"
+  },
+  "reason": "NEXT"
+}
+''');
+      final model = LessonToday.fromJson(
+        Map<String, Object?>.from(example as Map<String, dynamic>),
+      );
+      final back = model.toJson();
+      expect(canonicalize(back), canonicalize(example));
+    });
+
+    test('LessonView example round-trips', () {
+      final example = jsonDecode(r'''
+{
+  "cards": [
+    {
+      "icon": "salt",
+      "text": "توصي منظمة الصحة العالمية البالغين بأقل من 2 غرام صوديوم في اليوم."
+    }
+  ],
+  "completed": false,
+  "id": "htn_hidden_salt",
+  "quiz": {
+    "correct": 0,
+    "explain": "أقل من 2 غرام صوديوم تساوي أقل من 5 غرام ملح.",
+    "options": [
+      "أقل من 5 غرام",
+      "أقل من 10 غرام",
+      "أقل من 2 غرام"
+    ],
+    "question": "كم غرام ملح يقابل حد الصوديوم عند منظمة الصحة العالمية؟"
+  },
+  "source_name": "WHO guideline on sodium intake for adults and children (2012)",
+  "source_url": "https://www.who.int/publications/i/item/9789241504836",
+  "status": "draft",
+  "takeaway": "اجعل صوديوم اليوم أقل من 2,000 mg.",
+  "task": {
+    "done": false,
+    "max_mg": 2000,
+    "type": "SODIUM_UNDER"
+  },
+  "title": "الملح الذي لا تراه",
+  "track": "HYPERTENSION"
+}
+''');
+      final model = LessonView.fromJson(
         Map<String, Object?>.from(example as Map<String, dynamic>),
       );
       final back = model.toJson();

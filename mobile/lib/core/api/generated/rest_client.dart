@@ -16,6 +16,7 @@ import 'clients/health_client.dart';
 import 'clients/health_readings_client.dart';
 import 'clients/ingredients_client.dart';
 import 'clients/interactions_client.dart';
+import 'clients/lessons_client.dart';
 import 'clients/account_client.dart';
 import 'clients/meal_prefs_client.dart';
 import 'clients/profile_client.dart';
@@ -52,6 +53,7 @@ class RestClient {
   HealthReadingsClient? _healthReadings;
   IngredientsClient? _ingredients;
   InteractionsClient? _interactions;
+  LessonsClient? _lessons;
   AccountClient? _account;
   MealPrefsClient? _mealPrefs;
   ProfileClient? _profile;
@@ -86,6 +88,8 @@ class RestClient {
   IngredientsClient get ingredients => _ingredients ??= IngredientsClient(_dio, baseUrl: _baseUrl);
 
   InteractionsClient get interactions => _interactions ??= InteractionsClient(_dio, baseUrl: _baseUrl);
+
+  LessonsClient get lessons => _lessons ??= LessonsClient(_dio, baseUrl: _baseUrl);
 
   AccountClient get account => _account ??= AccountClient(_dio, baseUrl: _baseUrl);
 

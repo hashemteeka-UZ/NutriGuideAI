@@ -245,3 +245,28 @@ class AssistantFeedback(Base):
     rating: Mapped[str] = mapped_column(String(8), nullable=False)
     reason: Mapped[str | None] = mapped_column(String(64), nullable=True)
     created_at: Mapped[datetime] = created_at_column()
+
+
+class UserLesson(Base):
+    """Daily lessons (v2, 0010): when a lesson was shown, finished, its quiz and its task.
+
+    The lesson text lives in data/lessons/*.yaml; only the user's progress is stored.
+    """
+
+    __tablename__ = "user_lessons"
+    __table_args__ = (
+        PrimaryKeyConstraint("user_id", "lesson_id"),
+        CheckConstraint("lesson_id ~ '^[a-z0-9_]{1,64}$'", name="lesson_id_format"),
+        CheckConstraint(
+            "quiz_correct IS NULL OR completed_at IS NOT NULL", name="quiz_after_completion"
+        ),
+    )
+
+    user_id: Mapped[int] = fk_column("users.user_id", ondelete="CASCADE")
+    lesson_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    shown_on: Mapped[date] = mapped_column(Date, nullable=False)
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    quiz_correct: Mapped[bool | None] = mapped_column(Boolean, nullable=True)
+    task_done_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    created_at: Mapped[datetime] = created_at_column()
+    updated_at: Mapped[datetime] = updated_at_column()
