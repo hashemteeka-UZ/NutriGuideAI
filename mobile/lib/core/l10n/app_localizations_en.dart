@@ -3436,4 +3436,67 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lessonSaveFailed => 'Could not save your progress, try later.';
+
+  @override
+  String get cookTitle => 'What can I cook?';
+
+  @override
+  String get cookSubtitle =>
+      'Pick your ingredients and we suggest meals that suit you';
+
+  @override
+  String get cookIntro =>
+      'Pick the ingredients you have and we rank the catalog meals for you: the ones that use most of your ingredients first, then the closest to the calories you have left today. A meal that does not suit your allergies or condition never shows.';
+
+  @override
+  String get cookSearchHint => 'Search an ingredient';
+
+  @override
+  String get cookCommon => 'Common ingredients';
+
+  @override
+  String get cookSelected => 'You have';
+
+  @override
+  String get cookFind => 'Show meals';
+
+  @override
+  String cookHave(Object have, Object total) {
+    return 'You have $have of $total';
+  }
+
+  @override
+  String cookMissing(Object items) {
+    return 'Missing: $items';
+  }
+
+  @override
+  String get cookNothingMissing => 'You have every ingredient';
+
+  @override
+  String cookRemaining(Object kcal) {
+    return '$kcal kcal left today';
+  }
+
+  @override
+  String get cookEmpty =>
+      'No suitable meal with these ingredients. Add another one.';
+
+  @override
+  String get cookAddToPlan => 'Add to plan';
+
+  @override
+  String cookAdded(Object slot) {
+    return 'Added to today\'s plan instead of $slot';
+  }
+
+  @override
+  String get cookNoSlot => 'Today\'s plan has no matching meal to replace.';
+
+  @override
+  String get cookRejected =>
+      'It cannot be added to today\'s plan without going over your limits.';
+
+  @override
+  String get cookFailed => 'Could not connect, try later.';
 }

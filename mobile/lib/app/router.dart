@@ -13,6 +13,7 @@ import '../features/auth/presentation/welcome_screen.dart';
 import '../features/catalog/presentation/favourites_screen.dart';
 import '../features/catalog/presentation/meal_detail_screen.dart';
 import '../features/catalog/presentation/meals_screen.dart';
+import '../features/cook/presentation/cook_with_screen.dart';
 import '../features/devices/presentation/devices_screen.dart';
 import '../features/health/domain/reading.dart';
 import '../features/health/presentation/readings_chart.dart';
@@ -383,6 +384,12 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/me/report',
         pageBuilder: (BuildContext context, GoRouterState state) {
           return sharedAxisPage(context, state, const ReportScreen());
+        },
+      ),
+      GoRoute(
+        path: '/cook',
+        pageBuilder: (BuildContext context, GoRouterState state) {
+          return sharedAxisPage(context, state, const CookWithScreen());
         },
       ),
       GoRoute(

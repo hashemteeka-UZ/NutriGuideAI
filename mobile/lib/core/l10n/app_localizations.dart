@@ -6029,6 +6029,108 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تعذّر حفظ تقدّمك، حاول لاحقًا.'**
   String get lessonSaveFailed;
+
+  /// No description provided for @cookTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ماذا أطبخ بما عندي؟'**
+  String get cookTitle;
+
+  /// No description provided for @cookSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر مكوناتك ونقترح وجبات تناسبك'**
+  String get cookSubtitle;
+
+  /// No description provided for @cookIntro.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر المكونات الموجودة عندك، وسنرتب لك وجبات الكتالوج الأنسب: الأكثر استخدامًا لمكوناتك أولًا، ثم الأقرب لما تبقى من سعراتك اليوم. لا تظهر وجبة لا تناسب حساسيتك أو حالتك.'**
+  String get cookIntro;
+
+  /// No description provided for @cookSearchHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث عن مكوّن'**
+  String get cookSearchHint;
+
+  /// No description provided for @cookCommon.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكونات شائعة'**
+  String get cookCommon;
+
+  /// No description provided for @cookSelected.
+  ///
+  /// In ar, this message translates to:
+  /// **'عندك'**
+  String get cookSelected;
+
+  /// No description provided for @cookFind.
+  ///
+  /// In ar, this message translates to:
+  /// **'اعرض الوجبات'**
+  String get cookFind;
+
+  /// No description provided for @cookHave.
+  ///
+  /// In ar, this message translates to:
+  /// **'لديك {have} من {total}'**
+  String cookHave(Object have, Object total);
+
+  /// No description provided for @cookMissing.
+  ///
+  /// In ar, this message translates to:
+  /// **'ينقصك: {items}'**
+  String cookMissing(Object items);
+
+  /// No description provided for @cookNothingMissing.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل المكونات عندك'**
+  String get cookNothingMissing;
+
+  /// No description provided for @cookRemaining.
+  ///
+  /// In ar, this message translates to:
+  /// **'تبقّى لك اليوم {kcal} سعرة'**
+  String cookRemaining(Object kcal);
+
+  /// No description provided for @cookEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد وجبة مناسبة بهذه المكونات. أضف مكونًا آخر.'**
+  String get cookEmpty;
+
+  /// No description provided for @cookAddToPlan.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف للخطة'**
+  String get cookAddToPlan;
+
+  /// No description provided for @cookAdded.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُضيفت إلى خطة اليوم بدل {slot}'**
+  String cookAdded(Object slot);
+
+  /// No description provided for @cookNoSlot.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد في خطة اليوم وجبة مناسبة لاستبدالها.'**
+  String get cookNoSlot;
+
+  /// No description provided for @cookRejected.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يمكن إضافتها لخطة اليوم دون تجاوز حدودك.'**
+  String get cookRejected;
+
+  /// No description provided for @cookFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر الاتصال، حاول لاحقًا.'**
+  String get cookFailed;
 }
 
 class _AppLocalizationsDelegate

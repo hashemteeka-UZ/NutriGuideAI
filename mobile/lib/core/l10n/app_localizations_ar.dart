@@ -3416,4 +3416,64 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get lessonSaveFailed => 'تعذّر حفظ تقدّمك، حاول لاحقًا.';
+
+  @override
+  String get cookTitle => 'ماذا أطبخ بما عندي؟';
+
+  @override
+  String get cookSubtitle => 'اختر مكوناتك ونقترح وجبات تناسبك';
+
+  @override
+  String get cookIntro =>
+      'اختر المكونات الموجودة عندك، وسنرتب لك وجبات الكتالوج الأنسب: الأكثر استخدامًا لمكوناتك أولًا، ثم الأقرب لما تبقى من سعراتك اليوم. لا تظهر وجبة لا تناسب حساسيتك أو حالتك.';
+
+  @override
+  String get cookSearchHint => 'ابحث عن مكوّن';
+
+  @override
+  String get cookCommon => 'مكونات شائعة';
+
+  @override
+  String get cookSelected => 'عندك';
+
+  @override
+  String get cookFind => 'اعرض الوجبات';
+
+  @override
+  String cookHave(Object have, Object total) {
+    return 'لديك $have من $total';
+  }
+
+  @override
+  String cookMissing(Object items) {
+    return 'ينقصك: $items';
+  }
+
+  @override
+  String get cookNothingMissing => 'كل المكونات عندك';
+
+  @override
+  String cookRemaining(Object kcal) {
+    return 'تبقّى لك اليوم $kcal سعرة';
+  }
+
+  @override
+  String get cookEmpty => 'لا توجد وجبة مناسبة بهذه المكونات. أضف مكونًا آخر.';
+
+  @override
+  String get cookAddToPlan => 'أضف للخطة';
+
+  @override
+  String cookAdded(Object slot) {
+    return 'أُضيفت إلى خطة اليوم بدل $slot';
+  }
+
+  @override
+  String get cookNoSlot => 'لا توجد في خطة اليوم وجبة مناسبة لاستبدالها.';
+
+  @override
+  String get cookRejected => 'لا يمكن إضافتها لخطة اليوم دون تجاوز حدودك.';
+
+  @override
+  String get cookFailed => 'تعذّر الاتصال، حاول لاحقًا.';
 }

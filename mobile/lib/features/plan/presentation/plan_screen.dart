@@ -214,6 +214,15 @@ class PlanScreen extends ConsumerWidget {
                       _EmptyDay(onBuild: () => openGeneration(context, ref))
                     else
                       _DayBody(day: day, windows: windows),
+                    const SizedBox(height: 16),
+                    _LinkCard(
+                      key: const Key('plan-cook'),
+                      emoji: 'cooking',
+                      tint: colors.brand,
+                      title: l10n.cookTitle,
+                      subtitle: l10n.cookSubtitle,
+                      onTap: () => context.push('/cook'),
+                    ),
                   ]),
                 ),
               ),

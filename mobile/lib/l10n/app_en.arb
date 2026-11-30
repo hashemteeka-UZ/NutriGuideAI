@@ -990,5 +990,22 @@
   "lessonFinish": "Done",
   "lessonAllDone": "You have finished every lesson available to you. New lessons soon.",
   "lessonReview": "Review",
-  "lessonSaveFailed": "Could not save your progress, try later."
+  "lessonSaveFailed": "Could not save your progress, try later.",
+  "cookTitle": "What can I cook?",
+  "cookSubtitle": "Pick your ingredients and we suggest meals that suit you",
+  "cookIntro": "Pick the ingredients you have and we rank the catalog meals for you: the ones that use most of your ingredients first, then the closest to the calories you have left today. A meal that does not suit your allergies or condition never shows.",
+  "cookSearchHint": "Search an ingredient",
+  "cookCommon": "Common ingredients",
+  "cookSelected": "You have",
+  "cookFind": "Show meals",
+  "cookHave": "You have {have} of {total}",
+  "cookMissing": "Missing: {items}",
+  "cookNothingMissing": "You have every ingredient",
+  "cookRemaining": "{kcal} kcal left today",
+  "cookEmpty": "No suitable meal with these ingredients. Add another one.",
+  "cookAddToPlan": "Add to plan",
+  "cookAdded": "Added to today's plan instead of {slot}",
+  "cookNoSlot": "Today's plan has no matching meal to replace.",
+  "cookRejected": "It cannot be added to today's plan without going over your limits.",
+  "cookFailed": "Could not connect, try later."
 }
