@@ -628,3 +628,34 @@ class ShoppingChecks extends Table {
   @override
   Set<Column<Object>> get primaryKey => {weekKey, ingredientId};
 }
+
+/// Personal (version 11). Assistant conversations, kept on the device only.
+class AssistantConversations extends Table {
+  IntColumn get id => integer().autoIncrement()();
+
+  /// The first question of the conversation.
+  TextColumn get title => text()();
+
+  DateTimeColumn get updatedAt => dateTime()();
+}
+
+/// Personal (version 11). One bubble of an assistant conversation.
+class AssistantMessages extends Table {
+  IntColumn get id => integer().autoIncrement()();
+
+  IntColumn get conversationId => integer().references(
+    AssistantConversations,
+    #id,
+    onDelete: KeyAction.cascade,
+  )();
+
+  /// `user` or `assistant`.
+  TextColumn get role => text()();
+
+  TextColumn get body => text()();
+
+  /// Cards and sources of an assistant reply as JSON, null for a question.
+  TextColumn get cardJson => text().nullable()();
+
+  DateTimeColumn get createdAt => dateTime()();
+}

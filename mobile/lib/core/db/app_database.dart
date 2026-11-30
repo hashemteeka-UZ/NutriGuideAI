@@ -34,13 +34,15 @@ part 'app_database.g.dart';
     ShoppingChecks,
     HealthReadings,
     ScannedProducts,
+    AssistantConversations,
+    AssistantMessages,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 10;
+  int get schemaVersion => 11;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -118,6 +120,10 @@ class AppDatabase extends _$AppDatabase {
           schema.healthReadings,
           schema.healthReadings.deviceName,
         );
+      },
+      from10To11: (Migrator m, Schema11 schema) async {
+        await m.createTable(schema.assistantConversations);
+        await m.createTable(schema.assistantMessages);
       },
     ),
     beforeOpen: (OpeningDetails details) async {

@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nutriguide/features/assistant/data/assistant_api.dart';
+import 'package:nutriguide/features/assistant/data/assistant_history_store.dart';
 import 'package:nutriguide/features/assistant/data/sse.dart';
 import 'package:nutriguide/features/assistant/data/voice_capture.dart';
 import 'package:nutriguide/features/assistant/presentation/chat_view.dart';
@@ -120,22 +121,29 @@ void main() {
   testWidgets('history deletes one conversation and all of them', (
     WidgetTester tester,
   ) async {
-    var titles = <String>['سؤال الصوديوم', 'سؤال العشاء'];
+    var titles = <ConversationSummary>[
+      const ConversationSummary(id: 1, title: 'سؤال الصوديوم'),
+      const ConversationSummary(id: 2, title: 'سؤال العشاء'),
+    ];
+    int? opened;
     await tester.pumpWidget(const SizedBox.shrink());
     Future<void> pump() {
       return pumpScreen(
         tester,
         AssistantHistoryView(
-          titles: titles,
-          onDelete: (int index) =>
-              titles = <String>[...titles]..removeAt(index),
-          onDeleteAll: () => titles = <String>[],
+          conversations: titles,
+          onOpen: (int id) => opened = id,
+          onDelete: (int id) =>
+              titles = titles.where((c) => c.id != id).toList(),
+          onDeleteAll: () => titles = <ConversationSummary>[],
         ),
       );
     }
 
     await pump();
     expect(find.text('سؤال الصوديوم'), findsOneWidget);
+    await tester.tap(find.text('سؤال العشاء'));
+    expect(opened, 2);
     await tester.tap(find.byKey(const Key('history-delete-0')));
     await pump();
     expect(find.text('سؤال الصوديوم'), findsNothing);

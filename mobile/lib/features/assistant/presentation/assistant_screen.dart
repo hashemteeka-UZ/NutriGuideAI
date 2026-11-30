@@ -6,8 +6,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../core/db/database_provider.dart';
 import '../../../core/network/dio_provider.dart';
 import '../data/assistant_api.dart';
+import '../data/assistant_history_store.dart';
 import '../data/record_voice_capture.dart';
 import '../data/voice_capture.dart';
 import 'chat_view.dart';
@@ -15,7 +17,6 @@ import 'history_view.dart';
 import 'voice_controller.dart';
 
 const assistantConsentKey = 'ai_consent_accepted';
-const assistantHistoryKey = 'assistant_history';
 const assistantMicRationaleKey = 'ng.mic.rationale_seen';
 
 /// Chat, consent and the on-device history.
@@ -35,7 +36,8 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
   var _typing = false;
   var _quota = false;
   var _history = false;
-  var _titles = <String>[];
+  var _conversations = <ConversationSummary>[];
+  int? _conversationId;
   VoiceController? _voice;
   var _listen = false;
   var _listenStarted = false;
@@ -73,10 +75,34 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
     );
     setState(() {
       _consent = prefs.getBool(assistantConsentKey) ?? false;
-      _titles = prefs.getStringList(assistantHistoryKey) ?? <String>[];
     });
+    await _refreshHistory();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _maybeListen();
+    });
+  }
+
+  AssistantHistoryStore get _store =>
+      AssistantHistoryStore(ref.read(appDatabaseProvider));
+
+  Future<void> _refreshHistory() async {
+    try {
+      final conversations = await _store.conversations();
+      if (mounted) setState(() => _conversations = conversations);
+    } on Object {
+      // History is a convenience; the chat still works without it.
+    }
+  }
+
+  Future<void> _open(int id) async {
+    final messages = await _store.messages(id);
+    if (!mounted) return;
+    setState(() {
+      _conversationId = id;
+      _messages
+        ..clear()
+        ..addAll(messages);
+      _history = false;
     });
   }
 
@@ -107,8 +133,9 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
   }
 
   Future<void> _send(String text) async {
+    final question = ChatMessageView(role: 'user', text: text);
     setState(() {
-      _messages.add(ChatMessageView(role: 'user', text: text));
+      _messages.add(question);
       _typing = true;
       _quota = false;
     });
@@ -142,23 +169,23 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
           ),
       ];
       if (!mounted) return;
+      final answer = ChatMessageView(
+        role: 'assistant',
+        text: reply.text,
+        cards: cards,
+        sources: sources,
+      );
       setState(() {
         _typing = false;
         _quota = reply.error == 'AI_QUOTA_EXCEEDED';
-        _messages.add(
-          ChatMessageView(
-            role: 'assistant',
-            text: reply.text,
-            cards: cards,
-            sources: sources,
-          ),
-        );
+        _messages.add(answer);
       });
-      final prefs = await SharedPreferences.getInstance();
-      final titles = prefs.getStringList(assistantHistoryKey) ?? <String>[];
-      titles.add(text);
-      await prefs.setStringList(assistantHistoryKey, titles);
-      if (mounted) setState(() => _titles = titles);
+      _conversationId = await _store.addExchange(
+        conversationId: _conversationId,
+        question: question,
+        reply: answer,
+      );
+      await _refreshHistory();
     } on Object {
       if (mounted) setState(() => _typing = false);
     }
@@ -168,18 +195,17 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
   Widget build(BuildContext context) {
     if (_history) {
       return AssistantHistoryView(
-        titles: _titles,
-        onDelete: (int index) async {
-          final prefs = await SharedPreferences.getInstance();
-          final titles = prefs.getStringList(assistantHistoryKey) ?? <String>[];
-          if (index >= 0 && index < titles.length) titles.removeAt(index);
-          await prefs.setStringList(assistantHistoryKey, titles);
-          if (mounted) setState(() => _titles = titles);
+        conversations: _conversations,
+        onOpen: (int id) => unawaited(_open(id)),
+        onDelete: (int id) async {
+          await _store.delete(id);
+          if (_conversationId == id) _conversationId = null;
+          await _refreshHistory();
         },
         onDeleteAll: () async {
-          final prefs = await SharedPreferences.getInstance();
-          await prefs.remove(assistantHistoryKey);
-          if (mounted) setState(() => _titles = <String>[]);
+          await _store.deleteAll();
+          _conversationId = null;
+          await _refreshHistory();
         },
       );
     }
