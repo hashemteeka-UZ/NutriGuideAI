@@ -3030,4 +3030,71 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get assistantToday => 'رؤية اليوم';
+
+  @override
+  String get adaptiveTitle => 'سعراتك حسب وزنك الحقيقي';
+
+  @override
+  String get adaptiveTrendLegend =>
+      'الخط: اتجاه وزنك (متوسط متحرك). النقاط: أوزانك المسجّلة.';
+
+  @override
+  String adaptiveInsufficient(
+    Object logged,
+    Object minDays,
+    Object minWeights,
+    Object percent,
+    Object weights,
+  ) {
+    return 'نحتاج $minDays يومًا على الأقل تُسجَّل وجباتك في $percent% منها، و$minWeights أوزان. حتى الآن: $logged يومًا مسجّلًا و$weights أوزان.';
+  }
+
+  @override
+  String get adaptiveUnreliable =>
+      'الأرقام لا تبدو مكتملة، ربما لم تُسجَّل كل الوجبات، لذلك لن نقترح أي تغيير.';
+
+  @override
+  String adaptiveNoChange(Object target) {
+    return 'احتياجك الفعلي قريب من المحسوب، فهدفك الحالي $target سعرة مناسب.';
+  }
+
+  @override
+  String adaptiveCooldown(Object date) {
+    return 'عُدِّل هدفك مؤخرًا. نراجعه من جديد يوم $date.';
+  }
+
+  @override
+  String get adaptiveAtLimit => 'لا يمكن تعديل هدفك أكثر من ذلك بأمان.';
+
+  @override
+  String adaptiveReason(
+    Object change,
+    Object current,
+    Object days,
+    Object estimated,
+    Object intake,
+  ) {
+    return 'متوسط ما سجّلته $intake سعرة يوميًا، وتغيّر وزنك $change خلال $days يومًا، فاحتياجك الفعلي حوالي $estimated سعرة بدل $current.';
+  }
+
+  @override
+  String adaptiveProposal(Object from, Object to) {
+    return 'نقترح تغيير هدفك اليومي من $from إلى $to سعرة.';
+  }
+
+  @override
+  String get adaptiveNote =>
+      'لا يتغير شيء إلا بموافقتك، والتغيير لا يتجاوز 150 سعرة في الأسبوع.';
+
+  @override
+  String get adaptiveAccept => 'اعتمد الهدف الجديد';
+
+  @override
+  String get adaptiveLater => 'ليس الآن';
+
+  @override
+  String get adaptiveAccepted => 'تم تحديث هدفك اليومي';
+
+  @override
+  String get adaptiveAcceptFailed => 'تعذّر تحديث الهدف، حاول لاحقًا';
 }

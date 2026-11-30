@@ -3046,4 +3046,72 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get assistantToday => 'Today\'s view';
+
+  @override
+  String get adaptiveTitle => 'Calories from your real weight';
+
+  @override
+  String get adaptiveTrendLegend =>
+      'Line: your weight trend (moving average). Dots: your weigh-ins.';
+
+  @override
+  String adaptiveInsufficient(
+    Object logged,
+    Object minDays,
+    Object minWeights,
+    Object percent,
+    Object weights,
+  ) {
+    return 'We need at least $minDays days with your meals logged on $percent% of them, and $minWeights weigh-ins. So far: $logged logged days and $weights weigh-ins.';
+  }
+
+  @override
+  String get adaptiveUnreliable =>
+      'The numbers look incomplete, maybe some meals were not logged, so we suggest no change.';
+
+  @override
+  String adaptiveNoChange(Object target) {
+    return 'Your real needs are close to the estimate, so your current target of $target kcal fits.';
+  }
+
+  @override
+  String adaptiveCooldown(Object date) {
+    return 'Your target changed recently. We will check again on $date.';
+  }
+
+  @override
+  String get adaptiveAtLimit => 'Your target cannot safely change any further.';
+
+  @override
+  String adaptiveReason(
+    Object change,
+    Object current,
+    Object days,
+    Object estimated,
+    Object intake,
+  ) {
+    return 'You logged $intake kcal a day on average and your weight changed $change in $days days, so your real needs are about $estimated kcal instead of $current.';
+  }
+
+  @override
+  String adaptiveProposal(Object from, Object to) {
+    return 'We suggest changing your daily target from $from to $to kcal.';
+  }
+
+  @override
+  String get adaptiveNote =>
+      'Nothing changes without your approval, and a change is at most 150 kcal a week.';
+
+  @override
+  String get adaptiveAccept => 'Use the new target';
+
+  @override
+  String get adaptiveLater => 'Not now';
+
+  @override
+  String get adaptiveAccepted => 'Your daily target was updated';
+
+  @override
+  String get adaptiveAcceptFailed =>
+      'Could not update the target, try again later';
 }

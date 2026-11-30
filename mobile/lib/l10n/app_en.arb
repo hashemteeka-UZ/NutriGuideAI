@@ -888,5 +888,19 @@
   "assistantChipReading": "How was my latest reading?",
   "assistantChipSodium": "How much sodium is allowed?",
   "assistantAskMeal": "Ask about this meal",
-  "assistantToday": "Today's view"
+  "assistantToday": "Today's view",
+  "adaptiveTitle": "Calories from your real weight",
+  "adaptiveTrendLegend": "Line: your weight trend (moving average). Dots: your weigh-ins.",
+  "adaptiveInsufficient": "We need at least {minDays} days with your meals logged on {percent}% of them, and {minWeights} weigh-ins. So far: {logged} logged days and {weights} weigh-ins.",
+  "adaptiveUnreliable": "The numbers look incomplete, maybe some meals were not logged, so we suggest no change.",
+  "adaptiveNoChange": "Your real needs are close to the estimate, so your current target of {target} kcal fits.",
+  "adaptiveCooldown": "Your target changed recently. We will check again on {date}.",
+  "adaptiveAtLimit": "Your target cannot safely change any further.",
+  "adaptiveReason": "You logged {intake} kcal a day on average and your weight changed {change} in {days} days, so your real needs are about {estimated} kcal instead of {current}.",
+  "adaptiveProposal": "We suggest changing your daily target from {from} to {to} kcal.",
+  "adaptiveNote": "Nothing changes without your approval, and a change is at most 150 kcal a week.",
+  "adaptiveAccept": "Use the new target",
+  "adaptiveLater": "Not now",
+  "adaptiveAccepted": "Your daily target was updated",
+  "adaptiveAcceptFailed": "Could not update the target, try again later"
 }

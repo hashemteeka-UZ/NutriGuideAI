@@ -5394,6 +5394,102 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'رؤية اليوم'**
   String get assistantToday;
+
+  /// No description provided for @adaptiveTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'سعراتك حسب وزنك الحقيقي'**
+  String get adaptiveTitle;
+
+  /// No description provided for @adaptiveTrendLegend.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخط: اتجاه وزنك (متوسط متحرك). النقاط: أوزانك المسجّلة.'**
+  String get adaptiveTrendLegend;
+
+  /// No description provided for @adaptiveInsufficient.
+  ///
+  /// In ar, this message translates to:
+  /// **'نحتاج {minDays} يومًا على الأقل تُسجَّل وجباتك في {percent}% منها، و{minWeights} أوزان. حتى الآن: {logged} يومًا مسجّلًا و{weights} أوزان.'**
+  String adaptiveInsufficient(
+    Object logged,
+    Object minDays,
+    Object minWeights,
+    Object percent,
+    Object weights,
+  );
+
+  /// No description provided for @adaptiveUnreliable.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأرقام لا تبدو مكتملة، ربما لم تُسجَّل كل الوجبات، لذلك لن نقترح أي تغيير.'**
+  String get adaptiveUnreliable;
+
+  /// No description provided for @adaptiveNoChange.
+  ///
+  /// In ar, this message translates to:
+  /// **'احتياجك الفعلي قريب من المحسوب، فهدفك الحالي {target} سعرة مناسب.'**
+  String adaptiveNoChange(Object target);
+
+  /// No description provided for @adaptiveCooldown.
+  ///
+  /// In ar, this message translates to:
+  /// **'عُدِّل هدفك مؤخرًا. نراجعه من جديد يوم {date}.'**
+  String adaptiveCooldown(Object date);
+
+  /// No description provided for @adaptiveAtLimit.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يمكن تعديل هدفك أكثر من ذلك بأمان.'**
+  String get adaptiveAtLimit;
+
+  /// No description provided for @adaptiveReason.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسط ما سجّلته {intake} سعرة يوميًا، وتغيّر وزنك {change} خلال {days} يومًا، فاحتياجك الفعلي حوالي {estimated} سعرة بدل {current}.'**
+  String adaptiveReason(
+    Object change,
+    Object current,
+    Object days,
+    Object estimated,
+    Object intake,
+  );
+
+  /// No description provided for @adaptiveProposal.
+  ///
+  /// In ar, this message translates to:
+  /// **'نقترح تغيير هدفك اليومي من {from} إلى {to} سعرة.'**
+  String adaptiveProposal(Object from, Object to);
+
+  /// No description provided for @adaptiveNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يتغير شيء إلا بموافقتك، والتغيير لا يتجاوز 150 سعرة في الأسبوع.'**
+  String get adaptiveNote;
+
+  /// No description provided for @adaptiveAccept.
+  ///
+  /// In ar, this message translates to:
+  /// **'اعتمد الهدف الجديد'**
+  String get adaptiveAccept;
+
+  /// No description provided for @adaptiveLater.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليس الآن'**
+  String get adaptiveLater;
+
+  /// No description provided for @adaptiveAccepted.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تحديث هدفك اليومي'**
+  String get adaptiveAccepted;
+
+  /// No description provided for @adaptiveAcceptFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تحديث الهدف، حاول لاحقًا'**
+  String get adaptiveAcceptFailed;
 }
 
 class _AppLocalizationsDelegate

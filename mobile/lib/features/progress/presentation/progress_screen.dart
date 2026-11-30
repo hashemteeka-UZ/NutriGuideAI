@@ -23,6 +23,7 @@ import '../data/badge_service.dart';
 import '../data/progress_providers.dart';
 import '../data/progress_repository.dart';
 import '../domain/progress.dart';
+import 'adaptive_card.dart';
 import 'badges_section.dart';
 
 /// The «تقدمي» tab (Decisions #276 to #282).
@@ -1191,6 +1192,8 @@ class _WeightSection extends ConsumerWidget {
             ],
           ),
         ),
+        const SizedBox(height: 12),
+        const AdaptiveCard(),
         const SizedBox(height: 12),
         FilledButton(
           key: const Key('weight-log-today'),
