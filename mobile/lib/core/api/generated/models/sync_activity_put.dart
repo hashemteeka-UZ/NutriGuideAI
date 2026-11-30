@@ -17,9 +17,10 @@ class SyncActivityPut {
     this.sleepMinutes,
     this.steps,
   });
-  
-  factory SyncActivityPut.fromJson(Map<String, Object?> json) => _$SyncActivityPutFromJson(json);
-  
+
+  factory SyncActivityPut.fromJson(Map<String, Object?> json) =>
+      _$SyncActivityPutFromJson(json);
+
   final DateTime day;
   final String op;
   @JsonKey(name: 'op_id')

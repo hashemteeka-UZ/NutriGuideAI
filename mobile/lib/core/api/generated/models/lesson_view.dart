@@ -27,9 +27,10 @@ class LessonView {
     required this.track,
     this.quizCorrect,
   });
-  
-  factory LessonView.fromJson(Map<String, Object?> json) => _$LessonViewFromJson(json);
-  
+
+  factory LessonView.fromJson(Map<String, Object?> json) =>
+      _$LessonViewFromJson(json);
+
   final List<LessonCardView> cards;
   final bool completed;
   final String id;

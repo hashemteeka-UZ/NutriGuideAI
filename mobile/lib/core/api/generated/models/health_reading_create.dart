@@ -27,9 +27,10 @@ class HealthReadingCreate {
     this.pulse,
     this.systolic,
   });
-  
-  factory HealthReadingCreate.fromJson(Map<String, Object?> json) => _$HealthReadingCreateFromJson(json);
-  
+
+  factory HealthReadingCreate.fromJson(Map<String, Object?> json) =>
+      _$HealthReadingCreateFromJson(json);
+
   @JsonKey(name: 'client_uuid')
   final String clientUuid;
   @JsonKey(name: 'device_name')

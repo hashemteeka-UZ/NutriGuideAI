@@ -8,12 +8,11 @@ part 'lesson_progress.g.dart';
 
 @JsonSerializable()
 class LessonProgress {
-  const LessonProgress({
-    this.quizAnswer,
-  });
-  
-  factory LessonProgress.fromJson(Map<String, Object?> json) => _$LessonProgressFromJson(json);
-  
+  const LessonProgress({this.quizAnswer});
+
+  factory LessonProgress.fromJson(Map<String, Object?> json) =>
+      _$LessonProgressFromJson(json);
+
   @JsonKey(name: 'quiz_answer')
   final int? quizAnswer;
 

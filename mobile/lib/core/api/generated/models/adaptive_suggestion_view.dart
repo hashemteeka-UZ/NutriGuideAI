@@ -29,9 +29,10 @@ class AdaptiveSuggestionView {
     this.proposedTargetKcal,
     this.weightChangeKg,
   });
-  
-  factory AdaptiveSuggestionView.fromJson(Map<String, Object?> json) => _$AdaptiveSuggestionViewFromJson(json);
-  
+
+  factory AdaptiveSuggestionView.fromJson(Map<String, Object?> json) =>
+      _$AdaptiveSuggestionViewFromJson(json);
+
   @JsonKey(name: 'change_kcal')
   final int? changeKcal;
   @JsonKey(name: 'current_target_kcal')

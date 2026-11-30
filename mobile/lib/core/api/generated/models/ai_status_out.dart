@@ -19,9 +19,10 @@ class AiStatusOut {
     required this.vision,
     this.consentAt,
   });
-  
-  factory AiStatusOut.fromJson(Map<String, Object?> json) => _$AiStatusOutFromJson(json);
-  
+
+  factory AiStatusOut.fromJson(Map<String, Object?> json) =>
+      _$AiStatusOutFromJson(json);
+
   @JsonKey(name: 'age_ok')
   final bool ageOk;
   final AiQuota chat;

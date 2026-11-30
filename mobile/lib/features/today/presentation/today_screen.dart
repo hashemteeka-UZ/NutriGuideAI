@@ -11,6 +11,7 @@ import '../../../core/ui/emoji.dart';
 import '../../../core/ui/kit.dart';
 import '../../../core/ui/motion.dart';
 import '../../../core/ui/rise_in.dart';
+import '../../../core/ui/skeleton.dart';
 import '../../catalog/data/healthy_meals.dart';
 import '../../catalog/domain/meal.dart';
 import '../../health/data/health_providers.dart';
@@ -135,8 +136,8 @@ class TodayScreen extends ConsumerWidget {
                     ] else if (planLoading) ...<Widget>[
                       const Padding(
                         key: Key('today-loading'),
-                        padding: EdgeInsets.symmetric(vertical: 48),
-                        child: Center(child: CircularProgressIndicator()),
+                        padding: EdgeInsets.only(top: 8),
+                        child: SkeletonList(count: 3),
                       ),
                     ] else if (plan == null) ...<Widget>[
                       _BuildCard(

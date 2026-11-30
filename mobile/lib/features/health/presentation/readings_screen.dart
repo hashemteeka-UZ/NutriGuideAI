@@ -9,6 +9,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/ui/emoji.dart';
 import '../../../core/ui/kit.dart';
 import '../../../core/ui/rise_in.dart';
+import '../../../core/ui/skeleton.dart';
 import '../../../core/ui/swipe_delete.dart';
 import '../../logging/data/logging_providers.dart';
 import '../../plan/presentation/plan_format.dart';
@@ -132,12 +133,7 @@ class _ReadingsScreenState extends ConsumerState<ReadingsScreen> {
               AsyncError() => <Widget>[
                 Center(child: Text(l10n.failureGeneric)),
               ],
-              _ => <Widget>[
-                const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 48),
-                  child: Center(child: CircularProgressIndicator()),
-                ),
-              ],
+              _ => <Widget>[const SkeletonList()],
             },
           ],
         ),

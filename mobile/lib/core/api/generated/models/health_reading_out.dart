@@ -32,9 +32,10 @@ class HealthReadingOut {
     this.status,
     this.systolic,
   });
-  
-  factory HealthReadingOut.fromJson(Map<String, Object?> json) => _$HealthReadingOutFromJson(json);
-  
+
+  factory HealthReadingOut.fromJson(Map<String, Object?> json) =>
+      _$HealthReadingOutFromJson(json);
+
   final HealthReadingOutCategory category;
   @JsonKey(name: 'client_uuid')
   final String clientUuid;

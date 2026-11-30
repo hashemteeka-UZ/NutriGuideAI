@@ -17,9 +17,10 @@ class WeightUpdate {
     this.deviceName,
     this.externalId,
   });
-  
-  factory WeightUpdate.fromJson(Map<String, Object?> json) => _$WeightUpdateFromJson(json);
-  
+
+  factory WeightUpdate.fromJson(Map<String, Object?> json) =>
+      _$WeightUpdateFromJson(json);
+
   @JsonKey(name: 'device_name')
   final String? deviceName;
   @JsonKey(name: 'external_id')

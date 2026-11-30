@@ -8,13 +8,11 @@ part 'missing_ingredient_out.g.dart';
 
 @JsonSerializable()
 class MissingIngredientOut {
-  const MissingIngredientOut({
-    required this.ingredientId,
-    required this.name,
-  });
-  
-  factory MissingIngredientOut.fromJson(Map<String, Object?> json) => _$MissingIngredientOutFromJson(json);
-  
+  const MissingIngredientOut({required this.ingredientId, required this.name});
+
+  factory MissingIngredientOut.fromJson(Map<String, Object?> json) =>
+      _$MissingIngredientOutFromJson(json);
+
   @JsonKey(name: 'ingredient_id')
   final int ingredientId;
   final String name;

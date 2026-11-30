@@ -26,9 +26,10 @@ class ProductEvaluation {
     this.score,
     this.criteria = ProductEvaluationCriteria.food,
   });
-  
-  factory ProductEvaluation.fromJson(Map<String, Object?> json) => _$ProductEvaluationFromJson(json);
-  
+
+  factory ProductEvaluation.fromJson(Map<String, Object?> json) =>
+      _$ProductEvaluationFromJson(json);
+
   @JsonKey(name: 'allergen_conflicts')
   final List<String> allergenConflicts;
   final ProductEvaluationCriteria criteria;

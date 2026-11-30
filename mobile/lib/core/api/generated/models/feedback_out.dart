@@ -8,12 +8,11 @@ part 'feedback_out.g.dart';
 
 @JsonSerializable()
 class FeedbackOut {
-  const FeedbackOut({
-    required this.stored,
-  });
-  
-  factory FeedbackOut.fromJson(Map<String, Object?> json) => _$FeedbackOutFromJson(json);
-  
+  const FeedbackOut({required this.stored});
+
+  factory FeedbackOut.fromJson(Map<String, Object?> json) =>
+      _$FeedbackOutFromJson(json);
+
   final bool stored;
 
   Map<String, Object?> toJson() => _$FeedbackOutToJson(this);

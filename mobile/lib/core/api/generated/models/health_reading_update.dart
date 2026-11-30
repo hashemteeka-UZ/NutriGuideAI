@@ -27,9 +27,10 @@ class HealthReadingUpdate {
     this.pulse,
     this.systolic,
   });
-  
-  factory HealthReadingUpdate.fromJson(Map<String, Object?> json) => _$HealthReadingUpdateFromJson(json);
-  
+
+  factory HealthReadingUpdate.fromJson(Map<String, Object?> json) =>
+      _$HealthReadingUpdateFromJson(json);
+
   @JsonKey(name: 'device_name')
   final String? deviceName;
   final int? diastolic;

@@ -18,9 +18,10 @@ class ProductLabel {
     this.name,
     this.servingG,
   });
-  
-  factory ProductLabel.fromJson(Map<String, Object?> json) => _$ProductLabelFromJson(json);
-  
+
+  factory ProductLabel.fromJson(Map<String, Object?> json) =>
+      _$ProductLabelFromJson(json);
+
   final String? brand;
   @JsonKey(name: 'is_drink')
   final bool isDrink;

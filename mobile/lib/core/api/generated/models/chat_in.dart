@@ -10,13 +10,10 @@ part 'chat_in.g.dart';
 
 @JsonSerializable()
 class ChatIn {
-  const ChatIn({
-    required this.messages,
-    this.locale = 'ar',
-  });
-  
+  const ChatIn({required this.messages, this.locale = 'ar'});
+
   factory ChatIn.fromJson(Map<String, Object?> json) => _$ChatInFromJson(json);
-  
+
   final String locale;
   final List<ChatMessageIn> messages;
 

@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/ui/skeleton.dart';
 import '../data/meal_pref_writer.dart';
 import '../domain/meal.dart';
 import 'format_amount.dart';
@@ -194,7 +195,9 @@ class _MealsScreenState extends ConsumerState<MealsScreen> {
     final l10n = AppLocalizations.of(context);
     final colors = context.appColors;
     if (state.loading && state.page == null) {
-      return const Center(child: CircularProgressIndicator());
+      return const SingleChildScrollView(
+        child: SkeletonList(count: 6, padding: EdgeInsets.all(16)),
+      );
     }
     if (offline) {
       return ListView(

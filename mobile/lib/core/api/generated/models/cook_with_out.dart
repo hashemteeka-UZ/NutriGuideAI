@@ -10,13 +10,11 @@ part 'cook_with_out.g.dart';
 
 @JsonSerializable()
 class CookWithOut {
-  const CookWithOut({
-    required this.matches,
-    this.remainingKcal,
-  });
-  
-  factory CookWithOut.fromJson(Map<String, Object?> json) => _$CookWithOutFromJson(json);
-  
+  const CookWithOut({required this.matches, this.remainingKcal});
+
+  factory CookWithOut.fromJson(Map<String, Object?> json) =>
+      _$CookWithOutFromJson(json);
+
   final List<CookWithMatchOut> matches;
   @JsonKey(name: 'remaining_kcal')
   final int? remainingKcal;

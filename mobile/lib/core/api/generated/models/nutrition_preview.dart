@@ -17,9 +17,10 @@ class NutritionPreview {
     this.proteinG,
     this.sodiumMg,
   });
-  
-  factory NutritionPreview.fromJson(Map<String, Object?> json) => _$NutritionPreviewFromJson(json);
-  
+
+  factory NutritionPreview.fromJson(Map<String, Object?> json) =>
+      _$NutritionPreviewFromJson(json);
+
   @JsonKey(name: 'carbs_g')
   final num? carbsG;
   final bool complete;

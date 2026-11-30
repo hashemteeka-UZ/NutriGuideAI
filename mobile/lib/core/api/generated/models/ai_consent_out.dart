@@ -8,12 +8,11 @@ part 'ai_consent_out.g.dart';
 
 @JsonSerializable()
 class AiConsentOut {
-  const AiConsentOut({
-    required this.consentAt,
-  });
-  
-  factory AiConsentOut.fromJson(Map<String, Object?> json) => _$AiConsentOutFromJson(json);
-  
+  const AiConsentOut({required this.consentAt});
+
+  factory AiConsentOut.fromJson(Map<String, Object?> json) =>
+      _$AiConsentOutFromJson(json);
+
   @JsonKey(name: 'consent_at')
   final DateTime consentAt;
 

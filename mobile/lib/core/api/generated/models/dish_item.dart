@@ -15,9 +15,10 @@ class DishItem {
     this.ingredientId,
     this.productBarcode,
   });
-  
-  factory DishItem.fromJson(Map<String, Object?> json) => _$DishItemFromJson(json);
-  
+
+  factory DishItem.fromJson(Map<String, Object?> json) =>
+      _$DishItemFromJson(json);
+
   final num grams;
   @JsonKey(name: 'ingredient_id')
   final int? ingredientId;

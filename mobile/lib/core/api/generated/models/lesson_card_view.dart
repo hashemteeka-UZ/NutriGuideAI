@@ -8,13 +8,11 @@ part 'lesson_card_view.g.dart';
 
 @JsonSerializable()
 class LessonCardView {
-  const LessonCardView({
-    required this.icon,
-    required this.text,
-  });
-  
-  factory LessonCardView.fromJson(Map<String, Object?> json) => _$LessonCardViewFromJson(json);
-  
+  const LessonCardView({required this.icon, required this.text});
+
+  factory LessonCardView.fromJson(Map<String, Object?> json) =>
+      _$LessonCardViewFromJson(json);
+
   final String icon;
   final String text;
 

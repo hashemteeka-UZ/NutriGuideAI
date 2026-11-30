@@ -17,9 +17,10 @@ class LabelVisionOut {
     this.name,
     this.isDrink = false,
   });
-  
-  factory LabelVisionOut.fromJson(Map<String, Object?> json) => _$LabelVisionOutFromJson(json);
-  
+
+  factory LabelVisionOut.fromJson(Map<String, Object?> json) =>
+      _$LabelVisionOutFromJson(json);
+
   @JsonKey(name: 'is_drink')
   final bool isDrink;
   final String model;

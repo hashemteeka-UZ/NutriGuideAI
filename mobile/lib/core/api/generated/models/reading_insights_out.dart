@@ -18,9 +18,10 @@ class ReadingInsightsOut {
     this.bloodPressure,
     this.glucose,
   });
-  
-  factory ReadingInsightsOut.fromJson(Map<String, Object?> json) => _$ReadingInsightsOutFromJson(json);
-  
+
+  factory ReadingInsightsOut.fromJson(Map<String, Object?> json) =>
+      _$ReadingInsightsOutFromJson(json);
+
   @JsonKey(name: 'blood_pressure')
   final SodiumBloodPressureOut? bloodPressure;
   @JsonKey(name: 'date_from')

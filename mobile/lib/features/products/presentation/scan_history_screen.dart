@@ -8,6 +8,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/ui/emoji.dart';
 import '../../../core/ui/kit.dart';
 import '../../../core/ui/rise_in.dart';
+import '../../../core/ui/skeleton.dart';
 import '../../catalog/presentation/format_amount.dart';
 import '../data/products_providers.dart';
 import 'product_sheet.dart';
@@ -90,7 +91,9 @@ class ScanHistoryScreen extends ConsumerWidget {
           ]),
         ),
         AsyncError() => Center(child: Text(l10n.failureGeneric)),
-        _ => const Center(child: CircularProgressIndicator()),
+        _ => const SingleChildScrollView(
+          child: SkeletonList(padding: EdgeInsets.all(16)),
+        ),
       },
     );
   }

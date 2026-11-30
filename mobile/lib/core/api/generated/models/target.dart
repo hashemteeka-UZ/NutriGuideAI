@@ -26,9 +26,9 @@ class Target {
     required this.wasFloorApplied,
     this.adaptiveOffsetKcal = 0,
   });
-  
+
   factory Target.fromJson(Map<String, Object?> json) => _$TargetFromJson(json);
-  
+
   @JsonKey(name: 'adaptive_offset_kcal')
   final int adaptiveOffsetKcal;
   @JsonKey(name: 'based_on_weight_kg')

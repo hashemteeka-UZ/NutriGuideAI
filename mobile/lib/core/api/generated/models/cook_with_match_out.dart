@@ -18,9 +18,10 @@ class CookWithMatchOut {
     required this.slots,
     required this.totalCount,
   });
-  
-  factory CookWithMatchOut.fromJson(Map<String, Object?> json) => _$CookWithMatchOutFromJson(json);
-  
+
+  factory CookWithMatchOut.fromJson(Map<String, Object?> json) =>
+      _$CookWithMatchOutFromJson(json);
+
   @JsonKey(name: 'have_count')
   final int haveCount;
   final MealSummary meal;

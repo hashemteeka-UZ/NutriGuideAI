@@ -10,13 +10,11 @@ part 'chat_message_in.g.dart';
 
 @JsonSerializable()
 class ChatMessageIn {
-  const ChatMessageIn({
-    required this.role,
-    required this.text,
-  });
-  
-  factory ChatMessageIn.fromJson(Map<String, Object?> json) => _$ChatMessageInFromJson(json);
-  
+  const ChatMessageIn({required this.role, required this.text});
+
+  factory ChatMessageIn.fromJson(Map<String, Object?> json) =>
+      _$ChatMessageInFromJson(json);
+
   final ChatMessageInRole role;
   final String text;
 

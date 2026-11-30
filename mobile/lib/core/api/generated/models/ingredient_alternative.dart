@@ -12,9 +12,10 @@ class IngredientAlternative {
     required this.ingredientId,
     required this.label,
   });
-  
-  factory IngredientAlternative.fromJson(Map<String, Object?> json) => _$IngredientAlternativeFromJson(json);
-  
+
+  factory IngredientAlternative.fromJson(Map<String, Object?> json) =>
+      _$IngredientAlternativeFromJson(json);
+
   @JsonKey(name: 'ingredient_id')
   final int ingredientId;
   final String label;

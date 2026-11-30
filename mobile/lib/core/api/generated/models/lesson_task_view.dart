@@ -10,14 +10,11 @@ part 'lesson_task_view.g.dart';
 
 @JsonSerializable()
 class LessonTaskView {
-  const LessonTaskView({
-    required this.done,
-    required this.type,
-    this.maxMg,
-  });
-  
-  factory LessonTaskView.fromJson(Map<String, Object?> json) => _$LessonTaskViewFromJson(json);
-  
+  const LessonTaskView({required this.done, required this.type, this.maxMg});
+
+  factory LessonTaskView.fromJson(Map<String, Object?> json) =>
+      _$LessonTaskViewFromJson(json);
+
   final bool done;
   @JsonKey(name: 'max_mg')
   final int? maxMg;

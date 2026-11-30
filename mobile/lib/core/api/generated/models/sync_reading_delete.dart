@@ -13,9 +13,10 @@ class SyncReadingDelete {
     required this.op,
     required this.opId,
   });
-  
-  factory SyncReadingDelete.fromJson(Map<String, Object?> json) => _$SyncReadingDeleteFromJson(json);
-  
+
+  factory SyncReadingDelete.fromJson(Map<String, Object?> json) =>
+      _$SyncReadingDeleteFromJson(json);
+
   @JsonKey(name: 'client_uuid')
   final String clientUuid;
   final String op;

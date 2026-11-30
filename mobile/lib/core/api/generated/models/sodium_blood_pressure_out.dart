@@ -15,9 +15,10 @@ class SodiumBloodPressureOut {
     required this.sodiumLimitMg,
     required this.withinLimit,
   });
-  
-  factory SodiumBloodPressureOut.fromJson(Map<String, Object?> json) => _$SodiumBloodPressureOutFromJson(json);
-  
+
+  factory SodiumBloodPressureOut.fromJson(Map<String, Object?> json) =>
+      _$SodiumBloodPressureOutFromJson(json);
+
   @JsonKey(name: 'over_limit')
   final GroupMeanOut overLimit;
   @JsonKey(name: 'sodium_limit_mg')

@@ -15,9 +15,10 @@ class FeedbackIn {
     required this.rating,
     this.reason,
   });
-  
-  factory FeedbackIn.fromJson(Map<String, Object?> json) => _$FeedbackInFromJson(json);
-  
+
+  factory FeedbackIn.fromJson(Map<String, Object?> json) =>
+      _$FeedbackInFromJson(json);
+
   @JsonKey(name: 'message_id')
   final String messageId;
   final FeedbackInRating rating;
