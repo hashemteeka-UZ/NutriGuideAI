@@ -51,8 +51,9 @@ SPECS: tuple[ToolSpec, ...] = (
     ),
     ToolSpec(
         "propose_swap",
-        "Suggest a swap. Does not change the plan.",
-        _schema({"plan_item_id": {"type": "integer"}}, ["plan_item_id"]),
+        "Suggest a swap for a planned meal. Give plan_item_id, or slot for today's meal"
+        " in that slot. Does not change the plan.",
+        _schema({"plan_item_id": {"type": "integer"}, "slot": _SLOT}),
     ),
     ToolSpec(
         "propose_log",
@@ -181,6 +182,10 @@ def find_meals(ctx: ToolContext, args: dict[str, Any]) -> dict[str, Any]:
 
 def propose_swap(ctx: ToolContext, args: dict[str, Any]) -> dict[str, Any]:
     item_id = int(args.get("plan_item_id") or 0)
+    slot = args.get("slot")
+    if not item_id and isinstance(slot, str):
+        today = get_plan_day(ctx, {})["items"]
+        item_id = next((item["plan_item_id"] for item in today if item["slot"] == slot), 0)
     try:
         options = list_alternatives(ctx.session, ctx.user_id, item_id, ctx.lang)
     except Exception:

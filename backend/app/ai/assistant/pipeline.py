@@ -106,7 +106,7 @@ def answer(
     clock = getattr(gateway, "_clock", time.perf_counter)
     stream_end = clock() + settings.GEMINI_STREAM_MAX_SECONDS
     try:
-        for _round in range(2):
+        for _round in range(3):
             # Each round waits its own 25 s for the first token. The 60 s cap is the whole request.
             first_deadline = clock() + settings.GEMINI_REQUEST_BUDGET_SECONDS
             calls: list[ToolCall] = []

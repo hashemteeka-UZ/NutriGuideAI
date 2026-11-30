@@ -311,6 +311,8 @@ class GeminiGateway:
         config = types.GenerateContentConfig(
             system_instruction=system,
             tools=_tools(tools),  # type: ignore[arg-type]
+            # Low thinking keeps the first token or tool call inside the 25 s budget.
+            thinking_config=types.ThinkingConfig(thinking_level=types.ThinkingLevel.LOW),
             automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
         )
         opened = self._clock()
