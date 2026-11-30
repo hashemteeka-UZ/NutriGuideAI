@@ -6227,6 +6227,24 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'المحادثات محفوظة على هاتفك فقط.'**
   String get assistantHistoryNote;
+
+  /// No description provided for @swipeDelete.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف'**
+  String get swipeDelete;
+
+  /// No description provided for @waterDeleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُذف الكوب'**
+  String get waterDeleted;
+
+  /// No description provided for @undoAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'تراجع'**
+  String get undoAction;
 }
 
 class _AppLocalizationsDelegate

@@ -1023,5 +1023,8 @@
   "assistantSwapFailed": "Could not swap. Try again later.",
   "assistantSwapRejected": "This swap would go over today's limits.",
   "assistantHistoryEmpty": "No saved conversations yet.",
-  "assistantHistoryNote": "Conversations are kept on your phone only."
+  "assistantHistoryNote": "Conversations are kept on your phone only.",
+  "swipeDelete": "Delete",
+  "waterDeleted": "Glass removed",
+  "undoAction": "Undo"
 }

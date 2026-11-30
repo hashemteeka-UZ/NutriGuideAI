@@ -3550,4 +3550,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get assistantHistoryNote =>
       'Conversations are kept on your phone only.';
+
+  @override
+  String get swipeDelete => 'Delete';
+
+  @override
+  String get waterDeleted => 'Glass removed';
+
+  @override
+  String get undoAction => 'Undo';
 }

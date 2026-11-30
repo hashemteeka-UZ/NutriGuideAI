@@ -12,6 +12,7 @@ import '../../../core/ui/emoji.dart';
 import '../../../core/ui/kit.dart';
 import '../../../core/ui/motion.dart';
 import '../../../core/ui/rise_in.dart';
+import '../../../core/ui/swipe_delete.dart';
 import '../../plan/data/plan_providers.dart';
 import '../../plan/data/user_context.dart';
 import '../../plan/presentation/plan_format.dart';
@@ -27,6 +28,28 @@ class WaterScreen extends ConsumerStatefulWidget {
 }
 
 class _WaterScreenState extends ConsumerState<WaterScreen> {
+  /// Glasses deleted on screen whose undo bar is still showing.
+  final _hidden = <String>{};
+
+  void _delete(WaterEntry entry) {
+    final l10n = AppLocalizations.of(context);
+    final repository = ref.read(waterRepositoryProvider);
+    final id = entry.clientUuid;
+    setState(() => _hidden.add(id));
+    deleteWithUndo(
+      messenger: ScaffoldMessenger.of(context),
+      message: l10n.waterDeleted,
+      undoLabel: l10n.undoAction,
+      onUndo: () {
+        if (mounted) setState(() => _hidden.remove(id));
+      },
+      onCommit: () async {
+        await repository.remove(id);
+        if (mounted) setState(() => _hidden.remove(id));
+      },
+    );
+  }
+
   @override
   void initState() {
     super.initState();
@@ -150,10 +173,19 @@ class _WaterScreenState extends ConsumerState<WaterScreen> {
                           style: TextStyle(color: colors.fg3),
                         ),
                       ),
-                    for (final entry in view.entries) ...<Widget>[
-                      Divider(height: 1, color: colors.line),
-                      _EntryRow(entry: entry),
-                    ],
+                    for (final entry in view.entries)
+                      if (!_hidden.contains(entry.clientUuid)) ...<Widget>[
+                        Divider(height: 1, color: colors.line),
+                        SwipeToDelete(
+                          itemKey: entry.clientUuid,
+                          label: l10n.swipeDelete,
+                          onDismissed: () => _delete(entry),
+                          child: _EntryRow(
+                            entry: entry,
+                            onDelete: () => _delete(entry),
+                          ),
+                        ),
+                      ],
                   ],
                 ),
               ),
@@ -538,13 +570,14 @@ Future<void> addWater(BuildContext context, WidgetRef ref, int amount) async {
   }
 }
 
-class _EntryRow extends ConsumerWidget {
-  const _EntryRow({required this.entry});
+class _EntryRow extends StatelessWidget {
+  const _EntryRow({required this.entry, required this.onDelete});
 
   final WaterEntry entry;
+  final VoidCallback onDelete;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final colors = context.appColors;
     final local = entry.consumedAt.toLocal();
@@ -572,9 +605,7 @@ class _EntryRow extends ConsumerWidget {
       trailing: TextButton(
         key: Key('water-delete-${entry.clientUuid}'),
         style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
-        onPressed: () {
-          unawaited(ref.read(waterRepositoryProvider).remove(entry.clientUuid));
-        },
+        onPressed: onDelete,
         child: Text(l10n.syncDelete),
       ),
     );

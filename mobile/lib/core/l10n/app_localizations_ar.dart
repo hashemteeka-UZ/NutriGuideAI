@@ -3526,4 +3526,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get assistantHistoryNote => 'المحادثات محفوظة على هاتفك فقط.';
+
+  @override
+  String get swipeDelete => 'حذف';
+
+  @override
+  String get waterDeleted => 'حُذف الكوب';
+
+  @override
+  String get undoAction => 'تراجع';
 }

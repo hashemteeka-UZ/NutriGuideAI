@@ -9,6 +9,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/ui/emoji.dart';
 import '../../../core/ui/kit.dart';
 import '../../../core/ui/rise_in.dart';
+import '../../../core/ui/swipe_delete.dart';
 import '../../logging/data/logging_providers.dart';
 import '../../plan/presentation/plan_format.dart';
 import '../data/health_providers.dart';
@@ -30,6 +31,28 @@ class ReadingsScreen extends ConsumerStatefulWidget {
 }
 
 class _ReadingsScreenState extends ConsumerState<ReadingsScreen> {
+  /// Readings swiped away whose undo bar is still showing.
+  final _hidden = <String>{};
+
+  void _delete(HealthReading reading) {
+    final l10n = AppLocalizations.of(context);
+    final repository = ref.read(healthRepositoryProvider);
+    final id = reading.clientUuid;
+    setState(() => _hidden.add(id));
+    deleteWithUndo(
+      messenger: ScaffoldMessenger.of(context),
+      message: l10n.readingDeleted,
+      undoLabel: l10n.undoAction,
+      onUndo: () {
+        if (mounted) setState(() => _hidden.remove(id));
+      },
+      onCommit: () async {
+        await repository.delete(id);
+        if (mounted) setState(() => _hidden.remove(id));
+      },
+    );
+  }
+
   late ReadingKind _kind = widget.initialKind;
 
   @override
@@ -95,10 +118,16 @@ class _ReadingsScreenState extends ConsumerState<ReadingsScreen> {
               ],
               AsyncData(:final value) => staggered(<Widget>[
                 for (final reading in value)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 10),
-                    child: ReadingTile(reading: reading),
-                  ),
+                  if (!_hidden.contains(reading.clientUuid))
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: SwipeToDelete(
+                        itemKey: reading.clientUuid,
+                        label: l10n.swipeDelete,
+                        onDismissed: () => _delete(reading),
+                        child: ReadingTile(reading: reading),
+                      ),
+                    ),
               ]),
               AsyncError() => <Widget>[
                 Center(child: Text(l10n.failureGeneric)),

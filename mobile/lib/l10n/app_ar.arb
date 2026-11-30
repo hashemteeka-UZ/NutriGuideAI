@@ -1153,5 +1153,8 @@
   "assistantSwapFailed": "تعذّر الاستبدال، حاول لاحقًا.",
   "assistantSwapRejected": "لا يمكن هذا الاستبدال دون تجاوز حدودك اليوم.",
   "assistantHistoryEmpty": "لا توجد محادثات محفوظة بعد.",
-  "assistantHistoryNote": "المحادثات محفوظة على هاتفك فقط."
+  "assistantHistoryNote": "المحادثات محفوظة على هاتفك فقط.",
+  "swipeDelete": "حذف",
+  "waterDeleted": "حُذف الكوب",
+  "undoAction": "تراجع"
 }
