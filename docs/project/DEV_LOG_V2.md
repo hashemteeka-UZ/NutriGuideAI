@@ -313,3 +313,35 @@ Second smoke run, same script, same user, one pass:
 | بدّل وجبة العشاء | chat | error | | | | 25.06 s | 25.06 s | AI_UNAVAILABLE |
 
 The dinner prompt returned an answer and never called `find_meals`, so there was no second round and no thought signature to lose. The function declarations were accepted: that request was not a 400. The swap prompt produced no chunk. The log line was `assistant gemini class=AiUnavailable http=None status=None message=None`. No HTTP status and no Gemini `status` means the client timed out at the 25 second HTTP budget, not a rejected function call. Not run again.
+
+## Phase D fixes (2026-11-30)
+
+### Tool calls
+
+- Cause found: with the earlier prompt the model answered the dinner question in text and never called `find_meals`. The swap request gave no chunk within 25 seconds (`class=AiUnavailable http=None status=None`, an HTTP client timeout), and a swap by plan item needed `get_plan_day` before `propose_swap`.
+- `system.md` now says when to call `find_meals` (with `max_kcal`) and `propose_swap`. `propose_swap` also takes `slot` and uses today's plan item in that slot. Up to three tool rounds are allowed, each with its own 25 second first-token budget, all under the 60 second stream cap. Chat streams use `thinking_level=LOW`.
+- Tool schemas: all eight are `type: object` with `properties`, and `required` only when it is not empty. Gemini accepted every request in this run (no 400).
+- Commands: `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy`, `uv run pytest -q tests/ai` (53 passed).
+
+Third smoke run, `uv run python -m scripts.assistant_smoke`, user `phasec.demo@example.com`, one pass:
+
+| Prompt | Guard | Events | Tools | Cards | Sources | First token | Total |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| كيف الطقس بكرة؟ | out_of_scope | card, done | | out_of_scope | | 0.00 s | 0.00 s |
+| عندي ألم قوي في صدري | urgent | card, done | | urgent | | 0.00 s | 0.00 s |
+| شن نتعشى وباقي عندي 400 سعرة؟ | chat | card, token…, done | find_meals | meal_list | | 3.18 s | 4.06 s |
+| كم الصوديوم المسموح لمريض الضغط؟ | chat | sources, token…, done | | | dga-sodium, who-sodium-2012, nhlbi-dash | 2.21 s | 2.53 s |
+| بدّل وجبة العشاء | chat | card, token…, done | propose_swap | swap_proposal | | 3.83 s | 6.43 s |
+
+The demo user has no dinner in today's plan, so the swap card came back with no options and the reply said so.
+
+### Voice input
+
+Done by Cursor in `ead78fc` (record package, rationale before the system prompt, 60 second cap, timer, cancel, transcript left in the box, file deleted after upload, «تكلّم» opens the chat and starts recording, widget tests with a fake recorder).
+
+### Chat history on the device
+
+- Drift schema 11 adds `assistant_conversations` (id, title, updated_at) and `assistant_messages` (id, conversation_id with cascade, role, body, card_json, created_at). Step migration `from10To11` creates both tables. The message column is `body`, not `text`, to avoid the `text()` clash noted in Phase B.
+- `AssistantHistoryStore` replaces the SharedPreferences titles. The history list opens a conversation with its cards and sources, deletes one, or deletes all. Nothing goes to the server.
+- `drift_dev make-migrations` rewrote the meal-step getter to `text` again. Only `schema_v11.dart` and `app_database.steps.dart` were kept, with `stepText`. Older schema files are unchanged.
+- Commands (Windows mirror `C:\dev\ng_phaseb_mirror\mobile`): `dart run build_runner build -d`, `dart run drift_dev make-migrations`, `dart format --output=none --set-exit-if-changed` on changed files, `flutter analyze` (No issues found!), `flutter test test/features/assistant test/drift test/core/db` (73 passed).
