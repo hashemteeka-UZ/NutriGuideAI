@@ -6,7 +6,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../../core/db/database_provider.dart';
 import '../../../core/network/dio_provider.dart';
 import '../data/assistant_api.dart';
 import '../data/assistant_history_store.dart';
@@ -82,8 +81,7 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
     });
   }
 
-  AssistantHistoryStore get _store =>
-      AssistantHistoryStore(ref.read(appDatabaseProvider));
+  AssistantHistoryStore get _store => ref.read(assistantHistoryStoreProvider);
 
   Future<void> _refreshHistory() async {
     try {

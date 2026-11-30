@@ -1,8 +1,10 @@
 import 'dart:convert';
 
 import 'package:drift/drift.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/db/app_database.dart';
+import '../../../core/db/database_provider.dart';
 import '../presentation/chat_view.dart';
 
 /// One past conversation in the history list.
@@ -12,6 +14,11 @@ class ConversationSummary {
   final int id;
   final String title;
 }
+
+/// The on-device chat history, built from the app database.
+final assistantHistoryStoreProvider = Provider<AssistantHistoryStore>(
+  (ref) => AssistantHistoryStore(ref.watch(appDatabaseProvider)),
+);
 
 /// Assistant conversations on the device. Nothing here goes to the server.
 class AssistantHistoryStore {
