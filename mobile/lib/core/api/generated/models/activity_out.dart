@@ -19,10 +19,9 @@ class ActivityOut {
     required this.steps,
     required this.updatedAt,
   });
-
-  factory ActivityOut.fromJson(Map<String, Object?> json) =>
-      _$ActivityOutFromJson(json);
-
+  
+  factory ActivityOut.fromJson(Map<String, Object?> json) => _$ActivityOutFromJson(json);
+  
   final DateTime day;
   @JsonKey(name: 'resting_hr')
   final int? restingHr;

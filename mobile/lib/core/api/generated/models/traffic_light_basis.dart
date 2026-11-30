@@ -20,10 +20,9 @@ class TrafficLightBasis {
     required this.saturates,
     required this.sugars,
   });
-
-  factory TrafficLightBasis.fromJson(Map<String, Object?> json) =>
-      _$TrafficLightBasisFromJson(json);
-
+  
+  factory TrafficLightBasis.fromJson(Map<String, Object?> json) => _$TrafficLightBasisFromJson(json);
+  
   final TrafficLightBasisFat fat;
   final TrafficLightBasisSalt salt;
   final TrafficLightBasisSaturates saturates;

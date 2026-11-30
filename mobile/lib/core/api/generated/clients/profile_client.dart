@@ -30,14 +30,18 @@ abstract class ProfileClient {
   /// Replace the profile. The first save requires current_weight_kg; a later value is stored as today's weight. At most one target is created per save. An ineligible screening is returned in the body, not as an error, and closes the current target.
   /// Error codes: UNAUTHORIZED, VALIDATION_ERROR, UNKNOWN_CODE, NO_WEIGHT, TARGET_VALIDATION, INVALID_TIMEZONE.
   @PUT('/api/v1/me/profile')
-  Future<ProfileState> updateProfile({@Body() required ProfileUpdate body});
+  Future<ProfileState> updateProfile({
+    @Body() required ProfileUpdate body,
+  });
 
   /// Put Ramadan Mode.
   ///
   /// Turn Ramadan meal timing on or off. When on, plans generated afterwards have suhoor (40 % of the day's energy, stored as BREAKFAST), iftar (45 %, stored as DINNER) and at most one snack (15 %). The day's target and every nutrient limit stay the same; existing plans are not changed.
   /// Error codes: UNAUTHORIZED, PROFILE_NOT_FOUND.
   @PUT('/api/v1/me/ramadan-mode')
-  Future<RamadanMode> putRamadanMode({@Body() required RamadanMode body});
+  Future<RamadanMode> putRamadanMode({
+    @Body() required RamadanMode body,
+  });
 
   /// Get Targets.
   ///

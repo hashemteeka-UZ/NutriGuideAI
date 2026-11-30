@@ -14,10 +14,9 @@ class CarbBandOut {
     required this.meanGlucoseMgdl,
     required this.n,
   });
-
-  factory CarbBandOut.fromJson(Map<String, Object?> json) =>
-      _$CarbBandOutFromJson(json);
-
+  
+  factory CarbBandOut.fromJson(Map<String, Object?> json) => _$CarbBandOutFromJson(json);
+  
   @JsonKey(name: 'carb_max_g')
   final num carbMaxG;
   @JsonKey(name: 'carb_min_g')

@@ -8,11 +8,12 @@ part 'transcript_out.g.dart';
 
 @JsonSerializable()
 class TranscriptOut {
-  const TranscriptOut({required this.text});
-
-  factory TranscriptOut.fromJson(Map<String, Object?> json) =>
-      _$TranscriptOutFromJson(json);
-
+  const TranscriptOut({
+    required this.text,
+  });
+  
+  factory TranscriptOut.fromJson(Map<String, Object?> json) => _$TranscriptOutFromJson(json);
+  
   final String text;
 
   Map<String, Object?> toJson() => _$TranscriptOutToJson(this);

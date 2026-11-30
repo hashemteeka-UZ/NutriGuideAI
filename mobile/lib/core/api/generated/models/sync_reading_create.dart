@@ -15,10 +15,9 @@ class SyncReadingCreate {
     required this.opId,
     required this.reading,
   });
-
-  factory SyncReadingCreate.fromJson(Map<String, Object?> json) =>
-      _$SyncReadingCreateFromJson(json);
-
+  
+  factory SyncReadingCreate.fromJson(Map<String, Object?> json) => _$SyncReadingCreateFromJson(json);
+  
   final String op;
   @JsonKey(name: 'op_id')
   final String opId;

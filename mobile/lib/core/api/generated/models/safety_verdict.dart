@@ -9,11 +9,13 @@ part 'safety_verdict.g.dart';
 /// Layer 1 rules for this plate or catalog meal. `codes` is empty when it passes.
 @JsonSerializable()
 class SafetyVerdict {
-  const SafetyVerdict({required this.codes, required this.eligible});
-
-  factory SafetyVerdict.fromJson(Map<String, Object?> json) =>
-      _$SafetyVerdictFromJson(json);
-
+  const SafetyVerdict({
+    required this.codes,
+    required this.eligible,
+  });
+  
+  factory SafetyVerdict.fromJson(Map<String, Object?> json) => _$SafetyVerdictFromJson(json);
+  
   final List<String> codes;
   final bool eligible;
 

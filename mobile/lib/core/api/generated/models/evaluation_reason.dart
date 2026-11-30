@@ -22,10 +22,9 @@ class EvaluationReason {
     this.perPortion,
     this.basis = EvaluationReasonBasis.per100,
   });
-
-  factory EvaluationReason.fromJson(Map<String, Object?> json) =>
-      _$EvaluationReasonFromJson(json);
-
+  
+  factory EvaluationReason.fromJson(Map<String, Object?> json) => _$EvaluationReasonFromJson(json);
+  
   final EvaluationReasonBasis basis;
   final String code;
   final String? condition;

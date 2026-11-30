@@ -16,10 +16,9 @@ class SyncReadingUpdate {
     required this.opId,
     required this.reading,
   });
-
-  factory SyncReadingUpdate.fromJson(Map<String, Object?> json) =>
-      _$SyncReadingUpdateFromJson(json);
-
+  
+  factory SyncReadingUpdate.fromJson(Map<String, Object?> json) => _$SyncReadingUpdateFromJson(json);
+  
   @JsonKey(name: 'client_uuid')
   final String clientUuid;
   final String op;

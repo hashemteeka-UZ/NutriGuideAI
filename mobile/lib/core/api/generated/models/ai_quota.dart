@@ -8,11 +8,13 @@ part 'ai_quota.g.dart';
 
 @JsonSerializable()
 class AiQuota {
-  const AiQuota({required this.limit, required this.remaining});
-
-  factory AiQuota.fromJson(Map<String, Object?> json) =>
-      _$AiQuotaFromJson(json);
-
+  const AiQuota({
+    required this.limit,
+    required this.remaining,
+  });
+  
+  factory AiQuota.fromJson(Map<String, Object?> json) => _$AiQuotaFromJson(json);
+  
   final int limit;
   final int remaining;
 

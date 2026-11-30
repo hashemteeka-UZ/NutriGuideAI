@@ -18,10 +18,9 @@ class CatalogCandidate {
     required this.safety,
     required this.score,
   });
-
-  factory CatalogCandidate.fromJson(Map<String, Object?> json) =>
-      _$CatalogCandidateFromJson(json);
-
+  
+  factory CatalogCandidate.fromJson(Map<String, Object?> json) => _$CatalogCandidateFromJson(json);
+  
   @JsonKey(name: 'meal_id')
   final int mealId;
   final String name;

@@ -15,8 +15,7 @@ part 'health_readings_client.g.dart';
 
 @RestApi()
 abstract class HealthReadingsClient {
-  factory HealthReadingsClient(Dio dio, {String? baseUrl}) =
-      _HealthReadingsClient;
+  factory HealthReadingsClient(Dio dio, {String? baseUrl}) = _HealthReadingsClient;
 
   /// List Health Readings.
   ///

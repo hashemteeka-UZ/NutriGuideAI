@@ -20,10 +20,9 @@ class SyncWeightPut {
     this.deviceName,
     this.externalId,
   });
-
-  factory SyncWeightPut.fromJson(Map<String, Object?> json) =>
-      _$SyncWeightPutFromJson(json);
-
+  
+  factory SyncWeightPut.fromJson(Map<String, Object?> json) => _$SyncWeightPutFromJson(json);
+  
   @JsonKey(name: 'device_name')
   final String? deviceName;
   @JsonKey(name: 'external_id')

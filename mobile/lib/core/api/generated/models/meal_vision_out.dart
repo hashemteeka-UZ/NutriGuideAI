@@ -28,10 +28,9 @@ class MealVisionOut {
     required this.safety,
     required this.slot,
   });
-
-  factory MealVisionOut.fromJson(Map<String, Object?> json) =>
-      _$MealVisionOutFromJson(json);
-
+  
+  factory MealVisionOut.fromJson(Map<String, Object?> json) => _$MealVisionOutFromJson(json);
+  
   final List<CatalogCandidate> candidates;
   final MealVisionOutConfidence confidence;
   @JsonKey(name: 'dish_name_ar')

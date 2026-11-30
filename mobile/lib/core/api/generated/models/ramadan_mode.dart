@@ -9,11 +9,12 @@ part 'ramadan_mode.g.dart';
 /// Ramadan meal timing: suhoor and iftar instead of three meals (v2).
 @JsonSerializable()
 class RamadanMode {
-  const RamadanMode({required this.enabled});
-
-  factory RamadanMode.fromJson(Map<String, Object?> json) =>
-      _$RamadanModeFromJson(json);
-
+  const RamadanMode({
+    required this.enabled,
+  });
+  
+  factory RamadanMode.fromJson(Map<String, Object?> json) => _$RamadanModeFromJson(json);
+  
   final bool enabled;
 
   Map<String, Object?> toJson() => _$RamadanModeToJson(this);

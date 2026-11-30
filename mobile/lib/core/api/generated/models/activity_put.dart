@@ -16,10 +16,9 @@ class ActivityPut {
     this.sleepMinutes,
     this.steps,
   });
-
-  factory ActivityPut.fromJson(Map<String, Object?> json) =>
-      _$ActivityPutFromJson(json);
-
+  
+  factory ActivityPut.fromJson(Map<String, Object?> json) => _$ActivityPutFromJson(json);
+  
   @JsonKey(name: 'resting_hr')
   final int? restingHr;
   @JsonKey(name: 'sleep_minutes')

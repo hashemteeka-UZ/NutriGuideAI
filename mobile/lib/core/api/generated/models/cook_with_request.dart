@@ -8,11 +8,12 @@ part 'cook_with_request.g.dart';
 
 @JsonSerializable()
 class CookWithRequest {
-  const CookWithRequest({required this.ingredientIds});
-
-  factory CookWithRequest.fromJson(Map<String, Object?> json) =>
-      _$CookWithRequestFromJson(json);
-
+  const CookWithRequest({
+    required this.ingredientIds,
+  });
+  
+  factory CookWithRequest.fromJson(Map<String, Object?> json) => _$CookWithRequestFromJson(json);
+  
   @JsonKey(name: 'ingredient_ids')
   final List<int> ingredientIds;
 

@@ -15,10 +15,9 @@ class LessonQuizView {
     required this.options,
     required this.question,
   });
-
-  factory LessonQuizView.fromJson(Map<String, Object?> json) =>
-      _$LessonQuizViewFromJson(json);
-
+  
+  factory LessonQuizView.fromJson(Map<String, Object?> json) => _$LessonQuizViewFromJson(json);
+  
   final int correct;
   final String explain;
   final List<String> options;

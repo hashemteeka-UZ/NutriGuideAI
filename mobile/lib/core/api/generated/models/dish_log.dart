@@ -19,10 +19,9 @@ class DishLog {
     required this.label,
     this.slot,
   });
-
-  factory DishLog.fromJson(Map<String, Object?> json) =>
-      _$DishLogFromJson(json);
-
+  
+  factory DishLog.fromJson(Map<String, Object?> json) => _$DishLogFromJson(json);
+  
   @JsonKey(name: 'client_uuid')
   final String clientUuid;
   @JsonKey(name: 'consumed_at')

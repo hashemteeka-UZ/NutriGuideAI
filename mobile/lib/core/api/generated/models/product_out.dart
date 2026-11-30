@@ -28,10 +28,9 @@ class ProductOut {
     this.nutriscore,
     this.servingG,
   });
-
-  factory ProductOut.fromJson(Map<String, Object?> json) =>
-      _$ProductOutFromJson(json);
-
+  
+  factory ProductOut.fromJson(Map<String, Object?> json) => _$ProductOutFromJson(json);
+  
   final List<String> allergens;
   final String barcode;
   final String? brand;

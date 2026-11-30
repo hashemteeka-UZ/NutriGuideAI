@@ -20,10 +20,9 @@ class VisionItem {
     this.ingredientId,
     this.ingredientLabel,
   });
-
-  factory VisionItem.fromJson(Map<String, Object?> json) =>
-      _$VisionItemFromJson(json);
-
+  
+  factory VisionItem.fromJson(Map<String, Object?> json) => _$VisionItemFromJson(json);
+  
   final List<IngredientAlternative>? alternatives;
   final VisionItemConfidence confidence;
   final num grams;

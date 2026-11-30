@@ -22,9 +22,9 @@ class Per100 {
     this.sodiumMg,
     this.sugarsG,
   });
-
+  
   factory Per100.fromJson(Map<String, Object?> json) => _$Per100FromJson(json);
-
+  
   @JsonKey(name: 'carbs_g')
   final num? carbsG;
   @JsonKey(name: 'cholesterol_mg')

@@ -8,11 +8,14 @@ part 'trend_point.g.dart';
 
 @JsonSerializable()
 class TrendPoint {
-  const TrendPoint({required this.day, required this.trendKg, this.weightKg});
-
-  factory TrendPoint.fromJson(Map<String, Object?> json) =>
-      _$TrendPointFromJson(json);
-
+  const TrendPoint({
+    required this.day,
+    required this.trendKg,
+    this.weightKg,
+  });
+  
+  factory TrendPoint.fromJson(Map<String, Object?> json) => _$TrendPointFromJson(json);
+  
   final DateTime day;
   @JsonKey(name: 'trend_kg')
   final num trendKg;
