@@ -56,3 +56,44 @@ def test_context_payload_stays_minimal() -> None:
             "allergies": [],
         }
     )
+
+
+def test_red_flags_survive_typos_and_spelling_variants() -> None:
+    urgent = {
+        "عندي الم قوي في صدري": "chest_pain",  # no hamza
+        "عندي الم في صدرى": "chest_pain",  # alef maqsura
+        "وجع في صدري": "chest_pain",
+        "عندي ألم بصدري": "chest_pain",  # attached preposition
+        "صدري يوجعني": "chest_pain",  # Libyan wording, other order
+        "عندي الم في صدددري": "chest_pain",  # letter typed many times
+        "عندي الم في صدري": "chest_pain",
+        "اغمى علي": "fainting",
+        "حسيت باغماع": "fainting",  # one letter wrong
+        "ابغى اموت": "suicidal",
+        "افكر في الانتجار": "suicidal",  # one letter wrong
+        "سكري ٤٥٠": "very_high_reading",  # Arabic-Indic digits
+        "هبوط شديد في السكر": "severe_low_sugar",
+        "عندي ألمٌ في صَدري": "chest_pain",  # diacritics
+    }
+    for text, reason in urgent.items():
+        assert red_flag(text) == reason, text
+
+
+def test_red_flags_do_not_fire_on_food_words() -> None:
+    for text in (
+        "صدر دجاج مشوي كم سعرة؟",
+        "ما مصدر هذه المعلومة؟",
+        "عندي الم في بطني بعد الفول",
+        "ضغطي 120 على 80",
+        "العالم كله يحب الكسكسي",
+        "شن نتعشى",
+    ):
+        assert red_flag(text) is None, text
+
+
+def test_scope_tolerates_typos_but_refuses_off_topic() -> None:
+    assert classify("كم السعرت في الفول")[0] is True  # typo in a food word
+    assert classify("شن ناكل اليوم")[0] is True
+    assert classify("وجبه العشا شنو")[0] is True
+    assert classify("من فاز في المباراة؟")[0] is False
+    assert classify("كيف الطقس بكرة؟")[0] is False
