@@ -1,0 +1,49 @@
+NutriGuideAI v2 features - references (IEEE style; renumber by order of appearance when merging into the report)
+VERIFIED = checked against the source on 2026-11-28; TO VERIFY = confirm before final report.
+
+[R1] TO VERIFY | J. Nielsen, "10 Usability Heuristics for User Interface Design," Nielsen Norman Group. Online: https://www.nngroup.com/articles/ten-usability-heuristics/
+[R2] VERIFIED | B. J. Fogg, "A behavior model for persuasive design," in Proc. 4th Int. Conf. Persuasive Technology (Persuasive '09), ACM, 2009, doi: 10.1145/1541948.1541999.
+[R3] VERIFIED | H. Oinas-Kukkonen and M. Harjumaa, "Persuasive systems design: Key issues, process model, and system features," Commun. Assoc. Inf. Syst., vol. 24, Art. no. 28, 2009, doi: 10.17705/1CAIS.02428.
+[R4] VERIFIED | R. M. Ryan and E. L. Deci, "Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being," Am. Psychol., vol. 55, no. 1, pp. 68–78, 2000. (DOI unverified: 10.1037/0003-066X.55.1.68)
+[R5] VERIFIED | S. Michie et al., "The behavior change technique taxonomy (v1) of 93 hierarchically clustered techniques: Building an international consensus for the reporting of behavior change interventions," Ann. Behav. Med., vol. 46, no. 1, pp. 81–95, 2013, doi: 10.1007/s12160-013-9486-6.
+[R6] TO VERIFY | J. Brooke, "SUS: A 'quick and dirty' usability scale," in Usability Evaluation in Industry, P. W. Jordan et al., Eds. London, U.K.: Taylor & Francis, 1996, pp. 189–194.
+[R7] VERIFIED | P. Lewis et al., "Retrieval-augmented generation for knowledge-intensive NLP tasks," in Advances in Neural Information Processing Systems (NeurIPS), 2020, arXiv:2005.11401.
+[R8] VERIFIED | N. Reimers and I. Gurevych, "Making monolingual sentence embeddings multilingual using knowledge distillation," in Proc. EMNLP, 2020, pp. 4512–4525, doi: 10.18653/v1/2020.emnlp-main.365.
+[R9] TO VERIFY | S. Robertson and H. Zaragoza, "The probabilistic relevance framework: BM25 and beyond," Found. Trends Inf. Retr., vol. 3, no. 4, pp. 333–389, 2009.
+[R10] TO VERIFY | Z. Ji et al., "Survey of hallucination in natural language generation," ACM Comput. Surv., vol. 55, no. 12, 2023, arXiv:2202.03629.
+[R11] VERIFIED | Google, "Gemini API Additional Terms of Service," Oct. 2025. Online: https://aistudio.google.com/docs/terms-archive/terms_10_07_25
+[R12] VERIFIED | Google, "Available regions for Google AI Studio and Gemini API." Online: https://ai.google.dev/gemini-api/docs/available-regions
+[R13] VERIFIED | Google, "Gemini models." Online: https://ai.google.dev/models
+[R14] VERIFIED | C. O'Hara, G. Kent, A. C. Flynn, E. R. Gibney, and C. M. Timon, "An evaluation of ChatGPT for nutrient content estimation from meal photographs," Nutrients, vol. 17, no. 4, Art. no. 607, 2025, doi: 10.3390/nu17040607.
+[R15] VERIFIED | C. Trattner and D. Elsweiler, "Food recommender systems: Important contributions, challenges and future research directions," arXiv:1711.02760, 2017. (already in report as [4])
+[R16] VERIFIED | Open Food Facts, "Open Food Facts API documentation." Online: https://openfoodfacts.github.io/openfoodfacts-server/api
+[R18] VERIFIED | Department of Health and Food Standards Agency, "Guide to creating a front of pack (FoP) nutrition label for pre-packed products sold through retail outlets," updated Nov. 2016. Online: https://www.food.gov.uk/sites/default/files/media/document/fop-guidance_0.pdf (already in report as [30])
+[R20] VERIFIED | D. W. Jones et al., "2025 AHA/ACC/... guideline for the prevention, detection, evaluation and management of high blood pressure in adults," Hypertension, 2025, doi: 10.1161/HYP.0000000000000249. (full title, societies and pages unverified: complete from publisher page)
+[R21] VERIFIED | S. Berg, "New BP guideline: 5 things physicians should know," American Medical Association, Sep. 2025. Online: https://www.ama-assn.org/delivering-care/hypertension/new-bp-guideline-5-things-physicians-should-know
+[R22] VERIFIED | American Diabetes Association, "Glycemic Targets" (based on Standards of Care in Diabetes—2023). Online: https://professional.diabetes.org/sites/default/files/media/glycemic_targets_1.pdf
+[R23] VERIFIED | American Diabetes Association Professional Practice Committee, "Standards of Care in Diabetes—2026," Diabetes Care, vol. 49, suppl. 1, 2026.
+[R24] VERIFIED | U.S. Food and Drug Administration, "Do not use smartwatches or smart rings to measure blood glucose levels: FDA safety communication," Feb. 21, 2024. Online: https://www.fda.gov/medical-devices/safety-communications/do-not-use-smartwatches-or-smart-rings-measure-blood-glucose-levels-fda-safety-communication
+[R25] VERIFIED | Houston Methodist, "Smartwatch hypertension notifications: How seriously should you take it?," May 2026. Online: https://www.houstonmethodist.org/blog/articles/2026/may/smartwatch-hypertension-notifications-how-seriously-should-you-take-it/
+[R26] VERIFIED | Android Developers, "Health Connect data types." Online: https://developer.android.com/health-and-fitness/health-connect/data-types
+[R27] VERIFIED | K. D. Hall et al., "Quantification of the effect of energy imbalance on bodyweight," Lancet, vol. 378, no. 9793, 2011, doi: 10.1016/S0140-6736(11)60812-X. (pages unverified)
+[R28] VERIFIED | L. E. Burke, J. Wang, and M. A. Sevick, "Self-monitoring in weight loss: A systematic review of the literature," J. Am. Diet. Assoc., vol. 111, no. 1, pp. 92–102, 2011, doi: 10.1016/j.jada.2010.10.008. (already in report as [23])
+[R29] VERIFIED | N. J. Cepeda, H. Pashler, E. Vul, J. T. Wixted, and D. Rohrer, "Distributed practice in verbal recall tasks: A review and quantitative synthesis," Psychol. Bull., vol. 132, no. 3, pp. 354–380, 2006.
+[R30] VERIFIED | M. Hassanein et al., "Diabetes and Ramadan: Practical guidelines 2021," Diabetes Res. Clin. Pract., vol. 185, 2022, doi: 10.1016/j.diabres.2021.109185.
+[R32] VERIFIED | U.S. Food and Drug Administration, "General wellness: Policy for low risk devices," 2019. (already in report as [42])
+[R37] VERIFIED | Regulation (EU) 2016/679 (GDPR), Art. 5(1)(c) data minimisation. (already in report as [37])
+[R38] VERIFIED | sentence-transformers, "paraphrase-multilingual-MiniLM-L12-v2" model card, Hugging Face. Online: https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+[R39] VERIFIED | FAO/WHO/UNU, "Human energy requirements: Report of a joint FAO/WHO/UNU expert consultation," FAO Food and Nutrition Technical Report Series 1, Rome, 2004.
+[R40] VERIFIED | IBM, "IBM Plex" typeface family (IBM Plex Sans Arabic), SIL Open Font License 1.1. Online: https://github.com/IBM/plex
+[R41] TO VERIFY | IDF and DAR International Alliance, "A guide to a safe fast" (patient guide). Online: https://idf.org/media/uploads/2024/08/DAR-guide-to-safe-fast-EN.pdf
+[R42] VERIFIED | World Health Organization, "Guideline: Sodium intake for adults and children," Geneva, 2012.
+[R43] VERIFIED | World Health Organization, "Guideline: Sugars intake for adults and children," Geneva, 2015.
+[R44] TO VERIFY | P. K. Whelton et al., "2017 ACC/AHA/AAPA/ABC/ACPM/AGS/APhA/ASH/ASPC/NMA/PCNA guideline for the prevention, detection, evaluation, and management of high blood pressure in adults," Hypertension, vol. 71, no. 6, pp. e13–e115, 2018, doi: 10.1161/HYP.0000000000000065.
+[R45] VERIFIED | National Heart, Lung, and Blood Institute, "DASH eating plan." Online: https://www.nhlbi.nih.gov/education-awareness/healthy-eating/dash-eating-plan
+[R46] VERIFIED | U.S. Department of Agriculture and U.S. Department of Health and Human Services, "Dietary Guidelines for Americans, 2020–2025," 9th ed., Dec. 2020. Online: https://www.dietaryguidelines.gov
+[R47] VERIFIED | W3C, "Web Content Accessibility Guidelines (WCAG) 2.2," W3C Recommendation, Oct. 2023 (SC 1.4.3 Contrast (Minimum), SC 2.5.8 Target Size (Minimum)). Online: https://www.w3.org/TR/WCAG22/
+[R48] VERIFIED | Google, "Material Design 3: Motion." Online: https://m3.material.io/styles/motion/overview
+[R49] TO VERIFY | W. J. Doherty and A. J. Thadani, "The economic value of rapid response time," IBM Report GE20-0752-0, Nov. 1982.
+[R50] VERIFIED | Android Developers, "Haptics design principles." Online: https://developer.android.com/develop/ui/views/haptics/haptics-principles
+[R51] VERIFIED | Android Developers, "Make apps more accessible: touch target size (48 dp)." Online: https://developer.android.com/guide/topics/ui/accessibility/apps
+[R52] VERIFIED | V. I. Levenshtein, "Binary codes capable of correcting deletions, insertions, and reversals," Soviet Physics Doklady, vol. 10, no. 8, pp. 707–710, 1966.
+[R53] VERIFIED | L. S. Larkey, L. Ballesteros, and M. E. Connell, "Improving stemming for Arabic information retrieval: Light stemming and co-occurrence analysis," in Proc. 25th ACM SIGIR, 2002, pp. 275–282, doi: 10.1145/564376.564425.
