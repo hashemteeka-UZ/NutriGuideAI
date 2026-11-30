@@ -20,6 +20,7 @@ import 'package:nutriguide/features/auth/data/auth_repository_impl.dart';
 import 'package:nutriguide/features/auth/data/token_store.dart';
 import 'package:nutriguide/features/auth/domain/auth_repository.dart';
 import 'package:nutriguide/features/catalog/data/catalog_sync.dart';
+import 'package:nutriguide/features/lessons/data/lessons_api.dart';
 import 'package:nutriguide/features/logging/data/logging_providers.dart';
 import 'package:nutriguide/features/logging/presentation/sync_lifecycle.dart';
 import 'package:nutriguide/features/plan/data/plan_api.dart';
@@ -159,6 +160,7 @@ Future<void> pumpNutriguide(
         waterApiProvider.overrideWithValue(waterApi ?? OfflineWaterApi()),
         userContextRefreshProvider.overrideWithValue(() async {}),
         adaptiveSuggestionProvider.overrideWith((ref) async => null),
+        lessonTodayProvider.overrideWith((ref) async => null),
         progressApiProvider.overrideWithValue(
           progressApi ?? OfflineProgressApi(),
         ),

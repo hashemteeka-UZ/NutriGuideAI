@@ -3362,4 +3362,78 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mealSlotIftar => 'Iftar';
+
+  @override
+  String get lessonTodayTitle => 'Today\'s task';
+
+  @override
+  String get lessonTodayOpen => 'A one-minute lesson';
+
+  @override
+  String get lessonTaskDone => 'Today\'s task is done';
+
+  @override
+  String get lessonTaskReadingMorning =>
+      'Log a blood pressure reading before noon';
+
+  @override
+  String lessonTaskSodium(Object mg) {
+    return 'Keep today\'s sodium under $mg mg';
+  }
+
+  @override
+  String get lessonTaskAllMeals => 'Log every meal in today\'s plan';
+
+  @override
+  String get lessonTaskWater => 'Reach your water goal today';
+
+  @override
+  String get lessonTaskPostMeal => 'Log a glucose reading 2 hours after a meal';
+
+  @override
+  String get lessonTaskOther => 'Complete the lesson task';
+
+  @override
+  String get lessonTaskPending =>
+      'The app checks your logs and marks it done by itself.';
+
+  @override
+  String get lessonTakeaway => 'Takeaway';
+
+  @override
+  String get lessonQuiz => 'Quick question';
+
+  @override
+  String get lessonQuizRight => 'Correct';
+
+  @override
+  String get lessonQuizWrong =>
+      'Not this one; the lesson comes back in 3 days for review.';
+
+  @override
+  String get lessonTask => 'Your task today';
+
+  @override
+  String lessonSource(Object name) {
+    return 'Source: $name';
+  }
+
+  @override
+  String get lessonDraft => 'Draft for team review';
+
+  @override
+  String get lessonNext => 'Next';
+
+  @override
+  String get lessonFinish => 'Done';
+
+  @override
+  String get lessonAllDone =>
+      'You have finished every lesson available to you. New lessons soon.';
+
+  @override
+  String get lessonReview => 'Review';
+
+  @override
+  String get lessonSaveFailed => 'Could not save your progress, try later.';
 }

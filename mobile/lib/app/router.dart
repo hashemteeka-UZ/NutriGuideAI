@@ -17,6 +17,7 @@ import '../features/devices/presentation/devices_screen.dart';
 import '../features/health/domain/reading.dart';
 import '../features/health/presentation/readings_chart.dart';
 import '../features/health/presentation/readings_screen.dart';
+import '../features/lessons/presentation/lesson_screen.dart';
 import '../features/logging/presentation/other_meal_screen.dart';
 import '../features/logging/presentation/view_event.dart';
 import '../features/plan/data/plan_providers.dart';
@@ -382,6 +383,12 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/me/report',
         pageBuilder: (BuildContext context, GoRouterState state) {
           return sharedAxisPage(context, state, const ReportScreen());
+        },
+      ),
+      GoRoute(
+        path: '/lesson',
+        pageBuilder: (BuildContext context, GoRouterState state) {
+          return sharedAxisPage(context, state, const LessonScreen());
         },
       ),
       GoRoute(

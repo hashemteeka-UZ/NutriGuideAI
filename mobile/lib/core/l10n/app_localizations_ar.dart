@@ -3345,4 +3345,75 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mealSlotIftar => 'الإفطار';
+
+  @override
+  String get lessonTodayTitle => 'مهمة اليوم';
+
+  @override
+  String get lessonTodayOpen => 'درس دقيقة واحدة';
+
+  @override
+  String get lessonTaskDone => 'أنجزت مهمة اليوم';
+
+  @override
+  String get lessonTaskReadingMorning => 'سجّل قراءة ضغط قبل الساعة 12 ظهرًا';
+
+  @override
+  String lessonTaskSodium(Object mg) {
+    return 'اجعل صوديوم اليوم أقل من $mg mg';
+  }
+
+  @override
+  String get lessonTaskAllMeals => 'سجّل كل وجبات خطة اليوم';
+
+  @override
+  String get lessonTaskWater => 'اشرب هدف الماء اليوم';
+
+  @override
+  String get lessonTaskPostMeal => 'سجّل قراءة سكر بعد الوجبة بساعتين';
+
+  @override
+  String get lessonTaskOther => 'أكمل مهمة الدرس';
+
+  @override
+  String get lessonTaskPending =>
+      'يتحقق التطبيق من سجلاتك ويضع علامة النجاح وحده.';
+
+  @override
+  String get lessonTakeaway => 'الخلاصة';
+
+  @override
+  String get lessonQuiz => 'سؤال سريع';
+
+  @override
+  String get lessonQuizRight => 'إجابة صحيحة';
+
+  @override
+  String get lessonQuizWrong => 'ليست هذه؛ سيعود الدرس بعد 3 أيام للمراجعة.';
+
+  @override
+  String get lessonTask => 'مهمتك اليوم';
+
+  @override
+  String lessonSource(Object name) {
+    return 'المصدر: $name';
+  }
+
+  @override
+  String get lessonDraft => 'مسودة يراجعها الفريق';
+
+  @override
+  String get lessonNext => 'التالي';
+
+  @override
+  String get lessonFinish => 'تم';
+
+  @override
+  String get lessonAllDone => 'أنهيت كل الدروس المتاحة لك. دروس جديدة قريبًا.';
+
+  @override
+  String get lessonReview => 'مراجعة';
+
+  @override
+  String get lessonSaveFailed => 'تعذّر حفظ تقدّمك، حاول لاحقًا.';
 }

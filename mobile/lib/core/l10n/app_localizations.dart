@@ -5897,6 +5897,138 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'الإفطار'**
   String get mealSlotIftar;
+
+  /// No description provided for @lessonTodayTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهمة اليوم'**
+  String get lessonTodayTitle;
+
+  /// No description provided for @lessonTodayOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'درس دقيقة واحدة'**
+  String get lessonTodayOpen;
+
+  /// No description provided for @lessonTaskDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنجزت مهمة اليوم'**
+  String get lessonTaskDone;
+
+  /// No description provided for @lessonTaskReadingMorning.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل قراءة ضغط قبل الساعة 12 ظهرًا'**
+  String get lessonTaskReadingMorning;
+
+  /// No description provided for @lessonTaskSodium.
+  ///
+  /// In ar, this message translates to:
+  /// **'اجعل صوديوم اليوم أقل من {mg} mg'**
+  String lessonTaskSodium(Object mg);
+
+  /// No description provided for @lessonTaskAllMeals.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل كل وجبات خطة اليوم'**
+  String get lessonTaskAllMeals;
+
+  /// No description provided for @lessonTaskWater.
+  ///
+  /// In ar, this message translates to:
+  /// **'اشرب هدف الماء اليوم'**
+  String get lessonTaskWater;
+
+  /// No description provided for @lessonTaskPostMeal.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل قراءة سكر بعد الوجبة بساعتين'**
+  String get lessonTaskPostMeal;
+
+  /// No description provided for @lessonTaskOther.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكمل مهمة الدرس'**
+  String get lessonTaskOther;
+
+  /// No description provided for @lessonTaskPending.
+  ///
+  /// In ar, this message translates to:
+  /// **'يتحقق التطبيق من سجلاتك ويضع علامة النجاح وحده.'**
+  String get lessonTaskPending;
+
+  /// No description provided for @lessonTakeaway.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخلاصة'**
+  String get lessonTakeaway;
+
+  /// No description provided for @lessonQuiz.
+  ///
+  /// In ar, this message translates to:
+  /// **'سؤال سريع'**
+  String get lessonQuiz;
+
+  /// No description provided for @lessonQuizRight.
+  ///
+  /// In ar, this message translates to:
+  /// **'إجابة صحيحة'**
+  String get lessonQuizRight;
+
+  /// No description provided for @lessonQuizWrong.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليست هذه؛ سيعود الدرس بعد 3 أيام للمراجعة.'**
+  String get lessonQuizWrong;
+
+  /// No description provided for @lessonTask.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهمتك اليوم'**
+  String get lessonTask;
+
+  /// No description provided for @lessonSource.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصدر: {name}'**
+  String lessonSource(Object name);
+
+  /// No description provided for @lessonDraft.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسودة يراجعها الفريق'**
+  String get lessonDraft;
+
+  /// No description provided for @lessonNext.
+  ///
+  /// In ar, this message translates to:
+  /// **'التالي'**
+  String get lessonNext;
+
+  /// No description provided for @lessonFinish.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم'**
+  String get lessonFinish;
+
+  /// No description provided for @lessonAllDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنهيت كل الدروس المتاحة لك. دروس جديدة قريبًا.'**
+  String get lessonAllDone;
+
+  /// No description provided for @lessonReview.
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة'**
+  String get lessonReview;
+
+  /// No description provided for @lessonSaveFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر حفظ تقدّمك، حاول لاحقًا.'**
+  String get lessonSaveFailed;
 }
 
 class _AppLocalizationsDelegate

@@ -15,6 +15,7 @@ import '../../catalog/data/healthy_meals.dart';
 import '../../catalog/domain/meal.dart';
 import '../../health/data/health_providers.dart';
 import '../../health/presentation/readings_chart.dart';
+import '../../lessons/presentation/lesson_today_card.dart';
 import '../../logging/data/logging_providers.dart';
 import '../../logging/domain/logging.dart';
 import '../../logging/presentation/eat_button.dart';
@@ -125,6 +126,7 @@ class TodayScreen extends ConsumerWidget {
                     if (general) ...<Widget>[
                       _GeneralCard(body: l10n.generalBody),
                       const SizedBox(height: 14),
+                      const LessonTodayCard(),
                       _WaterCard(water: water),
                       ...latestReading,
                       const SizedBox(height: 14),
@@ -143,6 +145,7 @@ class TodayScreen extends ConsumerWidget {
                         onPressed: () => openGeneration(context, ref),
                       ),
                       const SizedBox(height: 14),
+                      const LessonTodayCard(),
                       _WaterCard(water: water),
                       ...latestReading,
                       const ExtrasSection(),
@@ -163,6 +166,7 @@ class TodayScreen extends ConsumerWidget {
                         },
                       ),
                       MissedMealCard(plan: plan, windows: windows, now: now),
+                      const LessonTodayCard(),
                       _WaterCard(water: water),
                       ...latestReading,
                       const SizedBox(height: 18),
