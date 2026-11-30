@@ -520,7 +520,7 @@ class _DayBody extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
                         Text(
-                          '${slotLabel(l10n, item.slot)} · ${_start(context, windows, item.slot)}',
+                          '${slotLabel(l10n, item.slot, ramadan: day.isRamadan)} · ${_start(context, windows, item.slot)}',
                           style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w600,

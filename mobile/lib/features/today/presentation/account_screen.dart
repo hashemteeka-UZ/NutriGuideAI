@@ -256,6 +256,12 @@ class AccountScreen extends ConsumerWidget {
                   onTap: () => context.push('/me/report'),
                 ),
                 _Row(
+                  key: const Key('account-ramadan'),
+                  emoji: 'crescent-moon',
+                  label: l10n.ramadanAccountRow,
+                  onTap: () => context.push('/me/ramadan'),
+                ),
+                _Row(
                   key: const Key('account-reminders'),
                   emoji: 'bell',
                   label: l10n.accountReminders,

@@ -53,13 +53,14 @@ from app.services.planner import (
     MAX_SNACKS,
     MULTIPLIERS,
     PROTEIN_NUTRIENT,
-    SLOT_ENERGY_SHARE,
+    REGULAR_TEMPLATE,
     DayPlan,
     NoFeasiblePlanError,
     PlanError,
     PlanItem,
     PlannerTimeoutError,
     PlanTarget,
+    SlotTemplate,
     reason_codes,
     slot_target_kcal,
     unmet_minimums,
@@ -95,6 +96,14 @@ def variety_penalty_for_age(age: int) -> int:
 MAIN_POSITIONS: Final = tuple(slot.name.lower() for slot in MAIN_SLOTS)
 SNACK_POSITIONS: Final = tuple(f"snack_{index}" for index in range(1, MAX_SNACKS + 1))
 POSITIONS: Final = MAIN_POSITIONS + SNACK_POSITIONS
+
+
+def template_positions(template: SlotTemplate) -> tuple[tuple[str, ...], tuple[str, ...]]:
+    """Main and snack positions of a slot template, in plan order (Ramadan v2)."""
+    main = tuple(slot.name.lower() for slot in template.main_slots)
+    snacks = tuple(f"snack_{index}" for index in range(1, template.max_snacks + 1))
+    return main, snacks
+
 
 # Rejection rules counted when a main position has no candidate (#109).
 PREVIOUS_DAY: Final = "PREVIOUS_DAY"
@@ -162,6 +171,8 @@ class _Choice:
     step: Decimal
     amounts: Mapping[str, Decimal]
     var: Any
+    # Day-energy share of a main position; None for a snack position.
+    share: Decimal | None = None
 
 
 def optimize_day(
@@ -176,6 +187,7 @@ def optimize_day(
     variety_penalty: Mapping[int, int] | None = None,
     learned_reason_meal_ids: frozenset[int] = frozenset(),
     planner_version: str = PLANNER_VERSION,
+    template: SlotTemplate = REGULAR_TEMPLATE,
 ) -> OptimizedDay:
     """One day from the CP-SAT model.
 
@@ -194,7 +206,7 @@ def optimize_day(
     nutrient limit is relaxed and no main position is dropped.
     """
     required = _required_nutrients(limits)
-    specs = _specs(meals, preferences, limits, excluded_meal_ids, required)
+    specs = _specs(meals, preferences, limits, excluded_meal_ids, required, template)
     terms = _MealTerms(_non_negative(learned_bonus), _non_negative(variety_penalty))
     seconds = 0.0
     slot_band_pass = False
@@ -233,6 +245,7 @@ def optimize_day(
         required,
         nutrient_codes,
         kcal_band=not relaxed,
+        template=template,
     )
     return OptimizedDay(
         plan=_plan(
@@ -244,6 +257,7 @@ def optimize_day(
             nutrient_codes,
             learned_reason_meal_ids,
             planner_version,
+            template,
         ),
         solver_status=solved.status,
         kcal_relaxed=relaxed,
@@ -287,7 +301,7 @@ def _required_nutrients(limits: ResolvedLimits) -> tuple[str, ...]:
 
 
 def _layer1_slot(position: str) -> MealSlot:
-    if position in SNACK_POSITIONS:
+    if position.startswith("snack_"):
         return MealSlot.SNACK
     return MealSlot[position.upper()]
 
@@ -352,12 +366,15 @@ def _specs(
     limits: ResolvedLimits,
     excluded_meal_ids: frozenset[int],
     required: Sequence[str],
+    template: SlotTemplate = REGULAR_TEMPLATE,
 ) -> tuple[_Choice, ...]:
     """Candidate rows in position, sort_key, step order. `var` is filled in _solve."""
     ordered = sorted(meals, key=lambda meal: meal.sort_key)
+    main_positions, snack_positions = template_positions(template)
     specs: list[_Choice] = []
-    for position in POSITIONS:
+    for position in main_positions + snack_positions:
         slot = _layer1_slot(position)
+        share = template.shares[slot] if position in main_positions else None
         kept: list[_Choice] = []
         removed: Counter[str] = Counter()
         considered = 0
@@ -376,8 +393,8 @@ def _specs(
                     if amount is None:
                         raise AssertionError(f"{UNKNOWN_AMOUNT}:{nutrient}")
                     amounts[nutrient] = amount
-                kept.append(_Choice(position, slot, meal, step, amounts, None))
-        if position in MAIN_POSITIONS and not kept:
+                kept.append(_Choice(position, slot, meal, step, amounts, None, share))
+        if position in main_positions and not kept:
             raise NoFeasiblePlanError(position, removed, considered)
         specs.extend(kept)
     return tuple(specs)
@@ -386,12 +403,12 @@ def _specs(
 def _slot_banded(specs: Sequence[_Choice], target: PlanTarget) -> tuple[_Choice, ...] | None:
     """Snack candidates, plus main candidates inside the slot energy band (#199)."""
     kept: list[_Choice] = []
-    present = {position: False for position in MAIN_POSITIONS}
+    present = {spec.position: False for spec in specs if spec.share is not None}
     for spec in specs:
-        if spec.position in SNACK_POSITIONS:
+        share = spec.share
+        if share is None:
             kept.append(spec)
             continue
-        share = SLOT_ENERGY_SHARE[_layer1_slot(spec.position)]
         low = SLOT_BAND_LOW * share * target.kcal
         high = SLOT_BAND_HIGH * share * target.kcal
         if low <= spec.amounts[ENERGY_NUTRIENT] <= high:
@@ -429,6 +446,7 @@ def _solve(
             spec.step,
             spec.amounts,
             model.new_bool_var(f"x_{spec.position}_{spec.meal.meal_id}_{spec.step}"),
+            spec.share,
         )
         for spec in specs
     )
@@ -490,9 +508,11 @@ def _sum_vars(variables: Sequence[Any], zero: Any) -> Any:
 
 
 def _add_structure(model: Any, choices: Sequence[_Choice], zero: Any) -> None:
-    for position in POSITIONS:
+    # Every main position has candidates (_specs raises otherwise), so the choices name them.
+    positions = dict.fromkeys(choice.position for choice in choices)
+    for position in positions:
         variables = [choice.var for choice in choices if choice.position == position]
-        if position in MAIN_POSITIONS:
+        if _is_main(choices, position):
             model.add(_sum_vars(variables, zero) == 1)
         elif variables:
             model.add(_sum_vars(variables, zero) <= 1)
@@ -515,6 +535,10 @@ def _add_structure(model: Any, choices: Sequence[_Choice], zero: Any) -> None:
         variables = by_group[group]
         if len(variables) > 1:
             model.add(cp_model.LinearExpr.Sum(variables) <= 1)
+
+
+def _is_main(choices: Sequence[_Choice], position: str) -> bool:
+    return any(choice.share is not None for choice in choices if choice.position == position)
 
 
 def _coeff_terms(
@@ -700,9 +724,9 @@ def _add_objective(
 
     slot_vars: list[Any] = []
     slot_bound = 0
-    for position in MAIN_POSITIONS:
-        slot = _layer1_slot(position)
-        slot_kcal = SLOT_ENERGY_SHARE[slot] * target.kcal
+    main_shares = {choice.position: choice.share for choice in choices if choice.share is not None}
+    for position, share in main_shares.items():
+        slot_kcal = share * target.kcal
         slot_target = _scale(slot_kcal, ROUND_HALF_UP)
         position_choices = [choice for choice in choices if choice.position == position]
         bound = _position_bound(position_choices, ENERGY_NUTRIENT) + abs(slot_target)
@@ -802,15 +826,19 @@ def _verify(
     nutrient_codes: Sequence[str],
     *,
     kcal_band: bool,
+    template: SlotTemplate = REGULAR_TEMPLATE,
 ) -> None:
     """Re-check every hard rule on exact Decimal amounts. Failure is a programming error."""
+    main_positions, snack_positions = template_positions(template)
     by_position: dict[str, list[_Choice]] = defaultdict(list)
     for choice in chosen:
+        if choice.position not in main_positions + snack_positions:
+            raise AssertionError(f"POSITION:{choice.position}")
         by_position[choice.position].append(choice)
-    for position in MAIN_POSITIONS:
+    for position in main_positions:
         if len(by_position[position]) != 1:
             raise AssertionError(f"EXACTLY_ONE:{position}")
-    for position in SNACK_POSITIONS:
+    for position in snack_positions:
         if len(by_position[position]) > 1:
             raise AssertionError(f"AT_MOST_ONE:{position}")
     if by_position["snack_2"] and not by_position["snack_1"]:
@@ -861,9 +889,16 @@ def _verify(
         raise AssertionError("UNMET_MINIMUMS")
 
 
-def _ordered(chosen: Sequence[_Choice]) -> tuple[_Choice, ...]:
+def _ordered(
+    chosen: Sequence[_Choice], template: SlotTemplate = REGULAR_TEMPLATE
+) -> tuple[_Choice, ...]:
+    main_positions, snack_positions = template_positions(template)
     by_position = {choice.position: choice for choice in chosen}
-    return tuple(by_position[position] for position in POSITIONS if position in by_position)
+    return tuple(
+        by_position[position]
+        for position in main_positions + snack_positions
+        if position in by_position
+    )
 
 
 def _plan(
@@ -875,8 +910,9 @@ def _plan(
     nutrient_codes: Sequence[str],
     learned_reason_meal_ids: frozenset[int] = frozenset(),
     planner_version: str = PLANNER_VERSION,
+    template: SlotTemplate = REGULAR_TEMPLATE,
 ) -> DayPlan:
-    ordered = _ordered(chosen)
+    ordered = _ordered(chosen, template)
     snack_count = sum(1 for choice in ordered if choice.slot == MealSlot.SNACK)
     items = tuple(
         PlanItem(
@@ -894,7 +930,7 @@ def _plan(
                 reason_codes(
                     choice.meal,
                     choice.step,
-                    slot_target_kcal(choice.slot, target.kcal, snack_count),
+                    slot_target_kcal(choice.slot, target.kcal, snack_count, template),
                     limits,
                     preferences,
                 ),
@@ -942,6 +978,7 @@ def build_optimized_day_plan(
     plan_date: date,
     excluded_meal_ids: frozenset[int],
     learned: LearnedInputs | None = None,
+    template: SlotTemplate = REGULAR_TEMPLATE,
 ) -> OptimizedDay:
     """One optimized day for the user (no writes); raises NoFeasiblePlanError.
 
@@ -964,4 +1001,5 @@ def build_optimized_day_plan(
         variety_penalty=None if learned is None else learned.penalty,
         learned_reason_meal_ids=frozenset() if learned is None else learned.reason_meal_ids,
         planner_version=PLANNER_VERSION if learned is None else LEARNED_PLANNER_VERSION,
+        template=template,
     )

@@ -5149,6 +5149,7 @@
           ],
           "latest_weight_kg": 82.5,
           "latest_weight_on": "2026-10-19",
+          "ramadan_mode": false,
           "sex": "MALE",
           "sleep_time": "23:00",
           "target_weight_kg": 75,
@@ -5223,6 +5224,11 @@
               }
             ],
             "title": "Latest Weight On"
+          },
+          "ramadan_mode": {
+            "default": false,
+            "title": "Ramadan Mode",
+            "type": "boolean"
           },
           "sex": {
             "$ref": "#/components/schemas/Sex"
@@ -5328,6 +5334,7 @@
             ],
             "latest_weight_kg": 82.5,
             "latest_weight_on": "2026-10-19",
+            "ramadan_mode": false,
             "sex": "MALE",
             "sleep_time": "23:00",
             "target_weight_kg": 75,
@@ -5525,6 +5532,24 @@
           "cuisines"
         ],
         "title": "ProfileUpdate",
+        "type": "object"
+      },
+      "RamadanMode": {
+        "additionalProperties": false,
+        "description": "Ramadan meal timing: suhoor and iftar instead of three meals (v2).",
+        "example": {
+          "enabled": true
+        },
+        "properties": {
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "enabled"
+        ],
+        "title": "RamadanMode",
         "type": "object"
       },
       "ReadingInsightsOut": {
@@ -10005,6 +10030,63 @@
           }
         ],
         "summary": "Update Profile",
+        "tags": [
+          "profile"
+        ]
+      }
+    },
+    "/api/v1/me/ramadan-mode": {
+      "put": {
+        "description": "Turn Ramadan meal timing on or off. When on, plans generated afterwards have suhoor (40 % of the day's energy, stored as BREAKFAST), iftar (45 %, stored as DINNER) and at most one snack (15 %). The day's target and every nutrient limit stay the same; existing plans are not changed.\nError codes: UNAUTHORIZED, PROFILE_NOT_FOUND",
+        "operationId": "put_ramadan_mode",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RamadanMode"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RamadanMode"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Validation error"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Problem"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Put Ramadan Mode",
         "tags": [
           "profile"
         ]

@@ -3293,4 +3293,56 @@ class AppLocalizationsAr extends AppLocalizations {
   String reportWeightUp(Object kg) {
     return 'زيادة $kg';
   }
+
+  @override
+  String get ramadanAccountRow => 'وضع رمضان';
+
+  @override
+  String get ramadanTitle => 'وضع رمضان';
+
+  @override
+  String get ramadanIntro =>
+      'عند التفعيل تُبنى خطط الأيام القادمة على وجبتين: السحور (40٪ من سعرات اليوم) والإفطار (45٪)، مع وجبة خفيفة واحدة بينهما (15٪). يبقى هدف اليوم وحدود الصوديوم والسكر والدهون كما هي.';
+
+  @override
+  String get ramadanSwitch => 'تفعيل وضع رمضان';
+
+  @override
+  String get ramadanExistingPlans =>
+      'الخطط الموجودة لا تتغير؛ يُطبَّق الوضع على الخطط التي تُنشأ بعد الآن.';
+
+  @override
+  String get ramadanSuhoorTime => 'وقت السحور';
+
+  @override
+  String get ramadanIftarTime => 'وقت الإفطار';
+
+  @override
+  String get ramadanTimesNote =>
+      'الأوقات محفوظة على جهازك فقط، وتُستخدم لمواعيد الوجبات وتذكيراتها. تذكيرات الماء في رمضان تكون بين الإفطار والسحور فقط.';
+
+  @override
+  String get ramadanDiabetesWarning =>
+      'لديك سكري: راجع طبيبك قبل الصيام لتقييم الخطر وضبط الأدوية ومواعيدها. أوقف الصيام فورًا إذا كان سكر الدم أقل من 70 أو أعلى من 300 mg/dL، وأعد القياس بعد ساعة إلى ساعتين.';
+
+  @override
+  String get ramadanGeneralNote =>
+      'الصيام قرار صحي شخصي. إن كانت لديك حالة في القلب أو ارتفاع في ضغط الدم فاستشر طبيبك قبل الصيام، واشرب الماء بين الإفطار والسحور.';
+
+  @override
+  String get ramadanSource =>
+      'المصدر: IDF–DAR, Diabetes and Ramadan: Practical Guidelines 2021، ودليل IDF–DAR للصيام الآمن.';
+
+  @override
+  String get ramadanSaveFailed =>
+      'تعذّر حفظ وضع رمضان. تحقّق من الاتصال وحاول مجددًا.';
+
+  @override
+  String get ramadanOn => 'وضع رمضان مفعّل: السحور والإفطار';
+
+  @override
+  String get mealSlotSuhoor => 'السحور';
+
+  @override
+  String get mealSlotIftar => 'الإفطار';
 }

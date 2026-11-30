@@ -5807,6 +5807,96 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'زيادة {kg}'**
   String reportWeightUp(Object kg);
+
+  /// No description provided for @ramadanAccountRow.
+  ///
+  /// In ar, this message translates to:
+  /// **'وضع رمضان'**
+  String get ramadanAccountRow;
+
+  /// No description provided for @ramadanTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'وضع رمضان'**
+  String get ramadanTitle;
+
+  /// No description provided for @ramadanIntro.
+  ///
+  /// In ar, this message translates to:
+  /// **'عند التفعيل تُبنى خطط الأيام القادمة على وجبتين: السحور (40٪ من سعرات اليوم) والإفطار (45٪)، مع وجبة خفيفة واحدة بينهما (15٪). يبقى هدف اليوم وحدود الصوديوم والسكر والدهون كما هي.'**
+  String get ramadanIntro;
+
+  /// No description provided for @ramadanSwitch.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفعيل وضع رمضان'**
+  String get ramadanSwitch;
+
+  /// No description provided for @ramadanExistingPlans.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخطط الموجودة لا تتغير؛ يُطبَّق الوضع على الخطط التي تُنشأ بعد الآن.'**
+  String get ramadanExistingPlans;
+
+  /// No description provided for @ramadanSuhoorTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقت السحور'**
+  String get ramadanSuhoorTime;
+
+  /// No description provided for @ramadanIftarTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقت الإفطار'**
+  String get ramadanIftarTime;
+
+  /// No description provided for @ramadanTimesNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأوقات محفوظة على جهازك فقط، وتُستخدم لمواعيد الوجبات وتذكيراتها. تذكيرات الماء في رمضان تكون بين الإفطار والسحور فقط.'**
+  String get ramadanTimesNote;
+
+  /// No description provided for @ramadanDiabetesWarning.
+  ///
+  /// In ar, this message translates to:
+  /// **'لديك سكري: راجع طبيبك قبل الصيام لتقييم الخطر وضبط الأدوية ومواعيدها. أوقف الصيام فورًا إذا كان سكر الدم أقل من 70 أو أعلى من 300 mg/dL، وأعد القياس بعد ساعة إلى ساعتين.'**
+  String get ramadanDiabetesWarning;
+
+  /// No description provided for @ramadanGeneralNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصيام قرار صحي شخصي. إن كانت لديك حالة في القلب أو ارتفاع في ضغط الدم فاستشر طبيبك قبل الصيام، واشرب الماء بين الإفطار والسحور.'**
+  String get ramadanGeneralNote;
+
+  /// No description provided for @ramadanSource.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصدر: IDF–DAR, Diabetes and Ramadan: Practical Guidelines 2021، ودليل IDF–DAR للصيام الآمن.'**
+  String get ramadanSource;
+
+  /// No description provided for @ramadanSaveFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر حفظ وضع رمضان. تحقّق من الاتصال وحاول مجددًا.'**
+  String get ramadanSaveFailed;
+
+  /// No description provided for @ramadanOn.
+  ///
+  /// In ar, this message translates to:
+  /// **'وضع رمضان مفعّل: السحور والإفطار'**
+  String get ramadanOn;
+
+  /// No description provided for @mealSlotSuhoor.
+  ///
+  /// In ar, this message translates to:
+  /// **'السحور'**
+  String get mealSlotSuhoor;
+
+  /// No description provided for @mealSlotIftar.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإفطار'**
+  String get mealSlotIftar;
 }
 
 class _AppLocalizationsDelegate

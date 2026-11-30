@@ -530,6 +530,16 @@ def load_profile(session: Session, user_id: int, now: datetime) -> ProfileOutcom
     return _outcome(session, profile, screening, _current_target(session, user_id, lock=False))
 
 
+def set_ramadan_mode(session: Session, user_id: int, enabled: bool) -> bool:
+    """Turn Ramadan meal timing on or off (v2). Only plans generated afterwards change."""
+    profile = session.get(UserProfile, user_id, with_for_update=True)
+    if profile is None:
+        raise ProfileNotFoundError(f"user {user_id} has no user_profiles row")
+    profile.ramadan_mode = enabled
+    session.flush()
+    return profile.ramadan_mode
+
+
 def load_targets(session: Session, user_id: int, now: datetime) -> TargetsOutcome:
     outcome = load_profile(session, user_id, now)
     return TargetsOutcome(

@@ -60,6 +60,7 @@ PROFILE_EXAMPLE = {
     "allergens": [{"code": "GLUTEN", "severity": "AVOID"}],
     "ingredient_prefs": [{"ingredient_id": 18, "stance": "LIKE"}],
     "cuisines": ["LIBYAN"],
+    "ramadan_mode": False,
 }
 
 
@@ -150,8 +151,17 @@ class Profile(BaseModel):
     allergens: list[AllergenChoice]
     ingredient_prefs: list[IngredientChoice]
     cuisines: list[str]
+    ramadan_mode: bool = False
 
     model_config = with_example(PROFILE_EXAMPLE)
+
+
+class RamadanMode(BaseModel):
+    """Ramadan meal timing: suhoor and iftar instead of three meals (v2)."""
+
+    enabled: bool
+
+    model_config = with_example({"enabled": True}, forbid_extra=True)
 
 
 class Screening(BaseModel):

@@ -953,5 +953,20 @@
   "reportLessons": "Lessons completed: {count}",
   "reportSources": "Blood pressure categories per AHA/ACC 2017 (unchanged in the 2025 guideline); glucose categories per the ADA Standards of Care. Nutrient values from USDA data.",
   "reportWeightDown": "down {kg}",
-  "reportWeightUp": "up {kg}"
+  "reportWeightUp": "up {kg}",
+  "ramadanAccountRow": "Ramadan mode",
+  "ramadanTitle": "Ramadan mode",
+  "ramadanIntro": "When on, plans for the coming days have two meals: suhoor (40% of the day's calories) and iftar (45%), with one snack between them (15%). The day's target and the sodium, sugar and fat limits stay the same.",
+  "ramadanSwitch": "Turn on Ramadan mode",
+  "ramadanExistingPlans": "Existing plans do not change; the mode applies to plans created from now on.",
+  "ramadanSuhoorTime": "Suhoor time",
+  "ramadanIftarTime": "Iftar time",
+  "ramadanTimesNote": "The times are kept on your phone only and set meal times and their reminders. In Ramadan, water reminders are only between iftar and suhoor.",
+  "ramadanDiabetesWarning": "You have diabetes: see your doctor before fasting to assess the risk and adjust your medicines and their timing. Stop fasting at once if blood glucose is below 70 or above 300 mg/dL, and measure again after 1 to 2 hours.",
+  "ramadanGeneralNote": "Fasting is a personal health decision. If you have a heart condition or high blood pressure, ask your doctor before fasting, and drink water between iftar and suhoor.",
+  "ramadanSource": "Source: IDF–DAR, Diabetes and Ramadan: Practical Guidelines 2021, and the IDF–DAR guide to a safe fast.",
+  "ramadanSaveFailed": "Could not save Ramadan mode. Check the connection and try again.",
+  "ramadanOn": "Ramadan mode is on: suhoor and iftar",
+  "mealSlotSuhoor": "Suhoor",
+  "mealSlotIftar": "Iftar"
 }

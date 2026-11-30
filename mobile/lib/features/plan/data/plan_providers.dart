@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/db/database_provider.dart';
 import '../../../core/locale/locale_controller.dart';
 import '../../../core/network/dio_provider.dart';
+import '../../ramadan/data/ramadan_controller.dart';
+import '../../ramadan/domain/ramadan.dart';
 import '../../reference/data/reference_repository.dart';
 import '../domain/plan.dart';
 import '../domain/plan_dates.dart';
@@ -139,9 +141,12 @@ final todaySummaryProvider = StreamProvider<DaySummary?>((ref) {
 });
 
 final todayWindowsProvider = StreamProvider<List<MealWindowSpan>>((ref) {
-  return ref
-      .watch(todayRepositoryProvider)
-      .watchWindows(ref.watch(todayIsoProvider));
+  final date = ref.watch(todayIsoProvider);
+  // A Ramadan plan eats at suhoor and iftar, set on the phone (v2).
+  if (ref.watch(todayPlanProvider).asData?.value?.isRamadan ?? false) {
+    return Stream.value(ramadanWindows(date, ref.watch(ramadanProvider)));
+  }
+  return ref.watch(todayRepositoryProvider).watchWindows(date);
 });
 
 final selectedDayPlanProvider = StreamProvider<DayPlan?>((ref) {
@@ -154,6 +159,9 @@ final selectedDayPlanProvider = StreamProvider<DayPlan?>((ref) {
 final selectedWindowsProvider = StreamProvider<List<MealWindowSpan>>((ref) {
   final String date =
       ref.watch(selectedPlanDateProvider) ?? ref.watch(todayIsoProvider);
+  if (ref.watch(selectedDayPlanProvider).asData?.value?.isRamadan ?? false) {
+    return Stream.value(ramadanWindows(date, ref.watch(ramadanProvider)));
+  }
   return ref.watch(todayRepositoryProvider).watchWindows(date);
 });
 

@@ -66,11 +66,13 @@ class ReminderSpec {
 }
 
 /// What to schedule. [mealStarts] maps a slot to the start of its window
-/// in minutes after midnight; water needs a goal.
+/// in minutes after midnight; water needs a goal. [waterMinutes] replaces
+/// [waterHours] (Ramadan: only between iftar and suhoor).
 List<ReminderSpec> planReminders(
   ReminderSettings settings, {
   required Map<String, int> mealStarts,
   required bool hasWaterGoal,
+  List<int>? waterMinutes,
 }) {
   final specs = <ReminderSpec>[];
   if (settings.meals) {
@@ -93,13 +95,15 @@ List<ReminderSpec> planReminders(
     }
   }
   if (settings.water && hasWaterGoal) {
-    for (var index = 0; index < waterHours.length; index++) {
+    final times =
+        waterMinutes ?? <int>[for (final hour in waterHours) hour * 60];
+    for (var index = 0; index < times.length; index++) {
       specs.add(
         ReminderSpec(
           id: waterIdBase + index,
           kind: ReminderKind.water,
-          hour: waterHours[index],
-          minute: 0,
+          hour: times[index] ~/ 60,
+          minute: times[index] % 60,
           route: '/water',
         ),
       );

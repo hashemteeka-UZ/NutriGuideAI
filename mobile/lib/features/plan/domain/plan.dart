@@ -150,6 +150,15 @@ class DayPlan {
   final List<UnmetMinimum> unmetMinimums;
 
   bool get hasLoggedItem => items.any((PlanItem item) => item.logged);
+
+  /// A Ramadan plan (v2) has suhoor and iftar, stored as BREAKFAST and
+  /// DINNER, and never a lunch; a regular plan always has a lunch.
+  bool get isRamadan {
+    final slots = <String>{for (final item in items) item.slot};
+    return slots.contains('BREAKFAST') &&
+        slots.contains('DINNER') &&
+        !slots.contains('LUNCH');
+  }
 }
 
 class MealWindowSpan {

@@ -29,6 +29,7 @@ import '../features/products/presentation/scanner_screen.dart';
 import '../features/profile/presentation/edit_profile_screen.dart';
 import '../features/profile/presentation/onboarding_screen.dart';
 import '../features/progress/presentation/progress_screen.dart';
+import '../features/ramadan/presentation/ramadan_screen.dart';
 import '../features/reminders/presentation/reminders_screen.dart';
 import '../features/report/presentation/report_screen.dart';
 import '../features/server_check/presentation/server_check_screen.dart';
@@ -381,6 +382,12 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/me/report',
         pageBuilder: (BuildContext context, GoRouterState state) {
           return sharedAxisPage(context, state, const ReportScreen());
+        },
+      ),
+      GoRoute(
+        path: '/me/ramadan',
+        pageBuilder: (BuildContext context, GoRouterState state) {
+          return sharedAxisPage(context, state, const RamadanScreen());
         },
       ),
       GoRoute(

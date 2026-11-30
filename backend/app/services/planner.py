@@ -84,6 +84,53 @@ BEVERAGE_LOW_SATURATED_FAT_G_PER_100G: Final = Decimal("0.75")
 HIGH_FIBER_G_PER_100G: Final = Decimal(6)  # EU "high fibre" claim
 # ---------------------------------------------------------------------------------------------
 
+
+@dataclass(frozen=True)
+class SlotTemplate:
+    """Which main slots a day has and each slot's share of the day's energy (v2).
+
+    Ramadan reuses the stored slot codes: suhoor is kept as BREAKFAST and iftar as DINNER,
+    so meal suitability by slot, the database CHECKs and the app need no new codes; the app
+    shows the Ramadan names. The day total and every nutrient limit are unchanged.
+    """
+
+    code: str
+    main_slots: tuple[MealSlot, ...]
+    shares: Mapping[str, Decimal]
+    snack_share: Decimal
+    max_snacks: int
+
+    def slot_kcal(self, slot: str, target_kcal: Decimal, snack_count: int) -> Decimal:
+        """Energy target of one item: its slot share, or the snack share split over snacks."""
+        if slot == MealSlot.SNACK:
+            return self.snack_share * target_kcal / snack_count if snack_count else Decimal(0)
+        return self.shares[slot] * target_kcal
+
+
+REGULAR_TEMPLATE: Final = SlotTemplate(
+    "REGULAR", MAIN_SLOTS, SLOT_ENERGY_SHARE, SNACK_ENERGY_SHARE, MAX_SNACKS
+)
+# Ramadan (v2): suhoor 40 %, iftar 45 %, one optional snack between them 15 %.
+RAMADAN_TEMPLATE: Final = SlotTemplate(
+    "RAMADAN",
+    (MealSlot.BREAKFAST, MealSlot.DINNER),
+    {MealSlot.BREAKFAST: Decimal("0.40"), MealSlot.DINNER: Decimal("0.45")},
+    Decimal("0.15"),
+    1,
+)
+SLOT_TEMPLATES: Final = {t.code: t for t in (REGULAR_TEMPLATE, RAMADAN_TEMPLATE)}
+
+
+def slot_template(ramadan_mode: bool) -> SlotTemplate:
+    return RAMADAN_TEMPLATE if ramadan_mode else REGULAR_TEMPLATE
+
+
+def plan_slot_template(snapshot: Mapping[str, Any] | None) -> SlotTemplate:
+    """The template a stored plan was built with; plans from before v2 are REGULAR."""
+    code = (snapshot or {}).get("slot_template")
+    return SLOT_TEMPLATES.get(str(code), REGULAR_TEMPLATE)
+
+
 FITS_KCAL_TARGET: Final = "FITS_KCAL_TARGET"
 HIGH_PROTEIN: Final = "HIGH_PROTEIN"
 LOW_SODIUM: Final = "LOW_SODIUM"
@@ -327,11 +374,14 @@ def placement_rejections(
     return _rejections(_Pair(meal, multiplier), evaluation, day, limits, {}, None)
 
 
-def slot_target_kcal(slot: str, target_kcal: Decimal, snack_count: int) -> Decimal:
+def slot_target_kcal(
+    slot: str,
+    target_kcal: Decimal,
+    snack_count: int,
+    template: SlotTemplate = REGULAR_TEMPLATE,
+) -> Decimal:
     """Energy target of one item: its slot share, or the snack share split over the snacks."""
-    if slot == MealSlot.SNACK:
-        return SNACK_ENERGY_SHARE * target_kcal / snack_count if snack_count else Decimal(0)
-    return SLOT_ENERGY_SHARE[slot] * target_kcal
+    return template.slot_kcal(slot, target_kcal, snack_count)
 
 
 def _valid_pairs(
@@ -416,6 +466,7 @@ def plan_day(
     target: PlanTarget,
     plan_date: date,
     nutrient_codes: Sequence[str],
+    template: SlotTemplate = REGULAR_TEMPLATE,
 ) -> DayPlan:
     """The greedy_v1 algorithm on already-loaded data (pure)."""
     meals = sorted(meals, key=lambda meal: meal.sort_key)
@@ -429,12 +480,12 @@ def plan_day(
     }
     smallest = {
         slot: _minimum_additions(meals, evaluations[(slot, LOOKAHEAD_MULTIPLIER)], limits)
-        for slot in MAIN_SLOTS
+        for slot in template.main_slots
     }
     day = _Day()
 
-    for index, slot in enumerate(MAIN_SLOTS):
-        later = MAIN_SLOTS[index + 1 :]
+    for index, slot in enumerate(template.main_slots):
+        later = template.main_slots[index + 1 :]
         reserve = {
             nutrient: sum((smallest[s].get(nutrient, Decimal(0)) for s in later), Decimal(0))
             for nutrient in limits.max_per_day
@@ -442,8 +493,8 @@ def plan_day(
         valid, removed, candidates = _valid_pairs(meals, evaluations, slot, day, limits, reserve)
         if not valid:
             raise NoFeasiblePlanError(slot, removed, candidates)
-        slot_kcal = SLOT_ENERGY_SHARE[slot] * target.kcal
-        slot_protein = SLOT_ENERGY_SHARE[slot] * target.protein_g
+        slot_kcal = template.shares[slot] * target.kcal
+        slot_protein = template.shares[slot] * target.protein_g
         best = min(
             valid,
             key=lambda p: (
@@ -456,7 +507,7 @@ def plan_day(
         day.chosen.append((slot, best))
 
     ceiling = DAY_KCAL_CEILING * target.kcal
-    while day.snack_count < MAX_SNACKS and day.kcal < SNACKS_WHILE_BELOW * target.kcal:
+    while day.snack_count < template.max_snacks and day.kcal < SNACKS_WHILE_BELOW * target.kcal:
         valid, _removed, _candidates = _valid_pairs(
             meals, evaluations, MealSlot.SNACK, day, limits, {}, ceiling
         )
@@ -481,7 +532,7 @@ def plan_day(
             reason_codes=reason_codes(
                 pair.meal,
                 pair.multiplier,
-                slot_target_kcal(slot, target.kcal, day.snack_count),
+                slot_target_kcal(slot, target.kcal, day.snack_count, template),
                 limits,
                 preferences,
             ),
@@ -524,6 +575,7 @@ def build_day_plan(
     limits: ResolvedLimits,
     target: PlanTarget,
     plan_date: date,
+    template: SlotTemplate = REGULAR_TEMPLATE,
 ) -> DayPlan:
     """One deterministic day for the user (no writes); raises NoFeasiblePlanError."""
     nutrient_codes = tuple(
@@ -536,6 +588,7 @@ def build_day_plan(
         target,
         plan_date,
         nutrient_codes,
+        template,
     )
 
 
@@ -544,6 +597,7 @@ def target_snapshot(
     limits: ResolvedLimits,
     planner_version: str = PLANNER_VERSION,
     solver: Mapping[str, Any] | None = None,
+    template: SlotTemplate = REGULAR_TEMPLATE,
 ) -> dict[str, Any]:
     """meal_plans.target_snapshot: immutable copy of what the plan was built against (§11.7)."""
     snapshot: dict[str, Any] = {
@@ -556,6 +610,9 @@ def target_snapshot(
     }
     if solver is not None:
         snapshot["solver"] = dict(solver)
+    if template is not REGULAR_TEMPLATE:
+        # Absent means REGULAR, so plans from before v2 read the same (plan_slot_template).
+        snapshot["slot_template"] = template.code
     return snapshot
 
 
@@ -597,11 +654,12 @@ def create_day_plan(
         raise MissingTargetError(f"user {user_id} has no current user_targets row")
     target = PlanTarget.from_user_target(current)
     limits = resolve_condition_limits(session, user_id, target.kcal)
+    template = slot_template(profile.ramadan_mode)
     if planner == "greedy":
-        day_items = build_day_plan(session, user_id, limits, target, plan_date).items
+        day_items = build_day_plan(session, user_id, limits, target, plan_date, template).items
         generated_by = GENERATED_BY
         algorithm_version = PLANNER_VERSION
-        snapshot = target_snapshot(target, limits)
+        snapshot = target_snapshot(target, limits, template=template)
     else:
         # optimizer imports this module, so a module-level import would cycle.
         from app.ml.planning import learned_inputs_or_none
@@ -612,7 +670,7 @@ def create_day_plan(
         excluded = _previous_meal_ids(session, user_id, plan_date)
         learned, ml_block = learned_inputs_or_none(session, user_id, plan_date, limits)
         optimized = build_optimized_day_plan(
-            session, user_id, limits, target, plan_date, excluded, learned
+            session, user_id, limits, target, plan_date, excluded, learned, template
         )
         day_items = optimized.plan.items
         generated_by = CPSAT_GENERATED_BY
@@ -630,6 +688,7 @@ def create_day_plan(
                 "candidate_meals": optimized.candidate_meals,
                 "slot_band_pass": optimized.slot_band_pass,
             },
+            template,
         )
         snapshot.update(ml_block)
 

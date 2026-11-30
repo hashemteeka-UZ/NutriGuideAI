@@ -56,6 +56,7 @@ import 'package:nutriguide/core/api/generated/models/product_evaluation.dart';
 import 'package:nutriguide/core/api/generated/models/product_out.dart';
 import 'package:nutriguide/core/api/generated/models/profile.dart';
 import 'package:nutriguide/core/api/generated/models/profile_state.dart';
+import 'package:nutriguide/core/api/generated/models/ramadan_mode.dart';
 import 'package:nutriguide/core/api/generated/models/reading_insights_out.dart';
 import 'package:nutriguide/core/api/generated/models/reference.dart';
 import 'package:nutriguide/core/api/generated/models/safety_verdict.dart';
@@ -1863,6 +1864,7 @@ void main() {
   ],
   "latest_weight_kg": 82.5,
   "latest_weight_on": "2026-10-19",
+  "ramadan_mode": false,
   "sex": "MALE",
   "sleep_time": "23:00",
   "target_weight_kg": 75,
@@ -1910,6 +1912,7 @@ void main() {
     ],
     "latest_weight_kg": 82.5,
     "latest_weight_on": "2026-10-19",
+    "ramadan_mode": false,
     "sex": "MALE",
     "sleep_time": "23:00",
     "target_weight_kg": 75,
@@ -1941,6 +1944,19 @@ void main() {
 }
 ''');
       final model = ProfileState.fromJson(
+        Map<String, Object?>.from(example as Map<String, dynamic>),
+      );
+      final back = model.toJson();
+      expect(canonicalize(back), canonicalize(example));
+    });
+
+    test('RamadanMode example round-trips', () {
+      final example = jsonDecode(r'''
+{
+  "enabled": true
+}
+''');
+      final model = RamadanMode.fromJson(
         Map<String, Object?>.from(example as Map<String, dynamic>),
       );
       final back = model.toJson();

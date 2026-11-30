@@ -891,7 +891,7 @@ class _NowCard extends StatelessWidget {
                 children: <Widget>[
                   Text(
                     l10n.nowCard(
-                      slotLabel(l10n, item.slot),
+                      slotLabel(l10n, item.slot, ramadan: plan.isRamadan),
                       formatHm(context, window.end),
                     ),
                     style: const TextStyle(
@@ -1101,6 +1101,7 @@ class _Timeline extends ConsumerWidget {
                       eaten: isEaten(item, logs),
                       loggable: loggable,
                       window: _span(windows, item.slot),
+                      ramadan: plan.isRamadan,
                       nowMinutes: minutes,
                       names: names,
                       onOpen: () => onOpen(item),
@@ -1162,9 +1163,11 @@ class _TimelineRow extends StatelessWidget {
     required this.names,
     required this.onOpen,
     required this.colors,
+    this.ramadan = false,
   });
 
   final PlanItem item;
+  final bool ramadan;
   final bool eaten;
   final bool loggable;
   final MealWindowSpan? window;
@@ -1246,7 +1249,7 @@ class _TimelineRow extends StatelessWidget {
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: <Widget>[
                           Text(
-                            slotLabel(l10n, item.slot),
+                            slotLabel(l10n, item.slot, ramadan: ramadan),
                             style: TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w600,

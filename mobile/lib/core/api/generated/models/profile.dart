@@ -28,6 +28,7 @@ class Profile {
     required this.sleepTime,
     required this.timezone,
     required this.wakeTime,
+    this.ramadanMode = false,
     this.latestWeightKg,
     this.latestWeightOn,
     this.targetWeightKg,
@@ -54,6 +55,8 @@ class Profile {
   final num? latestWeightKg;
   @JsonKey(name: 'latest_weight_on')
   final DateTime? latestWeightOn;
+  @JsonKey(name: 'ramadan_mode')
+  final bool ramadanMode;
   final Sex sex;
   @JsonKey(name: 'sleep_time')
   final String sleepTime;

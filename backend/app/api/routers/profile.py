@@ -13,6 +13,7 @@ from app.api.schemas.profile import (
     Profile,
     ProfileState,
     ProfileUpdate,
+    RamadanMode,
     Screening,
     Target,
     TargetsView,
@@ -39,6 +40,7 @@ from app.services.profile import (
     load_profile,
     load_targets,
     save_profile,
+    set_ramadan_mode,
 )
 from app.services.targets import fiber_target_g
 
@@ -144,6 +146,7 @@ def _profile(outcome: ProfileOutcome) -> Profile:
             for item in outcome.ingredient_prefs
         ],
         cuisines=list(outcome.cuisines),
+        ramadan_mode=profile.ramadan_mode,
     )
 
 
@@ -216,3 +219,20 @@ def get_targets(user_id: CurrentUser, session: DbSession, now: Now) -> TargetsVi
             reminders_default_off=view.water.reminders_default_off,
         ),
     )
+
+
+@router.put(
+    "/me/ramadan-mode",
+    response_model=RamadanMode,
+    responses=PROBLEM_RESPONSES,
+    description=(
+        "Turn Ramadan meal timing on or off. When on, plans generated afterwards have suhoor "
+        "(40 % of the day's energy, stored as BREAKFAST), iftar (45 %, stored as DINNER) and "
+        "at most one snack (15 %). The day's target and every nutrient limit stay the same; "
+        "existing plans are not changed.\n" + error_codes("UNAUTHORIZED", "PROFILE_NOT_FOUND")
+    ),
+)
+def put_ramadan_mode(body: RamadanMode, user_id: CurrentUser, session: DbSession) -> RamadanMode:
+    enabled = set_ramadan_mode(session, user_id, body.enabled)
+    session.commit()
+    return RamadanMode(enabled=enabled)

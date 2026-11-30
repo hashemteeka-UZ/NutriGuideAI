@@ -53,8 +53,11 @@ String formatMonthDay(BuildContext context, DateTime date) {
   )..useNativeDigits = false).format(date);
 }
 
-String slotLabel(AppLocalizations l10n, String slot) {
+/// [ramadan]: suhoor and iftar are stored as BREAKFAST and DINNER (v2).
+String slotLabel(AppLocalizations l10n, String slot, {bool ramadan = false}) {
   return switch (slot) {
+    'BREAKFAST' when ramadan => l10n.mealSlotSuhoor,
+    'DINNER' when ramadan => l10n.mealSlotIftar,
     'BREAKFAST' => l10n.mealSlotBreakfast,
     'LUNCH' => l10n.mealSlotLunch,
     'SNACK' => l10n.mealSlotSnack,

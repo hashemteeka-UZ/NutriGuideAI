@@ -3310,4 +3310,56 @@ class AppLocalizationsEn extends AppLocalizations {
   String reportWeightUp(Object kg) {
     return 'up $kg';
   }
+
+  @override
+  String get ramadanAccountRow => 'Ramadan mode';
+
+  @override
+  String get ramadanTitle => 'Ramadan mode';
+
+  @override
+  String get ramadanIntro =>
+      'When on, plans for the coming days have two meals: suhoor (40% of the day\'s calories) and iftar (45%), with one snack between them (15%). The day\'s target and the sodium, sugar and fat limits stay the same.';
+
+  @override
+  String get ramadanSwitch => 'Turn on Ramadan mode';
+
+  @override
+  String get ramadanExistingPlans =>
+      'Existing plans do not change; the mode applies to plans created from now on.';
+
+  @override
+  String get ramadanSuhoorTime => 'Suhoor time';
+
+  @override
+  String get ramadanIftarTime => 'Iftar time';
+
+  @override
+  String get ramadanTimesNote =>
+      'The times are kept on your phone only and set meal times and their reminders. In Ramadan, water reminders are only between iftar and suhoor.';
+
+  @override
+  String get ramadanDiabetesWarning =>
+      'You have diabetes: see your doctor before fasting to assess the risk and adjust your medicines and their timing. Stop fasting at once if blood glucose is below 70 or above 300 mg/dL, and measure again after 1 to 2 hours.';
+
+  @override
+  String get ramadanGeneralNote =>
+      'Fasting is a personal health decision. If you have a heart condition or high blood pressure, ask your doctor before fasting, and drink water between iftar and suhoor.';
+
+  @override
+  String get ramadanSource =>
+      'Source: IDF–DAR, Diabetes and Ramadan: Practical Guidelines 2021, and the IDF–DAR guide to a safe fast.';
+
+  @override
+  String get ramadanSaveFailed =>
+      'Could not save Ramadan mode. Check the connection and try again.';
+
+  @override
+  String get ramadanOn => 'Ramadan mode is on: suhoor and iftar';
+
+  @override
+  String get mealSlotSuhoor => 'Suhoor';
+
+  @override
+  String get mealSlotIftar => 'Iftar';
 }

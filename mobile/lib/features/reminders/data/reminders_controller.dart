@@ -11,6 +11,8 @@ import '../../../core/locale/locale_controller.dart';
 import '../../auth/domain/session.dart';
 import '../../auth/presentation/session_controller.dart';
 import '../../plan/presentation/plan_format.dart';
+import '../../ramadan/data/ramadan_controller.dart';
+import '../../ramadan/domain/ramadan.dart';
 import '../domain/reminders.dart';
 import 'notifications_gateway.dart';
 
@@ -38,6 +40,15 @@ class RemindersController extends Notifier<ReminderSettings> {
 
   @override
   ReminderSettings build() {
+    // Ramadan moves meal and water times (v2).
+    ref.listen(ramadanProvider, (
+      RamadanSettings? before,
+      RamadanSettings next,
+    ) {
+      if (before != next) {
+        unawaited(reschedule());
+      }
+    });
     ref.listen(sessionControllerProvider, (SessionState? _, SessionState next) {
       if (next is SignedOut) {
         unawaited(_clear());
@@ -126,15 +137,19 @@ class RemindersController extends Notifier<ReminderSettings> {
     final l10n = lookupAppLocalizations(
       Locale(ref.read(localeProvider).languageCode),
     );
+    final ramadan = ref.read(ramadanProvider);
     final specs = planReminders(
       state,
-      mealStarts: await _mealStarts(),
+      mealStarts: ramadan.enabled
+          ? ramadanMealStarts(ramadan)
+          : await _mealStarts(),
       hasWaterGoal: await hasWaterGoal(),
+      waterMinutes: ramadan.enabled ? ramadanWaterMinutes(ramadan) : null,
     );
     for (final spec in specs) {
       final body = switch (spec.kind) {
         ReminderKind.meals => l10n.reminderMealBody(
-          slotLabel(l10n, spec.slot!),
+          slotLabel(l10n, spec.slot!, ramadan: ramadan.enabled),
         ),
         ReminderKind.water => l10n.reminderWaterBody,
         ReminderKind.weighIn => l10n.reminderWeighInBody,

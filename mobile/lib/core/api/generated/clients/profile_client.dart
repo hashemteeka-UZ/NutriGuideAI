@@ -8,6 +8,7 @@ import 'package:retrofit/retrofit.dart';
 import '../models/adaptive_suggestion_view.dart';
 import '../models/profile_state.dart';
 import '../models/profile_update.dart';
+import '../models/ramadan_mode.dart';
 import '../models/target.dart';
 import '../models/targets_view.dart';
 
@@ -31,6 +32,15 @@ abstract class ProfileClient {
   @PUT('/api/v1/me/profile')
   Future<ProfileState> updateProfile({
     @Body() required ProfileUpdate body,
+  });
+
+  /// Put Ramadan Mode.
+  ///
+  /// Turn Ramadan meal timing on or off. When on, plans generated afterwards have suhoor (40 % of the day's energy, stored as BREAKFAST), iftar (45 %, stored as DINNER) and at most one snack (15 %). The day's target and every nutrient limit stay the same; existing plans are not changed.
+  /// Error codes: UNAUTHORIZED, PROFILE_NOT_FOUND.
+  @PUT('/api/v1/me/ramadan-mode')
+  Future<RamadanMode> putRamadanMode({
+    @Body() required RamadanMode body,
   });
 
   /// Get Targets.

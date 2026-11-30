@@ -274,3 +274,32 @@ def test_adaptive_suggestion_reads_and_refuses_accept_without_data(
     assert accept.json()["code"] == "NO_ADAPTIVE_SUGGESTION"
     target = client.get("/api/v1/me/targets", headers=headers).json()["target"]
     assert (target["reason"], target["adaptive_offset_kcal"]) == ("INITIAL", 0)
+
+
+def test_ramadan_mode_is_off_by_default_and_survives_a_profile_save(
+    client: TestClient, integrity_conn: Connection
+) -> None:
+    _catalog(integrity_conn)
+    headers = _register(client)
+    assert (
+        client.put("/api/v1/me/ramadan-mode", json={"enabled": True}, headers=headers).json()[
+            "code"
+        ]
+        == "PROFILE_NOT_FOUND"
+    )
+    assert client.put("/api/v1/me/profile", json=_body(), headers=headers).status_code == 200
+    assert (
+        client.get("/api/v1/me/profile", headers=headers).json()["profile"]["ramadan_mode"] is False
+    )
+
+    response = client.put("/api/v1/me/ramadan-mode", json={"enabled": True}, headers=headers)
+    assert response.status_code == 200, response.text
+    assert response.json() == {"enabled": True}
+    # A later profile save does not carry the flag, so it must not reset it.
+    assert client.put("/api/v1/me/profile", json=_body(), headers=headers).status_code == 200
+    assert (
+        client.get("/api/v1/me/profile", headers=headers).json()["profile"]["ramadan_mode"] is True
+    )
+    assert client.put(
+        "/api/v1/me/ramadan-mode", json={"enabled": False}, headers=headers
+    ).json() == {"enabled": False}
