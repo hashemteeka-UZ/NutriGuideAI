@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/app_localizations.dart';
@@ -530,6 +531,7 @@ Future<void> addWater(BuildContext context, WidgetRef ref, int amount) async {
   final messenger = ScaffoldMessenger.maybeOf(context);
   try {
     await ref.read(waterRepositoryProvider).add(amount);
+    unawaited(HapticFeedback.lightImpact());
     messenger?.showSnackBar(SnackBar(content: Text(l10n.waterSaved)));
   } on WaterException {
     messenger?.showSnackBar(SnackBar(content: Text(l10n.waterRangeError)));

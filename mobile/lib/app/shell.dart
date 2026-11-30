@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/l10n/app_localizations.dart';
@@ -171,7 +172,12 @@ class FloatingNavBar extends StatelessWidget {
                               tab: tab,
                               selected: i == index,
                               animate: animate,
-                              onTap: () => onSelect(i),
+                              onTap: () {
+                                if (i != index) {
+                                  unawaited(HapticFeedback.selectionClick());
+                                }
+                                onSelect(i);
+                              },
                             ),
                           ),
                         ],
@@ -251,7 +257,9 @@ class _NavButton extends StatelessWidget {
                   duration: animate
                       ? const Duration(milliseconds: 200)
                       : Duration.zero,
-                  style: TextStyle(
+                  // Keep the app font: a bare TextStyle here would replace
+                  // the inherited one and fall back to the system font.
+                  style: DefaultTextStyle.of(context).style.copyWith(
                     fontSize: 11,
                     height: 1.2,
                     color: color,
