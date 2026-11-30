@@ -3114,4 +3114,200 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get adaptiveAcceptFailed =>
       'Could not update the target, try again later';
+
+  @override
+  String get reportTitle => 'Report for your dietitian';
+
+  @override
+  String get reportAccountRow => 'PDF report for your dietitian';
+
+  @override
+  String get reportIntro =>
+      'A summary of what you logged in the app over the period you choose, to share with your dietitian or doctor.';
+
+  @override
+  String get reportPrivacy =>
+      'The report is made on your phone and is not uploaded to any server. It does not include your e-mail. You choose who gets it.';
+
+  @override
+  String reportDays(Object days) {
+    return 'Last $days days';
+  }
+
+  @override
+  String reportPreview(Object logged, Object readings, Object weights) {
+    return 'In this period: $logged logged days, $weights weigh-ins and $readings readings.';
+  }
+
+  @override
+  String get reportShare => 'Create and share the report';
+
+  @override
+  String get reportBuilding => 'Preparing the report...';
+
+  @override
+  String get reportFailed => 'Could not create the report';
+
+  @override
+  String reportPeriod(Object days, Object from, Object to) {
+    return 'Period: $from to $to ($days days)';
+  }
+
+  @override
+  String reportGenerated(Object date) {
+    return 'Created on $date';
+  }
+
+  @override
+  String get reportDisclaimer =>
+      'Data logged by the user in the NutriGuideAI app. Not a medical diagnosis.';
+
+  @override
+  String get reportProfile => 'Health profile';
+
+  @override
+  String get reportGoal => 'Goal';
+
+  @override
+  String get reportConditions => 'Health conditions';
+
+  @override
+  String get reportNone => 'None';
+
+  @override
+  String get reportSex => 'Sex';
+
+  @override
+  String get reportMale => 'Male';
+
+  @override
+  String get reportFemale => 'Female';
+
+  @override
+  String get reportHeight => 'Height';
+
+  @override
+  String get reportTarget => 'Daily calorie target';
+
+  @override
+  String get reportWeight => 'Weight';
+
+  @override
+  String reportWeightLine(
+    Object change,
+    Object count,
+    Object first,
+    Object last,
+  ) {
+    return 'First $first, last $last, change $change ($count weigh-ins).';
+  }
+
+  @override
+  String get reportNoData => 'No data in this period.';
+
+  @override
+  String get reportBp => 'Blood pressure';
+
+  @override
+  String reportBpLine(Object count, Object diastolic, Object systolic) {
+    return '$count readings, mean $systolic/$diastolic mmHg.';
+  }
+
+  @override
+  String get reportGlucose => 'Blood glucose';
+
+  @override
+  String reportGlucoseLine(Object count, Object mean) {
+    return '$count readings, mean $mean mg/dL.';
+  }
+
+  @override
+  String reportFastingLine(Object mean) {
+    return 'Mean fasting reading: $mean mg/dL.';
+  }
+
+  @override
+  String get reportCategory => 'Category';
+
+  @override
+  String get reportCount => 'Count';
+
+  @override
+  String get reportAdherence => 'Plan adherence';
+
+  @override
+  String reportAdherenceLine(
+    Object achieved,
+    Object logged,
+    Object missed,
+    Object partial,
+    Object rate,
+  ) {
+    return '$logged logged days: $achieved achieved, $partial partial, $missed not achieved. Adherence $rate%.';
+  }
+
+  @override
+  String get reportNutrients =>
+      'Calories and nutrients (daily mean on logged days)';
+
+  @override
+  String get reportItem => 'Item';
+
+  @override
+  String get reportMean => 'Mean';
+
+  @override
+  String get reportKnownDays => 'Known days';
+
+  @override
+  String get reportUnknownDays => 'Unknown days';
+
+  @override
+  String get reportEnergy => 'Calories (kcal)';
+
+  @override
+  String get reportTargetMean => 'Mean target';
+
+  @override
+  String get reportSodium => 'Sodium (mg)';
+
+  @override
+  String get reportSugars => 'Sugars (g)';
+
+  @override
+  String get reportSatFat => 'Saturated fat (g)';
+
+  @override
+  String get reportFiber => 'Fiber (g)';
+
+  @override
+  String get reportUnknownNote =>
+      '\"Unknown\" means some meals that day have no known value for this nutrient, so the day is not counted as zero.';
+
+  @override
+  String get reportTopMeals => 'Most eaten meals';
+
+  @override
+  String reportTimes(Object count) {
+    return '$count times';
+  }
+
+  @override
+  String reportLessons(Object count) {
+    return 'Lessons completed: $count';
+  }
+
+  @override
+  String get reportSources =>
+      'Blood pressure categories per AHA/ACC 2017 (unchanged in the 2025 guideline); glucose categories per the ADA Standards of Care. Nutrient values from USDA data.';
+
+  @override
+  String reportWeightDown(Object kg) {
+    return 'down $kg';
+  }
+
+  @override
+  String reportWeightUp(Object kg) {
+    return 'up $kg';
+  }
 }

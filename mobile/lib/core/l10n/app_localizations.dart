@@ -5490,6 +5490,323 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تعذّر تحديث الهدف، حاول لاحقًا'**
   String get adaptiveAcceptFailed;
+
+  /// No description provided for @reportTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقرير لأخصائي التغذية'**
+  String get reportTitle;
+
+  /// No description provided for @reportAccountRow.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقرير PDF لأخصائي التغذية'**
+  String get reportAccountRow;
+
+  /// No description provided for @reportIntro.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملخص لما سجّلته في التطبيق خلال الفترة التي تختارها، تشاركه مع أخصائي التغذية أو طبيبك.'**
+  String get reportIntro;
+
+  /// No description provided for @reportPrivacy.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُنشأ التقرير على هاتفك ولا يُرفع إلى أي خادم، ولا يحتوي بريدك الإلكتروني. أنت تختار مع من تشاركه.'**
+  String get reportPrivacy;
+
+  /// No description provided for @reportDays.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر {days} يومًا'**
+  String reportDays(Object days);
+
+  /// No description provided for @reportPreview.
+  ///
+  /// In ar, this message translates to:
+  /// **'في هذه الفترة: {logged} يومًا مسجّلًا، و{weights} أوزان، و{readings} قراءات.'**
+  String reportPreview(Object logged, Object readings, Object weights);
+
+  /// No description provided for @reportShare.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنشئ التقرير وشاركه'**
+  String get reportShare;
+
+  /// No description provided for @reportBuilding.
+  ///
+  /// In ar, this message translates to:
+  /// **'نجهّز التقرير...'**
+  String get reportBuilding;
+
+  /// No description provided for @reportFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر إنشاء التقرير'**
+  String get reportFailed;
+
+  /// No description provided for @reportPeriod.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفترة: من {from} إلى {to} ({days} يومًا)'**
+  String reportPeriod(Object days, Object from, Object to);
+
+  /// No description provided for @reportGenerated.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُنشئ في {date}'**
+  String reportGenerated(Object date);
+
+  /// No description provided for @reportDisclaimer.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيانات سجّلها المستخدم بنفسه في تطبيق NutriGuideAI. ليست تشخيصًا طبيًا.'**
+  String get reportDisclaimer;
+
+  /// No description provided for @reportProfile.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملف الصحي'**
+  String get reportProfile;
+
+  /// No description provided for @reportGoal.
+  ///
+  /// In ar, this message translates to:
+  /// **'الهدف'**
+  String get reportGoal;
+
+  /// No description provided for @reportConditions.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحالات الصحية'**
+  String get reportConditions;
+
+  /// No description provided for @reportNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد'**
+  String get reportNone;
+
+  /// No description provided for @reportSex.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجنس'**
+  String get reportSex;
+
+  /// No description provided for @reportMale.
+  ///
+  /// In ar, this message translates to:
+  /// **'ذكر'**
+  String get reportMale;
+
+  /// No description provided for @reportFemale.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنثى'**
+  String get reportFemale;
+
+  /// No description provided for @reportHeight.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطول'**
+  String get reportHeight;
+
+  /// No description provided for @reportTarget.
+  ///
+  /// In ar, this message translates to:
+  /// **'هدف السعرات اليومي'**
+  String get reportTarget;
+
+  /// No description provided for @reportWeight.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوزن'**
+  String get reportWeight;
+
+  /// No description provided for @reportWeightLine.
+  ///
+  /// In ar, this message translates to:
+  /// **'أول وزن {first}، وآخر وزن {last}، والتغيّر {change} ({count} أوزان).'**
+  String reportWeightLine(
+    Object change,
+    Object count,
+    Object first,
+    Object last,
+  );
+
+  /// No description provided for @reportNoData.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد بيانات في هذه الفترة.'**
+  String get reportNoData;
+
+  /// No description provided for @reportBp.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضغط الدم'**
+  String get reportBp;
+
+  /// No description provided for @reportBpLine.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} قراءة، والمتوسط {systolic}/{diastolic} ملم زئبق.'**
+  String reportBpLine(Object count, Object diastolic, Object systolic);
+
+  /// No description provided for @reportGlucose.
+  ///
+  /// In ar, this message translates to:
+  /// **'سكر الدم'**
+  String get reportGlucose;
+
+  /// No description provided for @reportGlucoseLine.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} قراءة، والمتوسط {mean} ملغ/دل.'**
+  String reportGlucoseLine(Object count, Object mean);
+
+  /// No description provided for @reportFastingLine.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسط القراءات الصائمة: {mean} ملغ/دل.'**
+  String reportFastingLine(Object mean);
+
+  /// No description provided for @reportCategory.
+  ///
+  /// In ar, this message translates to:
+  /// **'التصنيف'**
+  String get reportCategory;
+
+  /// No description provided for @reportCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'العدد'**
+  String get reportCount;
+
+  /// No description provided for @reportAdherence.
+  ///
+  /// In ar, this message translates to:
+  /// **'الالتزام بالخطة'**
+  String get reportAdherence;
+
+  /// No description provided for @reportAdherenceLine.
+  ///
+  /// In ar, this message translates to:
+  /// **'{logged} يومًا مسجّلًا: {achieved} محقق، {partial} جزئي، {missed} غير محقق. نسبة الالتزام {rate}%.'**
+  String reportAdherenceLine(
+    Object achieved,
+    Object logged,
+    Object missed,
+    Object partial,
+    Object rate,
+  );
+
+  /// No description provided for @reportNutrients.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعرات والعناصر الغذائية (متوسط يومي في الأيام المسجّلة)'**
+  String get reportNutrients;
+
+  /// No description provided for @reportItem.
+  ///
+  /// In ar, this message translates to:
+  /// **'البند'**
+  String get reportItem;
+
+  /// No description provided for @reportMean.
+  ///
+  /// In ar, this message translates to:
+  /// **'المتوسط'**
+  String get reportMean;
+
+  /// No description provided for @reportKnownDays.
+  ///
+  /// In ar, this message translates to:
+  /// **'أيام معروفة'**
+  String get reportKnownDays;
+
+  /// No description provided for @reportUnknownDays.
+  ///
+  /// In ar, this message translates to:
+  /// **'أيام غير معروفة'**
+  String get reportUnknownDays;
+
+  /// No description provided for @reportEnergy.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعرات (سعرة)'**
+  String get reportEnergy;
+
+  /// No description provided for @reportTargetMean.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسط الهدف'**
+  String get reportTargetMean;
+
+  /// No description provided for @reportSodium.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصوديوم (ملغ)'**
+  String get reportSodium;
+
+  /// No description provided for @reportSugars.
+  ///
+  /// In ar, this message translates to:
+  /// **'السكريات (غ)'**
+  String get reportSugars;
+
+  /// No description provided for @reportSatFat.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدهون المشبعة (غ)'**
+  String get reportSatFat;
+
+  /// No description provided for @reportFiber.
+  ///
+  /// In ar, this message translates to:
+  /// **'الألياف (غ)'**
+  String get reportFiber;
+
+  /// No description provided for @reportUnknownNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'«غير معروفة» تعني أن بعض وجبات اليوم ليس لها قيمة معروفة لهذا العنصر، فلا يُحسب اليوم صفرًا.'**
+  String get reportUnknownNote;
+
+  /// No description provided for @reportTopMeals.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكثر الوجبات تناولًا'**
+  String get reportTopMeals;
+
+  /// No description provided for @reportTimes.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} مرة'**
+  String reportTimes(Object count);
+
+  /// No description provided for @reportLessons.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدروس المكتملة: {count}'**
+  String reportLessons(Object count);
+
+  /// No description provided for @reportSources.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصنيف ضغط الدم حسب AHA/ACC 2017 (دون تغيير في إرشادات 2025)، وتصنيف السكر حسب ADA Standards of Care. القيم الغذائية من بيانات USDA.'**
+  String get reportSources;
+
+  /// No description provided for @reportWeightDown.
+  ///
+  /// In ar, this message translates to:
+  /// **'نقص {kg}'**
+  String reportWeightDown(Object kg);
+
+  /// No description provided for @reportWeightUp.
+  ///
+  /// In ar, this message translates to:
+  /// **'زيادة {kg}'**
+  String reportWeightUp(Object kg);
 }
 
 class _AppLocalizationsDelegate

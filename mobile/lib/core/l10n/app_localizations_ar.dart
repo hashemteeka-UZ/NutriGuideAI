@@ -3097,4 +3097,200 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get adaptiveAcceptFailed => 'تعذّر تحديث الهدف، حاول لاحقًا';
+
+  @override
+  String get reportTitle => 'تقرير لأخصائي التغذية';
+
+  @override
+  String get reportAccountRow => 'تقرير PDF لأخصائي التغذية';
+
+  @override
+  String get reportIntro =>
+      'ملخص لما سجّلته في التطبيق خلال الفترة التي تختارها، تشاركه مع أخصائي التغذية أو طبيبك.';
+
+  @override
+  String get reportPrivacy =>
+      'يُنشأ التقرير على هاتفك ولا يُرفع إلى أي خادم، ولا يحتوي بريدك الإلكتروني. أنت تختار مع من تشاركه.';
+
+  @override
+  String reportDays(Object days) {
+    return 'آخر $days يومًا';
+  }
+
+  @override
+  String reportPreview(Object logged, Object readings, Object weights) {
+    return 'في هذه الفترة: $logged يومًا مسجّلًا، و$weights أوزان، و$readings قراءات.';
+  }
+
+  @override
+  String get reportShare => 'أنشئ التقرير وشاركه';
+
+  @override
+  String get reportBuilding => 'نجهّز التقرير...';
+
+  @override
+  String get reportFailed => 'تعذّر إنشاء التقرير';
+
+  @override
+  String reportPeriod(Object days, Object from, Object to) {
+    return 'الفترة: من $from إلى $to ($days يومًا)';
+  }
+
+  @override
+  String reportGenerated(Object date) {
+    return 'أُنشئ في $date';
+  }
+
+  @override
+  String get reportDisclaimer =>
+      'بيانات سجّلها المستخدم بنفسه في تطبيق NutriGuideAI. ليست تشخيصًا طبيًا.';
+
+  @override
+  String get reportProfile => 'الملف الصحي';
+
+  @override
+  String get reportGoal => 'الهدف';
+
+  @override
+  String get reportConditions => 'الحالات الصحية';
+
+  @override
+  String get reportNone => 'لا يوجد';
+
+  @override
+  String get reportSex => 'الجنس';
+
+  @override
+  String get reportMale => 'ذكر';
+
+  @override
+  String get reportFemale => 'أنثى';
+
+  @override
+  String get reportHeight => 'الطول';
+
+  @override
+  String get reportTarget => 'هدف السعرات اليومي';
+
+  @override
+  String get reportWeight => 'الوزن';
+
+  @override
+  String reportWeightLine(
+    Object change,
+    Object count,
+    Object first,
+    Object last,
+  ) {
+    return 'أول وزن $first، وآخر وزن $last، والتغيّر $change ($count أوزان).';
+  }
+
+  @override
+  String get reportNoData => 'لا توجد بيانات في هذه الفترة.';
+
+  @override
+  String get reportBp => 'ضغط الدم';
+
+  @override
+  String reportBpLine(Object count, Object diastolic, Object systolic) {
+    return '$count قراءة، والمتوسط $systolic/$diastolic ملم زئبق.';
+  }
+
+  @override
+  String get reportGlucose => 'سكر الدم';
+
+  @override
+  String reportGlucoseLine(Object count, Object mean) {
+    return '$count قراءة، والمتوسط $mean ملغ/دل.';
+  }
+
+  @override
+  String reportFastingLine(Object mean) {
+    return 'متوسط القراءات الصائمة: $mean ملغ/دل.';
+  }
+
+  @override
+  String get reportCategory => 'التصنيف';
+
+  @override
+  String get reportCount => 'العدد';
+
+  @override
+  String get reportAdherence => 'الالتزام بالخطة';
+
+  @override
+  String reportAdherenceLine(
+    Object achieved,
+    Object logged,
+    Object missed,
+    Object partial,
+    Object rate,
+  ) {
+    return '$logged يومًا مسجّلًا: $achieved محقق، $partial جزئي، $missed غير محقق. نسبة الالتزام $rate%.';
+  }
+
+  @override
+  String get reportNutrients =>
+      'السعرات والعناصر الغذائية (متوسط يومي في الأيام المسجّلة)';
+
+  @override
+  String get reportItem => 'البند';
+
+  @override
+  String get reportMean => 'المتوسط';
+
+  @override
+  String get reportKnownDays => 'أيام معروفة';
+
+  @override
+  String get reportUnknownDays => 'أيام غير معروفة';
+
+  @override
+  String get reportEnergy => 'السعرات (سعرة)';
+
+  @override
+  String get reportTargetMean => 'متوسط الهدف';
+
+  @override
+  String get reportSodium => 'الصوديوم (ملغ)';
+
+  @override
+  String get reportSugars => 'السكريات (غ)';
+
+  @override
+  String get reportSatFat => 'الدهون المشبعة (غ)';
+
+  @override
+  String get reportFiber => 'الألياف (غ)';
+
+  @override
+  String get reportUnknownNote =>
+      '«غير معروفة» تعني أن بعض وجبات اليوم ليس لها قيمة معروفة لهذا العنصر، فلا يُحسب اليوم صفرًا.';
+
+  @override
+  String get reportTopMeals => 'أكثر الوجبات تناولًا';
+
+  @override
+  String reportTimes(Object count) {
+    return '$count مرة';
+  }
+
+  @override
+  String reportLessons(Object count) {
+    return 'الدروس المكتملة: $count';
+  }
+
+  @override
+  String get reportSources =>
+      'تصنيف ضغط الدم حسب AHA/ACC 2017 (دون تغيير في إرشادات 2025)، وتصنيف السكر حسب ADA Standards of Care. القيم الغذائية من بيانات USDA.';
+
+  @override
+  String reportWeightDown(Object kg) {
+    return 'نقص $kg';
+  }
+
+  @override
+  String reportWeightUp(Object kg) {
+    return 'زيادة $kg';
+  }
 }
