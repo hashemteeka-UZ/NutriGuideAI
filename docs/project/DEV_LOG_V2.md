@@ -345,3 +345,104 @@ Done by Cursor in `ead78fc` (record package, rationale before the system prompt,
 - `AssistantHistoryStore` replaces the SharedPreferences titles. The history list opens a conversation with its cards and sources, deletes one, or deletes all. Nothing goes to the server.
 - `drift_dev make-migrations` rewrote the meal-step getter to `text` again. Only `schema_v11.dart` and `app_database.steps.dart` were kept, with `stepText`. Older schema files are unchanged.
 - Commands (Windows mirror `C:\dev\ng_phaseb_mirror\mobile`): `dart run build_runner build -d`, `dart run drift_dev make-migrations`, `dart format --output=none --set-exit-if-changed` on changed files, `flutter analyze` (No issues found!), `flutter test test/features/assistant test/drift test/core/db` (73 passed).
+
+## Phase E — adaptive calories (2026-11-30)
+
+### What was built
+
+- **Backend** (`0ccf9e4`). `GET /api/v1/me/targets/adaptive-suggestion` and `POST .../accept`. The service (`app/services/adaptive.py`) estimates maintenance energy over the last 28 days: mean logged intake minus the least-squares weight change × 7700 kcal/kg spread over the window. The weight trend is an exponential moving average (alpha 0.1) so water swings do not drive the result.
+- **Gates.** At least 14 days in the window, at least 70 % of them with complete logs, at least 3 weigh-ins. A suggestion appears only when the estimate differs from the current TDEE by more than 100 kcal. One step is at most 150 kcal, one accepted step per 7 days, the total offset stays within ±500 kcal, never under the safe floor, and the implied activity factor stays within 1.0–2.4 × BMR (the FAO/WHO/UNU 2004 PAL range tops out at 2.40).
+- **Migration 0009** adds `user_targets.adaptive_offset_kcal` (CHECK ±500), the `ADAPTIVE` target reason, and `user_profiles.ramadan_mode` (used by Phase G). The offset survives weight and goal updates and resets on a profile change. Accept recomputes on the server; the client never sends a number.
+- **Mobile** (`66744a6`). A card on the weight tab: the weight trend line and the weigh-ins, one sentence with the numbers, accept / not now. Offline shows nothing.
+
+### Why, and alternatives rejected
+
+- Mifflin-St Jeor is a population estimate; the user's own intake and weight trend correct it (dynamic energy balance, Hall et al. 2011). The 7700 kcal/kg rule is a short-window approximation, which is why steps are small, capped and need the user's consent.
+- Rejected: changing the target automatically (no consent), and a full Hall body-composition model (needs body fat and activity data the app does not have).
+
+### Commands and counts
+
+- `uv run pytest -q tests/services/test_adaptive.py` and the targets API tests: 10 service tests plus API and contract tests passed. `adaptive_card_test.dart`: 9 passed (every status, accept success and failure, 320×640, Arabic and English, light and dark).
+
+## Phase F — dietitian PDF (2026-11-30)
+
+### What was built (`aa260ef`)
+
+- Account → «تقرير PDF لأخصائي التغذية»: a report for the last 30 or 90 days built on the phone from its own tables. Health profile without the e-mail, weight chart and change, blood pressure and glucose means with category counts, plan adherence, mean calories and sodium, sugars, saturated fat and fiber with known and unknown days (unknown is never zero), and the most eaten meals.
+- The PDF embeds IBM Plex Sans Arabic (SIL Open Font License 1.1), lays tables right to left in Arabic, and goes to the system share sheet. Nothing is uploaded.
+
+### Why
+
+- Sharing self-monitoring data with a professional supports adherence (Burke et al. 2011) and the supervisor asked for a dietitian evaluation. Building on the phone keeps personal data off the server and works offline.
+- Rejected: a server-side PDF (personal data would leave the phone a second time and needs fonts on the server).
+
+### Counts
+
+- `report_test.dart`: 6 tests (pure assembly, the source query, an Arabic and an English PDF build, the screen at 320×640).
+
+## Phase G — Ramadan mode (2026-11-30)
+
+### What was built (`b7e2e1f`)
+
+- **Backend.** `PUT /api/v1/me/ramadan-mode {enabled}`; `Profile.ramadan_mode`. A slot template replaces the fixed three meals: suhoor (BREAKFAST slot) 40 %, iftar (DINNER slot) 45 %, one snack 15 %. Both optimizers (greedy and CP-SAT) read the share from the template; `_verify` rejects any position outside the template (`POSITION:<pos>`). A Ramadan plan stores `target_snapshot.slot_template = "RAMADAN"`; regular plans store nothing, so old plans read as REGULAR. Swaps use the plan's own template.
+- **Mobile.** «وضع رمضان» from Account: switch, suhoor and iftar time pickers (stored on the device only, default 04:00 and 18:00), a diabetes warning to see the doctor before fasting, a general note and the source line. A plan with no LUNCH is shown with suhoor/iftar labels on Plan, Today, the item screen and the missed-meal card. Meal windows follow the device times. Water reminders run from iftar + 30 min every 90 min until suhoor, at most 7.
+
+### Why, and alternatives rejected
+
+- IDF–DAR 2021 practical guidelines (Hassanein et al. 2022) and the IDF–DAR guide to a safe fast: people with diabetes need a medical risk assessment before fasting, and energy is split mainly between suhoor and iftar with a small snack. The app warns; it does not judge whether fasting is safe.
+- Rejected: prayer-time APIs to set iftar automatically (network dependency and location data); the user sets two times once.
+
+### Problems and solutions
+
+- The mobile contract example failed until `ramadan_mode` was added to `PROFILE_EXAMPLE`.
+- The Ramadan controller could refresh before its first load finished; a `Completer` now gates it.
+
+### Counts
+
+- Backend: 4 optimizer tests, a parametrized feasibility test (diabetes, hypertension, heart disease × greedy and CP-SAT), a test that regular plans carry no template, and an API test. Mobile: `ramadan_test.dart` 9 passed. GitHub Actions on `b7e2e1f`: both workflows passed.
+
+## Phase H — daily lessons (2026-11-30)
+
+### What was built
+
+- **Backend** (`7871003`). Migration 0010 adds `user_lessons` (PK `user_id, lesson_id`; CHECKs on the id format and that a quiz answer needs completion; FK CASCADE). `data/lessons/lessons.yaml` holds 8 draft lessons, two per track (diabetes, hypertension, heart, general), written only from facts already in the assistant's knowledge cards: WHO sodium 2012, WHO sugars 2015, ACC/AHA 2017, ADA glycemic targets, NHLBI DASH, DGA 2020–2025. Each has 3 cards, a takeaway, one quiz with an explanation, a task and its source.
+- **Pick order** (`pick_lesson`, pure): the lesson already opened today → a data trigger (sodium over 2000 mg yesterday; an after-meal glucose reading ≥ 180 mg/dL in the last 3 days; a finished trigger lesson waits 7 days) → a lesson whose quiz was answered wrongly, after 3 days → the next unread lesson of the user's tracks → ALL_DONE.
+- **Tasks are checked by the server** from the user's data: morning reading logged, sodium under the limit, all meals logged, water goal, after-meal glucose logged.
+- `GET /api/v1/lessons/today`, `POST /api/v1/lessons/{id}/progress {quiz_answer}`; language from Accept-Language. Error `LESSON_NOT_FOUND` (404).
+- **Mobile** (`0aa88bf`). A stories screen (progress bars, tap the end side to go forward and the start side to go back, the quiz gates the task page, the source on every card) and a Today card that shows the task and then a success mark. Hidden offline.
+
+### Why, and alternatives rejected
+
+- Short daily lessons with a quiz and a wrong-answer review after a delay use distributed practice (Cepeda et al. 2006). A task tied to the user's own data turns the lesson into a behavior (self-monitoring).
+- Rejected: lessons written by the LLM (numbers never come from an LLM; every fact must have a source) and a fixed calendar order (the data triggers make the lesson relevant to the day).
+
+### Problems and solutions
+
+- YAML flow lists split "1,500 mg" at the comma; the items are quoted.
+- Bidi isolate characters inside a Dart literal broke the analyzer rule; built with `String.fromCharCode`.
+- The stories reset after the answer reload; the screen keeps `today.value` while the provider reloads.
+
+### Counts
+
+- Backend: `test_lessons.py` 9 passed plus the API test; integrity tests updated (CHECK 104, FK 60, 45 tables). Mobile: `lessons_test.dart` 8 passed. GitHub Actions on `7871003` and `0aa88bf`: both passed.
+
+## Phase I — cook with what I have (2026-11-30)
+
+### What was built
+
+- **Backend** (`06f6c80`). `POST /api/v1/meals/cook-with {ingredient_ids}` (1–60 ids), at most 10 meals. Order: the share of the meal's ingredients the user has (most first), then how many, then |kcal of one serving − kcal left today|, then the learned LinUCB mean, then the meal id. Safety is a filter, not a score: a meal must pass Layer 1 (allergens, excluded ingredients, condition tags and per-meal limits) in at least one slot. Each result lists the missing ingredients by name and the allowed slots.
+- **Mobile** (`d783e84`). «ماذا أطبخ بما عندي؟» from the Plan tab: search ingredients or tap common ones, see the ranked meals with «لديك 2 من 3» and «ينقصك: …», open a meal, or «أضف للخطة», which swaps it into the first unlogged item of today's plan in an allowed slot through the existing swap endpoint (the server still checks the day's limits).
+
+### Why, and alternatives rejected
+
+- Ingredient-based recipe recommendation is a known food-recommender task (Trattner and Elsweiler 2017). Making safety a filter means a high match can never outrank the user's allergy or condition limits.
+- Rejected: a weighted score mixing match and safety (a bad weight could surface an unsafe meal), and free-text ingredients sent to the LLM.
+
+### Problems and solutions
+
+- The link card first sat above the day list and pushed the plan rows off a 320×640 screen in three existing tests; it moved to the end of the list.
+- The widget test tapped the find button off screen; it scrolls first.
+
+### Counts
+
+- Backend: `test_cook_with.py` 3 passed plus the API and contract tests. Mobile: `cook_with_test.dart` 2 passed; plan and Today tests 55 passed; `flutter analyze` clean.
