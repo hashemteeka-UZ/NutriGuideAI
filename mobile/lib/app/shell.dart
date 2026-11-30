@@ -262,7 +262,11 @@ class _NavButton extends StatelessWidget {
                   style: DefaultTextStyle.of(context).style.copyWith(
                     fontSize: 11,
                     height: 1.2,
-                    color: color,
+                    // 11 px labels need 4.5:1 (WCAG AA): a deeper tone than
+                    // the icon, on the pill and on the bar.
+                    color: selected
+                        ? Color.lerp(colors.brand, colors.fg, 0.35)
+                        : colors.fg2,
                     fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
                   ),
                   child: Text(

@@ -1017,17 +1017,25 @@ class _WaterCard extends ConsumerWidget {
                 onTap: () => unawaited(addWater(context, ref, 250)),
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(
-                    minHeight: 44,
+                    minHeight: 48,
                     minWidth: 64,
                   ),
                   child: Center(
-                    child: Text(
-                      '+250',
-                      textDirection: TextDirection.ltr,
-                      style: colors.numeric.copyWith(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700,
-                        color: colors.water,
+                    child: Semantics(
+                      button: true,
+                      label:
+                          '+ ${l10n.waterAmountMl(formatWhole(context, 250))}',
+                      excludeSemantics: true,
+                      child: Text(
+                        '+250',
+                        textDirection: TextDirection.ltr,
+                        style: colors.numeric.copyWith(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                          // Darker than the water tint so the label passes
+                          // WCAG AA on the tinted button.
+                          color: Color.lerp(colors.water, colors.fg, 0.45),
+                        ),
                       ),
                     ),
                   ),

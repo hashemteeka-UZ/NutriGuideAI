@@ -294,7 +294,7 @@ class _DaySelector extends ConsumerWidget {
         for (final date in dates)
           Expanded(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 2),
+              padding: const EdgeInsets.symmetric(horizontal: 1),
               child: _DayButton(
                 key: Key('plan-day-${isoDate(date)}'),
                 label: formatShortDay(context, date),
