@@ -3001,6 +3001,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get assistantMic => 'صوت';
 
   @override
+  String get assistantMicWhyTitle => 'نحتاج الميكروفون للكلام';
+
+  @override
+  String get assistantMicWhyBody =>
+      'نحوّل كلامك إلى نص. التسجيل يُرفع ثم يُحذف من الهاتف، ولا يُرسل السؤال حتى تضغط إرسال.';
+
+  @override
+  String get assistantMicDenied => 'لم يُمنح إذن الميكروفون';
+
+  @override
   String get assistantSwapDone => 'تم الاستبدال';
 
   @override

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -7,17 +8,22 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../core/network/dio_provider.dart';
 import '../data/assistant_api.dart';
+import '../data/record_voice_capture.dart';
+import '../data/voice_capture.dart';
 import 'chat_view.dart';
 import 'history_view.dart';
+import 'voice_controller.dart';
 
 const assistantConsentKey = 'ai_consent_accepted';
 const assistantHistoryKey = 'assistant_history';
+const assistantMicRationaleKey = 'ng.mic.rationale_seen';
 
 /// Chat, consent and the on-device history.
 class AssistantScreen extends ConsumerStatefulWidget {
-  const AssistantScreen({this.api, super.key});
+  const AssistantScreen({this.api, this.capture, super.key});
 
   final AssistantApi? api;
+  final VoiceCapture? capture;
 
   @override
   ConsumerState<AssistantScreen> createState() => _AssistantScreenState();
@@ -30,6 +36,9 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
   var _quota = false;
   var _history = false;
   var _titles = <String>[];
+  VoiceController? _voice;
+  var _listen = false;
+  var _listenStarted = false;
 
   @override
   void initState() {
@@ -37,13 +46,50 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
     unawaited(_load());
   }
 
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _listen = GoRouterState.of(context).uri.queryParameters['listen'] == '1';
+  }
+
+  @override
+  void dispose() {
+    _voice?.dispose();
+    super.dispose();
+  }
+
   Future<void> _load() async {
     final prefs = await SharedPreferences.getInstance();
     if (!mounted) return;
+    _voice = VoiceController(
+      capture: widget.capture ?? RecordVoiceCapture(),
+      rationaleSeen: prefs.getBool(assistantMicRationaleKey) ?? false,
+      onRationaleAccepted: () => unawaited(_rememberMic()),
+      transcribe: (VoiceClip clip) async {
+        final bytes = await File(clip.path).readAsBytes();
+        final api = widget.api ?? AssistantApi(ref.read(dioProvider));
+        return api.transcribe(bytes, seconds: clip.seconds);
+      },
+    );
     setState(() {
       _consent = prefs.getBool(assistantConsentKey) ?? false;
       _titles = prefs.getStringList(assistantHistoryKey) ?? <String>[];
     });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _maybeListen();
+    });
+  }
+
+  Future<void> _rememberMic() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(assistantMicRationaleKey, true);
+  }
+
+  void _maybeListen() {
+    final voice = _voice;
+    if (voice == null || !_listen || !_consent || _listenStarted) return;
+    _listenStarted = true;
+    unawaited(voice.tap());
   }
 
   Future<void> _accept() async {
@@ -55,6 +101,9 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
       // The server still enforces consent. The screen only records the choice.
     }
     if (mounted) setState(() => _consent = true);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _maybeListen();
+    });
   }
 
   Future<void> _send(String text) async {
@@ -143,6 +192,7 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
       onAcceptConsent: () => unawaited(_accept()),
       onLater: () => context.pop(),
       onHistory: () => setState(() => _history = true),
+      voice: _voice,
       onConfirm: (ChatCardView card) {
         // Confirmation uses the existing swap route when a plan item is known.
         final item = card.planItemId;
@@ -157,11 +207,6 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
                 ),
           );
         }
-      },
-      onTranscribe: () async {
-        // The recording stays on the device only long enough to upload,
-        // and the text comes back for the user to review before sending.
-        return null;
       },
     );
   }

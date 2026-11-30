@@ -1,9 +1,13 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nutriguide/features/assistant/data/assistant_api.dart';
 import 'package:nutriguide/features/assistant/data/sse.dart';
+import 'package:nutriguide/features/assistant/data/voice_capture.dart';
 import 'package:nutriguide/features/assistant/presentation/chat_view.dart';
 import 'package:nutriguide/features/assistant/presentation/history_view.dart';
+import 'package:nutriguide/features/assistant/presentation/voice_controller.dart';
 
 import '../../support/pump_screen.dart';
 
@@ -139,4 +143,111 @@ void main() {
     await pump();
     expect(find.text('سؤال العشاء'), findsNothing);
   });
+
+  testWidgets('a denied microphone stays on the denied state', (
+    WidgetTester tester,
+  ) async {
+    final voice = _voice(allowed: false);
+    await _pumpVoice(tester, voice);
+    await tester.tap(find.byKey(const Key('assistant-mic')));
+    await tester.pump();
+    expect(find.byKey(const Key('assistant-mic-denied')), findsOneWidget);
+    expect(find.byKey(const Key('assistant-recording')), findsNothing);
+    voice.dispose();
+  });
+
+  testWidgets('the recording timer advances and cancel drops the clip', (
+    WidgetTester tester,
+  ) async {
+    var transcribed = 0;
+    final voice = _voice(
+      onText: (_) async {
+        transcribed += 1;
+        return 'لا';
+      },
+    );
+    await _pumpVoice(tester, voice);
+    await tester.tap(find.byKey(const Key('assistant-mic')));
+    await tester.pump();
+    expect(find.byKey(const Key('assistant-recording')), findsOneWidget);
+    await tester.pump(const Duration(seconds: 2));
+    expect(find.text('0:02'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('assistant-voice-cancel')));
+    await tester.pump();
+    expect(find.byKey(const Key('assistant-recording')), findsNothing);
+    expect(transcribed, 0);
+    expect(find.text('شن نتعشى'), findsNothing);
+    voice.dispose();
+  });
+
+  testWidgets('a transcript lands in the box and the audio file is deleted', (
+    WidgetTester tester,
+  ) async {
+    String? sent;
+    final file = File('${Directory.systemTemp.path}/ng-voice-test.bin');
+    file.writeAsBytesSync(<int>[1, 2, 3]);
+    final voice = _voice(
+      clip: VoiceClip(file.path, 2),
+      onText: (_) async => 'شن نتعشى',
+    );
+    addTearDown(voice.dispose);
+    await pumpScreen(
+      tester,
+      AssistantChatView(
+        messages: const <ChatMessageView>[],
+        onSend: (String text) => sent = text,
+        voice: voice,
+      ),
+    );
+    await tester.tap(find.byKey(const Key('assistant-mic')));
+    await tester.pump();
+    expect(find.byKey(const Key('assistant-recording')), findsOneWidget);
+    await voice.tap();
+    await tester.pump();
+    expect(find.text('شن نتعشى'), findsOneWidget);
+    expect(sent, isNull);
+    expect(file.existsSync(), isFalse);
+  });
+}
+
+VoiceController _voice({
+  bool allowed = true,
+  VoiceClip? clip,
+  Future<String> Function(VoiceClip clip)? onText,
+}) {
+  return VoiceController(
+    capture: _FakeCapture(allowed: allowed, clip: clip),
+    rationaleSeen: true,
+    transcribe: onText ?? (_) async => '',
+  );
+}
+
+Future<void> _pumpVoice(WidgetTester tester, VoiceController voice) {
+  return pumpScreen(
+    tester,
+    AssistantChatView(
+      messages: const <ChatMessageView>[],
+      onSend: (_) {},
+      voice: voice,
+    ),
+  );
+}
+
+class _FakeCapture implements VoiceCapture {
+  _FakeCapture({required this.allowed, this.clip});
+
+  final bool allowed;
+  final VoiceClip? clip;
+
+  @override
+  Future<bool> ensurePermission() async => allowed;
+
+  @override
+  Future<void> start() async {}
+
+  @override
+  Future<VoiceClip?> stop() async => clip;
+
+  @override
+  Future<void> cancel() async {}
 }

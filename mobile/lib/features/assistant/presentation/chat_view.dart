@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../../../core/emergency.dart';
 import '../../../core/l10n/app_localizations.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../assistant/presentation/ai_consent_screen.dart';
+import 'voice_controller.dart';
 
 /// A card the assistant can show under a reply.
 class ChatCardView {
@@ -63,6 +65,7 @@ class AssistantChatView extends StatefulWidget {
     this.onTranscribe,
     this.onRate,
     this.onHistory,
+    this.voice,
     super.key,
   });
 
@@ -77,6 +80,7 @@ class AssistantChatView extends StatefulWidget {
   final Future<String?> Function()? onTranscribe;
   final ValueChanged<bool>? onRate;
   final VoidCallback? onHistory;
+  final VoiceController? voice;
 
   @override
   State<AssistantChatView> createState() => _AssistantChatViewState();
@@ -87,9 +91,36 @@ class _AssistantChatViewState extends State<AssistantChatView> {
   final _confirmed = <int>{};
 
   @override
+  void initState() {
+    super.initState();
+    widget.voice?.addListener(_onVoice);
+    final voice = widget.voice;
+    if (voice != null && voice.autoStart) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) voice.tap();
+      });
+    }
+  }
+
+  void _onVoice() {
+    final text = widget.voice?.transcript;
+    if (text != null && text.isNotEmpty && _input.text != text) {
+      _input.text = text;
+    }
+    setState(() {});
+  }
+
+  @override
   void dispose() {
+    widget.voice?.removeListener(_onVoice);
     _input.dispose();
     super.dispose();
+  }
+
+  String _clock(Duration elapsed) {
+    final seconds = elapsed.inSeconds.clamp(0, 60);
+    final rest = (seconds % 60).toString().padLeft(2, '0');
+    return '${seconds ~/ 60}:$rest';
   }
 
   @override
@@ -99,6 +130,13 @@ class _AssistantChatViewState extends State<AssistantChatView> {
       return AiConsentScreen(
         onAccept: widget.onAcceptConsent ?? () {},
         onLater: widget.onLater ?? () {},
+      );
+    }
+    final voice = widget.voice;
+    if (voice != null && voice.showingRationale) {
+      return _MicRationale(
+        onContinue: voice.acceptRationale,
+        onLater: voice.dismissRationale,
       );
     }
     final suggestions = <String>[
@@ -202,6 +240,25 @@ class _AssistantChatViewState extends State<AssistantChatView> {
               ],
             ),
           ),
+          if (voice != null && voice.recording)
+            Row(
+              key: const Key('assistant-recording'),
+              children: <Widget>[
+                const SizedBox(width: 12),
+                Text(_clock(voice.elapsed), key: const Key('assistant-timer')),
+                const Spacer(),
+                TextButton(
+                  key: const Key('assistant-voice-cancel'),
+                  onPressed: voice.cancel,
+                  child: Text(l10n.assistantCancel),
+                ),
+              ],
+            ),
+          if (voice != null && voice.denied)
+            Text(
+              l10n.assistantMicDenied,
+              key: const Key('assistant-mic-denied'),
+            ),
           Row(
             children: <Widget>[
               IconButton(
@@ -212,7 +269,9 @@ class _AssistantChatViewState extends State<AssistantChatView> {
               IconButton(
                 key: const Key('assistant-mic'),
                 tooltip: l10n.assistantMic,
-                onPressed: widget.onTranscribe == null
+                onPressed: voice != null
+                    ? () => voice.tap()
+                    : widget.onTranscribe == null
                     ? null
                     : () async {
                         final text = await widget.onTranscribe!();
@@ -221,7 +280,11 @@ class _AssistantChatViewState extends State<AssistantChatView> {
                           setState(() {});
                         }
                       },
-                icon: const Icon(Icons.mic_rounded),
+                icon: Icon(
+                  voice != null && voice.recording
+                      ? Icons.stop_rounded
+                      : Icons.mic_rounded,
+                ),
               ),
               Expanded(
                 child: TextField(
@@ -325,5 +388,82 @@ class _AssistantChatViewState extends State<AssistantChatView> {
       );
     }
     return const SizedBox.shrink();
+  }
+}
+
+class _MicRationale extends StatelessWidget {
+  const _MicRationale({required this.onContinue, required this.onLater});
+
+  final Future<void> Function() onContinue;
+  final VoidCallback onLater;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final colors = context.appColors;
+    return Scaffold(
+      key: const Key('assistant-mic-rationale'),
+      backgroundColor: colors.bg,
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(24, 12, 24, 24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              const Spacer(),
+              Center(
+                child: Container(
+                  width: 132,
+                  height: 132,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: colors.heroGradient,
+                  ),
+                  alignment: Alignment.center,
+                  child: const Icon(
+                    Icons.mic_rounded,
+                    size: 64,
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 24),
+              Text(
+                l10n.assistantMicWhyTitle,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 21,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: 10),
+              Text(
+                l10n.assistantMicWhyBody,
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 15, color: colors.fg2),
+              ),
+              const Spacer(),
+              FilledButton(
+                key: const Key('assistant-mic-continue'),
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size.fromHeight(52),
+                ),
+                onPressed: () => onContinue(),
+                child: Text(l10n.cameraAllow),
+              ),
+              const SizedBox(height: 8),
+              TextButton(
+                key: const Key('assistant-mic-later'),
+                style: TextButton.styleFrom(
+                  minimumSize: const Size.fromHeight(48),
+                ),
+                onPressed: onLater,
+                child: Text(l10n.aiConsentLater),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }

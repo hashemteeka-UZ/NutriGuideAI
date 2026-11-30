@@ -5335,6 +5335,24 @@ abstract class AppLocalizations {
   /// **'صوت'**
   String get assistantMic;
 
+  /// No description provided for @assistantMicWhyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'نحتاج الميكروفون للكلام'**
+  String get assistantMicWhyTitle;
+
+  /// No description provided for @assistantMicWhyBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'نحوّل كلامك إلى نص. التسجيل يُرفع ثم يُحذف من الهاتف، ولا يُرسل السؤال حتى تضغط إرسال.'**
+  String get assistantMicWhyBody;
+
+  /// No description provided for @assistantMicDenied.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُمنح إذن الميكروفون'**
+  String get assistantMicDenied;
+
   /// No description provided for @assistantSwapDone.
   ///
   /// In ar, this message translates to:

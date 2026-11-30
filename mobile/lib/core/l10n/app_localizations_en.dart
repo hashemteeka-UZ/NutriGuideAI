@@ -3017,6 +3017,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get assistantMic => 'Voice';
 
   @override
+  String get assistantMicWhyTitle => 'We need the microphone to listen';
+
+  @override
+  String get assistantMicWhyBody =>
+      'We turn your speech into text. The recording is uploaded and then deleted from the phone, and the question is not sent until you tap send.';
+
+  @override
+  String get assistantMicDenied => 'Microphone permission was not granted';
+
+  @override
   String get assistantSwapDone => 'Swapped';
 
   @override

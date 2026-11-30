@@ -92,7 +92,8 @@ Future<void> showSmartAddSheet(BuildContext context) {
                 icon: Icons.mic_rounded,
                 title: l10n.smartVoiceTitle,
                 hint: l10n.smartVoiceHint,
-                onTap: () => then(() => unawaited(router.push('/assistant'))),
+                onTap: () =>
+                    then(() => unawaited(router.push('/assistant?listen=1'))),
               ),
               SmartTile(
                 key: const Key('smart-ask'),
