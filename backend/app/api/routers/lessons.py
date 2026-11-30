@@ -1,10 +1,8 @@
 """Daily lessons (v2): today's lesson and the user's progress on it."""
 
-from typing import Annotated, Literal
+from fastapi import APIRouter, Depends
 
-from fastapi import APIRouter, Depends, Query
-
-from app.api.deps import CurrentUser, DbSession, Now, get_current_user
+from app.api.deps import CurrentUser, DbSession, Lang, Now, get_current_user
 from app.api.errors import PROBLEM_RESPONSES, error_codes
 from app.api.schemas.lessons import (
     LessonCardView,
@@ -17,8 +15,6 @@ from app.api.schemas.lessons import (
 from app.services.lessons import LessonOfDay, lesson_of_day, record_progress
 
 router = APIRouter(tags=["lessons"], dependencies=[Depends(get_current_user)])
-
-Lang = Annotated[Literal["ar", "en"], Query()]
 
 
 def _view(result: LessonOfDay, lang: str) -> LessonToday:
@@ -70,12 +66,11 @@ def _view(result: LessonOfDay, lang: str) -> LessonToday:
         "(yesterday's sodium over 2,000 mg, or an after-meal glucose of 180 mg/dL or more in "
         "the last 3 days), then a lesson whose quiz was wrong 3 or more days ago, then the next "
         "unread lesson. The same lesson is returned all day. task.done is checked from the "
-        "user's own logs and readings.\n" + error_codes("UNAUTHORIZED", "PROFILE_NOT_FOUND")
+        "user's own logs and readings. Text follows Accept-Language (ar default, en).\n"
+        + error_codes("UNAUTHORIZED", "PROFILE_NOT_FOUND")
     ),
 )
-def get_lesson_today(
-    user_id: CurrentUser, session: DbSession, now: Now, lang: Lang = "ar"
-) -> LessonToday:
+def get_lesson_today(user_id: CurrentUser, session: DbSession, now: Now, lang: Lang) -> LessonToday:
     view = _view(lesson_of_day(session, user_id, now), lang)
     session.commit()
     return view
@@ -97,7 +92,7 @@ def post_lesson_progress(
     user_id: CurrentUser,
     session: DbSession,
     now: Now,
-    lang: Lang = "ar",
+    lang: Lang,
 ) -> LessonToday:
     view = _view(record_progress(session, user_id, lesson_id, body.quiz_answer, now), lang)
     session.commit()

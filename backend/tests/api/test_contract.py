@@ -131,6 +131,7 @@ _CALLS: dict[str, tuple[dict[str, Any] | None, dict[str, str] | None]] = {
     "put_ramadan_mode": ({"enabled": True}, None),
     "get_lesson_today": (None, None),
     "post_lesson_progress": ({"quiz_answer": 0}, None),
+    "cook_with_ingredients": ({"ingredient_ids": [1]}, None),
 }
 
 _PUBLIC = {
@@ -212,6 +213,7 @@ _LIVE = {
     "put_ramadan_mode",
     "get_lesson_today",
     "post_lesson_progress",
+    "cook_with_ingredients",
     "put_weight",
     "list_weights",
     "put_activity",
@@ -283,6 +285,7 @@ def test_paths_are_exactly_the_contract() -> None:
         ("PUT", "/api/v1/me/ramadan-mode"),
         ("GET", "/api/v1/lessons/today"),
         ("POST", "/api/v1/lessons/{lesson_id}/progress"),
+        ("POST", "/api/v1/meals/cook-with"),
         ("GET", "/api/v1/me/meal-prefs"),
         ("PUT", "/api/v1/me/meal-prefs/{meal_id}"),
         ("DELETE", "/api/v1/me/meal-prefs/{meal_id}"),

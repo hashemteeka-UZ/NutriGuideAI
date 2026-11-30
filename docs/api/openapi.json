@@ -1082,6 +1082,134 @@
         "title": "ConsumptionLogOut",
         "type": "object"
       },
+      "CookWithMatchOut": {
+        "example": {
+          "have_count": 3,
+          "meal": {
+            "allergens": [
+              "EGG"
+            ],
+            "carb_g": 30,
+            "cuisine": "LIBYAN",
+            "dish_form": "ONE_DISH",
+            "fat_g": 10,
+            "kcal": 310,
+            "meal_id": 42,
+            "my_stance": "LIKE",
+            "name": "شكشوكة",
+            "protein_g": 25,
+            "serving_grams": 250,
+            "tags": [
+              "breakfast_suitable",
+              "vegetarian"
+            ]
+          },
+          "missing": [
+            {
+              "ingredient_id": 31,
+              "name": "فلفل أخضر"
+            }
+          ],
+          "slots": [
+            "BREAKFAST",
+            "DINNER"
+          ],
+          "total_count": 4
+        },
+        "properties": {
+          "have_count": {
+            "title": "Have Count",
+            "type": "integer"
+          },
+          "meal": {
+            "$ref": "#/components/schemas/MealSummary"
+          },
+          "missing": {
+            "items": {
+              "$ref": "#/components/schemas/MissingIngredientOut"
+            },
+            "title": "Missing",
+            "type": "array"
+          },
+          "slots": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Slots",
+            "type": "array"
+          },
+          "total_count": {
+            "title": "Total Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "meal",
+          "have_count",
+          "total_count",
+          "missing",
+          "slots"
+        ],
+        "title": "CookWithMatchOut",
+        "type": "object"
+      },
+      "CookWithOut": {
+        "example": {
+          "matches": [],
+          "remaining_kcal": 820
+        },
+        "properties": {
+          "matches": {
+            "items": {
+              "$ref": "#/components/schemas/CookWithMatchOut"
+            },
+            "title": "Matches",
+            "type": "array"
+          },
+          "remaining_kcal": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Remaining Kcal"
+          }
+        },
+        "required": [
+          "matches"
+        ],
+        "title": "CookWithOut",
+        "type": "object"
+      },
+      "CookWithRequest": {
+        "additionalProperties": false,
+        "example": {
+          "ingredient_ids": [
+            18,
+            42,
+            77
+          ]
+        },
+        "properties": {
+          "ingredient_ids": {
+            "items": {
+              "type": "integer"
+            },
+            "maxItems": 60,
+            "minItems": 1,
+            "title": "Ingredient Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "ingredient_ids"
+        ],
+        "title": "CookWithRequest",
+        "type": "object"
+      },
       "DayAdherenceOut": {
         "example": {
           "completion": 1,
@@ -4197,6 +4325,28 @@
           "end"
         ],
         "title": "MealWindow",
+        "type": "object"
+      },
+      "MissingIngredientOut": {
+        "example": {
+          "ingredient_id": 31,
+          "name": "فلفل أخضر"
+        },
+        "properties": {
+          "ingredient_id": {
+            "title": "Ingredient Id",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ingredient_id",
+          "name"
+        ],
+        "title": "MissingIngredientOut",
         "type": "object"
       },
       "NutrientAmount": {
@@ -9994,24 +10144,8 @@
     },
     "/api/v1/lessons/today": {
       "get": {
-        "description": "Today's lesson for the user's conditions (GENERAL for none): a data trigger first (yesterday's sodium over 2,000 mg, or an after-meal glucose of 180 mg/dL or more in the last 3 days), then a lesson whose quiz was wrong 3 or more days ago, then the next unread lesson. The same lesson is returned all day. task.done is checked from the user's own logs and readings.\nError codes: UNAUTHORIZED, PROFILE_NOT_FOUND",
+        "description": "Today's lesson for the user's conditions (GENERAL for none): a data trigger first (yesterday's sodium over 2,000 mg, or an after-meal glucose of 180 mg/dL or more in the last 3 days), then a lesson whose quiz was wrong 3 or more days ago, then the next unread lesson. The same lesson is returned all day. task.done is checked from the user's own logs and readings. Text follows Accept-Language (ar default, en).\nError codes: UNAUTHORIZED, PROFILE_NOT_FOUND",
         "operationId": "get_lesson_today",
-        "parameters": [
-          {
-            "in": "query",
-            "name": "lang",
-            "required": false,
-            "schema": {
-              "default": "ar",
-              "enum": [
-                "ar",
-                "en"
-              ],
-              "title": "Lang",
-              "type": "string"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -10066,20 +10200,6 @@
             "required": true,
             "schema": {
               "title": "Lesson Id",
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "lang",
-            "required": false,
-            "schema": {
-              "default": "ar",
-              "enum": [
-                "ar",
-                "en"
-              ],
-              "title": "Lang",
               "type": "string"
             }
           }
@@ -10806,6 +10926,63 @@
           }
         ],
         "summary": "List Meals",
+        "tags": [
+          "meals"
+        ]
+      }
+    },
+    "/api/v1/meals/cook-with": {
+      "post": {
+        "description": "Up to 10 active meals that use the given ingredients, for this user. Ordered by the share of the meal's ingredients given (most first), then the nearer one serving is to the energy left today (remaining_kcal; null when a log today has unknown energy), then the learned preference, then meal_id. A meal that fails the user's allergens, excluded ingredients, condition avoid tags or per-meal limits in every slot is never returned; slots lists where it is allowed. missing lists the ingredients not given. Names follow Accept-Language.\nError codes: UNAUTHORIZED, VALIDATION_ERROR, PROFILE_NOT_FOUND, NO_TARGET",
+        "operationId": "cook_with_ingredients",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CookWithRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CookWithOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Validation error"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Problem"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Cook With Ingredients",
         "tags": [
           "meals"
         ]

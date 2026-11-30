@@ -319,7 +319,9 @@ def test_lesson_of_the_day_in_both_languages_and_progress(
     assert lesson["status"] == "draft"
     assert len(lesson["quiz"]["options"]) == 3
     assert lesson["task"]["done"] is False
-    english = client.get("/api/v1/lessons/today?lang=en", headers=headers).json()
+    english = client.get(
+        "/api/v1/lessons/today", headers={**headers, "Accept-Language": "en"}
+    ).json()
     assert english["reason"] == "TODAY"
     assert english["lesson"]["id"] == lesson["id"]
     assert english["lesson"]["title"] != lesson["title"]
@@ -339,3 +341,18 @@ def test_lesson_of_the_day_in_both_languages_and_progress(
         f"/api/v1/lessons/{lesson['id']}/progress", json={"quiz_answer": 3}, headers=headers
     )
     assert bad.status_code == 422
+
+
+def test_cook_with_needs_ingredients_and_answers_for_the_user(
+    client: TestClient, integrity_conn: Connection
+) -> None:
+    _catalog(integrity_conn)
+    headers = _register(client)
+    empty = client.post("/api/v1/meals/cook-with", json={"ingredient_ids": []}, headers=headers)
+    assert empty.status_code == 422
+    assert client.put("/api/v1/me/profile", json=_body(), headers=headers).status_code == 200
+    response = client.post(
+        "/api/v1/meals/cook-with", json={"ingredient_ids": [1, 2, 3]}, headers=headers
+    )
+    assert response.status_code == 200, response.text
+    assert isinstance(response.json()["matches"], list)

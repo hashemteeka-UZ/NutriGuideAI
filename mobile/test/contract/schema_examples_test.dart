@@ -20,6 +20,9 @@ import 'package:nutriguide/core/api/generated/models/code_name.dart';
 import 'package:nutriguide/core/api/generated/models/condition_choice.dart';
 import 'package:nutriguide/core/api/generated/models/condition_ref.dart';
 import 'package:nutriguide/core/api/generated/models/consumption_log_out.dart';
+import 'package:nutriguide/core/api/generated/models/cook_with_match_out.dart';
+import 'package:nutriguide/core/api/generated/models/cook_with_out.dart';
+import 'package:nutriguide/core/api/generated/models/cook_with_request.dart';
 import 'package:nutriguide/core/api/generated/models/day_adherence_out.dart';
 import 'package:nutriguide/core/api/generated/models/day_plan_out.dart';
 import 'package:nutriguide/core/api/generated/models/day_view.dart';
@@ -51,6 +54,7 @@ import 'package:nutriguide/core/api/generated/models/meal_pref.dart';
 import 'package:nutriguide/core/api/generated/models/meal_summary.dart';
 import 'package:nutriguide/core/api/generated/models/meal_vision_out.dart';
 import 'package:nutriguide/core/api/generated/models/meal_window.dart';
+import 'package:nutriguide/core/api/generated/models/missing_ingredient_out.dart';
 import 'package:nutriguide/core/api/generated/models/nutrient_amount.dart';
 import 'package:nutriguide/core/api/generated/models/nutrient_totals.dart';
 import 'package:nutriguide/core/api/generated/models/nutrition_preview.dart';
@@ -535,6 +539,80 @@ void main() {
 }
 ''');
       final model = ConsumptionLogOut.fromJson(
+        Map<String, Object?>.from(example as Map<String, dynamic>),
+      );
+      final back = model.toJson();
+      expect(canonicalize(back), canonicalize(example));
+    });
+
+    test('CookWithMatchOut example round-trips', () {
+      final example = jsonDecode(r'''
+{
+  "have_count": 3,
+  "meal": {
+    "allergens": [
+      "EGG"
+    ],
+    "carb_g": 30,
+    "cuisine": "LIBYAN",
+    "dish_form": "ONE_DISH",
+    "fat_g": 10,
+    "kcal": 310,
+    "meal_id": 42,
+    "my_stance": "LIKE",
+    "name": "شكشوكة",
+    "protein_g": 25,
+    "serving_grams": 250,
+    "tags": [
+      "breakfast_suitable",
+      "vegetarian"
+    ]
+  },
+  "missing": [
+    {
+      "ingredient_id": 31,
+      "name": "فلفل أخضر"
+    }
+  ],
+  "slots": [
+    "BREAKFAST",
+    "DINNER"
+  ],
+  "total_count": 4
+}
+''');
+      final model = CookWithMatchOut.fromJson(
+        Map<String, Object?>.from(example as Map<String, dynamic>),
+      );
+      final back = model.toJson();
+      expect(canonicalize(back), canonicalize(example));
+    });
+
+    test('CookWithOut example round-trips', () {
+      final example = jsonDecode(r'''
+{
+  "matches": [],
+  "remaining_kcal": 820
+}
+''');
+      final model = CookWithOut.fromJson(
+        Map<String, Object?>.from(example as Map<String, dynamic>),
+      );
+      final back = model.toJson();
+      expect(canonicalize(back), canonicalize(example));
+    });
+
+    test('CookWithRequest example round-trips', () {
+      final example = jsonDecode(r'''
+{
+  "ingredient_ids": [
+    18,
+    42,
+    77
+  ]
+}
+''');
+      final model = CookWithRequest.fromJson(
         Map<String, Object?>.from(example as Map<String, dynamic>),
       );
       final back = model.toJson();
@@ -1694,6 +1772,20 @@ void main() {
 }
 ''');
       final model = MealWindow.fromJson(
+        Map<String, Object?>.from(example as Map<String, dynamic>),
+      );
+      final back = model.toJson();
+      expect(canonicalize(back), canonicalize(example));
+    });
+
+    test('MissingIngredientOut example round-trips', () {
+      final example = jsonDecode(r'''
+{
+  "ingredient_id": 31,
+  "name": "فلفل أخضر"
+}
+''');
+      final model = MissingIngredientOut.fromJson(
         Map<String, Object?>.from(example as Map<String, dynamic>),
       );
       final back = model.toJson();

@@ -21,10 +21,9 @@ class _LessonsClient implements LessonsClient {
   final ParseErrorLogger? errorLogger;
 
   @override
-  Future<LessonToday> getLessonToday({Lang? lang = Lang.ar}) async {
+  Future<LessonToday> getLessonToday() async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{r'lang': lang?.toJson()};
-    queryParameters.removeWhere((k, v) => v == null);
+    final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
     final _options = _setStreamType<LessonToday>(
@@ -52,11 +51,9 @@ class _LessonsClient implements LessonsClient {
   Future<LessonToday> postLessonProgress({
     required String lessonId,
     required LessonProgress body,
-    Lang? lang = Lang.ar,
   }) async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{r'lang': lang?.toJson()};
-    queryParameters.removeWhere((k, v) => v == null);
+    final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(body.toJson());

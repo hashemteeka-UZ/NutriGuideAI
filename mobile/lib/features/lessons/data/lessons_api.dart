@@ -14,22 +14,15 @@ class LessonsApi {
 
   final Dio _dio;
 
-  Future<LessonToday> today(String lang) async {
-    final response = await _dio.get<Object>(
-      '/api/v1/lessons/today',
-      queryParameters: <String, String>{'lang': lang},
-    );
+  /// The language follows the Accept-Language header the client sets.
+  Future<LessonToday> today() async {
+    final response = await _dio.get<Object>('/api/v1/lessons/today');
     return _parse(response.data);
   }
 
-  Future<LessonToday> progress(
-    String id,
-    String lang, {
-    int? quizAnswer,
-  }) async {
+  Future<LessonToday> progress(String id, {int? quizAnswer}) async {
     final response = await _dio.post<Object>(
       '/api/v1/lessons/$id/progress',
-      queryParameters: <String, String>{'lang': lang},
       data: <String, Object?>{'quiz_answer': quizAnswer},
     );
     return _parse(response.data);
@@ -94,9 +87,10 @@ final lessonsApiProvider = Provider<LessonsApi>((ref) {
 final lessonTodayProvider = FutureProvider.autoDispose<LessonToday?>((
   ref,
 ) async {
-  final lang = ref.watch(localeProvider).languageCode;
+  // Reloads in the new language when the user switches it.
+  ref.watch(localeProvider);
   try {
-    return await ref.watch(lessonsApiProvider).today(lang);
+    return await ref.watch(lessonsApiProvider).today();
   } on Object {
     return null;
   }
@@ -106,10 +100,9 @@ final lessonTodayProvider = FutureProvider.autoDispose<LessonToday?>((
 final lessonProgressProvider =
     Provider<Future<LessonToday> Function(String id, {int? quizAnswer})>((ref) {
       return (String id, {int? quizAnswer}) async {
-        final lang = ref.read(localeProvider).languageCode;
         final result = await ref
             .read(lessonsApiProvider)
-            .progress(id, lang, quizAnswer: quizAnswer);
+            .progress(id, quizAnswer: quizAnswer);
         ref.invalidate(lessonTodayProvider);
         return result;
       };

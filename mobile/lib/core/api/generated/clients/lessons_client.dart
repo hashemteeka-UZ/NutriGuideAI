@@ -5,7 +5,6 @@
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 
-import '../models/lang.dart';
 import '../models/lesson_progress.dart';
 import '../models/lesson_today.dart';
 
@@ -17,12 +16,10 @@ abstract class LessonsClient {
 
   /// Get Lesson Today.
   ///
-  /// Today's lesson for the user's conditions (GENERAL for none): a data trigger first (yesterday's sodium over 2,000 mg, or an after-meal glucose of 180 mg/dL or more in the last 3 days), then a lesson whose quiz was wrong 3 or more days ago, then the next unread lesson. The same lesson is returned all day. task.done is checked from the user's own logs and readings.
+  /// Today's lesson for the user's conditions (GENERAL for none): a data trigger first (yesterday's sodium over 2,000 mg, or an after-meal glucose of 180 mg/dL or more in the last 3 days), then a lesson whose quiz was wrong 3 or more days ago, then the next unread lesson. The same lesson is returned all day. task.done is checked from the user's own logs and readings. Text follows Accept-Language (ar default, en).
   /// Error codes: UNAUTHORIZED, PROFILE_NOT_FOUND.
   @GET('/api/v1/lessons/today')
-  Future<LessonToday> getLessonToday({
-    @Query('lang') Lang? lang = Lang.ar,
-  });
+  Future<LessonToday> getLessonToday();
 
   /// Post Lesson Progress.
   ///
@@ -32,6 +29,5 @@ abstract class LessonsClient {
   Future<LessonToday> postLessonProgress({
     @Path('lesson_id') required String lessonId,
     @Body() required LessonProgress body,
-    @Query('lang') Lang? lang = Lang.ar,
   });
 }

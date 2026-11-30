@@ -37,11 +37,7 @@ class _FakeLessonsApi extends LessonsApi {
   final answers = <int?>[];
 
   @override
-  Future<LessonToday> progress(
-    String id,
-    String lang, {
-    int? quizAnswer,
-  }) async {
+  Future<LessonToday> progress(String id, {int? quizAnswer}) async {
     answers.add(quizAnswer);
     return LessonToday(reason: 'TODAY', lesson: _lesson());
   }

@@ -5,6 +5,8 @@
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 
+import '../models/cook_with_out.dart';
+import '../models/cook_with_request.dart';
 import '../models/meal_detail.dart';
 import '../models/meal_page.dart';
 import '../models/meal_slot.dart';
@@ -26,6 +28,15 @@ abstract class MealsClient {
     @Query('q') String? q,
     @Query('slot') MealSlot? slot,
     @Query('cuisine') String? cuisine,
+  });
+
+  /// Cook With Ingredients.
+  ///
+  /// Up to 10 active meals that use the given ingredients, for this user. Ordered by the share of the meal's ingredients given (most first), then the nearer one serving is to the energy left today (remaining_kcal; null when a log today has unknown energy), then the learned preference, then meal_id. A meal that fails the user's allergens, excluded ingredients, condition avoid tags or per-meal limits in every slot is never returned; slots lists where it is allowed. missing lists the ingredients not given. Names follow Accept-Language.
+  /// Error codes: UNAUTHORIZED, VALIDATION_ERROR, PROFILE_NOT_FOUND, NO_TARGET.
+  @POST('/api/v1/meals/cook-with')
+  Future<CookWithOut> cookWithIngredients({
+    @Body() required CookWithRequest body,
   });
 
   /// Get Meal.
