@@ -477,3 +477,18 @@ Done by Cursor in `ead78fc` (record package, rationale before the system prompt,
 ### Counts
 
 - Mobile full suite after the shared changes: 917, 922 and 925 passed (three runs: after press feedback, skeletons, contrast). New tests: press scale (3), swipe with undo (2), skeleton (2), accessibility (1). Backend: `tests/ai` 56 passed (3 new guard tests), assistant API tests 25 passed.
+
+## Phase K — salt instead of sodium in the interface
+
+### What changed
+
+- **Salt in grams** (`162b295`). People know «الملح», not «الصوديوم», so every screen now speaks of salt in grams: progress lines, insights, meal detail, the Ramadan intro, the lessons and their quizzes, the assistant's suggestion chip and the LOW_SODIUM label («قليلة الملح»). Salt is computed for display only: salt g = sodium mg × 2.5 / 1000 (`saltGramsFromSodiumMg` in `plan_format.dart`). The API, the database, the safety rules and the optimizer still work in sodium mg, so no number or algorithm changed. Meal detail and the dietitian PDF keep the sodium value beside the salt value, because a dietitian reads sodium.
+- The assistant's system prompt asks it to say salt in grams to the user.
+
+### Why not only rename the label
+
+- Sodium and salt are different quantities: 2,000 mg of sodium is 5 g of salt (WHO 2012). Writing «الملح» next to a sodium figure would understate salt by 2.5 times.
+
+### Counts
+
+- Mobile full suite 926 passed (new `salt_format_test.dart`); backend `tests/ai` and lessons 65 passed.
