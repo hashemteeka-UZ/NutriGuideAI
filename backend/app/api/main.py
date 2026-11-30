@@ -13,6 +13,7 @@ from app.api.limiting import limiter, rate_limit_handler
 from app.api.observability import RequestIdMiddleware, configure_logging
 from app.api.routers import (
     account,
+    adaptive,
     adherence,
     ai,
     assistant,
@@ -84,6 +85,7 @@ def create_app() -> FastAPI:
         reference,
         ingredients,
         profile,
+        adaptive,
         meal_prefs,
         meals,
         catalog,

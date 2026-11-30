@@ -5,6 +5,7 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nutriguide/core/api/generated/models/account.dart';
 import 'package:nutriguide/core/api/generated/models/activity_out.dart';
+import 'package:nutriguide/core/api/generated/models/adaptive_suggestion_view.dart';
 import 'package:nutriguide/core/api/generated/models/adherence_range_out.dart';
 import 'package:nutriguide/core/api/generated/models/ai_consent_out.dart';
 import 'package:nutriguide/core/api/generated/models/ai_quota.dart';
@@ -72,6 +73,7 @@ import 'package:nutriguide/core/api/generated/models/token_pair.dart';
 import 'package:nutriguide/core/api/generated/models/traffic_light_basis.dart';
 import 'package:nutriguide/core/api/generated/models/traffic_lights.dart';
 import 'package:nutriguide/core/api/generated/models/transcript_out.dart';
+import 'package:nutriguide/core/api/generated/models/trend_point.dart';
 import 'package:nutriguide/core/api/generated/models/unmet_minimum_out.dart';
 import 'package:nutriguide/core/api/generated/models/vision_item.dart';
 import 'package:nutriguide/core/api/generated/models/water_day.dart';
@@ -112,6 +114,38 @@ void main() {
 }
 ''');
       final model = ActivityOut.fromJson(
+        Map<String, Object?>.from(example as Map<String, dynamic>),
+      );
+      final back = model.toJson();
+      expect(canonicalize(back), canonicalize(example));
+    });
+
+    test('AdaptiveSuggestionView example round-trips', () {
+      final example = jsonDecode(r'''
+{
+  "change_kcal": -150,
+  "current_target_kcal": 1650,
+  "current_tdee_kcal": 2150,
+  "date_from": "2026-11-02",
+  "date_to": "2026-11-29",
+  "estimated_tdee_kcal": 1836,
+  "logged_days": 24,
+  "mean_intake_kcal": 1950,
+  "proposed_target_kcal": 1500,
+  "status": "SUGGEST",
+  "trend": [
+    {
+      "day": "2026-11-20",
+      "trend_kg": 81.62,
+      "weight_kg": 81.4
+    }
+  ],
+  "weight_change_kg": 0.4,
+  "weights": 6,
+  "window_days": 28
+}
+''');
+      final model = AdaptiveSuggestionView.fromJson(
         Map<String, Object?>.from(example as Map<String, dynamic>),
       );
       final back = model.toJson();
@@ -1889,6 +1923,7 @@ void main() {
     "reasons": []
   },
   "target": {
+    "adaptive_offset_kcal": 0,
     "based_on_weight_kg": 82.5,
     "bmr_kcal": 1700,
     "carb_g": 195,
@@ -2537,6 +2572,7 @@ void main() {
     test('Target example round-trips', () {
       final example = jsonDecode(r'''
 {
+  "adaptive_offset_kcal": 0,
   "based_on_weight_kg": 82.5,
   "bmr_kcal": 1700,
   "carb_g": 195,
@@ -2567,6 +2603,7 @@ void main() {
     "reasons": []
   },
   "target": {
+    "adaptive_offset_kcal": 0,
     "based_on_weight_kg": 82.5,
     "bmr_kcal": 1700,
     "carb_g": 195,
@@ -2651,6 +2688,21 @@ void main() {
 }
 ''');
       final model = TranscriptOut.fromJson(
+        Map<String, Object?>.from(example as Map<String, dynamic>),
+      );
+      final back = model.toJson();
+      expect(canonicalize(back), canonicalize(example));
+    });
+
+    test('TrendPoint example round-trips', () {
+      final example = jsonDecode(r'''
+{
+  "day": "2026-11-20",
+  "trend_kg": 81.62,
+  "weight_kg": 81.4
+}
+''');
+      final model = TrendPoint.fromJson(
         Map<String, Object?>.from(example as Map<String, dynamic>),
       );
       final back = model.toJson();

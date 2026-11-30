@@ -16,6 +16,7 @@ from starlette.types import ASGIApp, Receive, Scope, Send
 from app.ai.gateway import AiBlocked, AiBusy, AiDisabled, AiQuotaExceeded, AiUnavailable
 from app.api.observability import API_LOGGER_NAME, request_id_var
 from app.api.schemas.common import ProblemDetail, ValidationIssue
+from app.services.adaptive import NoAdaptiveSuggestionError
 from app.services.ai_access import (
     AiAgeRestrictedError,
     AiConsentRequiredError,
@@ -65,6 +66,7 @@ SERVICE_ERRORS: Mapping[type[Exception], tuple[int, str]] = {
     UserNotEligibleError: (409, "NOT_ELIGIBLE"),
     MissingTargetError: (409, "NO_TARGET"),
     MissingWeightError: (409, "NO_WEIGHT"),
+    NoAdaptiveSuggestionError: (409, "NO_ADAPTIVE_SUGGESTION"),
     ConditionConflictError: (409, "CONDITION_CONFLICT"),
     PlanItemAlreadyLoggedError: (409, "PLAN_ITEM_ALREADY_LOGGED"),
     ClientUuidConflictError: (409, "CLIENT_UUID_CONFLICT"),
@@ -178,6 +180,7 @@ PLANNED_ERROR_CODES: Final[tuple[str, ...]] = (
     "LOG_NOT_FOUND",
     "MEAL_NOT_FOUND",
     "NOT_ELIGIBLE",
+    "NO_ADAPTIVE_SUGGESTION",
     "NO_FEASIBLE_PLAN",
     "NO_TARGET",
     "NO_WEIGHT",

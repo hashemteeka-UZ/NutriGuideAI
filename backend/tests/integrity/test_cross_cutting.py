@@ -64,6 +64,8 @@ DOCUMENTED_DEFAULTS: dict[tuple[str, str], object] = {
     ("user_interactions", "context"): {},
     ("nutrients", "is_mandatory"): False,
     ("product_cache", "is_drink"): False,
+    ("user_targets", "adaptive_offset_kcal"): 0,
+    ("user_profiles", "ramadan_mode"): False,
 }
 
 TIMESTAMP_DEFAULT_COLUMNS = (
@@ -87,7 +89,7 @@ def _orm_not_null_without_default() -> list[tuple[str, str]]:
 
 def test_check_registry_covers_every_pg_check(integrity_conn: Connection) -> None:
     assert pg_check_names(integrity_conn) == set(CHECK_CASES)
-    assert len(CHECK_CASES) == 101
+    assert len(CHECK_CASES) == 102
 
 
 @pytest.mark.parametrize("name", sorted(CHECK_CASES))

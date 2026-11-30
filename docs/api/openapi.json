@@ -188,6 +188,162 @@
         "title": "ActivityPut",
         "type": "object"
       },
+      "AdaptiveSuggestionView": {
+        "description": "SUGGEST carries proposed_target_kcal; every other status leaves the target as it is.",
+        "example": {
+          "change_kcal": -150,
+          "current_target_kcal": 1650,
+          "current_tdee_kcal": 2150,
+          "date_from": "2026-11-02",
+          "date_to": "2026-11-29",
+          "estimated_tdee_kcal": 1836,
+          "logged_days": 24,
+          "mean_intake_kcal": 1950,
+          "proposed_target_kcal": 1500,
+          "status": "SUGGEST",
+          "trend": [
+            {
+              "day": "2026-11-20",
+              "trend_kg": 81.62,
+              "weight_kg": 81.4
+            }
+          ],
+          "weight_change_kg": 0.4,
+          "weights": 6,
+          "window_days": 28
+        },
+        "properties": {
+          "change_kcal": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Change Kcal"
+          },
+          "current_target_kcal": {
+            "title": "Current Target Kcal",
+            "type": "integer"
+          },
+          "current_tdee_kcal": {
+            "title": "Current Tdee Kcal",
+            "type": "integer"
+          },
+          "date_from": {
+            "format": "date",
+            "title": "Date From",
+            "type": "string"
+          },
+          "date_to": {
+            "format": "date",
+            "title": "Date To",
+            "type": "string"
+          },
+          "estimated_tdee_kcal": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimated Tdee Kcal"
+          },
+          "logged_days": {
+            "title": "Logged Days",
+            "type": "integer"
+          },
+          "mean_intake_kcal": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mean Intake Kcal"
+          },
+          "next_possible_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Possible On"
+          },
+          "proposed_target_kcal": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Proposed Target Kcal"
+          },
+          "status": {
+            "enum": [
+              "INSUFFICIENT_DATA",
+              "UNRELIABLE",
+              "NO_CHANGE",
+              "COOLDOWN",
+              "AT_LIMIT",
+              "SUGGEST"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "trend": {
+            "items": {
+              "$ref": "#/components/schemas/TrendPoint"
+            },
+            "title": "Trend",
+            "type": "array"
+          },
+          "weight_change_kg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weight Change Kg"
+          },
+          "weights": {
+            "title": "Weights",
+            "type": "integer"
+          },
+          "window_days": {
+            "title": "Window Days",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "status",
+          "date_from",
+          "date_to",
+          "window_days",
+          "logged_days",
+          "weights",
+          "trend",
+          "current_tdee_kcal",
+          "current_target_kcal"
+        ],
+        "title": "AdaptiveSuggestionView",
+        "type": "object"
+      },
       "AdherenceRangeOut": {
         "example": {
           "days": [
@@ -5185,6 +5341,7 @@
             "reasons": []
           },
           "target": {
+            "adaptive_offset_kcal": 0,
             "based_on_weight_kg": 82.5,
             "bmr_kcal": 1700,
             "carb_g": 195,
@@ -7078,6 +7235,7 @@
       },
       "Target": {
         "example": {
+          "adaptive_offset_kcal": 0,
           "based_on_weight_kg": 82.5,
           "bmr_kcal": 1700,
           "carb_g": 195,
@@ -7093,6 +7251,11 @@
           "was_floor_applied": false
         },
         "properties": {
+          "adaptive_offset_kcal": {
+            "default": 0,
+            "title": "Adaptive Offset Kcal",
+            "type": "integer"
+          },
           "based_on_weight_kg": {
             "title": "Based On Weight Kg",
             "type": "number"
@@ -7170,7 +7333,8 @@
           "WEIGHT_UPDATE",
           "GOAL_CHANGE",
           "PROFILE_CHANGE",
-          "FORMULA_CHANGE"
+          "FORMULA_CHANGE",
+          "ADAPTIVE"
         ],
         "title": "TargetReason",
         "type": "string"
@@ -7182,6 +7346,7 @@
             "reasons": []
           },
           "target": {
+            "adaptive_offset_kcal": 0,
             "based_on_weight_kg": 82.5,
             "bmr_kcal": 1700,
             "carb_g": 195,
@@ -7386,6 +7551,41 @@
           "text"
         ],
         "title": "TranscriptOut",
+        "type": "object"
+      },
+      "TrendPoint": {
+        "example": {
+          "day": "2026-11-20",
+          "trend_kg": 81.62,
+          "weight_kg": 81.4
+        },
+        "properties": {
+          "day": {
+            "format": "date",
+            "title": "Day",
+            "type": "string"
+          },
+          "trend_kg": {
+            "title": "Trend Kg",
+            "type": "number"
+          },
+          "weight_kg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weight Kg"
+          }
+        },
+        "required": [
+          "day",
+          "trend_kg"
+        ],
+        "title": "TrendPoint",
         "type": "object"
       },
       "UnmetMinimumOut": {
@@ -9852,6 +10052,100 @@
           }
         ],
         "summary": "Get Targets",
+        "tags": [
+          "profile"
+        ]
+      }
+    },
+    "/api/v1/me/targets/adaptive-suggestion": {
+      "get": {
+        "description": "Estimated maintenance energy from the last 28 days (logged intake and weights) and, when it differs from the current TDEE by more than 100 kcal, a change of at most 150 kcal. Nothing is changed by this call.\nError codes: UNAUTHORIZED, PROFILE_NOT_FOUND, NO_TARGET, NOT_ELIGIBLE",
+        "operationId": "get_adaptive_suggestion",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdaptiveSuggestionView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Validation error"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Problem"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Adaptive Suggestion",
+        "tags": [
+          "profile"
+        ]
+      }
+    },
+    "/api/v1/me/targets/adaptive-suggestion/accept": {
+      "post": {
+        "description": "Apply the current suggestion, recomputed on the server, as a new target with reason ADAPTIVE. NO_ADAPTIVE_SUGGESTION when the status is not SUGGEST.\nError codes: UNAUTHORIZED, PROFILE_NOT_FOUND, NO_TARGET, NOT_ELIGIBLE, NO_WEIGHT, NO_ADAPTIVE_SUGGESTION",
+        "operationId": "accept_adaptive_suggestion",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Target"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Validation error"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Problem"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Accept Adaptive Suggestion",
         "tags": [
           "profile"
         ]

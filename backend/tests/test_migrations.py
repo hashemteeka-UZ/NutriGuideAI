@@ -74,6 +74,10 @@ MIGRATION_0007_TABLES = {
 MIGRATION_0008_TABLES = {
     "assistant_feedback",
 }
+MIGRATION_0009_COLUMNS = {
+    ("user_targets", "adaptive_offset_kcal"),
+    ("user_profiles", "ramadan_mode"),
+}
 
 
 def _alembic_config(conn: Connection) -> Config:
@@ -148,7 +152,7 @@ def test_round_trip_upgrade_downgrade_upgrade(migration_db: Engine) -> None:
     script = ScriptDirectory.from_config(Config(ALEMBIC_INI))
     head = script.get_current_head()
     revisions = [rev.revision for rev in reversed(list(script.walk_revisions()))]
-    assert revisions == ["0001", "0002", "0003", "0004", "0005", "0006", "0007", "0008"]
+    assert revisions == ["0001", "0002", "0003", "0004", "0005", "0006", "0007", "0008", "0009"]
     assert revisions[-1] == head
 
     for revision in revisions:
@@ -163,10 +167,13 @@ def test_round_trip_upgrade_downgrade_upgrade(migration_db: Engine) -> None:
     assert ("user_profiles", "physiological_status") not in _columns(migration_db)
     assert _columns(migration_db) >= MIGRATION_0007_COLUMNS
     assert _tables(migration_db) >= MIGRATION_0007_TABLES | MIGRATION_0008_TABLES
+    assert _columns(migration_db) >= MIGRATION_0009_COLUMNS
 
     for revision in reversed(revisions[:-1]):
         _downgrade(migration_db, revision)
         assert _current_revision(migration_db) == revision
+        if revision == "0008":
+            assert not MIGRATION_0009_COLUMNS & _columns(migration_db)
         if revision == "0007":
             assert not MIGRATION_0008_TABLES & _tables(migration_db)
         if revision == "0006":

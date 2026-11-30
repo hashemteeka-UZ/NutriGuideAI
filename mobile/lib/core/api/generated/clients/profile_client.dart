@@ -5,8 +5,10 @@
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 
+import '../models/adaptive_suggestion_view.dart';
 import '../models/profile_state.dart';
 import '../models/profile_update.dart';
+import '../models/target.dart';
 import '../models/targets_view.dart';
 
 part 'profile_client.g.dart';
@@ -37,4 +39,18 @@ abstract class ProfileClient {
   /// Error codes: UNAUTHORIZED, PROFILE_NOT_FOUND.
   @GET('/api/v1/me/targets')
   Future<TargetsView> getTargets();
+
+  /// Get Adaptive Suggestion.
+  ///
+  /// Estimated maintenance energy from the last 28 days (logged intake and weights) and, when it differs from the current TDEE by more than 100 kcal, a change of at most 150 kcal. Nothing is changed by this call.
+  /// Error codes: UNAUTHORIZED, PROFILE_NOT_FOUND, NO_TARGET, NOT_ELIGIBLE.
+  @GET('/api/v1/me/targets/adaptive-suggestion')
+  Future<AdaptiveSuggestionView> getAdaptiveSuggestion();
+
+  /// Accept Adaptive Suggestion.
+  ///
+  /// Apply the current suggestion, recomputed on the server, as a new target with reason ADAPTIVE. NO_ADAPTIVE_SUGGESTION when the status is not SUGGEST.
+  /// Error codes: UNAUTHORIZED, PROFILE_NOT_FOUND, NO_TARGET, NOT_ELIGIBLE, NO_WEIGHT, NO_ADAPTIVE_SUGGESTION.
+  @POST('/api/v1/me/targets/adaptive-suggestion/accept')
+  Future<Target> acceptAdaptiveSuggestion();
 }

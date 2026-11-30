@@ -374,6 +374,11 @@ CHECK_CASES: dict[str, CheckCase] = {
             "valid_to": datetime(2026, 1, 1, tzinfo=UTC),
         },
     ),
+    "ck_user_targets_adaptive_offset_range": CheckCase(
+        table="user_targets",
+        positive={"adaptive_offset_kcal": -500},
+        negative={"adaptive_offset_kcal": 501},
+    ),
     "ck_user_targets_values_positive": CheckCase(
         table="user_targets",
         positive={"bmr_kcal": 0.001},

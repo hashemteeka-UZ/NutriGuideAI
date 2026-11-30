@@ -253,3 +253,24 @@ def test_profile_values_are_not_logged(client: TestClient, integrity_conn: Conne
     rendered = "\n".join(f"{record.getMessage()} {record.__dict__}" for record in records)
     for secret in ("181.25", "93.75", "1984-11-03", "America/Adak", "1875", PASSWORD):
         assert secret not in rendered
+
+
+def test_adaptive_suggestion_reads_and_refuses_accept_without_data(
+    client: TestClient, integrity_conn: Connection
+) -> None:
+    _catalog(integrity_conn)
+    headers = _register(client)
+    assert client.put("/api/v1/me/profile", json=_body(), headers=headers).status_code == 200
+
+    response = client.get("/api/v1/me/targets/adaptive-suggestion", headers=headers)
+    assert response.status_code == 200, response.text
+    body = response.json()
+    assert body["status"] == "INSUFFICIENT_DATA"
+    assert body["proposed_target_kcal"] is None
+    assert body["trend"] == []  # the only weight is today; the window ends yesterday
+
+    accept = client.post("/api/v1/me/targets/adaptive-suggestion/accept", headers=headers)
+    assert accept.status_code == 409
+    assert accept.json()["code"] == "NO_ADAPTIVE_SUGGESTION"
+    target = client.get("/api/v1/me/targets", headers=headers).json()["target"]
+    assert (target["reason"], target["adaptive_offset_kcal"]) == ("INITIAL", 0)

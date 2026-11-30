@@ -30,6 +30,7 @@ TARGET_EXAMPLE = {
     "fat_g": 60,
     "fiber_g": 30,
     "was_floor_applied": False,
+    "adaptive_offset_kcal": 0,
 }
 
 SCREENING_EXAMPLE = {"eligible": True, "reasons": []}
@@ -174,6 +175,7 @@ class Target(BaseModel):
     fat_g: float
     fiber_g: int
     was_floor_applied: bool
+    adaptive_offset_kcal: int = 0
 
     model_config = with_example(TARGET_EXAMPLE)
 

@@ -87,8 +87,10 @@ def _input(body: ProfileUpdate) -> ProfileInput:
 
 
 def _target(target: UserTarget | None) -> Target | None:
-    if target is None:
-        return None
+    return None if target is None else target_view(target)
+
+
+def target_view(target: UserTarget) -> Target:
     kcal = to_decimal(target.target_kcal)
     return Target(
         target_id=target.target_id,
@@ -104,6 +106,7 @@ def _target(target: UserTarget | None) -> Target | None:
         fat_g=_amount(target.target_fat_g),
         fiber_g=fiber_target_g(kcal),
         was_floor_applied=target.was_floor_applied,
+        adaptive_offset_kcal=target.adaptive_offset_kcal,
     )
 
 

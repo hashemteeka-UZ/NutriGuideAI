@@ -111,6 +111,7 @@ class TargetReason(StrEnum):
     GOAL_CHANGE = "GOAL_CHANGE"
     PROFILE_CHANGE = "PROFILE_CHANGE"
     FORMULA_CHANGE = "FORMULA_CHANGE"
+    ADAPTIVE = "ADAPTIVE"
 
 
 SERVINGS_MULTIPLIER_STEPS = (0.5, 1.0, 1.5, 2.0)
@@ -161,6 +162,10 @@ class UserProfile(Base):
     sleep_time: Mapped[time] = mapped_column(Time, nullable=False, server_default="23:00:00")
     # v2 (0007): one-time consent to the Gemini-backed features; NULL = not given.
     ai_consent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    # v2 Ramadan mode (0009): the planner uses the Ramadan slot template.
+    ramadan_mode: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, server_default=false(), default=False
+    )
     created_at: Mapped[datetime] = created_at_column()
     updated_at: Mapped[datetime] = updated_at_column()
 
@@ -390,6 +395,7 @@ class UserTarget(Base):
             name="values_positive",
         ),
         enum_check("reason", TargetReason, name="reason_valid"),
+        CheckConstraint("adaptive_offset_kcal BETWEEN -500 AND 500", name="adaptive_offset_range"),
         Index(None, "user_id", unique=True, postgresql_where=text("valid_to IS NULL")),
         Index(None, "user_id", "valid_from"),
     )
@@ -408,6 +414,10 @@ class UserTarget(Base):
     formula_version: Mapped[str] = mapped_column(String, nullable=False)
     reason: Mapped[str] = mapped_column(String, nullable=False)
     was_floor_applied: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    # v2 adaptive calories (0009): approved correction to the formula TDEE.
+    adaptive_offset_kcal: Mapped[int] = mapped_column(
+        Integer, nullable=False, server_default=text("0"), default=0
+    )
     created_at: Mapped[datetime] = created_at_column()
 
 

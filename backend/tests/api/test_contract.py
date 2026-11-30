@@ -126,6 +126,8 @@ _CALLS: dict[str, tuple[dict[str, Any] | None, dict[str, str] | None]] = {
     ),
     "submit_feedback": ({"message_id": "m1", "rating": "up"}, None),
     "transcribe": (None, None),
+    "get_adaptive_suggestion": (None, None),
+    "accept_adaptive_suggestion": (None, None),
 }
 
 _PUBLIC = {
@@ -155,6 +157,7 @@ _SCHEMA_MODULES = (
     "account",
     "reference",
     "profile",
+    "adaptive",
     "meal_prefs",
     "meals",
     "plans",
@@ -200,6 +203,8 @@ _LIVE = {
     "list_consumption_logs",
     "correct_consumption_log",
     "delete_consumption_log",
+    "get_adaptive_suggestion",
+    "accept_adaptive_suggestion",
     "put_weight",
     "list_weights",
     "put_activity",
@@ -266,6 +271,8 @@ def test_paths_are_exactly_the_contract() -> None:
         ("GET", "/api/v1/me/profile"),
         ("PUT", "/api/v1/me/profile"),
         ("GET", "/api/v1/me/targets"),
+        ("GET", "/api/v1/me/targets/adaptive-suggestion"),
+        ("POST", "/api/v1/me/targets/adaptive-suggestion/accept"),
         ("GET", "/api/v1/me/meal-prefs"),
         ("PUT", "/api/v1/me/meal-prefs/{meal_id}"),
         ("DELETE", "/api/v1/me/meal-prefs/{meal_id}"),

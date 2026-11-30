@@ -16,6 +16,8 @@ enum TargetReason {
   profileChange('PROFILE_CHANGE'),
   @JsonValue('FORMULA_CHANGE')
   formulaChange('FORMULA_CHANGE'),
+  @JsonValue('ADAPTIVE')
+  adaptive('ADAPTIVE'),
   /// Default value for all unparsed values, allows backward compatibility when adding new values on the backend.
   $unknown(null);
 
