@@ -79,14 +79,14 @@
     - text_ar: توصي منظمة الصحة العالمية البالغين بأقل من 2 غرام صوديوم في اليوم، أي أقل من 5 غرام ملح.
       text_en: WHO recommends less than 2 g of sodium a day for adults, which is less than 5 g of salt.
       icon: salt
-    - text_ar: والإرشادات الغذائية الأمريكية 2020–2025 توصي بأقل من 2,300 mg صوديوم في اليوم.
-      text_en: The Dietary Guidelines for Americans 2020–2025 recommend less than 2,300 mg of sodium a day.
+    - text_ar: والإرشادات الغذائية الأمريكية 2020–2025 توصي بأقل من 2,300 mg صوديوم في اليوم، أي حوالي 5.8 غرام ملح.
+      text_en: The Dietary Guidelines for Americans 2020–2025 recommend less than 2,300 mg of sodium a day, about 5.8 g of salt.
       icon: clipboard
-    - text_ar: الصوديوم مكتوب على الملصق الغذائي للمنتجات؛ امسح الباركود في التطبيق لتعرف كم في الحصة.
-      text_en: Sodium is printed on the nutrition label; scan the barcode in the app to see how much a serving has.
+    - text_ar: الملصق الغذائي يكتب الملح بالغرام أو الصوديوم بالملليغرام؛ امسح الباركود في التطبيق ليعرض لك الملح في الحصة.
+      text_en: Nutrition labels give salt in grams or sodium in milligrams; scan the barcode in the app to see the salt in a serving.
       icon: magnifying-glass-tilted-left
-  takeaway_ar: اجعل صوديوم اليوم أقل من 2,000 mg، والتطبيق يجمعه لك من وجباتك المسجلة.
-  takeaway_en: Keep today's sodium under 2,000 mg; the app adds it up from your logged meals.
+  takeaway_ar: اجعل ملح اليوم أقل من 5 غرام، والتطبيق يجمعه لك من وجباتك المسجلة.
+  takeaway_en: Keep today's salt under 5 g; the app adds it up from your logged meals.
   quiz:
     question_ar: كم غرام ملح يقابل حد الصوديوم عند منظمة الصحة العالمية؟
     question_en: How many grams of salt match the WHO sodium limit?
@@ -148,8 +148,8 @@
     - text_ar: خطة DASH من المعهد الأمريكي NHLBI تركّز على الخضار والفواكه والحبوب الكاملة والألبان قليلة الدسم.
       text_en: The NHLBI DASH eating plan emphasises vegetables, fruits, whole grains and low-fat dairy.
       icon: leafy-green
-    - text_ar: وتضع الصوديوم عند 2,300 mg في اليوم، مع مستوى أقل هو 1,500 mg.
-      text_en: It sets sodium at 2,300 mg a day, with a lower level of 1,500 mg.
+    - text_ar: وتضع الصوديوم عند 2,300 mg في اليوم (حوالي 5.8 غرام ملح)، مع مستوى أقل هو 1,500 mg (حوالي 3.8 غرام ملح).
+      text_en: It sets sodium at 2,300 mg a day (about 5.8 g of salt), with a lower level of 1,500 mg (about 3.8 g of salt).
       icon: salt
     - text_ar: وجبات خطتك اليومية مختارة ضمن حدود حالتك، وتسجيلها كلها يُظهر لك يومك الحقيقي.
       text_en: The meals in your daily plan are chosen within your condition's limits, and logging all of them shows your real day.
@@ -157,13 +157,13 @@
   takeaway_ar: اجعل نصف طبقك خضارًا وفاكهة، والباقي حبوبًا كاملة وبروتينًا.
   takeaway_en: Fill half your plate with vegetables and fruit, the rest with whole grains and protein.
   quiz:
-    question_ar: ما المستوى الأقل للصوديوم في خطة DASH؟
-    question_en: What is the lower sodium level in the DASH plan?
-    options_ar: ["1,500 mg", "2,300 mg", "3,000 mg"]
-    options_en: ["1,500 mg", "2,300 mg", "3,000 mg"]
+    question_ar: كم غرام ملح تقريبًا في المستوى الأقل لخطة DASH؟
+    question_en: About how many grams of salt is the lower DASH level?
+    options_ar: ["حوالي 3.8 غرام", "حوالي 5.8 غرام", "حوالي 7.5 غرام"]
+    options_en: ["About 3.8 g", "About 5.8 g", "About 7.5 g"]
     correct: 0
-    explain_ar: خطة DASH تضع 2,300 mg، ومستوى أقل هو 1,500 mg.
-    explain_en: DASH sets 2,300 mg, with a lower level of 1,500 mg.
+    explain_ar: المستوى الأقل 1,500 mg صوديوم، أي حوالي 3.8 غرام ملح (الصوديوم × 2.5).
+    explain_en: The lower level is 1,500 mg of sodium, about 3.8 g of salt (sodium x 2.5).
   task:
     type: LOG_ALL_MEALS
     params: {}
@@ -241,28 +241,28 @@
 - id: gen_sodium_label
   track: GENERAL
   order: 2
-  title_ar: اقرأ الصوديوم على الملصق
-  title_en: Read sodium on the label
+  title_ar: اقرأ الملح على الملصق
+  title_en: Read salt on the label
   cards:
-    - text_ar: توصي الإرشادات الغذائية الأمريكية 2020–2025 بأقل من 2,300 mg صوديوم في اليوم.
-      text_en: The Dietary Guidelines for Americans 2020–2025 recommend less than 2,300 mg of sodium a day.
+    - text_ar: توصي الإرشادات الغذائية الأمريكية 2020–2025 بأقل من 2,300 mg صوديوم في اليوم، أي حوالي 5.8 غرام ملح.
+      text_en: The Dietary Guidelines for Americans 2020–2025 recommend less than 2,300 mg of sodium a day, about 5.8 g of salt.
       icon: salt
-    - text_ar: الملصق الغذائي يذكر الصوديوم لكل حصة؛ قارن المنتجات المتشابهة واختر الأقل.
-      text_en: The nutrition label lists sodium per serving; compare similar products and pick the lower one.
+    - text_ar: إذا كتب الملصق الصوديوم بالملليغرام فاضربه في 2.5 لتعرف الملح؛ قارن المنتجات المتشابهة واختر الأقل.
+      text_en: If the label gives sodium in milligrams, multiply by 2.5 to get salt; compare similar products and pick the lower one.
       icon: magnifying-glass-tilted-left
     - text_ar: ماسح الباركود في التطبيق يقرأ الملصق ويضيف المنتج إلى يومك.
       text_en: The barcode scanner in the app reads the label and adds the product to your day.
       icon: shopping-cart
-  takeaway_ar: سجّل وجبات اليوم ليجمع التطبيق صوديومك ويقارنه بالحد.
-  takeaway_en: Log today's meals so the app can add up your sodium and compare it with the limit.
+  takeaway_ar: سجّل وجبات اليوم ليجمع التطبيق ملحك ويقارنه بالحد.
+  takeaway_en: Log today's meals so the app can add up your salt and compare it with the limit.
   quiz:
-    question_ar: ما حد الصوديوم اليومي في الإرشادات الأمريكية؟
-    question_en: What daily sodium limit do the US guidelines set?
-    options_ar: ["أقل من 1,000 mg", "أقل من 2,300 mg", "أقل من 5,000 mg"]
-    options_en: ["Less than 1,000 mg", "Less than 2,300 mg", "Less than 5,000 mg"]
+    question_ar: ملصق يكتب 400 mg صوديوم في الحصة. كم ملحًا فيها تقريبًا؟
+    question_en: A label says 400 mg of sodium per serving. About how much salt is that?
+    options_ar: ["0.4 غرام", "1 غرام", "4 غرام"]
+    options_en: ["0.4 g", "1 g", "4 g"]
     correct: 1
-    explain_ar: الإرشادات الأمريكية 2020–2025 توصي بأقل من 2,300 mg في اليوم.
-    explain_en: The 2020–2025 US guidelines recommend less than 2,300 mg a day.
+    explain_ar: 400 mg صوديوم × 2.5 = 1,000 mg، أي 1 غرام ملح.
+    explain_en: 400 mg of sodium x 2.5 = 1,000 mg, which is 1 g of salt.
   task:
     type: SODIUM_UNDER
     params: {max_mg: 2300}

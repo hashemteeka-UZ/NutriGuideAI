@@ -256,6 +256,17 @@ Future<Uint8List> buildReportPdf({
                 '',
                 '',
               ],
+              nutrientRow(
+                l10n.reportSalt,
+                NutrientMean(
+                  mean: report.sodium.mean == null
+                      ? null
+                      : report.sodium.mean! * 2.5 / 1000,
+                  known: report.sodium.known,
+                  unknown: report.sodium.unknown,
+                ),
+                1,
+              ),
               nutrientRow(l10n.reportSodium, report.sodium, 0),
               nutrientRow(l10n.reportSugars, report.sugars, 1),
               nutrientRow(l10n.reportSatFat, report.saturatedFat, 1),

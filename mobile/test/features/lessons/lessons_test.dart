@@ -124,7 +124,7 @@ void main() {
     await tester.tap(find.byKey(const Key('lesson-next')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('lesson-task')), findsOneWidget);
-    expect(find.textContaining('2,000'), findsOneWidget);
+    expect(find.textContaining('5\u2069 غ'), findsOneWidget);
   });
 
   testWidgets('a wrong answer says the lesson comes back', (
@@ -164,7 +164,7 @@ void main() {
       LessonToday(reason: 'NEXT', lesson: _lesson()),
     );
     expect(find.text('مهمة اليوم'), findsOneWidget);
-    expect(find.textContaining('2,000'), findsOneWidget);
+    expect(find.textContaining('5\u2069 غ'), findsOneWidget);
     expect(find.byIcon(Icons.check_circle_rounded), findsNothing);
   });
 

@@ -404,9 +404,19 @@ class _Cards extends StatelessWidget {
         body: missed != null
             ? l10n.mostMissedBody(
                 formatWhole(context, missed.days),
-                formatWhole(context, missed.averageMinimum),
+                nutrientAmountText(
+                  context,
+                  l10n,
+                  missed.nutrient,
+                  missed.averageMinimum,
+                ),
                 nutrientName(l10n, missed.nutrient),
-                formatWhole(context, missed.averageTotal),
+                nutrientAmountText(
+                  context,
+                  l10n,
+                  missed.nutrient,
+                  missed.averageTotal,
+                ),
               )
             // «Nothing missing, nice!» only after a full day: a partly
             // logged day has no gaps to judge yet, so it must not praise.
@@ -955,9 +965,16 @@ class _ExceededCard extends StatelessWidget {
           for (final limit in summary.limits)
             Text(
               l10n.exceededLine(
-                formatWhole(context, limit.limit),
+                nutrientAmountText(context, l10n, limit.nutrient, limit.limit),
                 nutrientName(l10n, limit.nutrient),
-                limit.total == null ? '—' : formatWhole(context, limit.total!),
+                limit.total == null
+                    ? '—'
+                    : nutrientAmountText(
+                        context,
+                        l10n,
+                        limit.nutrient,
+                        limit.total!,
+                      ),
               ),
             ),
         ],

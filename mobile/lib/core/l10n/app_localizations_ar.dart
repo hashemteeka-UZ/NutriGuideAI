@@ -859,7 +859,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mealMacroKcal => 'سعرة';
 
   @override
-  String get mealSodium => 'الصوديوم (الملح)';
+  String get mealSodium => 'الملح';
 
   @override
   String get mealSaturatedFat => 'الدهون المشبعة';
@@ -941,7 +941,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get nutrientCholesterol => 'كوليسترول';
 
   @override
-  String get nutrientSodium => 'صوديوم';
+  String get nutrientSodium => 'الملح';
 
   @override
   String get nutrientPotassium => 'بوتاسيوم';
@@ -2541,7 +2541,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get chartDiastolic => 'الانبساطي';
 
   @override
-  String get chartSodium => 'الصوديوم اليومي';
+  String get chartSodium => 'الملح اليومي';
 
   @override
   String get chartCarbs => 'الكربوهيدرات اليومية';
@@ -2572,7 +2572,7 @@ class AppLocalizationsAr extends AppLocalizations {
     String within,
     String withinN,
   ) {
-    return 'في الأيام التي تلت تجاوز الصوديوم حدّك ($limit ملغ) كان متوسط ضغطك الانقباضي صباحًا $over، مقابل $within بعد الأيام الأخرى (عدد القراءات $overN و$withinN).';
+    return 'في الأيام التي تلت تجاوز الملح حدّك ($limit غ) كان متوسط ضغطك الانقباضي صباحًا $over، مقابل $within بعد الأيام الأخرى (عدد القراءات $overN و$withinN).';
   }
 
   @override
@@ -3023,7 +3023,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get assistantChipReading => 'كيف قراءتي الأخيرة؟';
 
   @override
-  String get assistantChipSodium => 'كم الصوديوم المسموح؟';
+  String get assistantChipSodium => 'كم الملح المسموح في اليوم؟';
 
   @override
   String get assistantAskMeal => 'اسأل عن هذه الوجبة';
@@ -3302,7 +3302,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ramadanIntro =>
-      'عند التفعيل تُبنى خطط الأيام القادمة على وجبتين: السحور (40٪ من سعرات اليوم) والإفطار (45٪)، مع وجبة خفيفة واحدة بينهما (15٪). يبقى هدف اليوم وحدود الصوديوم والسكر والدهون كما هي.';
+      'عند التفعيل تُبنى خطط الأيام القادمة على وجبتين: السحور (40٪ من سعرات اليوم) والإفطار (45٪)، مع وجبة خفيفة واحدة بينهما (15٪). يبقى هدف اليوم وحدود الملح والسكر والدهون كما هي.';
 
   @override
   String get ramadanSwitch => 'تفعيل وضع رمضان';
@@ -3360,7 +3360,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String lessonTaskSodium(Object mg) {
-    return 'اجعل صوديوم اليوم أقل من $mg mg';
+    return 'اجعل ملح اليوم أقل من $mg غ';
   }
 
   @override
@@ -3535,4 +3535,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get undoAction => 'تراجع';
+
+  @override
+  String saltGrams(String grams) {
+    return '$grams غ';
+  }
+
+  @override
+  String saltWithSodium(String grams, String mg) {
+    return '$grams غ ملح · $mg ملغ صوديوم';
+  }
+
+  @override
+  String get reportSalt => 'الملح (غ)';
 }

@@ -1499,7 +1499,7 @@ abstract class AppLocalizations {
   /// No description provided for @mealSodium.
   ///
   /// In ar, this message translates to:
-  /// **'الصوديوم (الملح)'**
+  /// **'الملح'**
   String get mealSodium;
 
   /// No description provided for @mealSaturatedFat.
@@ -1661,7 +1661,7 @@ abstract class AppLocalizations {
   /// No description provided for @nutrientSodium.
   ///
   /// In ar, this message translates to:
-  /// **'صوديوم'**
+  /// **'الملح'**
   String get nutrientSodium;
 
   /// No description provided for @nutrientPotassium.
@@ -4492,7 +4492,7 @@ abstract class AppLocalizations {
   /// No description provided for @chartSodium.
   ///
   /// In ar, this message translates to:
-  /// **'الصوديوم اليومي'**
+  /// **'الملح اليومي'**
   String get chartSodium;
 
   /// No description provided for @chartCarbs.
@@ -4534,7 +4534,7 @@ abstract class AppLocalizations {
   /// No description provided for @insightsBp.
   ///
   /// In ar, this message translates to:
-  /// **'في الأيام التي تلت تجاوز الصوديوم حدّك ({limit} ملغ) كان متوسط ضغطك الانقباضي صباحًا {over}، مقابل {within} بعد الأيام الأخرى (عدد القراءات {overN} و{withinN}).'**
+  /// **'في الأيام التي تلت تجاوز الملح حدّك ({limit} غ) كان متوسط ضغطك الانقباضي صباحًا {over}، مقابل {within} بعد الأيام الأخرى (عدد القراءات {overN} و{withinN}).'**
   String insightsBp(
     String limit,
     String over,
@@ -5380,7 +5380,7 @@ abstract class AppLocalizations {
   /// No description provided for @assistantChipSodium.
   ///
   /// In ar, this message translates to:
-  /// **'كم الصوديوم المسموح؟'**
+  /// **'كم الملح المسموح في اليوم؟'**
   String get assistantChipSodium;
 
   /// No description provided for @assistantAskMeal.
@@ -5823,7 +5823,7 @@ abstract class AppLocalizations {
   /// No description provided for @ramadanIntro.
   ///
   /// In ar, this message translates to:
-  /// **'عند التفعيل تُبنى خطط الأيام القادمة على وجبتين: السحور (40٪ من سعرات اليوم) والإفطار (45٪)، مع وجبة خفيفة واحدة بينهما (15٪). يبقى هدف اليوم وحدود الصوديوم والسكر والدهون كما هي.'**
+  /// **'عند التفعيل تُبنى خطط الأيام القادمة على وجبتين: السحور (40٪ من سعرات اليوم) والإفطار (45٪)، مع وجبة خفيفة واحدة بينهما (15٪). يبقى هدف اليوم وحدود الملح والسكر والدهون كما هي.'**
   String get ramadanIntro;
 
   /// No description provided for @ramadanSwitch.
@@ -5925,7 +5925,7 @@ abstract class AppLocalizations {
   /// No description provided for @lessonTaskSodium.
   ///
   /// In ar, this message translates to:
-  /// **'اجعل صوديوم اليوم أقل من {mg} mg'**
+  /// **'اجعل ملح اليوم أقل من {mg} غ'**
   String lessonTaskSodium(Object mg);
 
   /// No description provided for @lessonTaskAllMeals.
@@ -6245,6 +6245,24 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تراجع'**
   String get undoAction;
+
+  /// No description provided for @saltGrams.
+  ///
+  /// In ar, this message translates to:
+  /// **'{grams} غ'**
+  String saltGrams(String grams);
+
+  /// No description provided for @saltWithSodium.
+  ///
+  /// In ar, this message translates to:
+  /// **'{grams} غ ملح · {mg} ملغ صوديوم'**
+  String saltWithSodium(String grams, String mg);
+
+  /// No description provided for @reportSalt.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملح (غ)'**
+  String get reportSalt;
 }
 
 class _AppLocalizationsDelegate

@@ -17,6 +17,32 @@ String formatFixed(BuildContext context, num value, int digits) {
   ).format(value);
 }
 
+/// People know sodium as salt, so the app shows salt in grams. The data and
+/// every limit stay in sodium mg; salt (g) = sodium (mg) x 2.5 / 1000, the
+/// WHO conversion (2 g sodium = 5 g salt).
+const double saltPerSodium = 2.5;
+
+double saltGramsFromSodiumMg(num sodiumMg) => sodiumMg * saltPerSodium / 1000;
+
+/// Salt grams with one decimal, from sodium mg.
+String formatSaltGrams(BuildContext context, num sodiumMg) {
+  return formatFixed(context, saltGramsFromSodiumMg(sodiumMg), 1);
+}
+
+/// A nutrient amount as the user reads it: sodium becomes «x.x g» of salt,
+/// the rest stay whole numbers in their own unit.
+String nutrientAmountText(
+  BuildContext context,
+  AppLocalizations l10n,
+  String code,
+  num value,
+) {
+  if (code == 'sodium') {
+    return l10n.saltGrams(formatSaltGrams(context, value));
+  }
+  return formatWhole(context, value);
+}
+
 String formatHm(BuildContext context, String hhmm) {
   final parts = hhmm.split(':');
   if (parts.length < 2) {

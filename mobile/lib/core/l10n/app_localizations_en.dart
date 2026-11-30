@@ -865,7 +865,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mealMacroKcal => 'kcal';
 
   @override
-  String get mealSodium => 'Sodium (salt)';
+  String get mealSodium => 'Salt';
 
   @override
   String get mealSaturatedFat => 'Saturated fat';
@@ -947,7 +947,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nutrientCholesterol => 'Cholesterol';
 
   @override
-  String get nutrientSodium => 'Sodium';
+  String get nutrientSodium => 'Salt';
 
   @override
   String get nutrientPotassium => 'Potassium';
@@ -2553,7 +2553,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chartDiastolic => 'Diastolic';
 
   @override
-  String get chartSodium => 'Daily sodium';
+  String get chartSodium => 'Daily salt';
 
   @override
   String get chartCarbs => 'Daily carbohydrate';
@@ -2584,7 +2584,7 @@ class AppLocalizationsEn extends AppLocalizations {
     String within,
     String withinN,
   ) {
-    return 'On days after your sodium went over your limit ($limit mg), your mean morning systolic was $over, against $within after other days ($overN and $withinN readings).';
+    return 'On days after your salt went over your limit ($limit g), your mean morning systolic was $over, against $within after other days ($overN and $withinN readings).';
   }
 
   @override
@@ -3039,7 +3039,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get assistantChipReading => 'How was my latest reading?';
 
   @override
-  String get assistantChipSodium => 'How much sodium is allowed?';
+  String get assistantChipSodium => 'How much salt is allowed a day?';
 
   @override
   String get assistantAskMeal => 'Ask about this meal';
@@ -3319,7 +3319,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ramadanIntro =>
-      'When on, plans for the coming days have two meals: suhoor (40% of the day\'s calories) and iftar (45%), with one snack between them (15%). The day\'s target and the sodium, sugar and fat limits stay the same.';
+      'When on, plans for the coming days have two meals: suhoor (40% of the day\'s calories) and iftar (45%), with one snack between them (15%). The day\'s target and the salt, sugar and fat limits stay the same.';
 
   @override
   String get ramadanSwitch => 'Turn on Ramadan mode';
@@ -3378,7 +3378,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String lessonTaskSodium(Object mg) {
-    return 'Keep today\'s sodium under $mg mg';
+    return 'Keep today\'s salt under $mg g';
   }
 
   @override
@@ -3559,4 +3559,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get undoAction => 'Undo';
+
+  @override
+  String saltGrams(String grams) {
+    return '$grams g';
+  }
+
+  @override
+  String saltWithSodium(String grams, String mg) {
+    return '$grams g salt · $mg mg sodium';
+  }
+
+  @override
+  String get reportSalt => 'Salt (g)';
 }

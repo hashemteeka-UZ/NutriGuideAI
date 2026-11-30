@@ -362,7 +362,7 @@ class InsightsCard extends ConsumerWidget {
       }
       return <String>[
         l10n.insightsBp(
-          formatWhole(context, pressure.sodiumLimitMg),
+          formatSaltGrams(context, pressure.sodiumLimitMg),
           formatFixed(context, pressure.overMean, 1),
           formatWhole(context, pressure.overN),
           formatFixed(context, pressure.withinMean, 1),

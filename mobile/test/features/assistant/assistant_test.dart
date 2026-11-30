@@ -48,7 +48,7 @@ void main() {
       ),
     );
     expect(find.text('مرحبًا، أنا المرشد'), findsOneWidget);
-    expect(find.text('كم الصوديوم المسموح؟'), findsOneWidget);
+    expect(find.text('كم الملح المسموح في اليوم؟'), findsOneWidget);
     await tester.tap(find.byKey(const Key('assistant-mic')));
     await tester.pump();
     expect(find.text('شن نتعشى'), findsOneWidget);
