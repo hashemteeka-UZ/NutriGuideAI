@@ -171,6 +171,7 @@ void hintTests() {
     await tester.pumpWidget(
       MaterialApp(
         locale: const Locale('ar'),
+        theme: AppTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(

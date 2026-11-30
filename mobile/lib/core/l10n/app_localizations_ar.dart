@@ -3476,4 +3476,54 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get cookFailed => 'تعذّر الاتصال، حاول لاحقًا.';
+
+  @override
+  String get assistantTitle => 'المرشد الغذائي';
+
+  @override
+  String get assistantOnline => 'جاهز لأسئلتك';
+
+  @override
+  String get assistantNewChat => 'محادثة جديدة';
+
+  @override
+  String get assistantIntro =>
+      'اسألني عن أكلك وخطتك وقراءاتك. الأرقام تأتي من بيانات التطبيق، وليس من التخمين.';
+
+  @override
+  String get assistantThanks => 'شكرًا على رأيك';
+
+  @override
+  String get assistantHelpful => 'إجابة مفيدة';
+
+  @override
+  String get assistantNotHelpful => 'إجابة غير مفيدة';
+
+  @override
+  String get assistantTryInstead => 'أستطيع المساعدة في هذه بدلًا من ذلك';
+
+  @override
+  String get assistantMealsTitle => 'وجبات تناسبك';
+
+  @override
+  String get assistantNoMeals => 'لم أجد وجبة مناسبة الآن.';
+
+  @override
+  String get assistantNoOptions => 'لا توجد بدائل مناسبة الآن.';
+
+  @override
+  String get assistantSwapPick => 'اختر البديل';
+
+  @override
+  String get assistantSwapFailed => 'تعذّر الاستبدال، حاول لاحقًا.';
+
+  @override
+  String get assistantSwapRejected =>
+      'لا يمكن هذا الاستبدال دون تجاوز حدودك اليوم.';
+
+  @override
+  String get assistantHistoryEmpty => 'لا توجد محادثات محفوظة بعد.';
+
+  @override
+  String get assistantHistoryNote => 'المحادثات محفوظة على هاتفك فقط.';
 }

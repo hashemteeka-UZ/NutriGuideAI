@@ -123,6 +123,14 @@ String? _encode(ChatMessageView message) {
           'suggestions': card.suggestions,
           'plan_item_id': card.planItemId,
           'meal_id': card.mealId,
+          'meals': <Map<String, Object?>>[
+            for (final meal in card.meals)
+              <String, Object?>{
+                'meal_id': meal.mealId,
+                'meal_name': meal.name,
+                'kcal': meal.kcal,
+              },
+          ],
         },
     ],
     'sources': <Map<String, Object?>>[
@@ -156,6 +164,15 @@ ChatMessageView _decode(AssistantMessage row) {
             ],
             planItemId: card['plan_item_id'] as int?,
             mealId: card['meal_id'] as int?,
+            meals: <ChatMealOption>[
+              for (final meal in (card['meals'] as List?) ?? const <Object?>[])
+                if (meal is Map && meal['meal_id'] is int)
+                  ChatMealOption(
+                    mealId: meal['meal_id'] as int,
+                    name: meal['meal_name'] as String? ?? '',
+                    kcal: meal['kcal'] as int?,
+                  ),
+            ],
           ),
     ],
     sources: <ChatSource>[

@@ -97,7 +97,10 @@ void main() {
           ),
         ],
         onSend: (_) {},
-        onConfirm: (ChatCardView card) => confirmed = card,
+        onConfirm: (ChatCardView card) async {
+          confirmed = card;
+          return true;
+        },
       ),
       logicalSize: const Size(320, 900),
     );
@@ -112,7 +115,7 @@ void main() {
     await tester.ensureVisible(find.byKey(const Key('card-swap-confirm')));
     expect(find.text('BREAKFAST'), findsNothing);
     await tester.tap(find.byKey(const Key('card-swap-confirm')));
-    await tester.pump();
+    await tester.pumpAndSettle();
     expect(confirmed?.planItemId, 7);
     expect(confirmed?.mealId, 3);
     expect(find.text('تم الاستبدال'), findsOneWidget);

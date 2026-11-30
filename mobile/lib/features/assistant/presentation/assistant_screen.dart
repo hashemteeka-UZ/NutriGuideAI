@@ -6,7 +6,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../core/l10n/app_localizations.dart';
 import '../../../core/network/dio_provider.dart';
+import '../../plan/data/plan_providers.dart';
+import '../../plan/domain/plan.dart';
 import '../data/assistant_api.dart';
 import '../data/assistant_history_store.dart';
 import '../data/record_voice_capture.dart';
@@ -156,6 +159,7 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
                     (card['options'] as List).isNotEmpty)
                 ? ((card['options'] as List).first as Map)['meal_id'] as int?
                 : card['meal_id'] as int?,
+            meals: chatMeals(card['meals'] ?? card['options']),
           ),
       ];
       final sources = <ChatSource>[
@@ -189,22 +193,80 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
     }
   }
 
+  void _newChat() {
+    setState(() {
+      _messages.clear();
+      _conversationId = null;
+      _quota = false;
+    });
+  }
+
+  Future<bool> _confirmSwap(ChatCardView card) async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final item = card.planItemId;
+    final meal = card.mealId;
+    if (item == null || item == 0 || meal == null) return false;
+    try {
+      await ref
+          .read(planRepositoryProvider)
+          .swap(planItemId: item, mealId: meal);
+      return true;
+    } on PlanRequestException catch (error) {
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(
+            error.code == 'SWAP_REJECTED'
+                ? l10n.assistantSwapRejected
+                : l10n.assistantSwapFailed,
+          ),
+        ),
+      );
+    } on Object {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.assistantSwapFailed)));
+    }
+    return false;
+  }
+
+  void _rate(bool up) {
+    final id = 'c${_conversationId ?? 0}-m${_messages.length}';
+    unawaited(
+      ref
+          .read(dioProvider)
+          .post<void>(
+            '/api/v1/assistant/feedback',
+            data: <String, String>{
+              'message_id': id,
+              'rating': up ? 'up' : 'down',
+            },
+          )
+          .then<void>((_) {}, onError: (Object _) {}),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     if (_history) {
-      return AssistantHistoryView(
-        conversations: _conversations,
-        onOpen: (int id) => unawaited(_open(id)),
-        onDelete: (int id) async {
-          await _store.delete(id);
-          if (_conversationId == id) _conversationId = null;
-          await _refreshHistory();
+      return PopScope(
+        canPop: false,
+        onPopInvokedWithResult: (bool didPop, Object? _) {
+          if (!didPop) setState(() => _history = false);
         },
-        onDeleteAll: () async {
-          await _store.deleteAll();
-          _conversationId = null;
-          await _refreshHistory();
-        },
+        child: AssistantHistoryView(
+          conversations: _conversations,
+          onBack: () => setState(() => _history = false),
+          onOpen: (int id) => unawaited(_open(id)),
+          onDelete: (int id) async {
+            await _store.delete(id);
+            if (_conversationId == id) _conversationId = null;
+            await _refreshHistory();
+          },
+          onDeleteAll: () async {
+            await _store.deleteAll();
+            _conversationId = null;
+            await _refreshHistory();
+          },
+        ),
       );
     }
     return AssistantChatView(
@@ -216,22 +278,24 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
       onAcceptConsent: () => unawaited(_accept()),
       onLater: () => context.pop(),
       onHistory: () => setState(() => _history = true),
+      onNewChat: _newChat,
+      onRate: _rate,
       voice: _voice,
-      onConfirm: (ChatCardView card) {
-        // Confirmation uses the existing swap route when a plan item is known.
-        final item = card.planItemId;
-        final meal = card.mealId;
-        if (item != null && meal != null) {
-          unawaited(
-            ref
-                .read(dioProvider)
-                .post<void>(
-                  '/api/v1/plan-items/$item/swap',
-                  data: <String, int>{'meal_id': meal},
-                ),
-          );
-        }
-      },
+      onConfirm: _confirmSwap,
     );
   }
+}
+
+/// Meals of a find_meals card or the options of a swap card.
+List<ChatMealOption> chatMeals(Object? raw) {
+  return <ChatMealOption>[
+    if (raw is List)
+      for (final item in raw)
+        if (item is Map && item['meal_id'] is int)
+          ChatMealOption(
+            mealId: item['meal_id'] as int,
+            name: item['meal_name'] as String? ?? '',
+            kcal: (item['kcal'] as num?)?.round(),
+          ),
+  ];
 }

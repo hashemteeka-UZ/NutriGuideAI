@@ -3499,4 +3499,55 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cookFailed => 'Could not connect, try later.';
+
+  @override
+  String get assistantTitle => 'Nutrition guide';
+
+  @override
+  String get assistantOnline => 'Ready for your questions';
+
+  @override
+  String get assistantNewChat => 'New chat';
+
+  @override
+  String get assistantIntro =>
+      'Ask about your food, plan and readings. Numbers come from the app\'s data, not from guesses.';
+
+  @override
+  String get assistantThanks => 'Thanks for the feedback';
+
+  @override
+  String get assistantHelpful => 'Helpful answer';
+
+  @override
+  String get assistantNotHelpful => 'Not helpful';
+
+  @override
+  String get assistantTryInstead => 'I can help with these instead';
+
+  @override
+  String get assistantMealsTitle => 'Meals that fit you';
+
+  @override
+  String get assistantNoMeals => 'I found no suitable meal right now.';
+
+  @override
+  String get assistantNoOptions => 'No suitable replacement right now.';
+
+  @override
+  String get assistantSwapPick => 'Pick a replacement';
+
+  @override
+  String get assistantSwapFailed => 'Could not swap. Try again later.';
+
+  @override
+  String get assistantSwapRejected =>
+      'This swap would go over today\'s limits.';
+
+  @override
+  String get assistantHistoryEmpty => 'No saved conversations yet.';
+
+  @override
+  String get assistantHistoryNote =>
+      'Conversations are kept on your phone only.';
 }

@@ -1137,5 +1137,21 @@
   "cookAdded": "أُضيفت إلى خطة اليوم بدل {slot}",
   "cookNoSlot": "لا توجد في خطة اليوم وجبة مناسبة لاستبدالها.",
   "cookRejected": "لا يمكن إضافتها لخطة اليوم دون تجاوز حدودك.",
-  "cookFailed": "تعذّر الاتصال، حاول لاحقًا."
+  "cookFailed": "تعذّر الاتصال، حاول لاحقًا.",
+  "assistantTitle": "المرشد الغذائي",
+  "assistantOnline": "جاهز لأسئلتك",
+  "assistantNewChat": "محادثة جديدة",
+  "assistantIntro": "اسألني عن أكلك وخطتك وقراءاتك. الأرقام تأتي من بيانات التطبيق، وليس من التخمين.",
+  "assistantThanks": "شكرًا على رأيك",
+  "assistantHelpful": "إجابة مفيدة",
+  "assistantNotHelpful": "إجابة غير مفيدة",
+  "assistantTryInstead": "أستطيع المساعدة في هذه بدلًا من ذلك",
+  "assistantMealsTitle": "وجبات تناسبك",
+  "assistantNoMeals": "لم أجد وجبة مناسبة الآن.",
+  "assistantNoOptions": "لا توجد بدائل مناسبة الآن.",
+  "assistantSwapPick": "اختر البديل",
+  "assistantSwapFailed": "تعذّر الاستبدال، حاول لاحقًا.",
+  "assistantSwapRejected": "لا يمكن هذا الاستبدال دون تجاوز حدودك اليوم.",
+  "assistantHistoryEmpty": "لا توجد محادثات محفوظة بعد.",
+  "assistantHistoryNote": "المحادثات محفوظة على هاتفك فقط."
 }

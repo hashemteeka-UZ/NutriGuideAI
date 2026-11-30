@@ -6131,6 +6131,102 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تعذّر الاتصال، حاول لاحقًا.'**
   String get cookFailed;
+
+  /// No description provided for @assistantTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المرشد الغذائي'**
+  String get assistantTitle;
+
+  /// No description provided for @assistantOnline.
+  ///
+  /// In ar, this message translates to:
+  /// **'جاهز لأسئلتك'**
+  String get assistantOnline;
+
+  /// No description provided for @assistantNewChat.
+  ///
+  /// In ar, this message translates to:
+  /// **'محادثة جديدة'**
+  String get assistantNewChat;
+
+  /// No description provided for @assistantIntro.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسألني عن أكلك وخطتك وقراءاتك. الأرقام تأتي من بيانات التطبيق، وليس من التخمين.'**
+  String get assistantIntro;
+
+  /// No description provided for @assistantThanks.
+  ///
+  /// In ar, this message translates to:
+  /// **'شكرًا على رأيك'**
+  String get assistantThanks;
+
+  /// No description provided for @assistantHelpful.
+  ///
+  /// In ar, this message translates to:
+  /// **'إجابة مفيدة'**
+  String get assistantHelpful;
+
+  /// No description provided for @assistantNotHelpful.
+  ///
+  /// In ar, this message translates to:
+  /// **'إجابة غير مفيدة'**
+  String get assistantNotHelpful;
+
+  /// No description provided for @assistantTryInstead.
+  ///
+  /// In ar, this message translates to:
+  /// **'أستطيع المساعدة في هذه بدلًا من ذلك'**
+  String get assistantTryInstead;
+
+  /// No description provided for @assistantMealsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'وجبات تناسبك'**
+  String get assistantMealsTitle;
+
+  /// No description provided for @assistantNoMeals.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم أجد وجبة مناسبة الآن.'**
+  String get assistantNoMeals;
+
+  /// No description provided for @assistantNoOptions.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد بدائل مناسبة الآن.'**
+  String get assistantNoOptions;
+
+  /// No description provided for @assistantSwapPick.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر البديل'**
+  String get assistantSwapPick;
+
+  /// No description provided for @assistantSwapFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر الاستبدال، حاول لاحقًا.'**
+  String get assistantSwapFailed;
+
+  /// No description provided for @assistantSwapRejected.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يمكن هذا الاستبدال دون تجاوز حدودك اليوم.'**
+  String get assistantSwapRejected;
+
+  /// No description provided for @assistantHistoryEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد محادثات محفوظة بعد.'**
+  String get assistantHistoryEmpty;
+
+  /// No description provided for @assistantHistoryNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحادثات محفوظة على هاتفك فقط.'**
+  String get assistantHistoryNote;
 }
 
 class _AppLocalizationsDelegate

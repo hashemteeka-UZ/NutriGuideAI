@@ -1007,5 +1007,21 @@
   "cookAdded": "Added to today's plan instead of {slot}",
   "cookNoSlot": "Today's plan has no matching meal to replace.",
   "cookRejected": "It cannot be added to today's plan without going over your limits.",
-  "cookFailed": "Could not connect, try later."
+  "cookFailed": "Could not connect, try later.",
+  "assistantTitle": "Nutrition guide",
+  "assistantOnline": "Ready for your questions",
+  "assistantNewChat": "New chat",
+  "assistantIntro": "Ask about your food, plan and readings. Numbers come from the app's data, not from guesses.",
+  "assistantThanks": "Thanks for the feedback",
+  "assistantHelpful": "Helpful answer",
+  "assistantNotHelpful": "Not helpful",
+  "assistantTryInstead": "I can help with these instead",
+  "assistantMealsTitle": "Meals that fit you",
+  "assistantNoMeals": "I found no suitable meal right now.",
+  "assistantNoOptions": "No suitable replacement right now.",
+  "assistantSwapPick": "Pick a replacement",
+  "assistantSwapFailed": "Could not swap. Try again later.",
+  "assistantSwapRejected": "This swap would go over today's limits.",
+  "assistantHistoryEmpty": "No saved conversations yet.",
+  "assistantHistoryNote": "Conversations are kept on your phone only."
 }
