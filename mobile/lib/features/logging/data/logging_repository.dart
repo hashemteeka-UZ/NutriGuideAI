@@ -253,7 +253,9 @@ class LoggingRepository {
         );
         continue;
       }
-      if (clientUuid == null) {
+      // A refused reading is marked in the readings list, where it is
+      // edited or deleted.
+      if (clientUuid == null || op.opType.startsWith('READING_')) {
         continue;
       }
       final row = await (_database.select(

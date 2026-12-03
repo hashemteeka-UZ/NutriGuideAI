@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest_all.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 
+import '../../../core/emergency.dart';
 import '../../../core/time/timezone_source.dart';
 
 /// What the reminders need from the platform; faked in tests.
@@ -18,6 +21,18 @@ abstract interface class NotificationsGateway {
   Future<bool> requestPermission();
 
   Future<void> cancelAll();
+
+  Future<void> cancel(int id);
+
+  /// A notification shown immediately. [actionId] adds one button.
+  Future<void> showNow({
+    required int id,
+    required String title,
+    required String body,
+    required String route,
+    String? actionId,
+    String? actionLabel,
+  });
 
   Future<void> scheduleDaily({
     required int id,
@@ -74,6 +89,10 @@ final class PluginNotificationsGateway implements NotificationsGateway {
         android: AndroidInitializationSettings('@mipmap/ic_launcher'),
       ),
       onDidReceiveNotificationResponse: (NotificationResponse response) {
+        if (response.actionId == 'ambulance') {
+          unawaited(_dial());
+          return;
+        }
         final route = response.payload;
         if (route != null) {
           onOpen(route);
@@ -109,6 +128,45 @@ final class PluginNotificationsGateway implements NotificationsGateway {
 
   @override
   Future<void> cancelAll() => _plugin.cancelAll();
+
+  @override
+  Future<void> cancel(int id) => _plugin.cancel(id: id);
+
+  @override
+  Future<void> showNow({
+    required int id,
+    required String title,
+    required String body,
+    required String route,
+    String? actionId,
+    String? actionLabel,
+  }) {
+    final action = actionId == null || actionLabel == null
+        ? const <AndroidNotificationAction>[]
+        : <AndroidNotificationAction>[
+            AndroidNotificationAction(
+              actionId,
+              actionLabel,
+              showsUserInterface: true,
+            ),
+          ];
+    return _plugin.show(
+      id: id,
+      title: title,
+      body: body,
+      notificationDetails: NotificationDetails(
+        android: AndroidNotificationDetails(
+          'readings',
+          'Readings',
+          channelDescription: 'High readings and the morning summary',
+          importance: Importance.high,
+          priority: Priority.high,
+          actions: action,
+        ),
+      ),
+      payload: route,
+    );
+  }
 
   tz.TZDateTime _next(int hour, int minute, {int? weekday}) {
     final now = tz.TZDateTime.now(tz.local);
@@ -176,6 +234,14 @@ final class PluginNotificationsGateway implements NotificationsGateway {
       await _settings.invokeMethod<void>('openAppSettings');
     } on Object {
       // Nothing more to offer; the explanation stays on screen.
+    }
+  }
+
+  Future<void> _dial() async {
+    try {
+      await dialEmergency(_settings);
+    } on Object {
+      // The notification stays; the user can still call from the phone app.
     }
   }
 }

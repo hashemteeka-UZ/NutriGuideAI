@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/ui/emoji.dart';
+import '../../../core/ui/skeleton.dart';
 import '../data/catalog_providers.dart';
 import '../data/meal_pref_writer.dart';
 import '../domain/meal.dart';
@@ -33,7 +34,9 @@ class FavouritesScreen extends ConsumerWidget {
         title: Text(l10n.mealFavouritesTitle),
       ),
       body: favourites.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => const SingleChildScrollView(
+          child: SkeletonList(padding: EdgeInsets.all(16)),
+        ),
         error: (Object error, StackTrace stack) =>
             Center(child: Text(l10n.mealPrefSaveFailed)),
         data: (MealFavourites data) {

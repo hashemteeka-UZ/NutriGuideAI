@@ -292,6 +292,8 @@ SyncChanges _changes({
     'deleted_consumption_log_ids': deleted,
     'water_logs': const <Object?>[],
     'deleted_water_log_ids': const <Object?>[],
+    'health_readings': const <Object?>[],
+    'deleted_health_reading_uuids': const <Object?>[],
     'weights': const <Object?>[],
     'plans': const <Object?>[],
     'meal_prefs': const <Object?>[],

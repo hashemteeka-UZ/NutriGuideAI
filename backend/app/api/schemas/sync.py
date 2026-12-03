@@ -14,10 +14,17 @@ from app.api.schemas.common import with_example
 from app.api.schemas.consumption import (
     CONSUMPTION_LOG_EXAMPLE,
     ConsumptionLogOut,
+    DishLog,
     FoodLog,
     MealLog,
     PlanItemLog,
     require_one_change,
+)
+from app.api.schemas.health_readings import (
+    HEALTH_READING_EXAMPLE,
+    HealthReadingCreate,
+    HealthReadingOut,
+    HealthReadingUpdate,
 )
 from app.api.schemas.interactions import InteractionCreate
 from app.api.schemas.meal_prefs import MEAL_PREF_EXAMPLE, MealPref
@@ -35,7 +42,7 @@ class SyncConsumptionCreate(BaseModel):
 
     op: Literal["CONSUMPTION_CREATE"]
     op_id: UUID
-    log: Annotated[PlanItemLog | MealLog | FoodLog, Field(discriminator="kind")]
+    log: Annotated[PlanItemLog | MealLog | FoodLog | DishLog, Field(discriminator="kind")]
 
 
 class SyncConsumptionCorrect(BaseModel):
@@ -95,6 +102,27 @@ class SyncWeightPut(BaseModel):
     measured_on: date
     weight_kg: float = Field(ge=20, le=400)
     updated_at: AwareDatetime
+    source: Literal["MANUAL", "HEALTH_CONNECT"] = "MANUAL"
+    external_id: str | None = Field(default=None, min_length=1, max_length=128)
+    device_name: str | None = Field(default=None, max_length=120)
+
+    @model_validator(mode="after")
+    def device_id(self) -> Self:
+        if (self.source == "HEALTH_CONNECT") != (self.external_id is not None):
+            raise ValueError("external_id is required for, and only for, HEALTH_CONNECT")
+        return self
+
+
+class SyncActivityPut(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    op: Literal["ACTIVITY_PUT"]
+    op_id: UUID
+    day: date
+    steps: int | None = Field(default=None, ge=0)
+    sleep_minutes: int | None = Field(default=None, ge=0, le=1440)
+    resting_hr: int | None = Field(default=None, ge=20, le=220)
+    updated_at: AwareDatetime
 
 
 class SyncInteractionCreate(InteractionCreate):
@@ -104,6 +132,31 @@ class SyncInteractionCreate(InteractionCreate):
     op_id: UUID
 
 
+class SyncReadingCreate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    op: Literal["READING_CREATE"]
+    op_id: UUID
+    reading: HealthReadingCreate
+
+
+class SyncReadingUpdate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    op: Literal["READING_UPDATE"]
+    op_id: UUID
+    client_uuid: UUID
+    reading: HealthReadingUpdate
+
+
+class SyncReadingDelete(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    op: Literal["READING_DELETE"]
+    op_id: UUID
+    client_uuid: UUID
+
+
 SyncOperation = Annotated[
     SyncConsumptionCreate
     | SyncConsumptionCorrect
@@ -111,7 +164,11 @@ SyncOperation = Annotated[
     | SyncWaterCreate
     | SyncWaterDelete
     | SyncWeightPut
-    | SyncInteractionCreate,
+    | SyncActivityPut
+    | SyncInteractionCreate
+    | SyncReadingCreate
+    | SyncReadingUpdate
+    | SyncReadingDelete,
     Field(discriminator="op"),
 ]
 
@@ -179,6 +236,8 @@ class SyncChanges(BaseModel):
     plans: list[DayPlanOut]
     meal_prefs: list[MealPref]
     profile_changed: bool
+    health_readings: list[HealthReadingOut]
+    deleted_health_reading_uuids: list[UUID]
 
     model_config = with_example(
         {
@@ -191,6 +250,8 @@ class SyncChanges(BaseModel):
             "plans": [DAY_PLAN_EXAMPLE],
             "meal_prefs": [MEAL_PREF_EXAMPLE],
             "profile_changed": False,
+            "health_readings": [{**HEALTH_READING_EXAMPLE, "status": None}],
+            "deleted_health_reading_uuids": [],
         }
     )
 

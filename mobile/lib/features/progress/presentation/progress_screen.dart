@@ -23,6 +23,7 @@ import '../data/badge_service.dart';
 import '../data/progress_providers.dart';
 import '../data/progress_repository.dart';
 import '../domain/progress.dart';
+import 'adaptive_card.dart';
 import 'badges_section.dart';
 
 /// The «تقدمي» tab (Decisions #276 to #282).
@@ -403,9 +404,19 @@ class _Cards extends StatelessWidget {
         body: missed != null
             ? l10n.mostMissedBody(
                 formatWhole(context, missed.days),
-                formatWhole(context, missed.averageMinimum),
+                nutrientAmountText(
+                  context,
+                  l10n,
+                  missed.nutrient,
+                  missed.averageMinimum,
+                ),
                 nutrientName(l10n, missed.nutrient),
-                formatWhole(context, missed.averageTotal),
+                nutrientAmountText(
+                  context,
+                  l10n,
+                  missed.nutrient,
+                  missed.averageTotal,
+                ),
               )
             // «Nothing missing, nice!» only after a full day: a partly
             // logged day has no gaps to judge yet, so it must not praise.
@@ -954,9 +965,16 @@ class _ExceededCard extends StatelessWidget {
           for (final limit in summary.limits)
             Text(
               l10n.exceededLine(
-                formatWhole(context, limit.limit),
+                nutrientAmountText(context, l10n, limit.nutrient, limit.limit),
                 nutrientName(l10n, limit.nutrient),
-                limit.total == null ? '—' : formatWhole(context, limit.total!),
+                limit.total == null
+                    ? '—'
+                    : nutrientAmountText(
+                        context,
+                        l10n,
+                        limit.nutrient,
+                        limit.total!,
+                      ),
               ),
             ),
         ],
@@ -1191,6 +1209,8 @@ class _WeightSection extends ConsumerWidget {
             ],
           ),
         ),
+        const SizedBox(height: 12),
+        const AdaptiveCard(),
         const SizedBox(height: 12),
         FilledButton(
           key: const Key('weight-log-today'),

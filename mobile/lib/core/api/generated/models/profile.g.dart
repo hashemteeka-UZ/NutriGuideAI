@@ -27,6 +27,7 @@ Profile _$ProfileFromJson(Map<String, dynamic> json) => Profile(
   sleepTime: json['sleep_time'] as String,
   timezone: json['timezone'] as String,
   wakeTime: json['wake_time'] as String,
+  ramadanMode: json['ramadan_mode'] as bool? ?? false,
   latestWeightKg: json['latest_weight_kg'] as num?,
   latestWeightOn: json['latest_weight_on'] == null
       ? null
@@ -47,6 +48,7 @@ Map<String, dynamic> _$ProfileToJson(Profile instance) => <String, dynamic>{
   'ingredient_prefs': instance.ingredientPrefs.map((e) => e.toJson()).toList(),
   'latest_weight_kg': instance.latestWeightKg,
   'latest_weight_on': instance.latestWeightOn?.toIso8601String(),
+  'ramadan_mode': instance.ramadanMode,
   'sex': instance.sex.toJson(),
   'sleep_time': instance.sleepTime,
   'target_weight_kg': instance.targetWeightKg,

@@ -187,9 +187,10 @@ void main() {
     await tester.tap(find.byKey(const Key('tab-plan')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('plan-screen')), findsOneWidget);
-    await tester.tap(find.byKey(const Key('tab-water')));
+    await tester.tap(find.byKey(const Key('tab-progress')));
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('water-screen')), findsOneWidget);
+    expect(find.byKey(const Key('tab-water')), findsNothing);
+    expect(find.byKey(const Key('smart-add')), findsOneWidget);
     await tester.tap(find.byKey(const Key('tab-me')));
     await tester.pumpAndSettle();
     // V4: the account screen is longer; scroll to the favourites row.

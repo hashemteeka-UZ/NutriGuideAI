@@ -74,6 +74,8 @@ FIBER_G_PER_1000_KCAL: Final = Decimal(14)
 KCAL_PLACES: Final = 1
 TARGET_KCAL_PLACES: Final = 0
 GRAM_PLACES: Final = 1
+# v2 adaptive calories: the offset survives these recomputes; other reasons reset it.
+KEEPS_ADAPTIVE_OFFSET: Final = frozenset({TargetReason.WEIGHT_UPDATE, TargetReason.GOAL_CHANGE})
 # PostgreSQL timestamptz keeps microseconds, so this step survives a round trip (#214).
 TARGET_INSTANT_STEP: Final = timedelta(microseconds=1)
 # ---------------------------------------------------------------------------------------------
@@ -111,6 +113,8 @@ class TargetInputs:
     goal_type: GoalType
     weekly_rate_kg: Decimal | None = None
     target_weight_kg: Decimal | None = None
+    # v2 adaptive calories: user-approved correction added to the formula TDEE.
+    tdee_offset_kcal: int = 0
 
 
 @dataclass(frozen=True)
@@ -212,7 +216,7 @@ def compute_targets(inputs: TargetInputs) -> TargetResult:
         - BMR_AGE_FACTOR * inputs.age_years
         + BMR_SEX_CONSTANT[inputs.sex]
     )
-    tdee = bmr * PAL[inputs.activity_level]
+    tdee = bmr * PAL[inputs.activity_level] + inputs.tdee_offset_kcal
     rate, adjustment, rate_capped, adjustment_capped = _goal_adjustment(inputs)
     raw_target = tdee + adjustment
     floor = CALORIE_FLOOR_KCAL[inputs.sex]
@@ -269,10 +273,15 @@ def target_instant(current_valid_from: datetime, now: datetime) -> datetime:
     return max(now, current_valid_from + TARGET_INSTANT_STEP)
 
 
-def create_user_target(
-    session: Session, user_id: int, reason: TargetReason, now: datetime
-) -> UserTarget:
-    """Close the current target (valid_to = now) and insert the new current one (§11.11)."""
+@dataclass(frozen=True)
+class _UserInputs:
+    profile: UserProfile
+    weight_kg: float
+    inputs: TargetInputs
+
+
+def _user_inputs(session: Session, user_id: int, now: datetime, offset: int) -> _UserInputs:
+    """Screened profile, latest weight and the targets_v1 inputs for this user now."""
     if now.tzinfo is None:
         raise ValueError("now must be timezone-aware")
     profile = session.get(UserProfile, user_id)
@@ -292,28 +301,55 @@ def create_user_target(
     ).scalar_one_or_none()
     if weight_kg is None:
         raise MissingWeightError(f"user {user_id} has no weight_logs row")
-
-    result = compute_targets(
-        TargetInputs(
-            sex=Sex(profile.sex),
-            age_years=age_in_years(profile.birth_date, local_date),
-            height_cm=to_decimal(profile.height_cm),
-            weight_kg=to_decimal(weight_kg),
-            activity_level=ActivityLevel(profile.activity_level),
-            goal_type=GoalType(profile.goal_type),
-            weekly_rate_kg=_optional_decimal(profile.weekly_rate_kg),
-            target_weight_kg=_optional_decimal(profile.target_weight_kg),
-        )
+    inputs = TargetInputs(
+        sex=Sex(profile.sex),
+        age_years=age_in_years(profile.birth_date, local_date),
+        height_cm=to_decimal(profile.height_cm),
+        weight_kg=to_decimal(weight_kg),
+        activity_level=ActivityLevel(profile.activity_level),
+        goal_type=GoalType(profile.goal_type),
+        weekly_rate_kg=_optional_decimal(profile.weekly_rate_kg),
+        target_weight_kg=_optional_decimal(profile.target_weight_kg),
+        tdee_offset_kcal=offset,
     )
-    stored = (result.protein_g, result.fat_g, result.carb_g)
-    if min(stored) <= 0:
-        raise TargetError(f"user {user_id}: targets_v1 gives a non-positive macro target {stored}")
+    return _UserInputs(profile, weight_kg, inputs)
 
+
+def preview_targets(session: Session, user_id: int, now: datetime, offset: int) -> TargetResult:
+    """The targets create_user_target would store with this offset; nothing is written."""
+    return compute_targets(_user_inputs(session, user_id, now, offset).inputs)
+
+
+def create_user_target(
+    session: Session,
+    user_id: int,
+    reason: TargetReason,
+    now: datetime,
+    *,
+    adaptive_offset_kcal: int | None = None,
+) -> UserTarget:
+    """Close the current target (valid_to = now) and insert the new current one (§11.11).
+
+    adaptive_offset_kcal is given only by an approved adaptive suggestion. Otherwise the
+    current offset is kept for a weight or goal update and reset to 0 for other reasons.
+    """
     current = session.execute(
         select(UserTarget)
         .where(UserTarget.user_id == user_id, UserTarget.valid_to.is_(None))
         .with_for_update()
     ).scalar_one_or_none()
+    offset = adaptive_offset_kcal
+    if offset is None:
+        offset = 0
+        if current is not None and reason in KEEPS_ADAPTIVE_OFFSET:
+            offset = current.adaptive_offset_kcal
+    loaded = _user_inputs(session, user_id, now, offset)
+    profile, weight_kg = loaded.profile, loaded.weight_kg
+    result = compute_targets(loaded.inputs)
+    stored = (result.protein_g, result.fat_g, result.carb_g)
+    if min(stored) <= 0:
+        raise TargetError(f"user {user_id}: targets_v1 gives a non-positive macro target {stored}")
+
     start = now
     if current is not None:
         start = target_instant(current.valid_from, now)
@@ -336,6 +372,7 @@ def create_user_target(
         formula_version=result.formula_version,
         reason=reason,
         was_floor_applied=result.was_floor_applied,
+        adaptive_offset_kcal=offset,
     )
     session.add(target)
     session.flush()

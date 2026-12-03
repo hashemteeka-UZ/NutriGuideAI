@@ -3,7 +3,7 @@
 from datetime import date
 from typing import Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from app.api.schemas.common import ExceededLimitOut, NutrientTotals, UnmetMinimumOut, with_example
 
@@ -26,6 +26,8 @@ DAY_ADHERENCE_EXAMPLE = {
     "totals": DAY_TOTALS,
     "log_count": 4,
     "exceeded_limits": [],
+    "unknown_max_per_day": [],
+    "incomplete_nutrients": False,
     "unmet_minimums": [{"nutrient": "fiber", "minimum": 30, "total": 22}],
     "fiber_target_g": 30,
     "plan_items_total": 4,
@@ -47,6 +49,16 @@ class DayAdherenceOut(BaseModel):
     plan_items_total: int
     plan_items_consumed: int
     completion: float | None = None
+    unknown_max_per_day: list[str] = Field(
+        default_factory=list,
+        description=(
+            "Nutrient codes with a daily maximum whose total is unknown (a log lacks the value). "
+            "Not exceeded; the status is decided by the known limits. Added in 1.3.0."
+        ),
+    )
+    incomplete_nutrients: bool = Field(
+        default=False, description="True when unknown_max_per_day is not empty. Added in 1.3.0."
+    )
 
     model_config = with_example(DAY_ADHERENCE_EXAMPLE)
 

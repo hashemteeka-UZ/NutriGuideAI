@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 import time
 from collections import Counter
+from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import date, datetime
 from enum import StrEnum
@@ -14,6 +15,15 @@ from sqlalchemy.orm import Session
 
 from app.db.models import ConsumptionLog, WaterLog
 from app.services.consumption import LogStatus
+from app.services.daily_activity import ActivityInput, ActivityStatus, upsert_activity
+from app.services.dish_logging import DishItemInput
+from app.services.health_readings import (
+    ReadingInput,
+    ReadingStatus,
+    create_reading,
+    delete_reading,
+    update_reading,
+)
 from app.services.interactions import record_interaction
 from app.services.logging_requests import LogKind, create_log
 from app.services.logging_requests import correct as correct_log
@@ -43,6 +53,8 @@ class ConsumptionCreateOp:
     servings_consumed: float | None = None
     grams_consumed: float | None = None
     slot: str | None = None
+    label: str | None = None
+    items: Sequence[DishItemInput] | None = None
 
 
 @dataclass(frozen=True)
@@ -82,6 +94,19 @@ class WeightPutOp:
     measured_on: date
     weight_kg: float
     updated_at: datetime
+    source: str = "MANUAL"
+    external_id: str | None = None
+    device_name: str | None = None
+
+
+@dataclass(frozen=True)
+class ActivityPutOp:
+    op_id: UUID
+    day: date
+    steps: int | None
+    sleep_minutes: int | None
+    resting_hr: int | None
+    updated_at: datetime
 
 
 @dataclass(frozen=True)
@@ -95,6 +120,26 @@ class InteractionCreateOp:
     screen: str | None
 
 
+@dataclass(frozen=True)
+class ReadingCreateOp:
+    op_id: UUID
+    client_uuid: UUID
+    reading: ReadingInput
+
+
+@dataclass(frozen=True)
+class ReadingUpdateOp:
+    op_id: UUID
+    client_uuid: UUID
+    reading: ReadingInput
+
+
+@dataclass(frozen=True)
+class ReadingDeleteOp:
+    op_id: UUID
+    client_uuid: UUID
+
+
 BatchOp = (
     ConsumptionCreateOp
     | ConsumptionCorrectOp
@@ -102,7 +147,11 @@ BatchOp = (
     | WaterCreateOp
     | WaterDeleteOp
     | WeightPutOp
+    | ActivityPutOp
     | InteractionCreateOp
+    | ReadingCreateOp
+    | ReadingUpdateOp
+    | ReadingDeleteOp
 )
 
 
@@ -138,6 +187,14 @@ def _weight_status(status: WeightStatus) -> OpStatus:
     return OpStatus.CREATED
 
 
+def _reading_status(status: ReadingStatus) -> OpStatus:
+    if status is ReadingStatus.CREATED:
+        return OpStatus.CREATED
+    if status in (ReadingStatus.UPDATED, ReadingStatus.DELETED):
+        return OpStatus.UPDATED
+    return OpStatus.DUPLICATE
+
+
 def _own_tombstone(row: ConsumptionLog | WaterLog | None, user_id: int) -> bool:
     return row is not None and row.user_id == user_id and row.deleted_at is not None
 
@@ -160,8 +217,12 @@ def _apply(
             servings_consumed=operation.servings_consumed,
             grams_consumed=operation.grams_consumed,
             slot=operation.slot,
+            label=operation.label,
+            items=operation.items,
         )
         return _done(operation.op_id, _log_status(view.status), view.log_id)
+    if isinstance(operation, ReadingCreateOp | ReadingUpdateOp | ReadingDeleteOp):
+        return _apply_reading(session, user_id, operation, now)
     if isinstance(operation, ConsumptionCorrectOp):
         view = correct_log(
             session,
@@ -208,8 +269,30 @@ def _apply(
             operation.weight_kg,
             operation.updated_at,
             now,
+            source=operation.source,
+            external_id=operation.external_id,
+            device_name=operation.device_name,
         )
         return _done(operation.op_id, _weight_status(result.status), None)
+    if isinstance(operation, ActivityPutOp):
+        activity = upsert_activity(
+            session,
+            user_id,
+            operation.day,
+            ActivityInput(
+                operation.steps,
+                operation.sleep_minutes,
+                operation.resting_hr,
+                operation.updated_at,
+            ),
+            now,
+        )
+        status = (
+            OpStatus.DUPLICATE
+            if activity.status is ActivityStatus.STALE_IGNORED
+            else OpStatus(activity.status.value)
+        )
+        return _done(operation.op_id, status, None)
     if not isinstance(operation, InteractionCreateOp):
         raise TypeError(f"unknown sync operation {type(operation).__name__}")
     saved, interaction_status = record_interaction(
@@ -224,6 +307,21 @@ def _apply(
         now,
     )
     return _done(operation.op_id, _log_status(interaction_status), saved.id)
+
+
+def _apply_reading(
+    session: Session,
+    user_id: int,
+    operation: ReadingCreateOp | ReadingUpdateOp | ReadingDeleteOp,
+    now: datetime,
+) -> OpOutcome:
+    if isinstance(operation, ReadingCreateOp):
+        result = create_reading(session, user_id, operation.client_uuid, operation.reading, now)
+    elif isinstance(operation, ReadingUpdateOp):
+        result = update_reading(session, user_id, operation.client_uuid, operation.reading, now)
+    else:
+        result = delete_reading(session, user_id, operation.client_uuid, now)
+    return _done(operation.op_id, _reading_status(result.status), result.reading.id)
 
 
 def apply_batch(

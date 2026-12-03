@@ -1,0 +1,34 @@
+{
+  "model": "gemini-3.1-flash-lite",
+  "seconds": 2.09,
+  "is_food": true,
+  "dish_name_ar": "لفافة الإفطار",
+  "dish_name_en": "Breakfast burrito",
+  "confidence": "high",
+  "items": [
+    {
+      "name_en": "flour tortilla",
+      "name_ar": "خبز التورتيلا",
+      "grams": 50,
+      "confidence": "high"
+    },
+    {
+      "name_en": "scrambled eggs",
+      "name_ar": "بيض مخفوق",
+      "grams": 100,
+      "confidence": "high"
+    },
+    {
+      "name_en": "vegetables",
+      "name_ar": "خضروات",
+      "grams": 30,
+      "confidence": "medium"
+    },
+    {
+      "name_en": "orange juice",
+      "name_ar": "عصير برتقال",
+      "grams": 200,
+      "confidence": "high"
+    }
+  ]
+}

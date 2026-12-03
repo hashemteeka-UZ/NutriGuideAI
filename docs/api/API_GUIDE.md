@@ -1,6 +1,6 @@
 # NutriGuide API guide
 
-For the Flutter app. The only contract is [`openapi.json`](openapi.json) in this folder (API `1.2.0`). If this guide and that file disagree, the file wins. Every route in this version is implemented. Screen work can use the mock server below; the examples in the file are what it returns.
+For the Flutter app. The only contract is [`openapi.json`](openapi.json) in this folder (API `1.3.0`). If this guide and that file disagree, the file wins. Every route in this version is implemented. Screen work can use the mock server below; the examples in the file are what it returns.
 
 Base URL path prefix: `/api/v1`.
 
@@ -118,13 +118,13 @@ A correction is a new action. Send a new id in `new_client_uuid`. Reusing the or
 
 Send `consumed_at` as an ISO-8601 instant that includes its offset (`2026-10-20T08:15:00+02:00` or `Z`). The server turns that instant into the user's local date. A time more than 5 minutes ahead of the server is **422** `CLOCK_SKEW`. A local date more than 30 days before the user's today is **422** `VALIDATION_ERROR`. A plan item can be logged only on that item's plan date.
 
-`POST /consumption-logs` with `kind: FOOD` logs one food from ingredient search (`food_id` and grams). A composite off-catalog dish is not supported yet. When a plan-item log is created, the server writes `ACCEPT`. The app does not send `ACCEPT`. A duplicate plan-item log does not write `ACCEPT` again, and neither a correction nor a deletion writes one.
+`POST /consumption-logs` with `kind: FOOD` logs one food from ingredient search (`food_id` and grams). From `1.3.0`, `kind: DISH` logs an off-catalog dish (see Smart assistant). When a plan-item log is created, the server writes `ACCEPT`. The app does not send `ACCEPT`. A duplicate plan-item log does not write `ACCEPT` again, and neither a correction nor a deletion writes one.
 
 ## Progress
 
-`GET /adherence?from=&to=` returns one row per day in the inclusive range and `streak`, the number of consecutive `ACHIEVED` days ending on `to`. The range is at most **92** days. A longer range is **422** `VALIDATION_ERROR`. Each day uses the same fields as the adherence block of `GET /days/{date}`.
+`GET /adherence?from=&to=` returns one row per day in the inclusive range and `streak`, the number of consecutive `ACHIEVED` days ending on `to`. The range is at most **92** days. A longer range is **422** `VALIDATION_ERROR`. Each day uses the same fields as the adherence block of `GET /days/{date}`. From `1.3.0`, a daily maximum whose total is unknown (a logged product or dish item does not state that nutrient, often cholesterol) is listed in `unknown_max_per_day` and `incomplete_nutrients` is true. It is not in `exceeded_limits`, and the status is decided by the known limits only. Show it as "not enough data for cholesterol", never as exceeded or as zero. Unknown energy still makes the day `NOT_ACHIEVED`.
 
-`GET /weights?from=&to=` returns that user's weights in the same kind of range, ordered by date, also at most 92 days. `PUT /weights/{measured_on}` sends the device time in `updated_at`. An older `updated_at` comes back as `STALE_IGNORED` and leaves the stored weight in place. A change of 1 kg or more on the latest day can replace the calorie target; `new_target_id` is set when that happens. `goal_reached` is true when the latest weight is within 1 kg of the goal weight.
+`GET /weights?from=&to=` returns that user's weights in the same kind of range, ordered by date, also at most 92 days. `PUT /weights/{measured_on}` sends the device time in `updated_at`. An older `updated_at` comes back as `STALE_IGNORED` and leaves the stored weight in place. A Health Connect weight sets `source` to `HEALTH_CONNECT` and `external_id` to the record id (required together); sending that id again updates the same row. `PUT /daily-activity/{day}` stores that day's steps, sleep minutes and resting heart rate the same way (`ACTIVITY_PUT` in the sync batch). A null metric is unknown, not zero. A change of 1 kg or more on the latest day can replace the calorie target; `new_target_id` is set when that happens. `goal_reached` is true when the latest weight is within 1 kg of the goal weight.
 
 ## Offline sync
 
@@ -133,6 +133,30 @@ Keep an outbox of operations, each with its own `op_id`. Never send a correction
 ## Offline catalog
 
 `GET /catalog/snapshot` returns every active meal and a strong `ETag`. Store the body and the tag on the phone. On the next launch send that tag as `If-None-Match`. **304** with an empty body means the catalog has not changed: keep the local copy. **200** means replace the local copy and store the new tag. The response may be gzip-compressed. The snapshot's `dataset_version` is the catalog version; each meal's `dataset_version` is its own batch.
+
+## Smart assistant (1.3.0)
+
+All of it is additive. Numbers always come from the server's data (USDA-based foods, label values, condition limits); Gemini, in later phases, only names foods and words answers.
+
+**Health readings.** `POST /health-readings` stores one blood-pressure or glucose reading under the phone's `client_uuid` (**201**; **200** `DUPLICATE` for a retry). A blood-pressure reading needs `systolic` and `diastolic` (`pulse` optional); a glucose reading needs `glucose_mgdl` and `glucose_context` (`FASTING`, `BEFORE_MEAL`, `AFTER_MEAL_2H`, `RANDOM`). `source` is `MANUAL` by default; a Health Connect record sends `source: HEALTH_CONNECT` and its `external_id`, and a newer version of the same record replaces the stored one (**200** `UPDATED`). `measured_at` and `updated_at` follow the weight clock rule (`CLOCK_SKEW`). `PUT /health-readings/{client_uuid}` replaces the values when `updated_at` is newer, otherwise **200** `STALE_IGNORED`; `kind`, `source` and `external_id` never change. `DELETE /health-readings/{client_uuid}` tombstones it (**204**, also when already deleted). `GET /health-readings?from=&to=&kind=` lists active readings by local date (at most 92 days).
+
+Every reading carries `category` and `urgent`. Blood pressure follows AHA/ACC 2017, unchanged in the 2025 AHA/ACC guideline (`BP_NORMAL` below 120/80, `BP_ELEVATED` 120-129 and below 80, `BP_STAGE_1` 130-139 or 80-89, `BP_STAGE_2` 140+ or 90+, `BP_CRISIS` above 180 and/or 120). Glucose follows the ADA targets (`GLUCOSE_IN_TARGET` 80-130 fasting or before a meal, below 180 after a meal or random; `GLUCOSE_BELOW_TARGET`, `GLUCOSE_ABOVE_TARGET`; `GLUCOSE_LOW` below 70; `GLUCOSE_HIGH` above 250). `urgent` is true for a crisis and for glucose below 54 or above 250: show the safety screen.
+
+`GET /health-readings/insights?days=30` (1 to 92) returns observations, never a diagnosis: `blood_pressure` compares the mean morning systolic (04:00-12:00 local) after days whose logged sodium was over the user's limit with days within it; `glucose` gives the mean after-meal glucose by tercile of the carbohydrate logged 1-3 hours before. A part is `null` while any group has fewer than 4 values. Word it as "on days when ..., your readings were ...".
+
+**Products.** `GET /products/{barcode}` takes an EAN/UPC barcode (8 to 14 digits with a valid check digit, else `VALIDATION_ERROR`). The user's own label scan wins; otherwise the server's Open Food Facts copy, refreshed after 30 days. `per100` holds the label values per 100 g (`null` = not on the label; salt = sodium x 2.5). `PRODUCT_NOT_FOUND` (**404**) means no product or no usable nutrition: offer the label scan. `PRODUCT_LOOKUP_BUSY` (**503**) means the server's share of the Open Food Facts limit is used up for this minute; `PRODUCT_LOOKUP_UNAVAILABLE` (**503**) that Open Food Facts failed and nothing is cached. `POST /products/{barcode}/label` stores the values the user confirmed, for that user only.
+
+`evaluation` is personal: four FSA traffic lights (`fat`, `saturates`, `sugars`, `salt`: `LOW`, `MEDIUM`, `HIGH`, `UNKNOWN`), `grade` `A`-`D`, `reasons` (up to 3; `code` such as `SALT_HIGH` is a text key for the app, `condition` says which condition made it weigh more), and `allergen_conflicts` (the user's avoided allergens found on the label).
+
+The lights follow the UK front-of-pack guide (Department of Health / FSA, November 2016, Tables 2-3). `criteria` is `DRINK` for products Open Food Facts files under beverages (`is_drink: true`; a label scan sends `is_drink`), which use the per 100 ml values, otherwise `FOOD` (per 100 g, also for food sold by volume). When the serving is larger than 100 g (food) or 150 ml (drink), a nutrient above the per-portion limit is `HIGH` whatever its per-100 value: `light_basis.<nutrient>` is then `PER_PORTION`, and that reason carries `basis: PER_PORTION` and `per_portion` (grams in one serving). A `grade` is given only when all four lights are known; otherwise `grade` and `score` are `null` and `grade_reason` is `INSUFFICIENT_DATA`, while the known lights and reasons are still there. After the score letter, caps stop a grade looking better than its worst relevant light (WHO, *Guideline: Sugars intake for adults and children*, 2015: sugars in fruit juice count as free sugars). Any HIGH light caps the grade at C (`grade_capped_by: HIGH_LIGHT`); a HIGH light on a nutrient that weighs more than 1 for one of the user's conditions caps it at D (`HIGH_CONDITION_NUTRIENT`); a MEDIUM light on such a nutrient caps it at B (`MEDIUM_CONDITION_NUTRIENT`); a drink with sugars MEDIUM caps it at B for every user (`DRINK_SUGARS_MEDIUM`). The field is null when no cap lowered the letter. The final grade is the worse of the score letter and every cap.
+
+**Dishes.** `POST /consumption-logs` with `kind: DISH` sends `label`, `consumed_at`, optional `slot`, and 1 to 20 `items`, each `{ingredient_id | product_barcode, label, grams}`. Look a product up first; an unknown one is `PRODUCT_NOT_FOUND`, an unknown ingredient `INGREDIENT_NOT_FOUND`. The response has `kind: DISH`, the dish `label` as `name`, the total grams, `items`, and nutrients the server summed; a nutrient one item lacks stays `null`. A dish is not corrected: delete it and log it again. The same body works inside `CONSUMPTION_CREATE` in the sync batch.
+
+**Sync.** The batch accepts `READING_CREATE` (`reading` = the POST body), `READING_UPDATE` (`client_uuid` and `reading` = the PUT body) and `READING_DELETE` (`client_uuid`). An applied update or delete is `UPDATED`; a retry or a stale write is `DUPLICATE`. `GET /sync/changes` adds `health_readings` (written after the cutoff) and `deleted_health_reading_uuids`.
+
+**AI access.** `GET /ai/status` returns `enabled` (false when the server has AI off or no key: hide the AI features), `consent_at`, `age_ok`, today's `chat` and `vision` quota (`limit`, `remaining`), and `resets_at` (the user's next local midnight). `POST /ai/consent` records the one-time consent after the app showed what is sent to Google Gemini (**503** `AI_DISABLED` when AI is off, **403** `AI_AGE_RESTRICTED` under 18); repeating it keeps the first `consent_at`. `DELETE /ai/consent` withdraws it. The AI routes of the next phases answer **403** `AI_CONSENT_REQUIRED` without consent and **429** `AI_QUOTA_EXCEEDED` when the user's own quota for today is used. **503** `AI_BUSY` means the AI is busy for everyone (Gemini's rate limit, or the server's project-wide daily cap, which resets at midnight Pacific time); the user's quota is not charged, so offer to try later.
+
+**Vision.** `POST /vision/meal` and `POST /vision/label` take one multipart field `image` (jpeg, png or webp, at most 2 MB). The server strips EXIF, downscales to 1024 px, and does not store the file. The meal response names the dish and up to 8 items with estimated grams, matches catalog meals (top 3, score at least 0.35) and ingredients, and adds a nutrition preview and a Layer 1 safety verdict computed here, never by the model. `model` is the id that answered; a fallback model is used only after the primary model's retries end in 503 or 504. A label response is per-100 g values for the user to confirm with `POST /products/{barcode}/label`. The same AI error codes apply, plus `VALIDATION_ERROR` for a bad file.
 
 ## 6. Errors
 
@@ -160,12 +184,17 @@ Statuses already produced by the server, and the statuses later passes will use 
 | TOKEN_INVALID | 401 |
 | TOKEN_REUSED | 401 |
 | FORBIDDEN | 403 |
+| AI_CONSENT_REQUIRED | 403 |
+| AI_AGE_RESTRICTED | 403 |
 | NOT_FOUND | 404 |
 | PROFILE_NOT_FOUND | 404 |
 | MEAL_NOT_FOUND | 404 |
 | FOOD_NOT_FOUND | 404 |
 | LOG_NOT_FOUND | 404 |
 | PLAN_ITEM_NOT_FOUND | 404 |
+| READING_NOT_FOUND | 404 |
+| INGREDIENT_NOT_FOUND | 404 |
+| PRODUCT_NOT_FOUND | 404 |
 | METHOD_NOT_ALLOWED | 405 |
 | EMAIL_TAKEN | 409 |
 | NOT_ELIGIBLE | 409 |
@@ -182,13 +211,20 @@ Statuses already produced by the server, and the statuses later passes will use 
 | CLOCK_SKEW | 422 |
 | TARGET_VALIDATION | 422 |
 | INVALID_TIMEZONE | 422 |
+| AI_BLOCKED | 422 |
 | RATE_LIMITED | 429 |
+| AI_QUOTA_EXCEEDED | 429 |
 | INTERNAL_ERROR | 500 |
 | NOT_IMPLEMENTED | 501 |
 | DATABASE_UNAVAILABLE | 503 |
 | PLANNER_BUSY | 503 |
 | PLANNER_TIMEOUT | 503 |
 | SERVICE_UNAVAILABLE | 503 |
+| PRODUCT_LOOKUP_BUSY | 503 |
+| PRODUCT_LOOKUP_UNAVAILABLE | 503 |
+| AI_DISABLED | 503 |
+| AI_BUSY | 503 |
+| AI_UNAVAILABLE | 503 |
 
 `NOT_IMPLEMENTED` goes away as each route is filled in. Each operation’s description ends with `Error codes:` listing the codes it will return after that. Those lists do not include 501.
 
@@ -216,6 +252,10 @@ Paths are under `/api/v1`. This is the plan’s screen table, with food search r
 | Learning events | `POST /interactions` |
 | Delete account | `DELETE /me` |
 | Offline | `POST /sync/batch`, `GET /sync/changes?since=`, `GET /catalog/snapshot` |
+| Health readings (1.3.0) | `GET /health-readings?from=&to=`, `POST /health-readings`, `PUT /health-readings/{client_uuid}`, `DELETE /health-readings/{client_uuid}`, `GET /health-readings/insights?days=` |
+| Barcode scan (1.3.0) | `GET /products/{barcode}`, `POST /products/{barcode}/label`, then `POST /consumption-logs` with `kind: DISH` |
+| AI consent (1.3.0) | `GET /ai/status`, `POST /ai/consent`, `DELETE /ai/consent` |
+| Dish photo (1.3.0) | `POST /vision/meal`, `POST /vision/label` |
 
 ### Shopping list
 
@@ -236,3 +276,4 @@ Changes:
 
 - `1.1.0` (Step L.2): the reason code `LEARNED_PREFERENCE` and the plan version `cpsat_v2_learned`. Additive; no field, route, or error code changed.
 - `1.2.0` (P2a): `ShoppingItem.category_code` and `ShoppingItem.category`, and the shopping list is sorted by food group, then name. Additive; no route or error code changed.
+- `1.3.0` (v2 phase A): health readings, products by barcode with a personal evaluation, `kind: DISH` consumption logs (`ConsumptionLogOut.items`), AI consent and status, the `READING_*` sync operations and the two reading lists in the change feed, and the error codes `READING_NOT_FOUND`, `INGREDIENT_NOT_FOUND`, `PRODUCT_NOT_FOUND`, `PRODUCT_LOOKUP_BUSY`, `PRODUCT_LOOKUP_UNAVAILABLE`, `AI_DISABLED`, `AI_CONSENT_REQUIRED`, `AI_AGE_RESTRICTED`, `AI_QUOTA_EXCEEDED`, `AI_BUSY`, `AI_UNAVAILABLE`, `AI_BLOCKED`. Also `ProductOut.is_drink`, the evaluation's `criteria`, `light_basis` and `grade_reason`, a reason's `basis` and `per_portion`, and the adherence day's `unknown_max_per_day` and `incomplete_nutrients`. Additive: `ConsumptionLogOut.kind` gains the value `DISH`; no existing field was removed or retyped and no route changed. Behaviour change in the same release: a daily maximum with an unknown total is no longer reported as exceeded. Later in 1.3.0 the evaluation gained `grade_capped_by`: a grade is lowered so it is never better than its worst relevant light (see the products section). The same release adds `PUT /daily-activity/{day}`, the sync operation `ACTIVITY_PUT`, and optional `source`, `external_id` and `device_name` on `PUT /weights/{measured_on}` and `WEIGHT_PUT`. Phase C adds `POST /vision/meal` and `POST /vision/label`.

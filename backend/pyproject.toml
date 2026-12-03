@@ -6,20 +6,25 @@ requires-python = ">=3.12,<3.13"
 dependencies = [
     "alembic>=1.20.0",
     "fastapi>=0.142.1",
+    "google-genai>=3.6.1",
+    "httpx>=0.28",
     "numpy>=2.5.4,<3",
     "openpyxl>=3.1.5",
     "ortools>=9.12,<10",
     "pandas>=3.0.6",
+    "pillow>=11.0",
     "pandera>=0.34.1",
     "psycopg[binary]>=3.1",
     "pwdlib[argon2]>=0.3.1",
     "pydantic-settings>=2.15.0",
+    "python-multipart>=0.0.20",
     "pyjwt>=2.15.1",
     "pyyaml>=6.0.3",
     "scikit-learn>=1.7,<2",
     "slowapi>=0.1.10",
     "sqlalchemy>=2.0,<2.1",
     "uvicorn[standard]>=0.54.0",
+    "rank-bm25>=0.2.2",
 ]
 
 [dependency-groups]
@@ -96,6 +101,10 @@ ignore_missing_imports = true
 
 [[tool.mypy.overrides]]
 module = "sklearn.*"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "rank_bm25.*"
 ignore_missing_imports = true
 
 [tool.pydantic-mypy]

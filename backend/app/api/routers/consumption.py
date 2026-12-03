@@ -1,4 +1,4 @@
-"""What the user ate (I.6). Logging a plan item also writes ACCEPT (#169, #201)."""
+"""What the user ate (I.6, v2 dishes). Logging a plan item also writes ACCEPT (#169, #201)."""
 
 from datetime import date
 from typing import Annotated
@@ -12,6 +12,8 @@ from app.api.schemas.common import NutrientTotals
 from app.api.schemas.consumption import (
     ConsumptionCreate,
     ConsumptionLogOut,
+    DishItemOut,
+    DishLog,
     FoodLog,
     LogCorrection,
     MealLog,
@@ -19,6 +21,7 @@ from app.api.schemas.consumption import (
 )
 from app.db.models.user import MealSlot
 from app.services.consumption import LogStatus
+from app.services.dish_logging import DishItemInput
 from app.services.logging_requests import LoggedConsumption, create_log, logs_of_day
 from app.services.logging_requests import correct as correct_stored_log
 from app.services.logging_requests import delete as delete_stored_log
@@ -31,6 +34,8 @@ _LOG_CODES = error_codes(
     "PLAN_ITEM_NOT_FOUND",
     "MEAL_NOT_FOUND",
     "FOOD_NOT_FOUND",
+    "INGREDIENT_NOT_FOUND",
+    "PRODUCT_NOT_FOUND",
     "PLAN_ITEM_ALREADY_LOGGED",
     "CLIENT_UUID_CONFLICT",
     "INCOMPLETE_NUTRITION",
@@ -60,7 +65,30 @@ def _out(view: LoggedConsumption) -> ConsumptionLogOut:
         name=view.name,
         nutrients=NutrientTotals(**view.nutrients),
         status=view.status.value,
+        items=None
+        if view.items is None
+        else [
+            DishItemOut(
+                label=item.label,
+                grams=item.grams,
+                ingredient_id=item.ingredient_id,
+                product_barcode=item.product_barcode,
+            )
+            for item in view.items
+        ],
     )
+
+
+def dish_items(body: DishLog) -> list[DishItemInput]:
+    return [
+        DishItemInput(
+            label=item.label,
+            grams=item.grams,
+            ingredient_id=item.ingredient_id,
+            product_barcode=item.product_barcode,
+        )
+        for item in body.items
+    ]
 
 
 def _status(response: Response, status: LogStatus) -> None:
@@ -80,8 +108,11 @@ def _status(response: Response, status: LogStatus) -> None:
         },
     },
     description=(
-        "Log a plan item, a catalog meal, or one food from ingredient search. "
-        "A composite off-catalog dish is not supported yet. "
+        "Log a plan item, a catalog meal, one food from ingredient search, or a DISH: an "
+        "off-catalog meal with a label and 1 to 20 items, each a catalog ingredient or a product "
+        "barcode already looked up with GET /products/{barcode}, in grams. The server computes "
+        "the dish nutrients from its own data; a nutrient that one item lacks stays unknown. "
+        "A dish is never corrected: delete it and log it again. "
         + _WINDOW
         + "201 when created, 200 when the same client_uuid and content were already stored. "
         "The server writes ACCEPT when a plan-item log is created.\n" + _LOG_CODES
@@ -122,6 +153,19 @@ def create_consumption_log(
             meal_id=body.meal_id,
             servings_consumed=body.servings_consumed,
             slot=None if body.slot is None else body.slot.value,
+        )
+    elif isinstance(body, DishLog):
+        view = create_log(
+            session,
+            user_id,
+            kind="DISH",
+            client_uuid=body.client_uuid,
+            consumed_at=body.consumed_at,
+            now=now,
+            lang=lang,
+            slot=None if body.slot is None else body.slot.value,
+            label=body.label,
+            items=dish_items(body),
         )
     else:
         assert isinstance(body, FoodLog)
@@ -166,7 +210,7 @@ def list_consumption_logs(
     responses=PROBLEM_RESPONSES,
     description=(
         "Tombstone the old row and return the new one. At least one measured field must change. "
-        "The correction uses a new client_uuid. "
+        "The correction uses a new client_uuid. A DISH log cannot be corrected (VALIDATION_ERROR). "
         "If consumed_at is sent, it follows the same 30-day window and clock skew, "
         "and a plan-item log must stay on its plan date. No new ACCEPT is written.\n"
         + error_codes(

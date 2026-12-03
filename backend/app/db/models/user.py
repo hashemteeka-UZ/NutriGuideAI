@@ -102,6 +102,7 @@ class MealSlot(StrEnum):
 
 class WeightSource(StrEnum):
     MANUAL = "MANUAL"
+    HEALTH_CONNECT = "HEALTH_CONNECT"
 
 
 class TargetReason(StrEnum):
@@ -110,6 +111,7 @@ class TargetReason(StrEnum):
     GOAL_CHANGE = "GOAL_CHANGE"
     PROFILE_CHANGE = "PROFILE_CHANGE"
     FORMULA_CHANGE = "FORMULA_CHANGE"
+    ADAPTIVE = "ADAPTIVE"
 
 
 SERVINGS_MULTIPLIER_STEPS = (0.5, 1.0, 1.5, 2.0)
@@ -158,6 +160,12 @@ class UserProfile(Base):
     water_goal_ml: Mapped[int | None] = mapped_column(Integer, nullable=True)
     wake_time: Mapped[time] = mapped_column(Time, nullable=False, server_default="07:00:00")
     sleep_time: Mapped[time] = mapped_column(Time, nullable=False, server_default="23:00:00")
+    # v2 (0007): one-time consent to the Gemini-backed features; NULL = not given.
+    ai_consent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    # v2 Ramadan mode (0009): the planner uses the Ramadan slot template.
+    ramadan_mode: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, server_default=false(), default=False
+    )
     created_at: Mapped[datetime] = created_at_column()
     updated_at: Mapped[datetime] = updated_at_column()
 
@@ -295,20 +303,30 @@ class ConsumptionLog(Base):
     __tablename__ = "consumption_logs"
     __table_args__ = (
         enum_check("slot", MealSlot, name="slot_valid"),
-        CheckConstraint("(meal_id IS NOT NULL) <> (food_id IS NOT NULL)", name="one_target"),
+        # v2 (0007): a row with neither meal nor food is an off-catalog dish whose
+        # components are consumption_log_items; it carries entry_label and total grams.
         CheckConstraint(
-            "meal_id IS NULL OR (servings_consumed > 0 AND grams_consumed IS NULL)",
+            "NOT (meal_id IS NOT NULL AND food_id IS NOT NULL)"
+            " AND (meal_id IS NOT NULL OR food_id IS NOT NULL OR entry_label IS NOT NULL)",
+            name="one_target_or_dish",
+        ),
+        CheckConstraint(
+            "meal_id IS NOT NULL OR food_id IS NOT NULL"
+            " OR (grams_consumed IS NOT NULL AND grams_consumed > 0 AND servings_consumed IS NULL)",
+            name="dish_requires_grams",
+        ),
+        CheckConstraint(
+            "meal_id IS NULL OR (servings_consumed IS NOT NULL AND servings_consumed > 0"
+            " AND grams_consumed IS NULL)",
             name="meal_requires_servings",
         ),
         CheckConstraint(
-            "food_id IS NULL OR (grams_consumed > 0 AND servings_consumed IS NULL)",
+            "food_id IS NULL OR (grams_consumed IS NOT NULL AND grams_consumed > 0"
+            " AND servings_consumed IS NULL)",
             name="food_requires_grams",
         ),
         CheckConstraint("plan_item_id IS NULL OR meal_id IS NOT NULL", name="plan_item_needs_meal"),
-        CheckConstraint(
-            "entry_group IS NULL OR food_id IS NOT NULL",
-            name="entry_group_food_only",
-        ),
+        CheckConstraint("entry_group IS NULL OR meal_id IS NULL", name="entry_group_not_meal"),
         CheckConstraint(
             "entry_label IS NULL OR (entry_group IS NOT NULL AND length(btrim(entry_label)) > 0)",
             name="entry_label_needs_group",
@@ -347,6 +365,10 @@ class WeightLog(Base):
         UniqueConstraint("user_id", "measured_on"),
         CheckConstraint("weight_kg BETWEEN 20 AND 400", name="weight_range"),
         enum_check("source", WeightSource, name="source_valid"),
+        CheckConstraint(
+            "(source = 'HEALTH_CONNECT') = (external_id IS NOT NULL)",
+            name="external_id_for_device",
+        ),
     )
 
     id: Mapped[int] = pk_column()
@@ -354,6 +376,9 @@ class WeightLog(Base):
     measured_on: Mapped[date] = mapped_column(Date, nullable=False)
     weight_kg: Mapped[float] = mapped_column(MEASURE, nullable=False)
     source: Mapped[str] = mapped_column(String, nullable=False)
+    # v2 (0007): Health Connect record id and device of a synced weight.
+    external_id: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    device_name: Mapped[str | None] = mapped_column(String(120), nullable=True)
     created_at: Mapped[datetime] = created_at_column()
     # Device time of the last edit; drives last-write-wins sync (§33.4), so never server-set.
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
@@ -370,6 +395,7 @@ class UserTarget(Base):
             name="values_positive",
         ),
         enum_check("reason", TargetReason, name="reason_valid"),
+        CheckConstraint("adaptive_offset_kcal BETWEEN -500 AND 500", name="adaptive_offset_range"),
         Index(None, "user_id", unique=True, postgresql_where=text("valid_to IS NULL")),
         Index(None, "user_id", "valid_from"),
     )
@@ -388,6 +414,10 @@ class UserTarget(Base):
     formula_version: Mapped[str] = mapped_column(String, nullable=False)
     reason: Mapped[str] = mapped_column(String, nullable=False)
     was_floor_applied: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    # v2 adaptive calories (0009): approved correction to the formula TDEE.
+    adaptive_offset_kcal: Mapped[int] = mapped_column(
+        Integer, nullable=False, server_default=text("0"), default=0
+    )
     created_at: Mapped[datetime] = created_at_column()
 
 

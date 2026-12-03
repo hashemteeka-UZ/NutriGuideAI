@@ -10,6 +10,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.api.errors import ApiError
+from app.core.config import Settings, get_settings
 from app.core.text import pick_name as pick_name
 from app.db.models import User
 from app.db.session import SessionLocal
@@ -39,6 +40,7 @@ def get_now() -> datetime:
 
 DbSession = Annotated[Session, Depends(get_db)]
 Now = Annotated[datetime, Depends(get_now)]
+AppSettings = Annotated[Settings, Depends(get_settings)]
 
 
 def _unauthorized() -> ApiError:

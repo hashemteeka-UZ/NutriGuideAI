@@ -9,12 +9,12 @@ from typing import Any
 from uuid import uuid4
 
 import pytest
-from sqlalchemy import func, insert, select
+from sqlalchemy import func, insert, select, update
 from sqlalchemy.engine import Connection
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.db.models import Allergen, MealPlan, MealPlanItem, UserTarget
+from app.db.models import Allergen, MealPlan, MealPlanItem, UserProfile, UserTarget
 from app.db.models.user import SERVINGS_MULTIPLIER_STEPS
 from app.services.adherence import daily_adherence
 from app.services.condition_limits import ResolvedLimit, ResolvedLimits, resolve_condition_limits
@@ -780,3 +780,49 @@ def test_cpsat_plan_records_general_limits_and_excludes_the_previous_day(
         )
     )
     assert second_ids.isdisjoint(first_ids)
+
+
+@pytest.mark.parametrize("condition", ["DIABETES_T2", "HYPERTENSION", "HEART_DISEASE"])
+@pytest.mark.parametrize("planner", ["greedy", "cpsat"])
+def test_ramadan_plan_is_feasible_for_each_condition(
+    slice_session: Session, integrity_conn: Connection, condition: str, planner: str
+) -> None:
+    """Suhoor (BREAKFAST) and iftar (DINNER), at most one snack, every daily limit kept."""
+    user = case_1_user(integrity_conn)
+    add_conditions(slice_session, integrity_conn, user, condition)
+    integrity_conn.execute(
+        update(UserProfile).where(UserProfile.user_id == user).values(ramadan_mode=True)
+    )
+    plan_target(slice_session, user)
+
+    plan = create_day_plan(slice_session, user, PLAN_DATE, NOW, planner=planner)  # type: ignore[arg-type]
+
+    assert plan.target_snapshot["slot_template"] == "RAMADAN"
+    items = slice_session.scalars(
+        select(MealPlanItem).where(MealPlanItem.plan_id == plan.plan_id)
+    ).all()
+    slots = sorted((item.slot for item in items), key=["BREAKFAST", "DINNER", "SNACK"].index)
+    assert slots[:2] == ["BREAKFAST", "DINNER"]
+    assert slots[2:] in ([], ["SNACK"])
+    limits = resolve_condition_limits(
+        slice_session, user, D(plan.target_snapshot["target"]["kcal"])
+    )
+    facts = _facts(slice_session)
+    for nutrient, limit in limits.max_per_day.items():
+        total = sum(
+            (
+                facts[item.meal_id].per_serving[nutrient] * D(str(item.servings_multiplier))
+                for item in items
+            ),
+            D(0),
+        )
+        assert total <= limit.value, (nutrient, total, limit.value)
+
+
+def test_regular_plan_snapshot_has_no_slot_template(
+    slice_session: Session, integrity_conn: Connection
+) -> None:
+    user = case_1_user(integrity_conn)
+    plan_target(slice_session, user)
+    plan = create_day_plan(slice_session, user, PLAN_DATE, NOW)
+    assert "slot_template" not in plan.target_snapshot

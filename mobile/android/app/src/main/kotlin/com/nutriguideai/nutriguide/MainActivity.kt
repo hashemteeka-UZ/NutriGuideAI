@@ -13,15 +13,25 @@ class MainActivity : FlutterActivity() {
         // «فتح الإعدادات» after the notification permission was refused (#313).
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "nutriguide/settings")
             .setMethodCallHandler { call, result ->
-                if (call.method == "openAppSettings") {
-                    val intent = Intent(
-                        Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                        Uri.fromParts("package", packageName, null),
-                    ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                    startActivity(intent)
-                    result.success(null)
-                } else {
-                    result.notImplemented()
+                when (call.method) {
+                    "openAppSettings" -> {
+                        val intent = Intent(
+                            Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                            Uri.fromParts("package", packageName, null),
+                        ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        startActivity(intent)
+                        result.success(null)
+                    }
+                    "dial" -> {
+                        val number = call.arguments as? String ?: "193"
+                        val intent = Intent(
+                            Intent.ACTION_DIAL,
+                            Uri.parse("tel:$number"),
+                        ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        startActivity(intent)
+                        result.success(null)
+                    }
+                    else -> result.notImplemented()
                 }
             }
     }

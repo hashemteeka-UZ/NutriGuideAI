@@ -41,7 +41,12 @@ from app.services.optimizer import (
     is_cpsat_version,
     with_learned_reason,
 )
-from app.services.planner import placement_rejections, reason_codes, slot_target_kcal
+from app.services.planner import (
+    placement_rejections,
+    plan_slot_template,
+    reason_codes,
+    slot_target_kcal,
+)
 
 SAME_MEAL: Final = "SAME_MEAL"
 
@@ -149,7 +154,9 @@ def swap_plan_item(
     codes = reason_codes(
         meal,
         multiplier,
-        slot_target_kcal(item.slot, target_kcal, snack_count),
+        slot_target_kcal(
+            item.slot, target_kcal, snack_count, plan_slot_template(plan.target_snapshot)
+        ),
         limits,
         preferences,
     )

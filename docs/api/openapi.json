@@ -47,6 +47,303 @@
         "title": "ActivityLevel",
         "type": "string"
       },
+      "ActivityOut": {
+        "example": {
+          "day": "2026-10-20",
+          "resting_hr": 62,
+          "sleep_minutes": 430,
+          "source": "HEALTH_CONNECT",
+          "status": "UPDATED",
+          "steps": 6400,
+          "updated_at": "2026-10-20T21:00:00Z"
+        },
+        "properties": {
+          "day": {
+            "format": "date",
+            "title": "Day",
+            "type": "string"
+          },
+          "resting_hr": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resting Hr"
+          },
+          "sleep_minutes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sleep Minutes"
+          },
+          "source": {
+            "const": "HEALTH_CONNECT",
+            "title": "Source",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "CREATED",
+              "UPDATED",
+              "STALE_IGNORED"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "steps": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Steps"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "day",
+          "steps",
+          "sleep_minutes",
+          "resting_hr",
+          "source",
+          "status",
+          "updated_at"
+        ],
+        "title": "ActivityOut",
+        "type": "object"
+      },
+      "ActivityPut": {
+        "additionalProperties": false,
+        "description": "Replace that day's totals. Null leaves a metric unknown, not zero.",
+        "properties": {
+          "resting_hr": {
+            "anyOf": [
+              {
+                "maximum": 220.0,
+                "minimum": 20.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resting Hr"
+          },
+          "sleep_minutes": {
+            "anyOf": [
+              {
+                "maximum": 1440.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sleep Minutes"
+          },
+          "source": {
+            "const": "HEALTH_CONNECT",
+            "default": "HEALTH_CONNECT",
+            "title": "Source",
+            "type": "string"
+          },
+          "steps": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Steps"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "updated_at"
+        ],
+        "title": "ActivityPut",
+        "type": "object"
+      },
+      "AdaptiveSuggestionView": {
+        "description": "SUGGEST carries proposed_target_kcal; every other status leaves the target as it is.",
+        "example": {
+          "change_kcal": -150,
+          "current_target_kcal": 1650,
+          "current_tdee_kcal": 2150,
+          "date_from": "2026-11-02",
+          "date_to": "2026-11-29",
+          "estimated_tdee_kcal": 1836,
+          "logged_days": 24,
+          "mean_intake_kcal": 1950,
+          "proposed_target_kcal": 1500,
+          "status": "SUGGEST",
+          "trend": [
+            {
+              "day": "2026-11-20",
+              "trend_kg": 81.62,
+              "weight_kg": 81.4
+            }
+          ],
+          "weight_change_kg": 0.4,
+          "weights": 6,
+          "window_days": 28
+        },
+        "properties": {
+          "change_kcal": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Change Kcal"
+          },
+          "current_target_kcal": {
+            "title": "Current Target Kcal",
+            "type": "integer"
+          },
+          "current_tdee_kcal": {
+            "title": "Current Tdee Kcal",
+            "type": "integer"
+          },
+          "date_from": {
+            "format": "date",
+            "title": "Date From",
+            "type": "string"
+          },
+          "date_to": {
+            "format": "date",
+            "title": "Date To",
+            "type": "string"
+          },
+          "estimated_tdee_kcal": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimated Tdee Kcal"
+          },
+          "logged_days": {
+            "title": "Logged Days",
+            "type": "integer"
+          },
+          "mean_intake_kcal": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mean Intake Kcal"
+          },
+          "next_possible_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Possible On"
+          },
+          "proposed_target_kcal": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Proposed Target Kcal"
+          },
+          "status": {
+            "enum": [
+              "INSUFFICIENT_DATA",
+              "UNRELIABLE",
+              "NO_CHANGE",
+              "COOLDOWN",
+              "AT_LIMIT",
+              "SUGGEST"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "trend": {
+            "items": {
+              "$ref": "#/components/schemas/TrendPoint"
+            },
+            "title": "Trend",
+            "type": "array"
+          },
+          "weight_change_kg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weight Change Kg"
+          },
+          "weights": {
+            "title": "Weights",
+            "type": "integer"
+          },
+          "window_days": {
+            "title": "Window Days",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "status",
+          "date_from",
+          "date_to",
+          "window_days",
+          "logged_days",
+          "weights",
+          "trend",
+          "current_tdee_kcal",
+          "current_target_kcal"
+        ],
+        "title": "AdaptiveSuggestionView",
+        "type": "object"
+      },
       "AdherenceRangeOut": {
         "example": {
           "days": [
@@ -55,6 +352,7 @@
               "date": "2026-10-20",
               "exceeded_limits": [],
               "fiber_target_g": 30,
+              "incomplete_nutrients": false,
               "log_count": 4,
               "plan_items_consumed": 4,
               "plan_items_total": 4,
@@ -70,6 +368,7 @@
                 "sodium_mg": 1550,
                 "sugars_g": 36
               },
+              "unknown_max_per_day": [],
               "unmet_minimums": [
                 {
                   "minimum": 30,
@@ -99,6 +398,104 @@
           "streak"
         ],
         "title": "AdherenceRangeOut",
+        "type": "object"
+      },
+      "AiConsentOut": {
+        "example": {
+          "consent_at": "2026-10-20T08:15:00Z"
+        },
+        "properties": {
+          "consent_at": {
+            "format": "date-time",
+            "title": "Consent At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "consent_at"
+        ],
+        "title": "AiConsentOut",
+        "type": "object"
+      },
+      "AiQuota": {
+        "example": {
+          "limit": 30,
+          "remaining": 27
+        },
+        "properties": {
+          "limit": {
+            "title": "Limit",
+            "type": "integer"
+          },
+          "remaining": {
+            "title": "Remaining",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "limit",
+          "remaining"
+        ],
+        "title": "AiQuota",
+        "type": "object"
+      },
+      "AiStatusOut": {
+        "description": "`enabled` is false when the server has AI turned off or no Gemini key.",
+        "example": {
+          "age_ok": true,
+          "chat": {
+            "limit": 30,
+            "remaining": 27
+          },
+          "consent_at": "2026-10-20T08:15:00Z",
+          "enabled": true,
+          "resets_at": "2026-10-20T22:00:00Z",
+          "vision": {
+            "limit": 10,
+            "remaining": 10
+          }
+        },
+        "properties": {
+          "age_ok": {
+            "title": "Age Ok",
+            "type": "boolean"
+          },
+          "chat": {
+            "$ref": "#/components/schemas/AiQuota"
+          },
+          "consent_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Consent At"
+          },
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "resets_at": {
+            "format": "date-time",
+            "title": "Resets At",
+            "type": "string"
+          },
+          "vision": {
+            "$ref": "#/components/schemas/AiQuota"
+          }
+        },
+        "required": [
+          "enabled",
+          "age_ok",
+          "chat",
+          "vision",
+          "resets_at"
+        ],
+        "title": "AiStatusOut",
         "type": "object"
       },
       "AllergenChoice": {
@@ -178,6 +575,88 @@
           "kcal_delta"
         ],
         "title": "Alternative",
+        "type": "object"
+      },
+      "CarbBandOut": {
+        "example": {
+          "carb_max_g": 45.5,
+          "carb_min_g": 20.0,
+          "mean_glucose_mgdl": 128.3,
+          "n": 5
+        },
+        "properties": {
+          "carb_max_g": {
+            "title": "Carb Max G",
+            "type": "number"
+          },
+          "carb_min_g": {
+            "title": "Carb Min G",
+            "type": "number"
+          },
+          "mean_glucose_mgdl": {
+            "title": "Mean Glucose Mgdl",
+            "type": "number"
+          },
+          "n": {
+            "title": "N",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "carb_min_g",
+          "carb_max_g",
+          "mean_glucose_mgdl",
+          "n"
+        ],
+        "title": "CarbBandOut",
+        "type": "object"
+      },
+      "CatalogCandidate": {
+        "example": {
+          "meal_id": 42,
+          "name": "شكشوكة",
+          "nutrition": {
+            "carbs_g": 22.0,
+            "complete": true,
+            "energy_kcal": 320.0,
+            "fat_g": 16.0,
+            "protein_g": 18.0,
+            "sodium_mg": 410.0
+          },
+          "safety": {
+            "codes": [],
+            "eligible": true
+          },
+          "score": 0.82
+        },
+        "properties": {
+          "meal_id": {
+            "title": "Meal Id",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "nutrition": {
+            "$ref": "#/components/schemas/NutritionPreview"
+          },
+          "safety": {
+            "$ref": "#/components/schemas/SafetyVerdict"
+          },
+          "score": {
+            "title": "Score",
+            "type": "number"
+          }
+        },
+        "required": [
+          "meal_id",
+          "name",
+          "score",
+          "nutrition",
+          "safety"
+        ],
+        "title": "CatalogCandidate",
         "type": "object"
       },
       "CatalogSnapshot": {
@@ -296,6 +775,62 @@
           "meals"
         ],
         "title": "CatalogSnapshot",
+        "type": "object"
+      },
+      "ChatIn": {
+        "example": {
+          "locale": "ar",
+          "messages": [
+            {
+              "role": "user",
+              "text": "كم الصوديوم المسموح؟"
+            }
+          ]
+        },
+        "properties": {
+          "locale": {
+            "default": "ar",
+            "title": "Locale",
+            "type": "string"
+          },
+          "messages": {
+            "items": {
+              "$ref": "#/components/schemas/ChatMessageIn"
+            },
+            "maxItems": 8,
+            "minItems": 1,
+            "title": "Messages",
+            "type": "array"
+          }
+        },
+        "required": [
+          "messages"
+        ],
+        "title": "ChatIn",
+        "type": "object"
+      },
+      "ChatMessageIn": {
+        "properties": {
+          "role": {
+            "enum": [
+              "user",
+              "model"
+            ],
+            "title": "Role",
+            "type": "string"
+          },
+          "text": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "role",
+          "text"
+        ],
+        "title": "ChatMessageIn",
         "type": "object"
       },
       "CodeName": {
@@ -443,11 +978,26 @@
             ],
             "title": "Grams Consumed"
           },
+          "items": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/DishItemOut"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Items"
+          },
           "kind": {
             "enum": [
               "PLAN_ITEM",
               "MEAL",
-              "FOOD"
+              "FOOD",
+              "DISH"
             ],
             "title": "Kind",
             "type": "string"
@@ -532,12 +1082,141 @@
         "title": "ConsumptionLogOut",
         "type": "object"
       },
+      "CookWithMatchOut": {
+        "example": {
+          "have_count": 3,
+          "meal": {
+            "allergens": [
+              "EGG"
+            ],
+            "carb_g": 30,
+            "cuisine": "LIBYAN",
+            "dish_form": "ONE_DISH",
+            "fat_g": 10,
+            "kcal": 310,
+            "meal_id": 42,
+            "my_stance": "LIKE",
+            "name": "شكشوكة",
+            "protein_g": 25,
+            "serving_grams": 250,
+            "tags": [
+              "breakfast_suitable",
+              "vegetarian"
+            ]
+          },
+          "missing": [
+            {
+              "ingredient_id": 31,
+              "name": "فلفل أخضر"
+            }
+          ],
+          "slots": [
+            "BREAKFAST",
+            "DINNER"
+          ],
+          "total_count": 4
+        },
+        "properties": {
+          "have_count": {
+            "title": "Have Count",
+            "type": "integer"
+          },
+          "meal": {
+            "$ref": "#/components/schemas/MealSummary"
+          },
+          "missing": {
+            "items": {
+              "$ref": "#/components/schemas/MissingIngredientOut"
+            },
+            "title": "Missing",
+            "type": "array"
+          },
+          "slots": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Slots",
+            "type": "array"
+          },
+          "total_count": {
+            "title": "Total Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "meal",
+          "have_count",
+          "total_count",
+          "missing",
+          "slots"
+        ],
+        "title": "CookWithMatchOut",
+        "type": "object"
+      },
+      "CookWithOut": {
+        "example": {
+          "matches": [],
+          "remaining_kcal": 820
+        },
+        "properties": {
+          "matches": {
+            "items": {
+              "$ref": "#/components/schemas/CookWithMatchOut"
+            },
+            "title": "Matches",
+            "type": "array"
+          },
+          "remaining_kcal": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Remaining Kcal"
+          }
+        },
+        "required": [
+          "matches"
+        ],
+        "title": "CookWithOut",
+        "type": "object"
+      },
+      "CookWithRequest": {
+        "additionalProperties": false,
+        "example": {
+          "ingredient_ids": [
+            18,
+            42,
+            77
+          ]
+        },
+        "properties": {
+          "ingredient_ids": {
+            "items": {
+              "type": "integer"
+            },
+            "maxItems": 60,
+            "minItems": 1,
+            "title": "Ingredient Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "ingredient_ids"
+        ],
+        "title": "CookWithRequest",
+        "type": "object"
+      },
       "DayAdherenceOut": {
         "example": {
           "completion": 1,
           "date": "2026-10-20",
           "exceeded_limits": [],
           "fiber_target_g": 30,
+          "incomplete_nutrients": false,
           "log_count": 4,
           "plan_items_consumed": 4,
           "plan_items_total": 4,
@@ -553,6 +1232,7 @@
             "sodium_mg": 1550,
             "sugars_g": 36
           },
+          "unknown_max_per_day": [],
           "unmet_minimums": [
             {
               "minimum": 30,
@@ -595,6 +1275,12 @@
               }
             ],
             "title": "Fiber Target G"
+          },
+          "incomplete_nutrients": {
+            "default": false,
+            "description": "True when unknown_max_per_day is not empty. Added in 1.3.0.",
+            "title": "Incomplete Nutrients",
+            "type": "boolean"
           },
           "log_count": {
             "title": "Log Count",
@@ -648,6 +1334,14 @@
           },
           "totals": {
             "$ref": "#/components/schemas/NutrientTotals"
+          },
+          "unknown_max_per_day": {
+            "description": "Nutrient codes with a daily maximum whose total is unknown (a log lacks the value). Not exceeded; the status is decided by the known limits. Added in 1.3.0.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Unknown Max Per Day",
+            "type": "array"
           },
           "unmet_minimums": {
             "items": {
@@ -913,6 +1607,7 @@
             "date": "2026-10-20",
             "exceeded_limits": [],
             "fiber_target_g": 30,
+            "incomplete_nutrients": false,
             "log_count": 4,
             "plan_items_consumed": 4,
             "plan_items_total": 4,
@@ -928,6 +1623,7 @@
               "sodium_mg": 1550,
               "sugars_g": 36
             },
+            "unknown_max_per_day": [],
             "unmet_minimums": [
               {
                 "minimum": 30,
@@ -1197,6 +1893,232 @@
         "title": "DishForm",
         "type": "string"
       },
+      "DishItem": {
+        "additionalProperties": false,
+        "description": "One part of a dish: a catalog ingredient or a product looked up by barcode first.",
+        "properties": {
+          "grams": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 3000.0,
+            "title": "Grams",
+            "type": "number"
+          },
+          "ingredient_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ingredient Id"
+          },
+          "label": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Label",
+            "type": "string"
+          },
+          "product_barcode": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9]{8,14}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Product Barcode"
+          }
+        },
+        "required": [
+          "label",
+          "grams"
+        ],
+        "title": "DishItem",
+        "type": "object"
+      },
+      "DishItemOut": {
+        "example": {
+          "grams": 15,
+          "label": "Nutella",
+          "product_barcode": "3017620422003"
+        },
+        "properties": {
+          "grams": {
+            "title": "Grams",
+            "type": "number"
+          },
+          "ingredient_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ingredient Id"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "product_barcode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Product Barcode"
+          }
+        },
+        "required": [
+          "label",
+          "grams"
+        ],
+        "title": "DishItemOut",
+        "type": "object"
+      },
+      "DishLog": {
+        "additionalProperties": false,
+        "properties": {
+          "client_uuid": {
+            "format": "uuid",
+            "title": "Client Uuid",
+            "type": "string"
+          },
+          "consumed_at": {
+            "format": "date-time",
+            "title": "Consumed At",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/DishItem"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Items",
+            "type": "array"
+          },
+          "kind": {
+            "const": "DISH",
+            "title": "Kind",
+            "type": "string"
+          },
+          "label": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Label",
+            "type": "string"
+          },
+          "slot": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MealSlot"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "kind",
+          "client_uuid",
+          "label",
+          "items",
+          "consumed_at"
+        ],
+        "title": "DishLog",
+        "type": "object"
+      },
+      "EvaluationReason": {
+        "description": "`code` is a text key the app translates; `condition` names why it weighs more.",
+        "example": {
+          "basis": "PER_100",
+          "code": "SUGARS_HIGH",
+          "condition": "DIABETES_T2",
+          "level": "HIGH",
+          "nutrient": "sugars",
+          "per100": 56.3
+        },
+        "properties": {
+          "basis": {
+            "default": "PER_100",
+            "enum": [
+              "PER_100",
+              "PER_PORTION"
+            ],
+            "title": "Basis",
+            "type": "string"
+          },
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "condition": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Condition"
+          },
+          "level": {
+            "enum": [
+              "LOW",
+              "MEDIUM",
+              "HIGH",
+              "UNKNOWN"
+            ],
+            "title": "Level",
+            "type": "string"
+          },
+          "nutrient": {
+            "enum": [
+              "fat",
+              "saturates",
+              "sugars",
+              "salt"
+            ],
+            "title": "Nutrient",
+            "type": "string"
+          },
+          "per100": {
+            "title": "Per100",
+            "type": "number"
+          },
+          "per_portion": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Per Portion"
+          }
+        },
+        "required": [
+          "code",
+          "nutrient",
+          "level",
+          "per100"
+        ],
+        "title": "EvaluationReason",
+        "type": "object"
+      },
       "ExceededLimitOut": {
         "example": {
           "limit": 2000,
@@ -1229,6 +2151,62 @@
           "limit"
         ],
         "title": "ExceededLimitOut",
+        "type": "object"
+      },
+      "FeedbackIn": {
+        "example": {
+          "message_id": "m1",
+          "rating": "up"
+        },
+        "properties": {
+          "message_id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Message Id",
+            "type": "string"
+          },
+          "rating": {
+            "enum": [
+              "up",
+              "down"
+            ],
+            "title": "Rating",
+            "type": "string"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          }
+        },
+        "required": [
+          "message_id",
+          "rating"
+        ],
+        "title": "FeedbackIn",
+        "type": "object"
+      },
+      "FeedbackOut": {
+        "example": {
+          "stored": true
+        },
+        "properties": {
+          "stored": {
+            "title": "Stored",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "stored"
+        ],
+        "title": "FeedbackOut",
         "type": "object"
       },
       "FoodLog": {
@@ -1289,9 +2267,519 @@
         "title": "GoalType",
         "type": "string"
       },
+      "GroupMeanOut": {
+        "example": {
+          "mean": 138.5,
+          "n": 6
+        },
+        "properties": {
+          "mean": {
+            "title": "Mean",
+            "type": "number"
+          },
+          "n": {
+            "title": "N",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "mean",
+          "n"
+        ],
+        "title": "GroupMeanOut",
+        "type": "object"
+      },
+      "HealthReadingCreate": {
+        "additionalProperties": false,
+        "properties": {
+          "client_uuid": {
+            "format": "uuid",
+            "title": "Client Uuid",
+            "type": "string"
+          },
+          "device_name": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Device Name"
+          },
+          "diastolic": {
+            "anyOf": [
+              {
+                "maximum": 160.0,
+                "minimum": 30.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Diastolic"
+          },
+          "external_id": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "External Id"
+          },
+          "glucose_context": {
+            "anyOf": [
+              {
+                "enum": [
+                  "FASTING",
+                  "BEFORE_MEAL",
+                  "AFTER_MEAL_2H",
+                  "RANDOM"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Glucose Context"
+          },
+          "glucose_mgdl": {
+            "anyOf": [
+              {
+                "maximum": 600.0,
+                "minimum": 20.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Glucose Mgdl"
+          },
+          "kind": {
+            "enum": [
+              "BLOOD_PRESSURE",
+              "GLUCOSE"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "measured_at": {
+            "format": "date-time",
+            "title": "Measured At",
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "pulse": {
+            "anyOf": [
+              {
+                "maximum": 220.0,
+                "minimum": 30.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pulse"
+          },
+          "source": {
+            "default": "MANUAL",
+            "enum": [
+              "MANUAL",
+              "HEALTH_CONNECT"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "systolic": {
+            "anyOf": [
+              {
+                "maximum": 260.0,
+                "minimum": 60.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Systolic"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "measured_at",
+          "updated_at",
+          "client_uuid"
+        ],
+        "title": "HealthReadingCreate",
+        "type": "object"
+      },
+      "HealthReadingOut": {
+        "example": {
+          "category": "BP_STAGE_1",
+          "client_uuid": "22222222-2222-4222-8222-222222222222",
+          "diastolic": 86,
+          "kind": "BLOOD_PRESSURE",
+          "measured_at": "2026-10-20T07:30:00Z",
+          "pulse": 72,
+          "source": "MANUAL",
+          "status": "CREATED",
+          "systolic": 134,
+          "updated_at": "2026-10-20T07:30:00Z",
+          "urgent": false
+        },
+        "properties": {
+          "category": {
+            "enum": [
+              "BP_NORMAL",
+              "BP_ELEVATED",
+              "BP_STAGE_1",
+              "BP_STAGE_2",
+              "BP_CRISIS",
+              "GLUCOSE_LOW",
+              "GLUCOSE_BELOW_TARGET",
+              "GLUCOSE_IN_TARGET",
+              "GLUCOSE_ABOVE_TARGET",
+              "GLUCOSE_HIGH"
+            ],
+            "title": "Category",
+            "type": "string"
+          },
+          "client_uuid": {
+            "format": "uuid",
+            "title": "Client Uuid",
+            "type": "string"
+          },
+          "device_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Device Name"
+          },
+          "diastolic": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Diastolic"
+          },
+          "external_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "External Id"
+          },
+          "glucose_context": {
+            "anyOf": [
+              {
+                "enum": [
+                  "FASTING",
+                  "BEFORE_MEAL",
+                  "AFTER_MEAL_2H",
+                  "RANDOM"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Glucose Context"
+          },
+          "glucose_mgdl": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Glucose Mgdl"
+          },
+          "kind": {
+            "enum": [
+              "BLOOD_PRESSURE",
+              "GLUCOSE"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "measured_at": {
+            "format": "date-time",
+            "title": "Measured At",
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "pulse": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pulse"
+          },
+          "source": {
+            "enum": [
+              "MANUAL",
+              "HEALTH_CONNECT"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "enum": [
+                  "CREATED",
+                  "UPDATED",
+                  "DUPLICATE",
+                  "STALE_IGNORED",
+                  "DELETED"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status"
+          },
+          "systolic": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Systolic"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          },
+          "urgent": {
+            "title": "Urgent",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "client_uuid",
+          "kind",
+          "measured_at",
+          "updated_at",
+          "source",
+          "category",
+          "urgent"
+        ],
+        "title": "HealthReadingOut",
+        "type": "object"
+      },
+      "HealthReadingUpdate": {
+        "additionalProperties": false,
+        "description": "The full new values. kind, source and external_id must equal the stored ones.",
+        "properties": {
+          "device_name": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Device Name"
+          },
+          "diastolic": {
+            "anyOf": [
+              {
+                "maximum": 160.0,
+                "minimum": 30.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Diastolic"
+          },
+          "external_id": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "External Id"
+          },
+          "glucose_context": {
+            "anyOf": [
+              {
+                "enum": [
+                  "FASTING",
+                  "BEFORE_MEAL",
+                  "AFTER_MEAL_2H",
+                  "RANDOM"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Glucose Context"
+          },
+          "glucose_mgdl": {
+            "anyOf": [
+              {
+                "maximum": 600.0,
+                "minimum": 20.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Glucose Mgdl"
+          },
+          "kind": {
+            "enum": [
+              "BLOOD_PRESSURE",
+              "GLUCOSE"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "measured_at": {
+            "format": "date-time",
+            "title": "Measured At",
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "pulse": {
+            "anyOf": [
+              {
+                "maximum": 220.0,
+                "minimum": 30.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pulse"
+          },
+          "source": {
+            "default": "MANUAL",
+            "enum": [
+              "MANUAL",
+              "HEALTH_CONNECT"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "systolic": {
+            "anyOf": [
+              {
+                "maximum": 260.0,
+                "minimum": 60.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Systolic"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "measured_at",
+          "updated_at"
+        ],
+        "title": "HealthReadingUpdate",
+        "type": "object"
+      },
       "HealthResponse": {
         "example": {
-          "api_version": "1.2.0",
+          "api_version": "1.3.0",
           "database": "ok",
           "dataset_version": "catalog_v3",
           "default_planner": "cpsat",
@@ -1336,6 +2824,28 @@
           "default_planner"
         ],
         "title": "HealthResponse",
+        "type": "object"
+      },
+      "IngredientAlternative": {
+        "example": {
+          "ingredient_id": 8,
+          "label": "بياض البيض"
+        },
+        "properties": {
+          "ingredient_id": {
+            "title": "Ingredient Id",
+            "type": "integer"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ingredient_id",
+          "label"
+        ],
+        "title": "IngredientAlternative",
         "type": "object"
       },
       "IngredientChoice": {
@@ -1535,6 +3045,505 @@
           "status"
         ],
         "title": "InteractionOut",
+        "type": "object"
+      },
+      "LabelPer100": {
+        "description": "Per 100 g as read from a label. Null means the label did not print it.",
+        "example": {
+          "carbs_g": 57.5,
+          "energy_kcal": 539.0,
+          "fat_g": 30.9,
+          "protein_g": 6.3,
+          "salt_g": 0.107,
+          "sat_fat_g": 10.6,
+          "sodium_mg": 42.8,
+          "sugars_g": 56.3
+        },
+        "properties": {
+          "carbs_g": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Carbs G"
+          },
+          "cholesterol_mg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cholesterol Mg"
+          },
+          "energy_kcal": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Energy Kcal"
+          },
+          "fat_g": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fat G"
+          },
+          "fiber_g": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fiber G"
+          },
+          "potassium_mg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Potassium Mg"
+          },
+          "protein_g": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Protein G"
+          },
+          "salt_g": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Salt G"
+          },
+          "sat_fat_g": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sat Fat G"
+          },
+          "sodium_mg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sodium Mg"
+          },
+          "sugars_g": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sugars G"
+          }
+        },
+        "title": "LabelPer100",
+        "type": "object"
+      },
+      "LabelVisionOut": {
+        "description": "A label reading for the user to confirm. Saving is a separate call.",
+        "example": {
+          "is_drink": false,
+          "model": "gemini-3.8-flash",
+          "name": "نوتيلا",
+          "per100": {
+            "carbs_g": 57.5,
+            "energy_kcal": 539.0,
+            "fat_g": 30.9,
+            "protein_g": 6.3,
+            "salt_g": 0.107,
+            "sat_fat_g": 10.6,
+            "sodium_mg": 42.8,
+            "sugars_g": 56.3
+          }
+        },
+        "properties": {
+          "is_drink": {
+            "default": false,
+            "title": "Is Drink",
+            "type": "boolean"
+          },
+          "model": {
+            "title": "Model",
+            "type": "string"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "per100": {
+            "$ref": "#/components/schemas/LabelPer100"
+          }
+        },
+        "required": [
+          "per100",
+          "model"
+        ],
+        "title": "LabelVisionOut",
+        "type": "object"
+      },
+      "LessonCardView": {
+        "example": {
+          "icon": "salt",
+          "text": "توصي منظمة الصحة العالمية البالغين بأقل من 2 غرام صوديوم في اليوم."
+        },
+        "properties": {
+          "icon": {
+            "title": "Icon",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "icon"
+        ],
+        "title": "LessonCardView",
+        "type": "object"
+      },
+      "LessonProgress": {
+        "additionalProperties": false,
+        "example": {
+          "quiz_answer": 0
+        },
+        "properties": {
+          "quiz_answer": {
+            "anyOf": [
+              {
+                "maximum": 2.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quiz Answer"
+          }
+        },
+        "title": "LessonProgress",
+        "type": "object"
+      },
+      "LessonQuizView": {
+        "description": "The answer is sent so the app can explain at once; nothing depends on hiding it.",
+        "example": {
+          "correct": 0,
+          "explain": "أقل من 2 غرام صوديوم تساوي أقل من 5 غرام ملح.",
+          "options": [
+            "أقل من 5 غرام",
+            "أقل من 10 غرام",
+            "أقل من 2 غرام"
+          ],
+          "question": "كم غرام ملح يقابل حد الصوديوم عند منظمة الصحة العالمية؟"
+        },
+        "properties": {
+          "correct": {
+            "title": "Correct",
+            "type": "integer"
+          },
+          "explain": {
+            "title": "Explain",
+            "type": "string"
+          },
+          "options": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Options",
+            "type": "array"
+          },
+          "question": {
+            "title": "Question",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question",
+          "options",
+          "correct",
+          "explain"
+        ],
+        "title": "LessonQuizView",
+        "type": "object"
+      },
+      "LessonTaskView": {
+        "example": {
+          "done": false,
+          "max_mg": 2000,
+          "type": "SODIUM_UNDER"
+        },
+        "properties": {
+          "done": {
+            "title": "Done",
+            "type": "boolean"
+          },
+          "max_mg": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Mg"
+          },
+          "type": {
+            "enum": [
+              "LOG_READING_MORNING",
+              "SODIUM_UNDER",
+              "LOG_ALL_MEALS",
+              "WATER_GOAL",
+              "POST_MEAL_GLUCOSE"
+            ],
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "done"
+        ],
+        "title": "LessonTaskView",
+        "type": "object"
+      },
+      "LessonToday": {
+        "description": "ALL_DONE has no lesson. TODAY means the same lesson was already picked today.",
+        "example": {
+          "day": "2026-11-30",
+          "lesson": {
+            "cards": [
+              {
+                "icon": "salt",
+                "text": "توصي منظمة الصحة العالمية البالغين بأقل من 2 غرام صوديوم في اليوم."
+              }
+            ],
+            "completed": false,
+            "id": "htn_hidden_salt",
+            "quiz": {
+              "correct": 0,
+              "explain": "أقل من 2 غرام صوديوم تساوي أقل من 5 غرام ملح.",
+              "options": [
+                "أقل من 5 غرام",
+                "أقل من 10 غرام",
+                "أقل من 2 غرام"
+              ],
+              "question": "كم غرام ملح يقابل حد الصوديوم عند منظمة الصحة العالمية؟"
+            },
+            "source_name": "WHO guideline on sodium intake for adults and children (2012)",
+            "source_url": "https://www.who.int/publications/i/item/9789241504836",
+            "status": "draft",
+            "takeaway": "اجعل صوديوم اليوم أقل من 2,000 mg.",
+            "task": {
+              "done": false,
+              "max_mg": 2000,
+              "type": "SODIUM_UNDER"
+            },
+            "title": "الملح الذي لا تراه",
+            "track": "HYPERTENSION"
+          },
+          "reason": "NEXT"
+        },
+        "properties": {
+          "day": {
+            "format": "date",
+            "title": "Day",
+            "type": "string"
+          },
+          "lesson": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LessonView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reason": {
+            "enum": [
+              "TODAY",
+              "TRIGGER",
+              "REVIEW",
+              "NEXT",
+              "ALL_DONE"
+            ],
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "day",
+          "reason"
+        ],
+        "title": "LessonToday",
+        "type": "object"
+      },
+      "LessonView": {
+        "example": {
+          "cards": [
+            {
+              "icon": "salt",
+              "text": "توصي منظمة الصحة العالمية البالغين بأقل من 2 غرام صوديوم في اليوم."
+            }
+          ],
+          "completed": false,
+          "id": "htn_hidden_salt",
+          "quiz": {
+            "correct": 0,
+            "explain": "أقل من 2 غرام صوديوم تساوي أقل من 5 غرام ملح.",
+            "options": [
+              "أقل من 5 غرام",
+              "أقل من 10 غرام",
+              "أقل من 2 غرام"
+            ],
+            "question": "كم غرام ملح يقابل حد الصوديوم عند منظمة الصحة العالمية؟"
+          },
+          "source_name": "WHO guideline on sodium intake for adults and children (2012)",
+          "source_url": "https://www.who.int/publications/i/item/9789241504836",
+          "status": "draft",
+          "takeaway": "اجعل صوديوم اليوم أقل من 2,000 mg.",
+          "task": {
+            "done": false,
+            "max_mg": 2000,
+            "type": "SODIUM_UNDER"
+          },
+          "title": "الملح الذي لا تراه",
+          "track": "HYPERTENSION"
+        },
+        "properties": {
+          "cards": {
+            "items": {
+              "$ref": "#/components/schemas/LessonCardView"
+            },
+            "title": "Cards",
+            "type": "array"
+          },
+          "completed": {
+            "title": "Completed",
+            "type": "boolean"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "quiz": {
+            "$ref": "#/components/schemas/LessonQuizView"
+          },
+          "quiz_correct": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quiz Correct"
+          },
+          "source_name": {
+            "title": "Source Name",
+            "type": "string"
+          },
+          "source_url": {
+            "title": "Source Url",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "takeaway": {
+            "title": "Takeaway",
+            "type": "string"
+          },
+          "task": {
+            "$ref": "#/components/schemas/LessonTaskView"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "track": {
+            "enum": [
+              "DIABETES",
+              "HYPERTENSION",
+              "HEART",
+              "GENERAL"
+            ],
+            "title": "Track",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "track",
+          "title",
+          "cards",
+          "takeaway",
+          "quiz",
+          "task",
+          "source_name",
+          "source_url",
+          "status",
+          "completed"
+        ],
+        "title": "LessonView",
         "type": "object"
       },
       "LogCorrection": {
@@ -2154,6 +4163,135 @@
         "title": "MealSummary",
         "type": "object"
       },
+      "MealVisionOut": {
+        "description": "What the photo shows, the catalog matches, and a nutrition preview. `model` answered.",
+        "example": {
+          "candidates": [
+            {
+              "meal_id": 42,
+              "name": "شكشوكة",
+              "nutrition": {
+                "carbs_g": 22.0,
+                "complete": true,
+                "energy_kcal": 320.0,
+                "fat_g": 16.0,
+                "protein_g": 18.0,
+                "sodium_mg": 410.0
+              },
+              "safety": {
+                "codes": [],
+                "eligible": true
+              },
+              "score": 0.82
+            }
+          ],
+          "confidence": "high",
+          "dish_name_ar": "شكشوكة",
+          "dish_name_en": "shakshuka",
+          "is_food": true,
+          "items": [
+            {
+              "alternatives": [
+                {
+                  "ingredient_id": 8,
+                  "label": "بياض البيض"
+                }
+              ],
+              "confidence": "medium",
+              "grams": 100.0,
+              "ingredient_id": 7,
+              "ingredient_label": "بيض",
+              "name_ar": "بيض",
+              "name_en": "egg"
+            }
+          ],
+          "model": "gemini-3.8-flash",
+          "nutrition": {
+            "carbs_g": 22.0,
+            "complete": true,
+            "energy_kcal": 320.0,
+            "fat_g": 16.0,
+            "protein_g": 18.0,
+            "sodium_mg": 410.0
+          },
+          "safety": {
+            "codes": [],
+            "eligible": true
+          },
+          "slot": "LUNCH"
+        },
+        "properties": {
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/CatalogCandidate"
+            },
+            "title": "Candidates",
+            "type": "array"
+          },
+          "confidence": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "title": "Confidence",
+            "type": "string"
+          },
+          "dish_name_ar": {
+            "title": "Dish Name Ar",
+            "type": "string"
+          },
+          "dish_name_en": {
+            "title": "Dish Name En",
+            "type": "string"
+          },
+          "is_food": {
+            "title": "Is Food",
+            "type": "boolean"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/VisionItem"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "model": {
+            "title": "Model",
+            "type": "string"
+          },
+          "nutrition": {
+            "$ref": "#/components/schemas/NutritionPreview"
+          },
+          "safety": {
+            "$ref": "#/components/schemas/SafetyVerdict"
+          },
+          "slot": {
+            "enum": [
+              "BREAKFAST",
+              "LUNCH",
+              "DINNER",
+              "SNACK"
+            ],
+            "title": "Slot",
+            "type": "string"
+          }
+        },
+        "required": [
+          "is_food",
+          "dish_name_ar",
+          "dish_name_en",
+          "confidence",
+          "items",
+          "candidates",
+          "nutrition",
+          "safety",
+          "slot",
+          "model"
+        ],
+        "title": "MealVisionOut",
+        "type": "object"
+      },
       "MealWindow": {
         "example": {
           "end": "10:00",
@@ -2187,6 +4325,28 @@
           "end"
         ],
         "title": "MealWindow",
+        "type": "object"
+      },
+      "MissingIngredientOut": {
+        "example": {
+          "ingredient_id": 31,
+          "name": "فلفل أخضر"
+        },
+        "properties": {
+          "ingredient_id": {
+            "title": "Ingredient Id",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ingredient_id",
+          "name"
+        ],
+        "title": "MissingIngredientOut",
         "type": "object"
       },
       "NutrientAmount": {
@@ -2348,6 +4508,366 @@
         ],
         "title": "NutrientUnit",
         "type": "string"
+      },
+      "NutritionPreview": {
+        "description": "Totals for the plate. A missing nutrient is null, never zero.",
+        "example": {
+          "carbs_g": 22.0,
+          "complete": true,
+          "energy_kcal": 320.0,
+          "fat_g": 16.0,
+          "protein_g": 18.0,
+          "sodium_mg": 410.0
+        },
+        "properties": {
+          "carbs_g": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Carbs G"
+          },
+          "complete": {
+            "default": false,
+            "title": "Complete",
+            "type": "boolean"
+          },
+          "energy_kcal": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Energy Kcal"
+          },
+          "fat_g": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fat G"
+          },
+          "protein_g": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Protein G"
+          },
+          "sodium_mg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sodium Mg"
+          }
+        },
+        "title": "NutritionPreview",
+        "type": "object"
+      },
+      "Per100": {
+        "description": "Per 100 g (100 ml counted as 100 g). None means the label does not say.",
+        "example": {
+          "carbs_g": 57.5,
+          "energy_kcal": 539.0,
+          "fat_g": 30.9,
+          "fiber_g": 0.0,
+          "protein_g": 6.3,
+          "salt_g": 0.107,
+          "sat_fat_g": 10.6,
+          "sodium_mg": 42.8,
+          "sugars_g": 56.3
+        },
+        "properties": {
+          "carbs_g": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Carbs G"
+          },
+          "cholesterol_mg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cholesterol Mg"
+          },
+          "energy_kcal": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Energy Kcal"
+          },
+          "fat_g": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fat G"
+          },
+          "fiber_g": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fiber G"
+          },
+          "potassium_mg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Potassium Mg"
+          },
+          "protein_g": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Protein G"
+          },
+          "salt_g": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Salt G"
+          },
+          "sat_fat_g": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sat Fat G"
+          },
+          "sodium_mg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sodium Mg"
+          },
+          "sugars_g": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sugars G"
+          }
+        },
+        "title": "Per100",
+        "type": "object"
+      },
+      "Per100In": {
+        "additionalProperties": false,
+        "properties": {
+          "carbs_g": {
+            "anyOf": [
+              {
+                "maximum": 100.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Carbs G"
+          },
+          "cholesterol_mg": {
+            "anyOf": [
+              {
+                "maximum": 5000.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cholesterol Mg"
+          },
+          "energy_kcal": {
+            "maximum": 900.0,
+            "minimum": 0.0,
+            "title": "Energy Kcal",
+            "type": "number"
+          },
+          "fat_g": {
+            "anyOf": [
+              {
+                "maximum": 100.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fat G"
+          },
+          "fiber_g": {
+            "anyOf": [
+              {
+                "maximum": 100.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fiber G"
+          },
+          "potassium_mg": {
+            "anyOf": [
+              {
+                "maximum": 20000.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Potassium Mg"
+          },
+          "protein_g": {
+            "anyOf": [
+              {
+                "maximum": 100.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Protein G"
+          },
+          "salt_g": {
+            "anyOf": [
+              {
+                "maximum": 100.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Salt G"
+          },
+          "sat_fat_g": {
+            "anyOf": [
+              {
+                "maximum": 100.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sat Fat G"
+          },
+          "sodium_mg": {
+            "anyOf": [
+              {
+                "maximum": 40000.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sodium Mg"
+          },
+          "sugars_g": {
+            "anyOf": [
+              {
+                "maximum": 100.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sugars G"
+          }
+        },
+        "required": [
+          "energy_kcal"
+        ],
+        "title": "Per100In",
+        "type": "object"
       },
       "PlanDayRequest": {
         "additionalProperties": false,
@@ -2663,6 +5183,405 @@
         "title": "ProblemDetail",
         "type": "object"
       },
+      "ProductEvaluation": {
+        "example": {
+          "allergen_conflicts": [
+            "MILK"
+          ],
+          "criteria": "FOOD",
+          "grade": "D",
+          "light_basis": {
+            "fat": "PER_100",
+            "salt": "PER_100",
+            "saturates": "PER_100",
+            "sugars": "PER_100"
+          },
+          "lights": {
+            "fat": "HIGH",
+            "salt": "LOW",
+            "saturates": "HIGH",
+            "sugars": "HIGH"
+          },
+          "reasons": [
+            {
+              "basis": "PER_100",
+              "code": "SUGARS_HIGH",
+              "condition": "DIABETES_T2",
+              "level": "HIGH",
+              "nutrient": "sugars",
+              "per100": 56.3
+            },
+            {
+              "basis": "PER_100",
+              "code": "FAT_HIGH",
+              "level": "HIGH",
+              "nutrient": "fat",
+              "per100": 30.9
+            },
+            {
+              "basis": "PER_100",
+              "code": "SATURATES_HIGH",
+              "level": "HIGH",
+              "nutrient": "saturates",
+              "per100": 10.6
+            }
+          ],
+          "score": 0.8
+        },
+        "properties": {
+          "allergen_conflicts": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Allergen Conflicts",
+            "type": "array"
+          },
+          "criteria": {
+            "default": "FOOD",
+            "enum": [
+              "FOOD",
+              "DRINK"
+            ],
+            "title": "Criteria",
+            "type": "string"
+          },
+          "grade": {
+            "anyOf": [
+              {
+                "enum": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Grade"
+          },
+          "grade_capped_by": {
+            "anyOf": [
+              {
+                "enum": [
+                  "HIGH_LIGHT",
+                  "HIGH_CONDITION_NUTRIENT",
+                  "MEDIUM_CONDITION_NUTRIENT",
+                  "DRINK_SUGARS_MEDIUM"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Grade Capped By"
+          },
+          "grade_reason": {
+            "anyOf": [
+              {
+                "const": "INSUFFICIENT_DATA",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Grade Reason"
+          },
+          "light_basis": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TrafficLightBasis"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "lights": {
+            "$ref": "#/components/schemas/TrafficLights"
+          },
+          "reasons": {
+            "items": {
+              "$ref": "#/components/schemas/EvaluationReason"
+            },
+            "title": "Reasons",
+            "type": "array"
+          },
+          "score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score"
+          }
+        },
+        "required": [
+          "lights",
+          "reasons",
+          "allergen_conflicts"
+        ],
+        "title": "ProductEvaluation",
+        "type": "object"
+      },
+      "ProductLabel": {
+        "additionalProperties": false,
+        "description": "Values the user confirmed from the package label (read on the phone).",
+        "properties": {
+          "brand": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brand"
+          },
+          "is_drink": {
+            "default": false,
+            "title": "Is Drink",
+            "type": "boolean"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "per100": {
+            "$ref": "#/components/schemas/Per100In"
+          },
+          "serving_g": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "maximum": 2000.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Serving G"
+          }
+        },
+        "required": [
+          "per100"
+        ],
+        "title": "ProductLabel",
+        "type": "object"
+      },
+      "ProductOut": {
+        "example": {
+          "allergens": [
+            "MILK",
+            "SOY",
+            "TREE_NUTS"
+          ],
+          "barcode": "3017620422003",
+          "brand": "Ferrero",
+          "evaluation": {
+            "allergen_conflicts": [
+              "MILK"
+            ],
+            "criteria": "FOOD",
+            "grade": "D",
+            "light_basis": {
+              "fat": "PER_100",
+              "salt": "PER_100",
+              "saturates": "PER_100",
+              "sugars": "PER_100"
+            },
+            "lights": {
+              "fat": "HIGH",
+              "salt": "LOW",
+              "saturates": "HIGH",
+              "sugars": "HIGH"
+            },
+            "reasons": [
+              {
+                "basis": "PER_100",
+                "code": "SUGARS_HIGH",
+                "condition": "DIABETES_T2",
+                "level": "HIGH",
+                "nutrient": "sugars",
+                "per100": 56.3
+              },
+              {
+                "basis": "PER_100",
+                "code": "FAT_HIGH",
+                "level": "HIGH",
+                "nutrient": "fat",
+                "per100": 30.9
+              },
+              {
+                "basis": "PER_100",
+                "code": "SATURATES_HIGH",
+                "level": "HIGH",
+                "nutrient": "saturates",
+                "per100": 10.6
+              }
+            ],
+            "score": 0.8
+          },
+          "fetched_at": "2026-10-20T08:15:00Z",
+          "image_url": "https://images.openfoodfacts.org/images/products/301/762/042/2003/front_en.633.400.jpg",
+          "is_drink": false,
+          "name": "Nutella",
+          "name_ar": "نوتيلا",
+          "nutriscore": "E",
+          "per100": {
+            "carbs_g": 57.5,
+            "energy_kcal": 539.0,
+            "fat_g": 30.9,
+            "fiber_g": 0.0,
+            "protein_g": 6.3,
+            "salt_g": 0.107,
+            "sat_fat_g": 10.6,
+            "sodium_mg": 42.8,
+            "sugars_g": 56.3
+          },
+          "source": "OPEN_FOOD_FACTS"
+        },
+        "properties": {
+          "allergens": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Allergens",
+            "type": "array"
+          },
+          "barcode": {
+            "title": "Barcode",
+            "type": "string"
+          },
+          "brand": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brand"
+          },
+          "evaluation": {
+            "$ref": "#/components/schemas/ProductEvaluation"
+          },
+          "fetched_at": {
+            "format": "date-time",
+            "title": "Fetched At",
+            "type": "string"
+          },
+          "image_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image Url"
+          },
+          "is_drink": {
+            "default": false,
+            "title": "Is Drink",
+            "type": "boolean"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "name_ar": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name Ar"
+          },
+          "nutriscore": {
+            "anyOf": [
+              {
+                "enum": [
+                  "A",
+                  "B",
+                  "C",
+                  "D",
+                  "E"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nutriscore"
+          },
+          "per100": {
+            "$ref": "#/components/schemas/Per100"
+          },
+          "serving_g": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Serving G"
+          },
+          "source": {
+            "enum": [
+              "OPEN_FOOD_FACTS",
+              "LABEL_SCAN"
+            ],
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "barcode",
+          "source",
+          "per100",
+          "allergens",
+          "fetched_at",
+          "evaluation"
+        ],
+        "title": "ProductOut",
+        "type": "object"
+      },
       "Profile": {
         "example": {
           "activity_level": "MODERATE",
@@ -2692,6 +5611,7 @@
           ],
           "latest_weight_kg": 82.5,
           "latest_weight_on": "2026-10-19",
+          "ramadan_mode": false,
           "sex": "MALE",
           "sleep_time": "23:00",
           "target_weight_kg": 75,
@@ -2766,6 +5686,11 @@
               }
             ],
             "title": "Latest Weight On"
+          },
+          "ramadan_mode": {
+            "default": false,
+            "title": "Ramadan Mode",
+            "type": "boolean"
           },
           "sex": {
             "$ref": "#/components/schemas/Sex"
@@ -2871,6 +5796,7 @@
             ],
             "latest_weight_kg": 82.5,
             "latest_weight_on": "2026-10-19",
+            "ramadan_mode": false,
             "sex": "MALE",
             "sleep_time": "23:00",
             "target_weight_kg": 75,
@@ -2884,6 +5810,7 @@
             "reasons": []
           },
           "target": {
+            "adaptive_offset_kcal": 0,
             "based_on_weight_kg": 82.5,
             "bmr_kcal": 1700,
             "carb_g": 195,
@@ -3067,6 +5994,89 @@
           "cuisines"
         ],
         "title": "ProfileUpdate",
+        "type": "object"
+      },
+      "RamadanMode": {
+        "additionalProperties": false,
+        "description": "Ramadan meal timing: suhoor and iftar instead of three meals (v2).",
+        "example": {
+          "enabled": true
+        },
+        "properties": {
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "enabled"
+        ],
+        "title": "RamadanMode",
+        "type": "object"
+      },
+      "ReadingInsightsOut": {
+        "example": {
+          "blood_pressure": {
+            "over_limit": {
+              "mean": 138.5,
+              "n": 6
+            },
+            "sodium_limit_mg": 2000,
+            "within_limit": {
+              "mean": 129.0,
+              "n": 9
+            }
+          },
+          "date_from": "2026-09-21",
+          "date_to": "2026-10-20",
+          "days": 30
+        },
+        "properties": {
+          "blood_pressure": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SodiumBloodPressureOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "date_from": {
+            "format": "date",
+            "title": "Date From",
+            "type": "string"
+          },
+          "date_to": {
+            "format": "date",
+            "title": "Date To",
+            "type": "string"
+          },
+          "days": {
+            "title": "Days",
+            "type": "integer"
+          },
+          "glucose": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/CarbBandOut"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Glucose"
+          }
+        },
+        "required": [
+          "days",
+          "date_from",
+          "date_to"
+        ],
+        "title": "ReadingInsightsOut",
         "type": "object"
       },
       "Reference": {
@@ -3285,6 +6295,32 @@
           "password"
         ],
         "title": "RegisterRequest",
+        "type": "object"
+      },
+      "SafetyVerdict": {
+        "description": "Layer 1 rules for this plate or catalog meal. `codes` is empty when it passes.",
+        "example": {
+          "codes": [],
+          "eligible": true
+        },
+        "properties": {
+          "codes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Codes",
+            "type": "array"
+          },
+          "eligible": {
+            "title": "Eligible",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "eligible",
+          "codes"
+        ],
+        "title": "SafetyVerdict",
         "type": "object"
       },
       "Screening": {
@@ -3628,6 +6664,38 @@
         "title": "SnapshotMeal",
         "type": "object"
       },
+      "SodiumBloodPressureOut": {
+        "example": {
+          "over_limit": {
+            "mean": 138.5,
+            "n": 6
+          },
+          "sodium_limit_mg": 2000,
+          "within_limit": {
+            "mean": 129.0,
+            "n": 9
+          }
+        },
+        "properties": {
+          "over_limit": {
+            "$ref": "#/components/schemas/GroupMeanOut"
+          },
+          "sodium_limit_mg": {
+            "title": "Sodium Limit Mg",
+            "type": "number"
+          },
+          "within_limit": {
+            "$ref": "#/components/schemas/GroupMeanOut"
+          }
+        },
+        "required": [
+          "sodium_limit_mg",
+          "over_limit",
+          "within_limit"
+        ],
+        "title": "SodiumBloodPressureOut",
+        "type": "object"
+      },
       "SwapRequest": {
         "additionalProperties": false,
         "properties": {
@@ -3642,6 +6710,77 @@
         "title": "SwapRequest",
         "type": "object"
       },
+      "SyncActivityPut": {
+        "additionalProperties": false,
+        "properties": {
+          "day": {
+            "format": "date",
+            "title": "Day",
+            "type": "string"
+          },
+          "op": {
+            "const": "ACTIVITY_PUT",
+            "title": "Op",
+            "type": "string"
+          },
+          "op_id": {
+            "format": "uuid",
+            "title": "Op Id",
+            "type": "string"
+          },
+          "resting_hr": {
+            "anyOf": [
+              {
+                "maximum": 220.0,
+                "minimum": 20.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resting Hr"
+          },
+          "sleep_minutes": {
+            "anyOf": [
+              {
+                "maximum": 1440.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sleep Minutes"
+          },
+          "steps": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Steps"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "op",
+          "op_id",
+          "day",
+          "updated_at"
+        ],
+        "title": "SyncActivityPut",
+        "type": "object"
+      },
       "SyncBatch": {
         "additionalProperties": false,
         "properties": {
@@ -3649,10 +6788,14 @@
             "items": {
               "discriminator": {
                 "mapping": {
+                  "ACTIVITY_PUT": "#/components/schemas/SyncActivityPut",
                   "CONSUMPTION_CORRECT": "#/components/schemas/SyncConsumptionCorrect",
                   "CONSUMPTION_CREATE": "#/components/schemas/SyncConsumptionCreate",
                   "CONSUMPTION_DELETE": "#/components/schemas/SyncConsumptionDelete",
                   "INTERACTION_CREATE": "#/components/schemas/SyncInteractionCreate",
+                  "READING_CREATE": "#/components/schemas/SyncReadingCreate",
+                  "READING_DELETE": "#/components/schemas/SyncReadingDelete",
+                  "READING_UPDATE": "#/components/schemas/SyncReadingUpdate",
                   "WATER_CREATE": "#/components/schemas/SyncWaterCreate",
                   "WATER_DELETE": "#/components/schemas/SyncWaterDelete",
                   "WEIGHT_PUT": "#/components/schemas/SyncWeightPut"
@@ -3679,7 +6822,19 @@
                   "$ref": "#/components/schemas/SyncWeightPut"
                 },
                 {
+                  "$ref": "#/components/schemas/SyncActivityPut"
+                },
+                {
                   "$ref": "#/components/schemas/SyncInteractionCreate"
+                },
+                {
+                  "$ref": "#/components/schemas/SyncReadingCreate"
+                },
+                {
+                  "$ref": "#/components/schemas/SyncReadingUpdate"
+                },
+                {
+                  "$ref": "#/components/schemas/SyncReadingDelete"
                 }
               ]
             },
@@ -3723,7 +6878,22 @@
             }
           ],
           "deleted_consumption_log_ids": [],
+          "deleted_health_reading_uuids": [],
           "deleted_water_log_ids": [],
+          "health_readings": [
+            {
+              "category": "BP_STAGE_1",
+              "client_uuid": "22222222-2222-4222-8222-222222222222",
+              "diastolic": 86,
+              "kind": "BLOOD_PRESSURE",
+              "measured_at": "2026-10-20T07:30:00Z",
+              "pulse": 72,
+              "source": "MANUAL",
+              "systolic": 134,
+              "updated_at": "2026-10-20T07:30:00Z",
+              "urgent": false
+            }
+          ],
           "meal_prefs": [
             {
               "meal_id": 42,
@@ -3932,11 +7102,26 @@
             "title": "Deleted Consumption Log Ids",
             "type": "array"
           },
+          "deleted_health_reading_uuids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "title": "Deleted Health Reading Uuids",
+            "type": "array"
+          },
           "deleted_water_log_ids": {
             "items": {
               "type": "integer"
             },
             "title": "Deleted Water Log Ids",
+            "type": "array"
+          },
+          "health_readings": {
+            "items": {
+              "$ref": "#/components/schemas/HealthReadingOut"
+            },
+            "title": "Health Readings",
             "type": "array"
           },
           "meal_prefs": {
@@ -3986,7 +7171,9 @@
           "weights",
           "plans",
           "meal_prefs",
-          "profile_changed"
+          "profile_changed",
+          "health_readings",
+          "deleted_health_reading_uuids"
         ],
         "title": "SyncChanges",
         "type": "object"
@@ -4077,6 +7264,7 @@
           "log": {
             "discriminator": {
               "mapping": {
+                "DISH": "#/components/schemas/DishLog",
                 "FOOD": "#/components/schemas/FoodLog",
                 "MEAL": "#/components/schemas/MealLog",
                 "PLAN_ITEM": "#/components/schemas/PlanItemLog"
@@ -4092,6 +7280,9 @@
               },
               {
                 "$ref": "#/components/schemas/FoodLog"
+              },
+              {
+                "$ref": "#/components/schemas/DishLog"
               }
             ],
             "title": "Log"
@@ -4274,6 +7465,89 @@
         "title": "SyncOpResult",
         "type": "object"
       },
+      "SyncReadingCreate": {
+        "additionalProperties": false,
+        "properties": {
+          "op": {
+            "const": "READING_CREATE",
+            "title": "Op",
+            "type": "string"
+          },
+          "op_id": {
+            "format": "uuid",
+            "title": "Op Id",
+            "type": "string"
+          },
+          "reading": {
+            "$ref": "#/components/schemas/HealthReadingCreate"
+          }
+        },
+        "required": [
+          "op",
+          "op_id",
+          "reading"
+        ],
+        "title": "SyncReadingCreate",
+        "type": "object"
+      },
+      "SyncReadingDelete": {
+        "additionalProperties": false,
+        "properties": {
+          "client_uuid": {
+            "format": "uuid",
+            "title": "Client Uuid",
+            "type": "string"
+          },
+          "op": {
+            "const": "READING_DELETE",
+            "title": "Op",
+            "type": "string"
+          },
+          "op_id": {
+            "format": "uuid",
+            "title": "Op Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "op",
+          "op_id",
+          "client_uuid"
+        ],
+        "title": "SyncReadingDelete",
+        "type": "object"
+      },
+      "SyncReadingUpdate": {
+        "additionalProperties": false,
+        "properties": {
+          "client_uuid": {
+            "format": "uuid",
+            "title": "Client Uuid",
+            "type": "string"
+          },
+          "op": {
+            "const": "READING_UPDATE",
+            "title": "Op",
+            "type": "string"
+          },
+          "op_id": {
+            "format": "uuid",
+            "title": "Op Id",
+            "type": "string"
+          },
+          "reading": {
+            "$ref": "#/components/schemas/HealthReadingUpdate"
+          }
+        },
+        "required": [
+          "op",
+          "op_id",
+          "client_uuid",
+          "reading"
+        ],
+        "title": "SyncReadingUpdate",
+        "type": "object"
+      },
       "SyncResult": {
         "example": {
           "results": [
@@ -4375,6 +7649,31 @@
       "SyncWeightPut": {
         "additionalProperties": false,
         "properties": {
+          "device_name": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Device Name"
+          },
+          "external_id": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "External Id"
+          },
           "measured_on": {
             "format": "date",
             "title": "Measured On",
@@ -4388,6 +7687,15 @@
           "op_id": {
             "format": "uuid",
             "title": "Op Id",
+            "type": "string"
+          },
+          "source": {
+            "default": "MANUAL",
+            "enum": [
+              "MANUAL",
+              "HEALTH_CONNECT"
+            ],
+            "title": "Source",
             "type": "string"
           },
           "updated_at": {
@@ -4414,6 +7722,7 @@
       },
       "Target": {
         "example": {
+          "adaptive_offset_kcal": 0,
           "based_on_weight_kg": 82.5,
           "bmr_kcal": 1700,
           "carb_g": 195,
@@ -4429,6 +7738,11 @@
           "was_floor_applied": false
         },
         "properties": {
+          "adaptive_offset_kcal": {
+            "default": 0,
+            "title": "Adaptive Offset Kcal",
+            "type": "integer"
+          },
           "based_on_weight_kg": {
             "title": "Based On Weight Kg",
             "type": "number"
@@ -4506,7 +7820,8 @@
           "WEIGHT_UPDATE",
           "GOAL_CHANGE",
           "PROFILE_CHANGE",
-          "FORMULA_CHANGE"
+          "FORMULA_CHANGE",
+          "ADAPTIVE"
         ],
         "title": "TargetReason",
         "type": "string"
@@ -4518,6 +7833,7 @@
             "reasons": []
           },
           "target": {
+            "adaptive_offset_kcal": 0,
             "based_on_weight_kg": 82.5,
             "bmr_kcal": 1700,
             "carb_g": 195,
@@ -4599,6 +7915,166 @@
         "title": "TokenPair",
         "type": "object"
       },
+      "TrafficLightBasis": {
+        "description": "PER_PORTION: the light is HIGH because of the amount in one large serving.",
+        "example": {
+          "fat": "PER_100",
+          "salt": "PER_100",
+          "saturates": "PER_100",
+          "sugars": "PER_100"
+        },
+        "properties": {
+          "fat": {
+            "enum": [
+              "PER_100",
+              "PER_PORTION"
+            ],
+            "title": "Fat",
+            "type": "string"
+          },
+          "salt": {
+            "enum": [
+              "PER_100",
+              "PER_PORTION"
+            ],
+            "title": "Salt",
+            "type": "string"
+          },
+          "saturates": {
+            "enum": [
+              "PER_100",
+              "PER_PORTION"
+            ],
+            "title": "Saturates",
+            "type": "string"
+          },
+          "sugars": {
+            "enum": [
+              "PER_100",
+              "PER_PORTION"
+            ],
+            "title": "Sugars",
+            "type": "string"
+          }
+        },
+        "required": [
+          "fat",
+          "saturates",
+          "sugars",
+          "salt"
+        ],
+        "title": "TrafficLightBasis",
+        "type": "object"
+      },
+      "TrafficLights": {
+        "example": {
+          "fat": "HIGH",
+          "salt": "LOW",
+          "saturates": "HIGH",
+          "sugars": "HIGH"
+        },
+        "properties": {
+          "fat": {
+            "enum": [
+              "LOW",
+              "MEDIUM",
+              "HIGH",
+              "UNKNOWN"
+            ],
+            "title": "Fat",
+            "type": "string"
+          },
+          "salt": {
+            "enum": [
+              "LOW",
+              "MEDIUM",
+              "HIGH",
+              "UNKNOWN"
+            ],
+            "title": "Salt",
+            "type": "string"
+          },
+          "saturates": {
+            "enum": [
+              "LOW",
+              "MEDIUM",
+              "HIGH",
+              "UNKNOWN"
+            ],
+            "title": "Saturates",
+            "type": "string"
+          },
+          "sugars": {
+            "enum": [
+              "LOW",
+              "MEDIUM",
+              "HIGH",
+              "UNKNOWN"
+            ],
+            "title": "Sugars",
+            "type": "string"
+          }
+        },
+        "required": [
+          "fat",
+          "saturates",
+          "sugars",
+          "salt"
+        ],
+        "title": "TrafficLights",
+        "type": "object"
+      },
+      "TranscriptOut": {
+        "example": {
+          "text": "شن نتعشى"
+        },
+        "properties": {
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "title": "TranscriptOut",
+        "type": "object"
+      },
+      "TrendPoint": {
+        "example": {
+          "day": "2026-11-20",
+          "trend_kg": 81.62,
+          "weight_kg": 81.4
+        },
+        "properties": {
+          "day": {
+            "format": "date",
+            "title": "Day",
+            "type": "string"
+          },
+          "trend_kg": {
+            "title": "Trend Kg",
+            "type": "number"
+          },
+          "weight_kg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weight Kg"
+          }
+        },
+        "required": [
+          "day",
+          "trend_kg"
+        ],
+        "title": "TrendPoint",
+        "type": "object"
+      },
       "UnmetMinimumOut": {
         "example": {
           "minimum": 30,
@@ -4664,6 +8140,82 @@
           "type"
         ],
         "title": "ValidationIssue",
+        "type": "object"
+      },
+      "VisionItem": {
+        "example": {
+          "alternatives": [
+            {
+              "ingredient_id": 8,
+              "label": "بياض البيض"
+            }
+          ],
+          "confidence": "medium",
+          "grams": 100.0,
+          "ingredient_id": 7,
+          "ingredient_label": "بيض",
+          "name_ar": "بيض",
+          "name_en": "egg"
+        },
+        "properties": {
+          "alternatives": {
+            "items": {
+              "$ref": "#/components/schemas/IngredientAlternative"
+            },
+            "title": "Alternatives",
+            "type": "array"
+          },
+          "confidence": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "title": "Confidence",
+            "type": "string"
+          },
+          "grams": {
+            "title": "Grams",
+            "type": "number"
+          },
+          "ingredient_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ingredient Id"
+          },
+          "ingredient_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ingredient Label"
+          },
+          "name_ar": {
+            "title": "Name Ar",
+            "type": "string"
+          },
+          "name_en": {
+            "title": "Name En",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name_en",
+          "name_ar",
+          "grams",
+          "confidence"
+        ],
+        "title": "VisionItem",
         "type": "object"
       },
       "WaterDay": {
@@ -4951,6 +8503,40 @@
       "WeightUpdate": {
         "additionalProperties": false,
         "properties": {
+          "device_name": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Device Name"
+          },
+          "external_id": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "External Id"
+          },
+          "source": {
+            "default": "MANUAL",
+            "enum": [
+              "MANUAL",
+              "HEALTH_CONNECT"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
           "updated_at": {
             "format": "date-time",
             "title": "Updated At",
@@ -4980,7 +8566,7 @@
   },
   "info": {
     "title": "NutriGuideAI API",
-    "version": "1.2.0"
+    "version": "1.3.0"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -5050,6 +8636,297 @@
         "summary": "Get Adherence",
         "tags": [
           "adherence"
+        ]
+      }
+    },
+    "/api/v1/ai/consent": {
+      "delete": {
+        "description": "Withdraw the AI consent; AI routes refuse until it is given again.\nError codes: UNAUTHORIZED, PROFILE_NOT_FOUND",
+        "operationId": "withdraw_ai_consent",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Validation error"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Problem"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Withdraw Ai Consent",
+        "tags": [
+          "ai"
+        ]
+      },
+      "post": {
+        "description": "Accept the AI terms once (food photos and questions are sent to Google Gemini without name, e-mail or raw readings). Repeating it keeps the first consent_at. Adults only.\nError codes: UNAUTHORIZED, PROFILE_NOT_FOUND, AI_DISABLED, AI_AGE_RESTRICTED",
+        "operationId": "give_ai_consent",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AiConsentOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Validation error"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Problem"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Give Ai Consent",
+        "tags": [
+          "ai"
+        ]
+      }
+    },
+    "/api/v1/ai/status": {
+      "get": {
+        "description": "Whether AI features are on, the user's consent and age check, and today's remaining chat and photo requests. Quotas reset at the user's local midnight (resets_at). Works when AI is off so the app can hide the features.\nError codes: UNAUTHORIZED, PROFILE_NOT_FOUND",
+        "operationId": "get_ai_status",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AiStatusOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Validation error"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Problem"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Ai Status",
+        "tags": [
+          "ai"
+        ]
+      }
+    },
+    "/api/v1/assistant/chat": {
+      "post": {
+        "description": "Server-sent events: token, card, sources, done, error. Red-flag and out-of-scope turns do not call the model. The 25s budget is the wait for the first token or tool call. Message text is not stored.\nError codes: UNAUTHORIZED, PROFILE_NOT_FOUND, VALIDATION_ERROR, AI_DISABLED, AI_CONSENT_REQUIRED, AI_AGE_RESTRICTED, AI_QUOTA_EXCEEDED, AI_BUSY, AI_UNAVAILABLE, AI_BLOCKED",
+        "operationId": "chat",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Validation error"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Problem"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Chat",
+        "tags": [
+          "assistant"
+        ]
+      }
+    },
+    "/api/v1/assistant/feedback": {
+      "post": {
+        "description": "Store a thumbs rating. The message text is not sent and not stored.\nError codes: UNAUTHORIZED, PROFILE_NOT_FOUND, VALIDATION_ERROR, AI_DISABLED, AI_CONSENT_REQUIRED, AI_AGE_RESTRICTED, AI_QUOTA_EXCEEDED, AI_BUSY, AI_UNAVAILABLE, AI_BLOCKED",
+        "operationId": "submit_feedback",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FeedbackIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedbackOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Validation error"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Problem"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Submit Feedback",
+        "tags": [
+          "assistant"
+        ]
+      }
+    },
+    "/api/v1/assistant/transcribe": {
+      "post": {
+        "description": "Turn one short recording into text for the user to review. Counted as a chat. The audio is not stored. At most 60 seconds and 1 MB.\nError codes: UNAUTHORIZED, PROFILE_NOT_FOUND, VALIDATION_ERROR, AI_DISABLED, AI_CONSENT_REQUIRED, AI_AGE_RESTRICTED, AI_QUOTA_EXCEEDED, AI_BUSY, AI_UNAVAILABLE, AI_BLOCKED",
+        "operationId": "transcribe",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TranscriptOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Validation error"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Problem"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Transcribe",
+        "tags": [
+          "assistant"
         ]
       }
     },
@@ -5401,7 +9278,7 @@
         ]
       },
       "post": {
-        "description": "Log a plan item, a catalog meal, or one food from ingredient search. A composite off-catalog dish is not supported yet. consumed_at may be at most 5 minutes after the server clock (CLOCK_SKEW) and its local date may not be more than 30 days before the user's local today (VALIDATION_ERROR). A plan item's local date must equal the item's plan date. 201 when created, 200 when the same client_uuid and content were already stored. The server writes ACCEPT when a plan-item log is created.\nError codes: UNAUTHORIZED, PROFILE_NOT_FOUND, PLAN_ITEM_NOT_FOUND, MEAL_NOT_FOUND, FOOD_NOT_FOUND, PLAN_ITEM_ALREADY_LOGGED, CLIENT_UUID_CONFLICT, INCOMPLETE_NUTRITION, CLOCK_SKEW, VALIDATION_ERROR",
+        "description": "Log a plan item, a catalog meal, one food from ingredient search, or a DISH: an off-catalog meal with a label and 1 to 20 items, each a catalog ingredient or a product barcode already looked up with GET /products/{barcode}, in grams. The server computes the dish nutrients from its own data; a nutrient that one item lacks stays unknown. A dish is never corrected: delete it and log it again. consumed_at may be at most 5 minutes after the server clock (CLOCK_SKEW) and its local date may not be more than 30 days before the user's local today (VALIDATION_ERROR). A plan item's local date must equal the item's plan date. 201 when created, 200 when the same client_uuid and content were already stored. The server writes ACCEPT when a plan-item log is created.\nError codes: UNAUTHORIZED, PROFILE_NOT_FOUND, PLAN_ITEM_NOT_FOUND, MEAL_NOT_FOUND, FOOD_NOT_FOUND, INGREDIENT_NOT_FOUND, PRODUCT_NOT_FOUND, PLAN_ITEM_ALREADY_LOGGED, CLIENT_UUID_CONFLICT, INCOMPLETE_NUTRITION, CLOCK_SKEW, VALIDATION_ERROR",
         "operationId": "create_consumption_log",
         "requestBody": {
           "content": {
@@ -5409,6 +9286,7 @@
               "schema": {
                 "discriminator": {
                   "mapping": {
+                    "DISH": "#/components/schemas/DishLog",
                     "FOOD": "#/components/schemas/FoodLog",
                     "MEAL": "#/components/schemas/MealLog",
                     "PLAN_ITEM": "#/components/schemas/PlanItemLog"
@@ -5424,6 +9302,9 @@
                   },
                   {
                     "$ref": "#/components/schemas/FoodLog"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DishLog"
                   }
                 ],
                 "title": "Body"
@@ -5538,7 +9419,7 @@
     },
     "/api/v1/consumption-logs/{log_id}/correction": {
       "post": {
-        "description": "Tombstone the old row and return the new one. At least one measured field must change. The correction uses a new client_uuid. If consumed_at is sent, it follows the same 30-day window and clock skew, and a plan-item log must stay on its plan date. No new ACCEPT is written.\nError codes: UNAUTHORIZED, PROFILE_NOT_FOUND, LOG_NOT_FOUND, PLAN_ITEM_NOT_FOUND, CLIENT_UUID_CONFLICT, INCOMPLETE_NUTRITION, CLOCK_SKEW, VALIDATION_ERROR",
+        "description": "Tombstone the old row and return the new one. At least one measured field must change. The correction uses a new client_uuid. A DISH log cannot be corrected (VALIDATION_ERROR). If consumed_at is sent, it follows the same 30-day window and clock skew, and a plan-item log must stay on its plan date. No new ACCEPT is written.\nError codes: UNAUTHORIZED, PROFILE_NOT_FOUND, LOG_NOT_FOUND, PLAN_ITEM_NOT_FOUND, CLIENT_UUID_CONFLICT, INCOMPLETE_NUTRITION, CLOCK_SKEW, VALIDATION_ERROR",
         "operationId": "correct_consumption_log",
         "parameters": [
           {
@@ -5601,6 +9482,75 @@
         "summary": "Correct Consumption Log",
         "tags": [
           "consumption"
+        ]
+      }
+    },
+    "/api/v1/daily-activity/{day}": {
+      "put": {
+        "description": "Create or replace the Health Connect totals of that local date: steps, sleep minutes and resting heart rate. A null metric is unknown, not zero. STALE_IGNORED keeps the stored row when updated_at is older. Sending the same day again with a newer updated_at replaces it (idempotent for a repeated sync).\nError codes: UNAUTHORIZED, CLOCK_SKEW, VALIDATION_ERROR",
+        "operationId": "put_activity",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "day",
+            "required": true,
+            "schema": {
+              "format": "date",
+              "title": "Day",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ActivityPut"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActivityOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Validation error"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Problem"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Put Activity",
+        "tags": [
+          "activity"
         ]
       }
     },
@@ -5701,6 +9651,344 @@
         "summary": "Health",
         "tags": [
           "health"
+        ]
+      }
+    },
+    "/api/v1/health-readings": {
+      "get": {
+        "description": "Active readings whose local date is in from..to (at most 92 days), oldest first, optionally one kind. category follows AHA 2017 for blood pressure (BP_NORMAL, BP_ELEVATED, BP_STAGE_1, BP_STAGE_2, BP_CRISIS above 180 and/or 120) and ADA targets for glucose (fasting or before a meal 80-130 mg/dL, after a meal or random below 180, GLUCOSE_LOW below 70). urgent is true for a crisis, glucose below 54 or above 250; the app then shows its safety screen. \nError codes: UNAUTHORIZED, PROFILE_NOT_FOUND, VALIDATION_ERROR",
+        "operationId": "list_health_readings",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "from",
+            "required": true,
+            "schema": {
+              "format": "date",
+              "title": "From",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "to",
+            "required": true,
+            "schema": {
+              "format": "date",
+              "title": "To",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "kind",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "BLOOD_PRESSURE",
+                    "GLUCOSE"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Kind"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/HealthReadingOut"
+                  },
+                  "title": "Response List Health Readings",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Validation error"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Problem"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List Health Readings",
+        "tags": [
+          "health readings"
+        ]
+      },
+      "post": {
+        "description": "Store one reading. measured_at and updated_at may be at most 5 minutes after the server clock (CLOCK_SKEW). 201 when created; 200 when this client_uuid is already stored with the same content or a newer updated_at (DUPLICATE), or when a HEALTH_CONNECT record with the same external_id is replaced by a newer one (UPDATED). category follows AHA 2017 for blood pressure (BP_NORMAL, BP_ELEVATED, BP_STAGE_1, BP_STAGE_2, BP_CRISIS above 180 and/or 120) and ADA targets for glucose (fasting or before a meal 80-130 mg/dL, after a meal or random below 180, GLUCOSE_LOW below 70). urgent is true for a crisis, glucose below 54 or above 250; the app then shows its safety screen. \nError codes: UNAUTHORIZED, CLIENT_UUID_CONFLICT, CLOCK_SKEW, VALIDATION_ERROR",
+        "operationId": "create_health_reading",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HealthReadingCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthReadingOut"
+                }
+              }
+            },
+            "description": "DUPLICATE (same client_uuid stored) or UPDATED (a newer version of a Health Connect record already stored under its external_id)."
+          },
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthReadingOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Validation error"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Problem"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Create Health Reading",
+        "tags": [
+          "health readings"
+        ]
+      }
+    },
+    "/api/v1/health-readings/insights": {
+      "get": {
+        "description": "Observations over the last `days` local days, never a diagnosis. blood_pressure: mean morning (04:00-12:00 local) systolic on days after a logged day whose sodium was over the user's limit versus within it. glucose: mean after-meal glucose by tercile of the carbohydrate logged 1-3 hours before the reading. A part is null while any group has fewer than 4 values; days with a log of unknown sodium or carbohydrate are skipped.\nError codes: UNAUTHORIZED, PROFILE_NOT_FOUND, VALIDATION_ERROR",
+        "operationId": "get_health_reading_insights",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "days",
+            "required": false,
+            "schema": {
+              "default": 30,
+              "maximum": 92,
+              "minimum": 1,
+              "title": "Days",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadingInsightsOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Validation error"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Problem"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Health Reading Insights",
+        "tags": [
+          "health readings"
+        ]
+      }
+    },
+    "/api/v1/health-readings/{client_uuid}": {
+      "delete": {
+        "description": "Tombstone the reading. Deleting it again is accepted.\nError codes: UNAUTHORIZED, READING_NOT_FOUND",
+        "operationId": "delete_health_reading",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "client_uuid",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Client Uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Validation error"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Problem"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Delete Health Reading",
+        "tags": [
+          "health readings"
+        ]
+      },
+      "put": {
+        "description": "Replace the values of a reading (last write wins on updated_at). An updated_at that is not newer than the stored one returns the stored reading with status STALE_IGNORED. kind, source and external_id cannot change (VALIDATION_ERROR).\nError codes: UNAUTHORIZED, READING_NOT_FOUND, CLOCK_SKEW, VALIDATION_ERROR",
+        "operationId": "update_health_reading",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "client_uuid",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Client Uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HealthReadingUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthReadingOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Validation error"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Problem"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Update Health Reading",
+        "tags": [
+          "health readings"
         ]
       }
     },
@@ -5851,6 +10139,121 @@
         "summary": "Create Interaction",
         "tags": [
           "interactions"
+        ]
+      }
+    },
+    "/api/v1/lessons/today": {
+      "get": {
+        "description": "Today's lesson for the user's conditions (GENERAL for none): a data trigger first (yesterday's sodium over 2,000 mg, or an after-meal glucose of 180 mg/dL or more in the last 3 days), then a lesson whose quiz was wrong 3 or more days ago, then the next unread lesson. The same lesson is returned all day. task.done is checked from the user's own logs and readings. Text follows Accept-Language (ar default, en).\nError codes: UNAUTHORIZED, PROFILE_NOT_FOUND",
+        "operationId": "get_lesson_today",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LessonToday"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Validation error"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Problem"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Lesson Today",
+        "tags": [
+          "lessons"
+        ]
+      }
+    },
+    "/api/v1/lessons/{lesson_id}/progress": {
+      "post": {
+        "description": "Marks the lesson finished. quiz_answer (0-2), when given, records whether it was right; a wrong answer brings the lesson back after 3 days.\nError codes: UNAUTHORIZED, VALIDATION_ERROR, PROFILE_NOT_FOUND, LESSON_NOT_FOUND",
+        "operationId": "post_lesson_progress",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "lesson_id",
+            "required": true,
+            "schema": {
+              "title": "Lesson Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LessonProgress"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LessonToday"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Validation error"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Problem"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Post Lesson Progress",
+        "tags": [
+          "lessons"
         ]
       }
     },
@@ -6209,6 +10612,63 @@
         ]
       }
     },
+    "/api/v1/me/ramadan-mode": {
+      "put": {
+        "description": "Turn Ramadan meal timing on or off. When on, plans generated afterwards have suhoor (40 % of the day's energy, stored as BREAKFAST), iftar (45 %, stored as DINNER) and at most one snack (15 %). The day's target and every nutrient limit stay the same; existing plans are not changed.\nError codes: UNAUTHORIZED, PROFILE_NOT_FOUND",
+        "operationId": "put_ramadan_mode",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RamadanMode"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RamadanMode"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Validation error"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Problem"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Put Ramadan Mode",
+        "tags": [
+          "profile"
+        ]
+      }
+    },
     "/api/v1/me/targets": {
       "get": {
         "description": "Screening, the current calorie target, and the water goal including reminders_default_off.\nError codes: UNAUTHORIZED, PROFILE_NOT_FOUND",
@@ -6251,6 +10711,100 @@
           }
         ],
         "summary": "Get Targets",
+        "tags": [
+          "profile"
+        ]
+      }
+    },
+    "/api/v1/me/targets/adaptive-suggestion": {
+      "get": {
+        "description": "Estimated maintenance energy from the last 28 days (logged intake and weights) and, when it differs from the current TDEE by more than 100 kcal, a change of at most 150 kcal. Nothing is changed by this call.\nError codes: UNAUTHORIZED, PROFILE_NOT_FOUND, NO_TARGET, NOT_ELIGIBLE",
+        "operationId": "get_adaptive_suggestion",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdaptiveSuggestionView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Validation error"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Problem"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Adaptive Suggestion",
+        "tags": [
+          "profile"
+        ]
+      }
+    },
+    "/api/v1/me/targets/adaptive-suggestion/accept": {
+      "post": {
+        "description": "Apply the current suggestion, recomputed on the server, as a new target with reason ADAPTIVE. NO_ADAPTIVE_SUGGESTION when the status is not SUGGEST.\nError codes: UNAUTHORIZED, PROFILE_NOT_FOUND, NO_TARGET, NOT_ELIGIBLE, NO_WEIGHT, NO_ADAPTIVE_SUGGESTION",
+        "operationId": "accept_adaptive_suggestion",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Target"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Validation error"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Problem"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Accept Adaptive Suggestion",
         "tags": [
           "profile"
         ]
@@ -6372,6 +10926,63 @@
           }
         ],
         "summary": "List Meals",
+        "tags": [
+          "meals"
+        ]
+      }
+    },
+    "/api/v1/meals/cook-with": {
+      "post": {
+        "description": "Up to 10 active meals that use the given ingredients, for this user. Ordered by the share of the meal's ingredients given (most first), then the nearer one serving is to the energy left today (remaining_kcal; null when a log today has unknown energy), then the learned preference, then meal_id. A meal that fails the user's allergens, excluded ingredients, condition avoid tags or per-meal limits in every slot is never returned; slots lists where it is allowed. missing lists the ingredients not given. Names follow Accept-Language.\nError codes: UNAUTHORIZED, VALIDATION_ERROR, PROFILE_NOT_FOUND, NO_TARGET",
+        "operationId": "cook_with_ingredients",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CookWithRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CookWithOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Validation error"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Problem"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Cook With Ingredients",
         "tags": [
           "meals"
         ]
@@ -6695,6 +11306,132 @@
         ]
       }
     },
+    "/api/v1/products/{barcode}": {
+      "get": {
+        "description": "A packaged product by EAN/UPC barcode (8 to 14 digits with a valid check digit). The user's own label scan wins; otherwise the cached Open Food Facts product, refreshed after 30 days (a stale copy is served when Open Food Facts fails). Nutrition is the label's per 100 g; salt = sodium x 2.5 when only one is given. PRODUCT_NOT_FOUND when Open Food Facts has no product or no usable nutrition: scan the label instead. PRODUCT_LOOKUP_BUSY when this server's share of the Open Food Facts limit (15 per minute) is used up. evaluation uses the UK FSA front-of-pack thresholds (2016) for fat, saturates, sugars and salt (LOW 0, MEDIUM 1, HIGH 2 points): criteria is DRINK for Open Food Facts beverages or a label marked is_drink, else FOOD; a light is HIGH per portion (light_basis PER_PORTION) when a serving over 100 g (150 ml for drinks) passes the portion limit. Salt weighs x2 for hypertension, sugars x2 for type 2 diabetes, saturates x2 and salt x1.5 for heart disease (the largest weight wins). grade is A below 0.2 of the possible points, B below 0.4, C below 0.6, else D, and only when all four values are known; otherwise grade is null and grade_reason INSUFFICIENT_DATA. The letter is then capped so it is never better than the worst relevant light: any HIGH light caps at C (grade_capped_by HIGH_LIGHT), a HIGH light on a nutrient weighted for a condition caps at D (HIGH_CONDITION_NUTRIENT), a MEDIUM light on a weighted nutrient caps at B (MEDIUM_CONDITION_NUTRIENT), and a drink with sugars MEDIUM caps at B for every user (DRINK_SUGARS_MEDIUM; WHO 2015 counts fruit-juice sugars as free sugars). The reason names the cap that actually lowered the letter. reasons are the top 3 by weighted points; allergen_conflicts are the user's avoided allergens on the label. \nError codes: UNAUTHORIZED, VALIDATION_ERROR, PRODUCT_NOT_FOUND, PRODUCT_LOOKUP_BUSY, PRODUCT_LOOKUP_UNAVAILABLE",
+        "operationId": "get_product",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "barcode",
+            "required": true,
+            "schema": {
+              "title": "Barcode",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Validation error"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Problem"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Product",
+        "tags": [
+          "products"
+        ]
+      }
+    },
+    "/api/v1/products/{barcode}/label": {
+      "post": {
+        "description": "Store the label values the user confirmed (read on the phone), for this user only. Sending it again replaces them. energy_kcal is required. evaluation uses the UK FSA front-of-pack thresholds (2016) for fat, saturates, sugars and salt (LOW 0, MEDIUM 1, HIGH 2 points): criteria is DRINK for Open Food Facts beverages or a label marked is_drink, else FOOD; a light is HIGH per portion (light_basis PER_PORTION) when a serving over 100 g (150 ml for drinks) passes the portion limit. Salt weighs x2 for hypertension, sugars x2 for type 2 diabetes, saturates x2 and salt x1.5 for heart disease (the largest weight wins). grade is A below 0.2 of the possible points, B below 0.4, C below 0.6, else D, and only when all four values are known; otherwise grade is null and grade_reason INSUFFICIENT_DATA. The letter is then capped so it is never better than the worst relevant light: any HIGH light caps at C (grade_capped_by HIGH_LIGHT), a HIGH light on a nutrient weighted for a condition caps at D (HIGH_CONDITION_NUTRIENT), a MEDIUM light on a weighted nutrient caps at B (MEDIUM_CONDITION_NUTRIENT), and a drink with sugars MEDIUM caps at B for every user (DRINK_SUGARS_MEDIUM; WHO 2015 counts fruit-juice sugars as free sugars). The reason names the cap that actually lowered the letter. reasons are the top 3 by weighted points; allergen_conflicts are the user's avoided allergens on the label. \nError codes: UNAUTHORIZED, VALIDATION_ERROR",
+        "operationId": "save_product_label",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "barcode",
+            "required": true,
+            "schema": {
+              "title": "Barcode",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProductLabel"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Validation error"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Problem"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Save Product Label",
+        "tags": [
+          "products"
+        ]
+      }
+    },
     "/api/v1/reference": {
       "get": {
         "description": "Conditions, allergens, cuisines, and the closed lists for sex, activity, goal, and slot. Names follow Accept-Language (ar default, en). DIABETES_INSULIN is included with is_supported false. The response sets Cache-Control: public, max-age=3600. dataset_version is the catalog version in DATASET_MANIFEST.yaml when the active meals' batch ids are exactly that file's meal batches. A missing or unreadable manifest, or a different set of batches, returns \"unknown\" and logs a warning; the request still succeeds.\nError codes:",
@@ -6808,7 +11545,7 @@
     },
     "/api/v1/sync/batch": {
       "post": {
-        "description": "Apply 1 to 500 operations in the order given. Each operation runs in its own savepoint and the request commits once. A known error sets that operation to REJECTED with its code and the rest continue. An unexpected error returns 500 and stores nothing; resending the same batch is safe. A create or a correction whose client id and content are already stored, and a delete of a log this user already deleted, come back DUPLICATE. A weight with an older updated_at is DUPLICATE; a weight that replaced the stored value is UPDATED. server_time is the instant to send as the next since.\nError codes: UNAUTHORIZED, VALIDATION_ERROR, RATE_LIMITED",
+        "description": "Apply 1 to 500 operations in the order given. Each operation runs in its own savepoint and the request commits once. A known error sets that operation to REJECTED with its code and the rest continue. An unexpected error returns 500 and stores nothing; resending the same batch is safe. A create or a correction whose client id and content are already stored, and a delete of a log this user already deleted, come back DUPLICATE. A weight with an older updated_at is DUPLICATE; a weight that replaced the stored value is UPDATED. READING_CREATE, READING_UPDATE and READING_DELETE follow the health-reading routes; a stale or repeated reading write is DUPLICATE, an applied update or delete is UPDATED. ACTIVITY_PUT writes one day's Health Connect totals; a stale updated_at is DUPLICATE and a replacement is UPDATED. A WEIGHT_PUT with source HEALTH_CONNECT is deduped by external_id. server_time is the instant to send as the next since.\nError codes: UNAUTHORIZED, VALIDATION_ERROR, RATE_LIMITED",
         "operationId": "sync_batch",
         "requestBody": {
           "content": {
@@ -6865,7 +11602,7 @@
     },
     "/api/v1/sync/changes": {
       "get": {
-        "description": "since may be at most 5 minutes after the server clock (CLOCK_SKEW) and not more than 30 days before it (VALIDATION_ERROR; the app reloads). Rows are read from since minus 2 minutes. Consumption and water include logs created after that cutoff and ids deleted after it. Weights are every weight of the last 30 local days, because their updated_at comes from the phone. meal_prefs is the full current list. plans are the current plan of each day from local yesterday onward when that plan was created after the cutoff or one of its items was updated after it, so a swap appears. profile_changed is true when the profile, health conditions, allergies, ingredient preferences, or a new target changed after the cutoff. Send server_time back as the next since.\nError codes: UNAUTHORIZED, PROFILE_NOT_FOUND, CLOCK_SKEW, VALIDATION_ERROR",
+        "description": "since may be at most 5 minutes after the server clock (CLOCK_SKEW) and not more than 30 days before it (VALIDATION_ERROR; the app reloads). Rows are read from since minus 2 minutes. Consumption and water include logs created after that cutoff and ids deleted after it. Weights are every weight of the last 30 local days, because their updated_at comes from the phone. meal_prefs is the full current list. plans are the current plan of each day from local yesterday onward when that plan was created after the cutoff or one of its items was updated after it, so a swap appears. profile_changed is true when the profile, health conditions, allergies, ingredient preferences, or a new target changed after the cutoff. health_readings are readings written after the cutoff and deleted_health_reading_uuids those deleted after it (by server time). Send server_time back as the next since.\nError codes: UNAUTHORIZED, PROFILE_NOT_FOUND, CLOCK_SKEW, VALIDATION_ERROR",
         "operationId": "get_sync_changes",
         "parameters": [
           {
@@ -6919,6 +11656,100 @@
         "summary": "Get Sync Changes",
         "tags": [
           "sync"
+        ]
+      }
+    },
+    "/api/v1/vision/label": {
+      "post": {
+        "description": "Read per-100 g values from a nutrition-label photo (jpeg, png or webp, at most 2 MB). Null means the label did not print that value. The user confirms, then POST /products/{barcode}/label saves it. The image is not stored. `model` is the id that answered.\nError codes: UNAUTHORIZED, PROFILE_NOT_FOUND, VALIDATION_ERROR, AI_DISABLED, AI_CONSENT_REQUIRED, AI_AGE_RESTRICTED, AI_QUOTA_EXCEEDED, AI_BUSY, AI_UNAVAILABLE, AI_BLOCKED",
+        "operationId": "recognize_label_photo",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LabelVisionOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Validation error"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Problem"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Recognize Label Photo",
+        "tags": [
+          "vision"
+        ]
+      }
+    },
+    "/api/v1/vision/meal": {
+      "post": {
+        "description": "Identify a plate from one jpeg, png or webp image of at most 2 MB. The server strips EXIF and downscales to 1024 px, then asks the vision model to name foods and estimate grams only. Nutrition and the safety verdict are computed here. The image is not stored. `model` is the id that answered (the fallback model when the primary ended in 503 or 504). candidates are the top 3 catalog meals with score at least 0.35.\nError codes: UNAUTHORIZED, PROFILE_NOT_FOUND, VALIDATION_ERROR, AI_DISABLED, AI_CONSENT_REQUIRED, AI_AGE_RESTRICTED, AI_QUOTA_EXCEEDED, AI_BUSY, AI_UNAVAILABLE, AI_BLOCKED",
+        "operationId": "recognize_meal_photo",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MealVisionOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Validation error"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Problem"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Recognize Meal Photo",
+        "tags": [
+          "vision"
         ]
       }
     },
@@ -7174,7 +12005,7 @@
     },
     "/api/v1/weights/{measured_on}": {
       "put": {
-        "description": "Create or replace the weight of that local date. STALE_IGNORED keeps the stored row when updated_at is older. A new target created by the weight is stored in the same transaction.\nError codes: UNAUTHORIZED, PROFILE_NOT_FOUND, CLOCK_SKEW, VALIDATION_ERROR",
+        "description": "Create or replace the weight of that local date. STALE_IGNORED keeps the stored row when updated_at is older. A Health Connect weight (source HEALTH_CONNECT, external_id set) is deduped by that record id: sending it again updates the same row. A new target created by the weight is stored in the same transaction.\nError codes: UNAUTHORIZED, PROFILE_NOT_FOUND, CLOCK_SKEW, VALIDATION_ERROR",
         "operationId": "put_weight",
         "parameters": [
           {

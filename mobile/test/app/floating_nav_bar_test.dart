@@ -129,4 +129,49 @@ void main() {
     expect(bar.left, 12);
     expect(bar.right, 390 - 12);
   });
+
+  testWidgets('a centre slot sits between the tabs and shifts the pill', (
+    tester,
+  ) async {
+    var selected = -1;
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light(),
+        home: MediaQuery(
+          data: const MediaQueryData(
+            size: Size(390, 844),
+            disableAnimations: true,
+          ),
+          child: Directionality(
+            textDirection: TextDirection.rtl,
+            child: Scaffold(
+              bottomNavigationBar: FloatingNavBar(
+                tabs: <NavTab>[_tabs[0], _tabs[1], _tabs[3], _tabs[4]],
+                index: 2,
+                onSelect: (int i) => selected = i,
+                center: const SizedBox.expand(key: Key('centre')),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    final centre = tester.getCenter(find.byKey(const Key('centre'))).dx;
+    // RTL: tab-b is right of the centre, tab-d left of it.
+    expect(
+      tester.getCenter(find.byKey(const Key('tab-b'))).dx,
+      greaterThan(centre),
+    );
+    expect(
+      tester.getCenter(find.byKey(const Key('tab-d'))).dx,
+      lessThan(centre),
+    );
+    expect(
+      tester.getCenter(find.byKey(const Key('nav-pill'))).dx,
+      closeTo(tester.getCenter(find.byKey(const Key('tab-d'))).dx, 1),
+    );
+    await tester.tap(find.byKey(const Key('tab-e')));
+    expect(selected, 3);
+  });
 }

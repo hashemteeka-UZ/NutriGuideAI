@@ -32,13 +32,17 @@ part 'app_database.g.dart';
     ProgressMeta,
     EarnedBadges,
     ShoppingChecks,
+    HealthReadings,
+    ScannedProducts,
+    AssistantConversations,
+    AssistantMessages,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 8;
+  int get schemaVersion => 11;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -101,6 +105,25 @@ class AppDatabase extends _$AppDatabase {
           "CAST(strftime('%s', 'now') AS INTEGER) "
           'FROM shopping_items WHERE checked = 1',
         );
+      },
+      from8To9: (Migrator m, Schema9 schema) async {
+        await m.createTable(schema.healthReadings);
+        await m.createTable(schema.scannedProducts);
+      },
+      from9To10: (Migrator m, Schema10 schema) async {
+        await m.addColumn(schema.healthReadings, schema.healthReadings.source);
+        await m.addColumn(
+          schema.healthReadings,
+          schema.healthReadings.externalId,
+        );
+        await m.addColumn(
+          schema.healthReadings,
+          schema.healthReadings.deviceName,
+        );
+      },
+      from10To11: (Migrator m, Schema11 schema) async {
+        await m.createTable(schema.assistantConversations);
+        await m.createTable(schema.assistantMessages);
       },
     ),
     beforeOpen: (OpeningDetails details) async {

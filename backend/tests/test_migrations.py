@@ -18,11 +18,16 @@ from app.db.base import Base
 ALEMBIC_INI = Path(__file__).resolve().parents[1] / "alembic.ini"
 
 PROJECT_TABLES = set(Base.metadata.tables)
+# Single-column PKs that are neither identity nor FK (a natural key).
+NATURAL_PKS = {("ai_usage_global", "day")}
 SURROGATE_PKS = sorted(
-    (table.name, col.name)
-    for table in Base.metadata.tables.values()
-    for col in table.primary_key.columns
-    if len(table.primary_key.columns) == 1 and not col.foreign_keys
+    {
+        (table.name, col.name)
+        for table in Base.metadata.tables.values()
+        for col in table.primary_key.columns
+        if len(table.primary_key.columns) == 1 and not col.foreign_keys
+    }
+    - NATURAL_PKS
 )
 GIN_TRGM_INDEXES = {
     "ix_ingredient_aliases_alias_normalized",
@@ -53,6 +58,27 @@ MIGRATION_0005_COLUMNS = {
     ("consumption_logs", "entry_label"),
 }
 MIGRATION_0005_TABLES = {"meal_steps", "user_meal_prefs", "user_cuisine_prefs"}
+MIGRATION_0007_COLUMNS = {
+    ("user_profiles", "ai_consent_at"),
+    ("weight_logs", "external_id"),
+    ("weight_logs", "device_name"),
+}
+MIGRATION_0007_TABLES = {
+    "health_readings",
+    "product_cache",
+    "ai_usage",
+    "ai_usage_global",
+    "daily_activity",
+    "consumption_log_items",
+}
+MIGRATION_0008_TABLES = {
+    "assistant_feedback",
+}
+MIGRATION_0009_COLUMNS = {
+    ("user_targets", "adaptive_offset_kcal"),
+    ("user_profiles", "ramadan_mode"),
+}
+MIGRATION_0010_TABLES = {"user_lessons"}
 
 
 def _alembic_config(conn: Connection) -> Config:
@@ -127,7 +153,18 @@ def test_round_trip_upgrade_downgrade_upgrade(migration_db: Engine) -> None:
     script = ScriptDirectory.from_config(Config(ALEMBIC_INI))
     head = script.get_current_head()
     revisions = [rev.revision for rev in reversed(list(script.walk_revisions()))]
-    assert revisions == ["0001", "0002", "0003", "0004", "0005", "0006"]
+    assert revisions == [
+        "0001",
+        "0002",
+        "0003",
+        "0004",
+        "0005",
+        "0006",
+        "0007",
+        "0008",
+        "0009",
+        "0010",
+    ]
     assert revisions[-1] == head
 
     for revision in revisions:
@@ -140,10 +177,23 @@ def test_round_trip_upgrade_downgrade_upgrade(migration_db: Engine) -> None:
     assert _tables(migration_db) >= MIGRATION_0005_TABLES
     assert VARIANT_GROUP_INDEX in _index_names(migration_db)
     assert ("user_profiles", "physiological_status") not in _columns(migration_db)
+    assert _columns(migration_db) >= MIGRATION_0007_COLUMNS
+    assert _tables(migration_db) >= MIGRATION_0007_TABLES | MIGRATION_0008_TABLES
+    assert _columns(migration_db) >= MIGRATION_0009_COLUMNS
+    assert _tables(migration_db) >= MIGRATION_0010_TABLES
 
     for revision in reversed(revisions[:-1]):
         _downgrade(migration_db, revision)
         assert _current_revision(migration_db) == revision
+        if revision == "0009":
+            assert not MIGRATION_0010_TABLES & _tables(migration_db)
+        if revision == "0008":
+            assert not MIGRATION_0009_COLUMNS & _columns(migration_db)
+        if revision == "0007":
+            assert not MIGRATION_0008_TABLES & _tables(migration_db)
+        if revision == "0006":
+            assert not MIGRATION_0007_COLUMNS & _columns(migration_db)
+            assert not MIGRATION_0007_TABLES & _tables(migration_db)
         if revision == "0005":
             assert ("user_profiles", "physiological_status") in _columns(migration_db)
         if revision == "0004":
@@ -350,6 +400,47 @@ def test_0006_existing_profile_keeps_its_other_values(migration_db: Engine) -> N
         conn.execute(text("DELETE FROM users"))
 
 
+def test_0007_stops_when_a_food_log_has_no_grams(migration_db: Engine) -> None:
+    _upgrade(migration_db, "0006")
+    with migration_db.begin() as conn:
+        user_id = conn.execute(
+            text(
+                "INSERT INTO users (email, hashed_password) "
+                "VALUES ('nulls@example.com', 'hashed') RETURNING user_id"
+            )
+        ).scalar_one()
+        category_id = conn.execute(
+            text(
+                "INSERT INTO categories (name_en, name_ar) VALUES ('c', 'ت') RETURNING category_id"
+            )
+        ).scalar_one()
+        food_id = conn.execute(
+            text(
+                "INSERT INTO foods (category_id, description, basis_grams, external_source, "
+                "external_code, state, source_reference) "
+                "VALUES (:c, 'rice', 100, 'MANUAL', 'rice-1', 'raw', 'test') RETURNING food_id"
+            ),
+            {"c": category_id},
+        ).scalar_one()
+        conn.execute(
+            text(
+                "INSERT INTO consumption_logs (user_id, consumed_at, log_date, food_id, "
+                "nutrients_snapshot) VALUES (:u, '2026-03-01T12:00:00Z', '2026-03-01', :f, '{}')"
+            ),
+            {"u": user_id, "f": food_id},
+        )
+    with pytest.raises(RuntimeError, match="1 consumption_logs rows violate "):
+        _upgrade(migration_db, "0007")
+    assert _current_revision(migration_db) == "0006"
+    with migration_db.begin() as conn:
+        conn.execute(text("DELETE FROM consumption_logs"))
+        conn.execute(text("DELETE FROM foods"))
+        conn.execute(text("DELETE FROM categories"))
+        conn.execute(text("DELETE FROM users"))
+    _upgrade(migration_db, "0007")
+    assert _current_revision(migration_db) == "0007"
+
+
 def test_no_drift_between_migration_and_models(migration_db: Engine) -> None:
     _upgrade(migration_db)
     with migration_db.connect() as conn:
@@ -363,7 +454,7 @@ def test_no_drift_between_migration_and_models(migration_db: Engine) -> None:
 def test_migrated_schema_shape(migration_db: Engine) -> None:
     _upgrade(migration_db)
 
-    assert len(PROJECT_TABLES) == 37
+    assert len(PROJECT_TABLES) == 45
     assert _tables(migration_db) == PROJECT_TABLES | {"alembic_version"}
     assert "pg_trgm" in _extensions(migration_db)
 
@@ -392,5 +483,5 @@ def test_migrated_schema_shape(migration_db: Engine) -> None:
     assert set(gin) == GIN_TRGM_INDEXES
     assert all("gin_trgm_ops" in indexdef for indexdef in gin.values()), gin
 
-    assert len(SURROGATE_PKS) == 23
+    assert len(SURROGATE_PKS) == 27
     assert identity_columns == {(table, column, "a", "bigint") for table, column in SURROGATE_PKS}

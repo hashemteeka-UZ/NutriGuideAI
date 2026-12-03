@@ -19,6 +19,7 @@ DayAdherenceOut _$DayAdherenceOutFromJson(Map<String, dynamic> json) =>
       unmetMinimums: (json['unmet_minimums'] as List<dynamic>)
           .map((e) => UnmetMinimumOut.fromJson(e as Map<String, dynamic>))
           .toList(),
+      incompleteNutrients: json['incomplete_nutrients'] as bool? ?? false,
       completion: json['completion'] as num?,
       fiberTargetG: (json['fiber_target_g'] as num?)?.toInt(),
       reason: json['reason'] as String?,
@@ -26,6 +27,9 @@ DayAdherenceOut _$DayAdherenceOutFromJson(Map<String, dynamic> json) =>
           ? null
           : DayAdherenceOutStatus.fromJson(json['status'] as String),
       targetKcal: json['target_kcal'] as num?,
+      unknownMaxPerDay: (json['unknown_max_per_day'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList(),
     );
 
 Map<String, dynamic> _$DayAdherenceOutToJson(
@@ -35,6 +39,7 @@ Map<String, dynamic> _$DayAdherenceOutToJson(
   'date': instance.date.toIso8601String(),
   'exceeded_limits': instance.exceededLimits.map((e) => e.toJson()).toList(),
   'fiber_target_g': instance.fiberTargetG,
+  'incomplete_nutrients': instance.incompleteNutrients,
   'log_count': instance.logCount,
   'plan_items_consumed': instance.planItemsConsumed,
   'plan_items_total': instance.planItemsTotal,
@@ -42,5 +47,6 @@ Map<String, dynamic> _$DayAdherenceOutToJson(
   'status': instance.status?.toJson(),
   'target_kcal': instance.targetKcal,
   'totals': instance.totals.toJson(),
+  'unknown_max_per_day': instance.unknownMaxPerDay,
   'unmet_minimums': instance.unmetMinimums.map((e) => e.toJson()).toList(),
 };

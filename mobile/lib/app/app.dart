@@ -13,6 +13,7 @@ import '../features/auth/data/auth_interceptor.dart';
 import '../features/auth/domain/session.dart';
 import '../features/auth/presentation/session_controller.dart';
 import '../features/catalog/presentation/catalog_lifecycle.dart';
+import '../features/devices/data/device_sync.dart';
 import '../features/logging/presentation/sync_lifecycle.dart';
 import '../features/plan/data/user_context.dart';
 import '../features/plan/presentation/plan_lifecycle.dart';
@@ -31,6 +32,7 @@ class App extends ConsumerWidget {
     ref.watch(catalogLifecycleProvider);
     ref.watch(planLifecycleProvider);
     ref.watch(syncLifecycleProvider);
+    ref.watch(healthSyncLifecycleProvider);
     ref.watch(remindersLifecycleProvider);
     // The accent follows the goal once the profile is known (V5); signed
     // out, the app keeps its default identity.

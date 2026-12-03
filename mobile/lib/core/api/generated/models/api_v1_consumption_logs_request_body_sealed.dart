@@ -4,6 +4,8 @@
 
 import 'package:json_annotation/json_annotation.dart';
 
+import 'dish_item.dart';
+import 'dish_log.dart';
 import 'food_log.dart';
 import 'meal_log.dart';
 import 'meal_slot.dart';
@@ -29,6 +31,7 @@ extension ApiV1ConsumptionLogsRequestBodySealedDeserializer on ApiV1ConsumptionL
     Map<Type, Object?>? mapping,
   }) {
     final mappingFallback = const <Type, Object?>{
+      ApiV1ConsumptionLogsRequestBodySealedDishLog: 'DISH',
       ApiV1ConsumptionLogsRequestBodySealedFoodLog: 'FOOD',
       ApiV1ConsumptionLogsRequestBodySealedMealLog: 'MEAL',
       ApiV1ConsumptionLogsRequestBodySealedPlanItemLog: 'PLAN_ITEM',
@@ -36,6 +39,7 @@ extension ApiV1ConsumptionLogsRequestBodySealedDeserializer on ApiV1ConsumptionL
     final value = json[key];
     final effective = mapping ?? mappingFallback;
     return switch (value) {
+      _ when value == effective[ApiV1ConsumptionLogsRequestBodySealedDishLog] => ApiV1ConsumptionLogsRequestBodySealedDishLog.fromJson(json),
       _ when value == effective[ApiV1ConsumptionLogsRequestBodySealedFoodLog] => ApiV1ConsumptionLogsRequestBodySealedFoodLog.fromJson(json),
       _ when value == effective[ApiV1ConsumptionLogsRequestBodySealedMealLog] => ApiV1ConsumptionLogsRequestBodySealedMealLog.fromJson(json),
       _ when value == effective[ApiV1ConsumptionLogsRequestBodySealedPlanItemLog] => ApiV1ConsumptionLogsRequestBodySealedPlanItemLog.fromJson(json),
@@ -44,6 +48,36 @@ extension ApiV1ConsumptionLogsRequestBodySealedDeserializer on ApiV1ConsumptionL
   }
 }
 
+@JsonSerializable()
+class ApiV1ConsumptionLogsRequestBodySealedDishLog extends ApiV1ConsumptionLogsRequestBodySealed implements DishLog {
+  @override
+  final String clientUuid;
+  @override
+  final DateTime consumedAt;
+  @override
+  final List<DishItem> items;
+  @override
+  final String kind;
+  @override
+  final String label;
+  @override
+  final MealSlot? slot;
+
+  const ApiV1ConsumptionLogsRequestBodySealedDishLog({
+    required this.clientUuid,
+    required this.consumedAt,
+    required this.items,
+    required this.kind,
+    required this.label,
+    required this.slot,
+  });
+  
+  factory ApiV1ConsumptionLogsRequestBodySealedDishLog.fromJson(Map<String, dynamic> json) =>
+      _$ApiV1ConsumptionLogsRequestBodySealedDishLogFromJson(json);
+      
+  @override
+  Map<String, dynamic> toJson() => _$ApiV1ConsumptionLogsRequestBodySealedDishLogToJson(this);
+}
 @JsonSerializable()
 class ApiV1ConsumptionLogsRequestBodySealedFoodLog extends ApiV1ConsumptionLogsRequestBodySealed implements FoodLog {
   @override

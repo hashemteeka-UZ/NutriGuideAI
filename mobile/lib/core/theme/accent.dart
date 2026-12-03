@@ -33,7 +33,7 @@ class AccentPalette {
   final (Color, Color, Color) heroDark;
 
   static const emerald = AccentPalette(
-    light: (Color(0xFF08875D), Color(0xFF065F46), Color(0xFFFFFFFF)),
+    light: (Color(0xFF077F57), Color(0xFF065F46), Color(0xFFFFFFFF)),
     dark: (Color(0xFF34D399), Color(0xFFA7F3D0), Color(0xFF04241A)),
     heroLight: (Color(0xFF08875D), Color(0xFF0E9F8A), Color(0xFF1A8FC9)),
     heroDark: (Color(0xFF0E8F68), Color(0xFF0F8C86), Color(0xFF1478B8)),

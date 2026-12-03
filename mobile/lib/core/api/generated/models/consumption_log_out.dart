@@ -6,6 +6,7 @@ import 'package:json_annotation/json_annotation.dart';
 
 import 'consumption_log_out_kind.dart';
 import 'consumption_log_out_status.dart';
+import 'dish_item_out.dart';
 import 'meal_slot.dart';
 import 'nutrient_totals.dart';
 
@@ -23,6 +24,7 @@ class ConsumptionLogOut {
     required this.status,
     this.foodId,
     this.gramsConsumed,
+    this.items,
     this.mealId,
     this.planItemId,
     this.servingsConsumed,
@@ -37,6 +39,7 @@ class ConsumptionLogOut {
   final int? foodId;
   @JsonKey(name: 'grams_consumed')
   final num? gramsConsumed;
+  final List<DishItemOut>? items;
   final ConsumptionLogOutKind kind;
   @JsonKey(name: 'log_date')
   final DateTime logDate;

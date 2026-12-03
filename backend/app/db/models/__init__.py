@@ -26,6 +26,16 @@ from app.db.models.reference import (
     Nutrient,
     PortionFood,
 )
+from app.db.models.smart import (
+    AiUsage,
+    AiUsageGlobal,
+    AssistantFeedback,
+    ConsumptionLogItem,
+    DailyActivity,
+    HealthReading,
+    ProductCache,
+    UserLesson,
+)
 from app.db.models.user import (
     ConsumptionLog,
     MealPlan,
@@ -45,16 +55,22 @@ from app.db.models.user import (
 )
 
 __all__ = [
+    "AiUsage",
+    "AiUsageGlobal",
     "Allergen",
+    "AssistantFeedback",
     "Category",
     "ConditionNutrientLimit",
     "ConditionTagRestriction",
     "ConsumptionLog",
+    "ConsumptionLogItem",
     "Cuisine",
+    "DailyActivity",
     "DietaryTag",
     "Food",
     "FoodNutrient",
     "HealthCondition",
+    "HealthReading",
     "Ingredient",
     "IngredientAlias",
     "IngredientAllergen",
@@ -70,6 +86,7 @@ __all__ = [
     "MealTranslation",
     "Nutrient",
     "PortionFood",
+    "ProductCache",
     "RefreshToken",
     "User",
     "UserAllergenPref",
@@ -77,6 +94,7 @@ __all__ = [
     "UserHealthCondition",
     "UserIngredientPref",
     "UserInteraction",
+    "UserLesson",
     "UserMealPref",
     "UserProfile",
     "UserTarget",

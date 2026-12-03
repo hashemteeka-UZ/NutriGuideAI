@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:drift/drift.dart' hide isNotNull, isNull;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -7,6 +8,8 @@ import 'package:nutriguide/core/db/app_database.dart';
 import 'package:nutriguide/core/sync/outbox_store.dart';
 import 'package:nutriguide/core/sync/sync_api.dart';
 import 'package:nutriguide/core/sync/sync_engine.dart';
+import 'package:nutriguide/features/health/data/health_repository.dart';
+import 'package:nutriguide/features/health/domain/reading.dart';
 import 'package:nutriguide/features/water/data/water_repository.dart';
 import 'package:nutriguide/features/weight/data/weight_repository.dart';
 
@@ -169,12 +172,183 @@ void main() {
     expect(row.state, 'CONFIRMED');
     expect(weightHooks, 1);
   });
+
+  group('readings', () {
+    HealthRepository readings() {
+      return HealthRepository(
+        database,
+        outbox,
+        HealthApi(Dio()),
+        now: () => _now,
+      );
+    }
+
+    final pressure = ReadingDraft.bloodPressure(
+      systolic: 134,
+      diastolic: 84,
+      pulse: 72,
+      measuredAt: _now.subtract(const Duration(minutes: 5)),
+    );
+
+    test('a new reading waits as READING_CREATE and is confirmed', () async {
+      final uuid = await readings().add(pressure);
+      final row = await database.select(database.healthReadings).getSingle();
+      expect(row.state, 'PENDING');
+      expect(row.category, 'BP_STAGE_1');
+      final op = (await outbox.pending(10)).single;
+      expect(op.opType, 'READING_CREATE');
+      final sent = op.payload['reading']! as Map<String, Object?>;
+      expect(sent['client_uuid'], uuid);
+      expect(sent['systolic'], 134);
+      expect(sent.containsKey('glucose_mgdl'), isFalse);
+
+      await engine().syncNow();
+      expect(
+        (await database.select(database.healthReadings).getSingle()).state,
+        'CONFIRMED',
+      );
+      expect(await outbox.pending(10), isEmpty);
+    });
+
+    test('editing an unsent reading keeps one READING_CREATE', () async {
+      final repository = readings();
+      final uuid = await repository.add(pressure);
+      await repository.edit(
+        uuid,
+        ReadingDraft.bloodPressure(
+          systolic: 118,
+          diastolic: 76,
+          measuredAt: pressure.measuredAt,
+        ),
+      );
+      final op = (await outbox.pending(10)).single;
+      expect(op.opType, 'READING_CREATE');
+      expect((op.payload['reading']! as Map)['systolic'], 118);
+      final row = await database.select(database.healthReadings).getSingle();
+      expect(row.category, 'BP_NORMAL');
+    });
+
+    test('editing a confirmed reading sends READING_UPDATE', () async {
+      final repository = readings();
+      final uuid = await repository.add(pressure);
+      await engine().syncNow();
+      await repository.edit(
+        uuid,
+        ReadingDraft.bloodPressure(
+          systolic: 150,
+          diastolic: 95,
+          measuredAt: pressure.measuredAt,
+        ),
+      );
+      final op = (await outbox.pending(10)).single;
+      expect(op.opType, 'READING_UPDATE');
+      expect(op.payload['client_uuid'], uuid);
+    });
+
+    test('deleting an unsent reading drops it without a request', () async {
+      final repository = readings();
+      final uuid = await repository.add(pressure);
+      await repository.delete(uuid);
+      expect(await database.select(database.healthReadings).get(), isEmpty);
+      expect(await outbox.pending(10), isEmpty);
+    });
+
+    test('a delete the server cannot find still removes the row', () async {
+      final repository = readings();
+      final uuid = await repository.add(pressure);
+      await engine().syncNow();
+      await repository.delete(uuid);
+      final row = await database.select(database.healthReadings).getSingle();
+      expect(row.state, 'DELETING');
+      expect((await outbox.pending(10)).single.opType, 'READING_DELETE');
+      api.answer = (ops) => <SyncOpOutcome>[
+        SyncOpOutcome(
+          opId: '${ops.single['op_id']}',
+          status: SyncOpStatus.rejected,
+          code: 'READING_NOT_FOUND',
+        ),
+      ];
+      await engine().syncNow();
+      expect(await database.select(database.healthReadings).get(), isEmpty);
+      expect(await outbox.pending(10), isEmpty);
+    });
+
+    test('a refused reading is kept as REJECTED', () async {
+      await readings().add(pressure);
+      api.answer = (ops) => <SyncOpOutcome>[
+        SyncOpOutcome(
+          opId: '${ops.single['op_id']}',
+          status: SyncOpStatus.rejected,
+          code: 'VALIDATION_ERROR',
+        ),
+      ];
+      await engine().syncNow();
+      final row = await database.select(database.healthReadings).getSingle();
+      expect(row.state, 'REJECTED');
+    });
+
+    test('the feed stores readings, drops deleted ones, keeps a newer '
+        'local edit', () async {
+      final repository = readings();
+      final mine = await repository.add(pressure);
+      await database
+          .into(database.healthReadings)
+          .insert(
+            HealthReadingsCompanion.insert(
+              clientUuid: 'gone',
+              kind: 'GLUCOSE',
+              glucoseMgdl: const Value(100),
+              glucoseContext: const Value('FASTING'),
+              measuredAt: _now.toUtc(),
+              updatedAt: _now.toUtc(),
+              category: 'GLUCOSE_IN_TARGET',
+              urgent: false,
+              state: 'CONFIRMED',
+            ),
+          );
+      // Hold the local edit back so the feed meets it still pending.
+      await database.delete(database.outbox).go();
+      Map<String, Object?> served(String uuid, int systolic) {
+        return <String, Object?>{
+          'client_uuid': uuid,
+          'kind': 'BLOOD_PRESSURE',
+          'systolic': systolic,
+          'diastolic': 80,
+          'measured_at': '2026-10-25T05:00:00Z',
+          'updated_at': '2026-10-24T05:00:00Z',
+          'category': 'BP_STAGE_1',
+          'urgent': false,
+          'source': 'MANUAL',
+        };
+      }
+
+      api.feed = _feed(
+        readings: <Map<String, Object?>>[
+          served(mine, 120),
+          served('other-phone', 182),
+        ],
+        deletedReadings: <String>['gone'],
+      );
+      await engine().syncNow();
+      final rows = {
+        for (final row in await database.select(database.healthReadings).get())
+          row.clientUuid: row,
+      };
+      expect(rows.keys.toSet(), <String>{mine, 'other-phone'});
+      // The local edit is newer than the server copy.
+      expect(rows[mine]!.systolic, 134);
+      expect(rows[mine]!.state, 'PENDING');
+      expect(rows['other-phone']!.state, 'CONFIRMED');
+    });
+  });
 }
 
 SyncChanges _feed({
   List<Map<String, Object?>> water = const <Map<String, Object?>>[],
   List<int> deletedWater = const <int>[],
   List<Map<String, Object?>> weights = const <Map<String, Object?>>[],
+  List<Map<String, Object?>> readings = const <Map<String, Object?>>[],
+  List<String> deletedReadings = const <String>[],
 }) {
   return SyncChanges.fromJson(<String, Object?>{
     'server_time': '2026-10-25T07:00:05Z',
@@ -182,6 +356,8 @@ SyncChanges _feed({
     'deleted_consumption_log_ids': const <Object?>[],
     'water_logs': water,
     'deleted_water_log_ids': deletedWater,
+    'health_readings': readings,
+    'deleted_health_reading_uuids': deletedReadings,
     'weights': weights,
     'plans': const <Object?>[],
     'meal_prefs': const <Object?>[],

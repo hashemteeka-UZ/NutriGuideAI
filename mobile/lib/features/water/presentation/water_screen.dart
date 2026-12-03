@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/app_localizations.dart';
@@ -11,6 +12,7 @@ import '../../../core/ui/emoji.dart';
 import '../../../core/ui/kit.dart';
 import '../../../core/ui/motion.dart';
 import '../../../core/ui/rise_in.dart';
+import '../../../core/ui/swipe_delete.dart';
 import '../../plan/data/plan_providers.dart';
 import '../../plan/data/user_context.dart';
 import '../../plan/presentation/plan_format.dart';
@@ -26,6 +28,28 @@ class WaterScreen extends ConsumerStatefulWidget {
 }
 
 class _WaterScreenState extends ConsumerState<WaterScreen> {
+  /// Glasses deleted on screen whose undo bar is still showing.
+  final _hidden = <String>{};
+
+  void _delete(WaterEntry entry) {
+    final l10n = AppLocalizations.of(context);
+    final repository = ref.read(waterRepositoryProvider);
+    final id = entry.clientUuid;
+    setState(() => _hidden.add(id));
+    deleteWithUndo(
+      messenger: ScaffoldMessenger.of(context),
+      message: l10n.waterDeleted,
+      undoLabel: l10n.undoAction,
+      onUndo: () {
+        if (mounted) setState(() => _hidden.remove(id));
+      },
+      onCommit: () async {
+        await repository.remove(id);
+        if (mounted) setState(() => _hidden.remove(id));
+      },
+    );
+  }
+
   @override
   void initState() {
     super.initState();
@@ -58,15 +82,24 @@ class _WaterScreenState extends ConsumerState<WaterScreen> {
             wakeMinutes: user?.wakeMinutes,
             sleepMinutes: user?.sleepMinutes,
           );
+    // Opened from Today's water card, so it needs its own way back.
+    final canPop = Navigator.of(context).canPop();
     return Scaffold(
       key: const Key('water-screen'),
       backgroundColor: colors.bg,
+      appBar: canPop
+          ? AppBar(
+              backgroundColor: colors.bg,
+              scrolledUnderElevation: 0,
+              leading: const BackButton(key: Key('water-back')),
+            )
+          : null,
       body: SafeArea(
         child: RefreshIndicator(
           onRefresh: _refresh,
           child: ListView(
             physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.fromLTRB(18, 18, 18, 24),
+            padding: EdgeInsets.fromLTRB(18, canPop ? 0 : 18, 18, 24),
             children: staggered(<Widget>[
               Text(
                 l10n.tabWater,
@@ -140,10 +173,19 @@ class _WaterScreenState extends ConsumerState<WaterScreen> {
                           style: TextStyle(color: colors.fg3),
                         ),
                       ),
-                    for (final entry in view.entries) ...<Widget>[
-                      Divider(height: 1, color: colors.line),
-                      _EntryRow(entry: entry),
-                    ],
+                    for (final entry in view.entries)
+                      if (!_hidden.contains(entry.clientUuid)) ...<Widget>[
+                        Divider(height: 1, color: colors.line),
+                        SwipeToDelete(
+                          itemKey: entry.clientUuid,
+                          label: l10n.swipeDelete,
+                          onDismissed: () => _delete(entry),
+                          child: _EntryRow(
+                            entry: entry,
+                            onDelete: () => _delete(entry),
+                          ),
+                        ),
+                      ],
                   ],
                 ),
               ),
@@ -521,19 +563,21 @@ Future<void> addWater(BuildContext context, WidgetRef ref, int amount) async {
   final messenger = ScaffoldMessenger.maybeOf(context);
   try {
     await ref.read(waterRepositoryProvider).add(amount);
+    unawaited(HapticFeedback.lightImpact());
     messenger?.showSnackBar(SnackBar(content: Text(l10n.waterSaved)));
   } on WaterException {
     messenger?.showSnackBar(SnackBar(content: Text(l10n.waterRangeError)));
   }
 }
 
-class _EntryRow extends ConsumerWidget {
-  const _EntryRow({required this.entry});
+class _EntryRow extends StatelessWidget {
+  const _EntryRow({required this.entry, required this.onDelete});
 
   final WaterEntry entry;
+  final VoidCallback onDelete;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final colors = context.appColors;
     final local = entry.consumedAt.toLocal();
@@ -561,9 +605,7 @@ class _EntryRow extends ConsumerWidget {
       trailing: TextButton(
         key: Key('water-delete-${entry.clientUuid}'),
         style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
-        onPressed: () {
-          unawaited(ref.read(waterRepositoryProvider).remove(entry.clientUuid));
-        },
+        onPressed: onDelete,
         child: Text(l10n.syncDelete),
       ),
     );

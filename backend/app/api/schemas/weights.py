@@ -1,9 +1,9 @@
 """Weight measurements and the target status they may trigger (I.6)."""
 
 from datetime import date
-from typing import Literal
+from typing import Literal, Self
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
 from app.api.schemas.common import with_example
 
@@ -24,6 +24,15 @@ class WeightUpdate(BaseModel):
 
     weight_kg: float = Field(ge=20, le=400)
     updated_at: AwareDatetime
+    source: Literal["MANUAL", "HEALTH_CONNECT"] = "MANUAL"
+    external_id: str | None = Field(default=None, min_length=1, max_length=128)
+    device_name: str | None = Field(default=None, max_length=120)
+
+    @model_validator(mode="after")
+    def device_id(self) -> Self:
+        if (self.source == "HEALTH_CONNECT") != (self.external_id is not None):
+            raise ValueError("external_id is required for, and only for, HEALTH_CONNECT")
+        return self
 
 
 class WeightOut(BaseModel):

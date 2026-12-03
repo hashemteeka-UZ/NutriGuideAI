@@ -22,6 +22,11 @@ os.environ["JWT_SECRET"] = "test-only-jwt-secret-not-for-production-use"
 os.environ["RATE_LIMIT_ENABLED"] = "false"
 # Existing plan tests pin cpsat_v1 behaviour; tests/ml/ turns learned planning on per test.
 os.environ["ML_PLANNING_ENABLED"] = "false"
+# No network in tests: Gemini off without a key, Open Food Facts on an unroutable host.
+# Tests that need either inject a fake through the FastAPI dependency.
+os.environ["AI_ENABLED"] = "false"
+os.environ["GEMINI_API_KEY"] = ""
+os.environ["OFF_BASE_URL"] = "http://off.invalid"
 
 
 class _TestDbSettings(BaseSettings):

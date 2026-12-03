@@ -192,7 +192,7 @@ def _positive(value: Decimal | int | float, name: str) -> Decimal:
     return amount
 
 
-def _slot(slot: str | None) -> str | None:
+def checked_slot(slot: str | None) -> str | None:
     if slot is None:
         return None
     try:
@@ -289,7 +289,7 @@ def log_plan_item(
     servings = _positive(servings_consumed, "servings_consumed")
     item = _plan_item(session, user_id, plan_item_id)
     wanted = _NewLog(
-        user_id, item.id, item.meal_id, None, servings, None, consumed_at, _slot(item.slot)
+        user_id, item.id, item.meal_id, None, servings, None, consumed_at, checked_slot(item.slot)
     )
     if (duplicate := _existing(session, client_uuid, wanted)) is not None:
         return duplicate
@@ -317,7 +317,7 @@ def log_meal(
     servings = _positive(servings_consumed, "servings_consumed")
     if session.get(Meal, meal_id) is None:
         raise MealNotFoundError(f"meal {meal_id} does not exist")
-    wanted = _NewLog(user_id, None, meal_id, None, servings, None, consumed_at, _slot(slot))
+    wanted = _NewLog(user_id, None, meal_id, None, servings, None, consumed_at, checked_slot(slot))
     if (duplicate := _existing(session, client_uuid, wanted)) is not None:
         return duplicate
     return _insert(session, wanted, meal_snapshot(session, meal_id, servings), client_uuid, now)
@@ -338,7 +338,7 @@ def log_food(
     grams = _positive(grams_consumed, "grams_consumed")
     if session.get(Food, food_id) is None:
         raise FoodNotFoundError(f"food {food_id} does not exist")
-    wanted = _NewLog(user_id, None, None, food_id, None, grams, consumed_at, _slot(slot))
+    wanted = _NewLog(user_id, None, None, food_id, None, grams, consumed_at, checked_slot(slot))
     if (duplicate := _existing(session, client_uuid, wanted)) is not None:
         return duplicate
     return _insert(session, wanted, food_snapshot(session, food_id, grams), client_uuid, now)
@@ -388,11 +388,13 @@ def correct_log(
     ).scalar_one_or_none()
     if old is None:
         raise LogNotFoundError(f"user {user_id} has no log {log_id}")
+    if old.meal_id is None and old.food_id is None:
+        raise InputRejectedError("a dish log cannot be corrected; delete it and log it again")
     if old.meal_id is not None and grams_consumed is not None:
         raise InputRejectedError("a meal log is corrected in servings; log a food to record grams")
     if old.food_id is not None and servings_consumed is not None:
         raise InputRejectedError("a food log is corrected in grams; log a meal to record servings")
-    if old.plan_item_id is not None and slot is not None and _slot(slot) != old.slot:
+    if old.plan_item_id is not None and slot is not None and checked_slot(slot) != old.slot:
         raise InputRejectedError("the slot of a plan-item log comes from the plan item")
 
     def amount(
@@ -410,7 +412,7 @@ def correct_log(
         servings_consumed=amount(servings_consumed, old.servings_consumed, "servings_consumed"),
         grams_consumed=amount(grams_consumed, old.grams_consumed, "grams_consumed"),
         consumed_at=consumed_at if consumed_at is not None else old.consumed_at,
-        slot=_slot(slot) if slot is not None else old.slot,
+        slot=checked_slot(slot) if slot is not None else old.slot,
     )
     if (duplicate := _existing(session, new_client_uuid, wanted)) is not None:
         return duplicate

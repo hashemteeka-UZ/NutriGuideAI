@@ -1,0 +1,100 @@
+- id: who-sodium-2012
+  title_ar: الصوديوم في اليوم
+  body_ar: توصي منظمة الصحة العالمية بأقل من 2 غرام صوديوم في اليوم للبالغين، أي أقل من 5 غرام ملح.
+  title_en: Sodium per day
+  body_en: WHO recommends less than 2 g of sodium per day for adults, which is less than 5 g of salt.
+  tags: [sodium, salt, hypertension]
+  conditions: [HYPERTENSION]
+  source_name: WHO guideline on sodium intake for adults and children (2012)
+  source_url: https://www.who.int/publications/i/item/9789241504836
+  status: draft
+- id: who-sugars-2015
+  title_ar: السكريات الحرة
+  body_ar: السكريات الحرة عند منظمة الصحة العالمية تشمل السكريات في عصير الفاكهة. التوصية القوية أقل من 10٪ من الطاقة، مع خفض إضافي مشروط إلى أقل من 5٪.
+  title_en: Free sugars
+  body_en: WHO free sugars include sugars in fruit juice. The strong recommendation is less than 10% of total energy, with a conditional further reduction below 5%.
+  tags: [sugar, juice]
+  conditions: [DIABETES_T1, DIABETES_T2]
+  source_name: WHO guideline on sugars intake for adults and children (2015)
+  source_url: https://www.who.int/publications/i/item/9789241549028
+  status: draft
+- id: aha-bp-normal
+  title_ar: ضغط طبيعي
+  body_ar: التصنيف الأمريكي 2017، وهو نفسه في 2025، يعد الضغط طبيعياً عندما يكون أقل من 120 وأقل من 80.
+  title_en: Normal blood pressure
+  body_en: The 2017 AHA/ACC categories, unchanged in 2025, call blood pressure normal when it is under 120 and under 80.
+  tags: [blood pressure]
+  conditions: [HYPERTENSION]
+  source_name: 2017 ACC/AHA Guideline for the Prevention, Detection, Evaluation, and Management of High Blood Pressure in Adults
+  source_url: https://www.ahajournals.org/doi/10.1161/HYP.0000000000000065
+  status: draft
+- id: aha-bp-elevated
+  title_ar: ضغط مرتفع
+  body_ar: الضغط المرتفع في التصنيف نفسه هو 120 إلى 129 مع أقل من 80.
+  title_en: Elevated blood pressure
+  body_en: Elevated blood pressure in the same categories is 120–129 and under 80.
+  tags: [blood pressure]
+  conditions: [HYPERTENSION]
+  source_name: 2017 ACC/AHA Guideline for the Prevention, Detection, Evaluation, and Management of High Blood Pressure in Adults
+  source_url: https://www.ahajournals.org/doi/10.1161/HYP.0000000000000065
+  status: draft
+- id: aha-bp-stage1
+  title_ar: المرحلة الأولى
+  body_ar: المرحلة الأولى هي 130 إلى 139 أو 80 إلى 89.
+  title_en: Stage 1
+  body_en: Stage 1 is 130–139 or 80–89.
+  tags: [blood pressure]
+  conditions: [HYPERTENSION]
+  source_name: 2017 ACC/AHA Guideline for the Prevention, Detection, Evaluation, and Management of High Blood Pressure in Adults
+  source_url: https://www.ahajournals.org/doi/10.1161/HYP.0000000000000065
+  status: draft
+- id: aha-bp-stage2
+  title_ar: المرحلة الثانية والأزمة
+  body_ar: المرحلة الثانية هي 140 أو أكثر أو 90 أو أكثر. أزمة الضغط أعلى من 180 أو أعلى من 120.
+  title_en: Stage 2 and crisis
+  body_en: Stage 2 is 140 or higher or 90 or higher. A hypertensive crisis is over 180 and/or over 120.
+  tags: [blood pressure]
+  conditions: [HYPERTENSION]
+  source_name: 2017 ACC/AHA Guideline for the Prevention, Detection, Evaluation, and Management of High Blood Pressure in Adults
+  source_url: https://www.ahajournals.org/doi/10.1161/HYP.0000000000000065
+  status: draft
+- id: ada-glucose
+  title_ar: أهداف السكر
+  body_ar: أهداف الجمعية الأمريكية للسكري المستخدمة في التطبيق هي 80 إلى 130 صائم أو قبل الأكل، وأقل من 180 بعد الأكل أو عشوائي. أقل من 70 منخفض، وأعلى من 250 مرتفع. أقل من 54 أو أعلى من 250 يحتاج مراجعة عاجلة.
+  title_en: Glucose targets
+  body_en: The ADA targets used in this app are 80–130 fasting or before a meal, and under 180 after a meal or at random. Under 70 is low and over 250 is high. Under 54 or over 250 needs urgent review.
+  tags: [glucose, diabetes]
+  conditions: [DIABETES_T1, DIABETES_T2]
+  source_name: American Diabetes Association Standards of Care — glycemic targets
+  source_url: https://diabetesjournals.org/care/article/47/Supplement_1/S111/153951/6-Glycemic-Goals-and-Hypoglycemia-Standards-of
+  status: draft
+- id: nhlbi-dash
+  title_ar: نظام داش
+  body_ar: خطة داش من المعهد الوطني للقلب والرئة والدم تركّز على الخضار والفواكه والحبوب الكاملة ومنتجات الألبان قليلة الدسم، وتحدد الصوديوم عند 2300 ملغ في اليوم مع مستوى أقل 1500 ملغ.
+  title_en: DASH eating plan
+  body_en: The NHLBI DASH eating plan emphasises vegetables, fruits, whole grains and low-fat dairy, and sets sodium at 2,300 mg a day with a lower level of 1,500 mg.
+  tags: [dash, sodium, hypertension]
+  conditions: [HYPERTENSION]
+  source_name: NHLBI DASH Eating Plan
+  source_url: https://www.nhlbi.nih.gov/education/dash-eating-plan
+  status: draft
+- id: dga-sodium
+  title_ar: الصوديوم في الإرشادات الأمريكية
+  body_ar: الإرشادات الغذائية للأمريكيين 2020–2025 توصي بأقل من 2300 ملغ صوديوم في اليوم.
+  title_en: Sodium in the Dietary Guidelines
+  body_en: The Dietary Guidelines for Americans 2020–2025 recommend less than 2,300 mg of sodium per day.
+  tags: [sodium]
+  conditions: [HYPERTENSION]
+  source_name: Dietary Guidelines for Americans, 2020–2025
+  source_url: https://www.dietaryguidelines.gov/
+  status: draft
+- id: dga-added-sugars
+  title_ar: السكريات المضافة والدهون المشبعة
+  body_ar: الإرشادات نفسها توصي بأقل من 10٪ من السعرات من السكريات المضافة، وأقل من 10٪ من الدهون المشبعة.
+  title_en: Added sugars and saturated fat
+  body_en: The same guidelines recommend less than 10% of calories from added sugars and less than 10% from saturated fat.
+  tags: [sugar, fat]
+  conditions: [DIABETES_T1, DIABETES_T2]
+  source_name: Dietary Guidelines for Americans, 2020–2025
+  source_url: https://www.dietaryguidelines.gov/
+  status: draft

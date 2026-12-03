@@ -55,7 +55,9 @@ class MissedMealCard extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   Text(
-                    l10n.missedTitle(slotLabel(l10n, item.slot)),
+                    l10n.missedTitle(
+                      slotLabel(l10n, item.slot, ramadan: plan.isRamadan),
+                    ),
                     style: const TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w700,

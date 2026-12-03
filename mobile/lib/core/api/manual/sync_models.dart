@@ -88,6 +88,176 @@ final class MealLogCreateOp extends SyncOperation {
   };
 }
 
+/// One part of a `DISH` log: a product by barcode or a catalog ingredient.
+final class DishPart {
+  const DishPart({
+    required this.label,
+    required this.grams,
+    this.productBarcode,
+    this.ingredientId,
+  });
+
+  final String label;
+  final double grams;
+  final String? productBarcode;
+  final int? ingredientId;
+
+  Map<String, Object?> toJson() => <String, Object?>{
+    'label': label,
+    'grams': grams,
+    'product_barcode': ?productBarcode,
+    'ingredient_id': ?ingredientId,
+  };
+}
+
+/// `CONSUMPTION_CREATE` with a `DISH` log: food outside the catalog, such
+/// as a scanned product.
+final class DishLogCreateOp extends SyncOperation {
+  const DishLogCreateOp({
+    required super.opId,
+    required this.clientUuid,
+    required this.label,
+    required this.items,
+    required this.consumedAt,
+    this.slot,
+  });
+
+  final String clientUuid;
+  final String label;
+  final List<DishPart> items;
+  final DateTime consumedAt;
+  final String? slot;
+
+  @override
+  String get op => 'CONSUMPTION_CREATE';
+
+  @override
+  Map<String, Object?> toJson() => <String, Object?>{
+    'op': op,
+    'op_id': opId,
+    'log': <String, Object?>{
+      'kind': 'DISH',
+      'client_uuid': clientUuid,
+      'label': label,
+      'items': <Map<String, Object?>>[for (final item in items) item.toJson()],
+      'consumed_at': wireInstant(consumedAt),
+      'slot': ?slot,
+    },
+  };
+}
+
+/// The values of one blood-pressure or glucose reading, as both
+/// `HealthReadingCreate` and `HealthReadingUpdate` carry them.
+final class ReadingValues {
+  const ReadingValues({
+    required this.kind,
+    required this.measuredAt,
+    required this.updatedAt,
+    this.systolic,
+    this.diastolic,
+    this.pulse,
+    this.glucoseMgdl,
+    this.glucoseContext,
+    this.note,
+    this.source = 'MANUAL',
+    this.externalId,
+    this.deviceName,
+  });
+
+  /// BLOOD_PRESSURE or GLUCOSE.
+  final String kind;
+  final DateTime measuredAt;
+  final DateTime updatedAt;
+  final int? systolic;
+  final int? diastolic;
+  final int? pulse;
+  final int? glucoseMgdl;
+
+  /// FASTING, BEFORE_MEAL, AFTER_MEAL_2H or RANDOM.
+  final String? glucoseContext;
+  final String? note;
+
+  /// MANUAL or HEALTH_CONNECT. Sent only when it is not the manual default.
+  final String source;
+  final String? externalId;
+  final String? deviceName;
+
+  Map<String, Object?> toJson() => <String, Object?>{
+    'kind': kind,
+    'measured_at': wireInstant(measuredAt),
+    'updated_at': wireInstant(updatedAt),
+    'systolic': ?systolic,
+    'diastolic': ?diastolic,
+    'pulse': ?pulse,
+    'glucose_mgdl': ?glucoseMgdl,
+    'glucose_context': ?glucoseContext,
+    'note': ?note,
+    if (source != 'MANUAL') 'source': source,
+    if (source != 'MANUAL') 'external_id': externalId,
+    if (source != 'MANUAL') 'device_name': ?deviceName,
+  };
+}
+
+final class ReadingCreateOp extends SyncOperation {
+  const ReadingCreateOp({
+    required super.opId,
+    required this.clientUuid,
+    required this.values,
+  });
+
+  final String clientUuid;
+  final ReadingValues values;
+
+  @override
+  String get op => 'READING_CREATE';
+
+  @override
+  Map<String, Object?> toJson() => <String, Object?>{
+    'op': op,
+    'op_id': opId,
+    'reading': <String, Object?>{'client_uuid': clientUuid, ...values.toJson()},
+  };
+}
+
+/// The full new values of a reading; an older `updated_at` is ignored.
+final class ReadingUpdateOp extends SyncOperation {
+  const ReadingUpdateOp({
+    required super.opId,
+    required this.clientUuid,
+    required this.values,
+  });
+
+  final String clientUuid;
+  final ReadingValues values;
+
+  @override
+  String get op => 'READING_UPDATE';
+
+  @override
+  Map<String, Object?> toJson() => <String, Object?>{
+    'op': op,
+    'op_id': opId,
+    'client_uuid': clientUuid,
+    'reading': values.toJson(),
+  };
+}
+
+final class ReadingDeleteOp extends SyncOperation {
+  const ReadingDeleteOp({required super.opId, required this.clientUuid});
+
+  final String clientUuid;
+
+  @override
+  String get op => 'READING_DELETE';
+
+  @override
+  Map<String, Object?> toJson() => <String, Object?>{
+    'op': op,
+    'op_id': opId,
+    'client_uuid': clientUuid,
+  };
+}
+
 /// `CONSUMPTION_DELETE` of a log the server confirmed.
 final class ConsumptionDeleteOp extends SyncOperation {
   const ConsumptionDeleteOp({required super.opId, required this.logId});
@@ -152,12 +322,18 @@ final class WeightPutOp extends SyncOperation {
     required this.measuredOn,
     required this.weightKg,
     required this.updatedAt,
+    this.source = 'MANUAL',
+    this.externalId,
+    this.deviceName,
   });
 
   /// Local calendar date, YYYY-MM-DD.
   final String measuredOn;
   final double weightKg;
   final DateTime updatedAt;
+  final String source;
+  final String? externalId;
+  final String? deviceName;
 
   @override
   String get op => 'WEIGHT_PUT';
@@ -169,6 +345,42 @@ final class WeightPutOp extends SyncOperation {
     'measured_on': measuredOn,
     'weight_kg': weightKg,
     'updated_at': wireInstant(updatedAt),
+    if (source != 'MANUAL') 'source': source,
+    if (source != 'MANUAL') 'external_id': externalId,
+    if (source != 'MANUAL') 'device_name': ?deviceName,
+  };
+}
+
+/// One local day's steps, sleep and resting heart rate.
+/// A null metric is unknown, not zero.
+final class ActivityPutOp extends SyncOperation {
+  const ActivityPutOp({
+    required super.opId,
+    required this.day,
+    required this.updatedAt,
+    this.steps,
+    this.sleepMinutes,
+    this.restingHr,
+  });
+
+  final String day;
+  final DateTime updatedAt;
+  final int? steps;
+  final int? sleepMinutes;
+  final int? restingHr;
+
+  @override
+  String get op => 'ACTIVITY_PUT';
+
+  @override
+  Map<String, Object?> toJson() => <String, Object?>{
+    'op': op,
+    'op_id': opId,
+    'day': day,
+    'updated_at': wireInstant(updatedAt),
+    'steps': ?steps,
+    'sleep_minutes': ?sleepMinutes,
+    'resting_hr': ?restingHr,
   };
 }
 

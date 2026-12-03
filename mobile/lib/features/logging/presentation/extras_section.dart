@@ -10,7 +10,8 @@ import '../data/logging_providers.dart';
 import '../domain/logging.dart';
 import 'other_meal_screen.dart';
 
-/// «إضافات اليوم»: catalog meals logged outside the plan, with «تراجع».
+/// «إضافات اليوم»: catalog meals and scanned products logged outside the
+/// plan, with «تراجع».
 class ExtrasSection extends ConsumerWidget {
   const ExtrasSection({super.key});
 
@@ -19,7 +20,8 @@ class ExtrasSection extends ConsumerWidget {
     final logs =
         <LoggedMeal>[
           for (final log in ref.watch(todayLogsProvider))
-            if (log.kind == 'MEAL' && !log.deleting) log,
+            if ((log.kind == 'MEAL' || log.kind == 'DISH') && !log.deleting)
+              log,
         ]..sort(
           (LoggedMeal a, LoggedMeal b) => a.consumedAt.compareTo(b.consumedAt),
         );
@@ -47,7 +49,8 @@ class ExtrasSection extends ConsumerWidget {
             subtitle: Text(
               <String>[
                 if (log.slot != null) slotLabel(l10n, log.slot!),
-                l10n.servingsCount(servingsLabel(log.servingsConsumed ?? 1)),
+                if (log.kind == 'MEAL')
+                  l10n.servingsCount(servingsLabel(log.servingsConsumed ?? 1)),
                 if (log.kcal != null)
                   l10n.mealKcal(formatWhole(context, log.kcal!)),
                 if (log.pending) l10n.extraPending,

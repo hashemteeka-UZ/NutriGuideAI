@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import UTC, date, datetime
 from decimal import Decimal
 
 import pytest
@@ -12,6 +12,7 @@ from pydantic import BaseModel
 
 from app.api.errors import SERVICE_ERRORS, ApiError
 from app.api.main import create_app
+from app.services.ai_access import AiFeature, DailyQuotaExceededError, ProjectQuotaExceededError
 from app.services.common import InputRejectedError
 from app.services.condition_limits import ConditionConflictError, LimitSource, ResolvedLimit
 from app.services.consumption import PlanItemNotFoundError
@@ -56,6 +57,10 @@ def _instance(exc_type: type[Exception]) -> Exception:
         return EmptySearchError()
     if exc_type is PlanDateOutOfRangeError:
         return PlanDateOutOfRangeError(date(2020, 1, 1), date(2026, 10, 11), date(2026, 10, 25))
+    if exc_type is DailyQuotaExceededError:
+        return DailyQuotaExceededError(AiFeature.CHAT, datetime(2026, 10, 20, 22, 0, tzinfo=UTC))
+    if exc_type is ProjectQuotaExceededError:
+        return ProjectQuotaExceededError(AiFeature.VISION)
     return exc_type("failure")
 
 
@@ -143,7 +148,9 @@ def test_service_error_codes_are_unique() -> None:
         counts[code] = counts.get(code, 0) + 1
     # Empty search, a plan date outside the window, and InputRejectedError use VALIDATION_ERROR.
     assert counts["VALIDATION_ERROR"] == 3
-    assert {code for code, count in counts.items() if count > 1} == {"VALIDATION_ERROR"}
+    # Gemini's own 429, the request budget, and our project-wide cap mean AI is busy.
+    assert counts["AI_BUSY"] == 3
+    assert {code for code, count in counts.items() if count > 1} == {"VALIDATION_ERROR", "AI_BUSY"}
 
 
 def test_input_rejected_is_validation_error() -> None:

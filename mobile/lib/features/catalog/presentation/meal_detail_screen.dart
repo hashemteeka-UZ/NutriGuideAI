@@ -2,11 +2,13 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/ui/emoji.dart';
 import '../../../core/ui/motion.dart';
+import '../../plan/presentation/plan_format.dart';
 import '../data/catalog_providers.dart';
 import '../data/meal_pref_writer.dart';
 import '../domain/meal.dart';
@@ -183,7 +185,10 @@ class _Detail extends ConsumerWidget {
                   _absolute(
                     context,
                     l10n.mealSodium,
-                    '${formatAmount(context, meal.sodiumPerServing!)} ${l10n.mealMg}',
+                    l10n.saltWithSodium(
+                      formatSaltGrams(context, meal.sodiumPerServing!),
+                      formatAmount(context, meal.sodiumPerServing!),
+                    ),
                   ),
                 ],
                 if (meal.saturatedFatPerServing != null) ...<Widget>[
@@ -241,6 +246,11 @@ class _Detail extends ConsumerWidget {
             ),
           ),
         const SizedBox(height: 8),
+        TextButton(
+          key: const Key('meal-ask-assistant'),
+          onPressed: () => unawaited(context.push('/assistant')),
+          child: Text(l10n.assistantAskMeal),
+        ),
         Text(
           l10n.mealSteps,
           style: text.titleMedium?.copyWith(fontWeight: FontWeight.w700),
@@ -324,6 +334,12 @@ String _nutrientValue(
   final amount = nutrient.perServing;
   if (amount == null) {
     return '—';
+  }
+  if (nutrient.code == 'sodium') {
+    return l10n.saltWithSodium(
+      formatSaltGrams(context, amount),
+      formatAmount(context, amount),
+    );
   }
   return '${formatAmount(context, amount)} ${unitLabel(l10n, nutrient.unit)}';
 }

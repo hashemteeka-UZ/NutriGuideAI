@@ -1,6 +1,8 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/motion.dart';
@@ -16,6 +18,54 @@ Color mixColor(Color tint, double share, Color base) {
 }
 
 const double cardRadius = 24;
+
+/// Press feedback for a tappable surface: it settles to 97 % while the finger
+/// is down and springs back on release (Material 3 "pressed" state). A drag
+/// past the touch slop releases it, so scrolling never leaves a card pressed.
+/// No motion when the system asks for reduced motion.
+class PressScale extends StatefulWidget {
+  const PressScale({required this.child, this.scale = 0.97, super.key});
+
+  final Widget child;
+  final double scale;
+
+  @override
+  State<PressScale> createState() => _PressScaleState();
+}
+
+class _PressScaleState extends State<PressScale> {
+  var _down = false;
+  Offset? _origin;
+
+  void _set(bool down) {
+    if (_down != down) setState(() => _down = down);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!animationsEnabled(context)) return widget.child;
+    return Listener(
+      onPointerDown: (PointerDownEvent event) {
+        _origin = event.position;
+        _set(true);
+      },
+      onPointerMove: (PointerMoveEvent event) {
+        final origin = _origin;
+        if (origin != null && (event.position - origin).distance > 12) {
+          _set(false);
+        }
+      },
+      onPointerUp: (_) => _set(false),
+      onPointerCancel: (_) => _set(false),
+      child: AnimatedScale(
+        scale: _down ? widget.scale : 1,
+        duration: Duration(milliseconds: _down ? 90 : 160),
+        curve: _down ? Curves.easeOut : Curves.easeOutBack,
+        child: widget.child,
+      ),
+    );
+  }
+}
 
 List<BoxShadow> softShadow(AppColors colors) {
   return <BoxShadow>[
@@ -65,7 +115,7 @@ class AppCard extends StatelessWidget {
       borderRadius: BorderRadius.circular(radius),
       side: BorderSide(color: border),
     );
-    return DecoratedBox(
+    final card = DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(radius),
         boxShadow: flat ? null : softShadow(colors),
@@ -82,6 +132,7 @@ class AppCard extends StatelessWidget {
               ),
       ),
     );
+    return onTap == null ? card : PressScale(child: card);
   }
 }
 
@@ -148,7 +199,7 @@ class GradientHero extends StatelessWidget {
         ),
       ],
     );
-    return DecoratedBox(
+    final hero = DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(cardRadius),
         boxShadow: softShadow(colors),
@@ -163,6 +214,7 @@ class GradientHero extends StatelessWidget {
         ),
       ),
     );
+    return onTap == null ? hero : PressScale(child: hero);
   }
 }
 
@@ -560,8 +612,10 @@ class SegToggle<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.appColors;
+    // The 3 px inset sits inside each option's hit area, so every option is
+    // a 48 dp target (Android and WCAG target size) on a 42 px pill.
     return Container(
-      padding: const EdgeInsets.all(3),
+      padding: const EdgeInsets.symmetric(horizontal: 3),
       decoration: BoxDecoration(
         color: colors.surface2,
         borderRadius: BorderRadius.circular(13),
@@ -576,28 +630,36 @@ class SegToggle<T> extends StatelessWidget {
               selected: option == value,
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
-                onTap: () => onChanged(option),
-                child: AnimatedContainer(
-                  duration: animationsEnabled(context)
-                      ? const Duration(milliseconds: 200)
-                      : Duration.zero,
-                  constraints: const BoxConstraints(
-                    minHeight: 36,
-                    minWidth: 72,
-                  ),
-                  alignment: Alignment.center,
-                  padding: const EdgeInsets.symmetric(horizontal: 10),
-                  decoration: BoxDecoration(
-                    color: option == value ? colors.surface : null,
-                    borderRadius: BorderRadius.circular(10),
-                    boxShadow: option == value ? softShadow(colors) : null,
-                  ),
-                  child: Text(
-                    label,
-                    style: TextStyle(
-                      fontSize: 12.5,
-                      fontWeight: FontWeight.w600,
-                      color: option == value ? colors.fg : colors.fg2,
+                onTap: () {
+                  if (option != value) {
+                    unawaited(HapticFeedback.selectionClick());
+                  }
+                  onChanged(option);
+                },
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 3),
+                  child: AnimatedContainer(
+                    duration: animationsEnabled(context)
+                        ? const Duration(milliseconds: 200)
+                        : Duration.zero,
+                    constraints: const BoxConstraints(
+                      minHeight: 42,
+                      minWidth: 72,
+                    ),
+                    alignment: Alignment.center,
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                    decoration: BoxDecoration(
+                      color: option == value ? colors.surface : null,
+                      borderRadius: BorderRadius.circular(10),
+                      boxShadow: option == value ? softShadow(colors) : null,
+                    ),
+                    child: Text(
+                      label,
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w600,
+                        color: option == value ? colors.fg : colors.fg2,
+                      ),
                     ),
                   ),
                 ),

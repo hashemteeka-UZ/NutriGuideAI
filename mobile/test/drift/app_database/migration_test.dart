@@ -8,10 +8,13 @@ import 'package:nutriguide/core/db/app_database.dart';
 import 'generated/schema.dart';
 
 import 'generated/schema_v1.dart' as v1;
+import 'generated/schema_v10.dart' as v10;
+import 'generated/schema_v11.dart' as v11;
 import 'generated/schema_v2.dart' as v2;
 import 'generated/schema_v6.dart' as v6;
 import 'generated/schema_v7.dart' as v7;
 import 'generated/schema_v8.dart' as v8;
+import 'generated/schema_v9.dart' as v9;
 
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
@@ -110,6 +113,58 @@ void main() {
         final checks = await newDb.select(newDb.shoppingChecks).get();
         expect(checks.single.weekKey, '2026-10-24_2026-10-30');
         expect(checks.single.ingredientId, 1);
+      },
+    );
+  });
+
+  test('v8 to v9 adds health_readings and scanned_products', () async {
+    await verifier.testWithDataIntegrity(
+      oldVersion: 8,
+      newVersion: 9,
+      createOld: v8.DatabaseAtV8.new,
+      createNew: v9.DatabaseAtV9.new,
+      openTestedDatabase: AppDatabase.new,
+      createItems: (batch, oldDb) {
+        batch.insert(
+          oldDb.weights,
+          v8.WeightsCompanion.insert(
+            measuredOn: '2026-11-20',
+            weightKg: 81.5,
+            updatedAt: 1763625600,
+            state: 'CONFIRMED',
+          ),
+        );
+      },
+      validateItems: (newDb) async {
+        final weights = await newDb.select(newDb.weights).get();
+        expect(weights.single.weightKg, 81.5);
+        expect(await newDb.select(newDb.healthReadings).get(), isEmpty);
+        expect(await newDb.select(newDb.scannedProducts).get(), isEmpty);
+      },
+    );
+  });
+
+  test('v10 to v11 adds the assistant history tables', () async {
+    await verifier.testWithDataIntegrity(
+      oldVersion: 10,
+      newVersion: 11,
+      createOld: v10.DatabaseAtV10.new,
+      createNew: v11.DatabaseAtV11.new,
+      openTestedDatabase: AppDatabase.new,
+      createItems: (batch, oldDb) {
+        batch.insert(
+          oldDb.scannedProducts,
+          v10.ScannedProductsCompanion.insert(
+            barcode: '6111000000001',
+            scannedAt: 1764489600,
+          ),
+        );
+      },
+      validateItems: (newDb) async {
+        final products = await newDb.select(newDb.scannedProducts).get();
+        expect(products.single.barcode, '6111000000001');
+        expect(await newDb.select(newDb.assistantConversations).get(), isEmpty);
+        expect(await newDb.select(newDb.assistantMessages).get(), isEmpty);
       },
     );
   });

@@ -42,6 +42,14 @@ _PLAN_ITEM_LOG = {
     "consumed_at": _AT,
 }
 
+_READING = {
+    "kind": "BLOOD_PRESSURE",
+    "measured_at": _AT,
+    "updated_at": _AT,
+    "systolic": 128,
+    "diastolic": 82,
+}
+
 # operationId -> (json body or None, query params or None)
 _CALLS: dict[str, tuple[dict[str, Any] | None, dict[str, str] | None]] = {
     "register": ({"email": "user@example.com", "password": "password1"}, None),
@@ -73,6 +81,10 @@ _CALLS: dict[str, tuple[dict[str, Any] | None, dict[str, str] | None]] = {
     "delete_consumption_log": (None, None),
     "put_weight": ({"weight_kg": 82.5, "updated_at": _AT}, None),
     "list_weights": (None, {"from": "2026-10-01", "to": "2026-10-31"}),
+    "put_activity": (
+        {"steps": 6400, "sleep_minutes": 430, "resting_hr": 62, "updated_at": _AT},
+        None,
+    ),
     "get_water_day": (None, {"date": "2026-10-20"}),
     "create_water_log": ({"client_uuid": _UUID, "amount_ml": 250, "consumed_at": _AT}, None),
     "delete_water_log": (None, None),
@@ -96,6 +108,30 @@ _CALLS: dict[str, tuple[dict[str, Any] | None, dict[str, str] | None]] = {
         None,
     ),
     "get_sync_changes": (None, {"since": "2026-10-20T00:00:00Z"}),
+    "create_health_reading": ({**_READING, "client_uuid": _UUID}, None),
+    "list_health_readings": (None, {"from": "2026-10-01", "to": "2026-10-31"}),
+    "get_health_reading_insights": (None, {"days": "30"}),
+    "update_health_reading": (_READING, None),
+    "delete_health_reading": (None, None),
+    "get_product": (None, None),
+    "save_product_label": ({"per100": {"energy_kcal": 380}}, None),
+    "get_ai_status": (None, None),
+    "give_ai_consent": (None, None),
+    "withdraw_ai_consent": (None, None),
+    "recognize_meal_photo": (None, None),
+    "recognize_label_photo": (None, None),
+    "chat": (
+        {"messages": [{"role": "user", "text": "كم الصوديوم المسموح؟"}], "locale": "ar"},
+        None,
+    ),
+    "submit_feedback": ({"message_id": "m1", "rating": "up"}, None),
+    "transcribe": (None, None),
+    "get_adaptive_suggestion": (None, None),
+    "accept_adaptive_suggestion": (None, None),
+    "put_ramadan_mode": ({"enabled": True}, None),
+    "get_lesson_today": (None, None),
+    "post_lesson_progress": ({"quiz_answer": 0}, None),
+    "cook_with_ingredients": ({"ingredient_ids": [1]}, None),
 }
 
 _PUBLIC = {
@@ -113,6 +149,9 @@ _PATH_VALUES = {
     "log_id": "21",
     "date": "2026-10-20",
     "measured_on": "2026-10-20",
+    "day": "2026-10-20",
+    "client_uuid": _UUID,
+    "barcode": "3017620422003",
 }
 
 _SCHEMA_MODULES = (
@@ -122,15 +161,23 @@ _SCHEMA_MODULES = (
     "account",
     "reference",
     "profile",
+    "adaptive",
+    "lessons",
     "meal_prefs",
     "meals",
     "plans",
     "consumption",
     "weights",
+    "daily_activity",
     "water",
     "adherence",
     "interactions",
     "sync",
+    "health_readings",
+    "products",
+    "ai",
+    "vision",
+    "assistant",
 )
 
 _LIVE = {
@@ -161,8 +208,15 @@ _LIVE = {
     "list_consumption_logs",
     "correct_consumption_log",
     "delete_consumption_log",
+    "get_adaptive_suggestion",
+    "accept_adaptive_suggestion",
+    "put_ramadan_mode",
+    "get_lesson_today",
+    "post_lesson_progress",
+    "cook_with_ingredients",
     "put_weight",
     "list_weights",
+    "put_activity",
     "get_water_day",
     "create_water_log",
     "delete_water_log",
@@ -170,6 +224,21 @@ _LIVE = {
     "create_interaction",
     "sync_batch",
     "get_sync_changes",
+    "create_health_reading",
+    "list_health_readings",
+    "get_health_reading_insights",
+    "update_health_reading",
+    "delete_health_reading",
+    "get_product",
+    "save_product_label",
+    "get_ai_status",
+    "give_ai_consent",
+    "withdraw_ai_consent",
+    "recognize_meal_photo",
+    "recognize_label_photo",
+    "chat",
+    "submit_feedback",
+    "transcribe",
 }
 
 _FUTURE_CODES = (
@@ -211,6 +280,12 @@ def test_paths_are_exactly_the_contract() -> None:
         ("GET", "/api/v1/me/profile"),
         ("PUT", "/api/v1/me/profile"),
         ("GET", "/api/v1/me/targets"),
+        ("GET", "/api/v1/me/targets/adaptive-suggestion"),
+        ("POST", "/api/v1/me/targets/adaptive-suggestion/accept"),
+        ("PUT", "/api/v1/me/ramadan-mode"),
+        ("GET", "/api/v1/lessons/today"),
+        ("POST", "/api/v1/lessons/{lesson_id}/progress"),
+        ("POST", "/api/v1/meals/cook-with"),
         ("GET", "/api/v1/me/meal-prefs"),
         ("PUT", "/api/v1/me/meal-prefs/{meal_id}"),
         ("DELETE", "/api/v1/me/meal-prefs/{meal_id}"),
@@ -229,6 +304,7 @@ def test_paths_are_exactly_the_contract() -> None:
         ("DELETE", "/api/v1/consumption-logs/{log_id}"),
         ("PUT", "/api/v1/weights/{measured_on}"),
         ("GET", "/api/v1/weights"),
+        ("PUT", "/api/v1/daily-activity/{day}"),
         ("GET", "/api/v1/water"),
         ("POST", "/api/v1/water-logs"),
         ("DELETE", "/api/v1/water-logs/{log_id}"),
@@ -236,6 +312,21 @@ def test_paths_are_exactly_the_contract() -> None:
         ("POST", "/api/v1/interactions"),
         ("POST", "/api/v1/sync/batch"),
         ("GET", "/api/v1/sync/changes"),
+        ("POST", "/api/v1/health-readings"),
+        ("GET", "/api/v1/health-readings"),
+        ("GET", "/api/v1/health-readings/insights"),
+        ("PUT", "/api/v1/health-readings/{client_uuid}"),
+        ("DELETE", "/api/v1/health-readings/{client_uuid}"),
+        ("GET", "/api/v1/products/{barcode}"),
+        ("POST", "/api/v1/products/{barcode}/label"),
+        ("GET", "/api/v1/ai/status"),
+        ("POST", "/api/v1/ai/consent"),
+        ("DELETE", "/api/v1/ai/consent"),
+        ("POST", "/api/v1/vision/meal"),
+        ("POST", "/api/v1/vision/label"),
+        ("POST", "/api/v1/assistant/chat"),
+        ("POST", "/api/v1/assistant/feedback"),
+        ("POST", "/api/v1/assistant/transcribe"),
     }
     assert found == expected
 
@@ -363,7 +454,7 @@ def test_rate_without_value_is_validation_error(client: TestClient) -> None:
 
 def test_unknown_consumption_kind_is_validation_error(client: TestClient) -> None:
     response = client.post(
-        "/api/v1/consumption-logs", json={"kind": "DISH"}, headers=_bearer(client)
+        "/api/v1/consumption-logs", json={"kind": "RECIPE"}, headers=_bearer(client)
     )
     assert response.status_code == 422
     assert response.json()["code"] == "VALIDATION_ERROR"

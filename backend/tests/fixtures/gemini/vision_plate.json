@@ -1,0 +1,67 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\n  \"is_food\": true,\n  \"dish_name_ar\": \"لفافة الإفطار\",\n  \"dish_name_en\": \"Breakfast burrito\",\n  \"confidence\": \"high\",\n  \"items\": [\n    {\n      \"name_en\": \"flour tortilla\",\n      \"name_ar\": \"خبز التورتيلا\",\n      \"grams\": 50,\n      \"confidence\": \"high\"\n    },\n    {\n      \"name_en\": \"scrambled eggs\",\n      \"name_ar\": \"بيض مخفوق\",\n      \"grams\": 100,\n      \"confidence\": \"high\"\n    },\n    {\n      \"name_en\": \"vegetables\",\n      \"name_ar\": \"خضروات\",\n      \"grams\": 30,\n      \"confidence\": \"medium\"\n    },\n    {\n      \"name_en\": \"orange juice\",\n      \"name_ar\": \"عصير برتقال\",\n      \"grams\": 200,\n      \"confidence\": \"high\"\n    }\n  ]\n}",
+            "thoughtSignature": "EqkBCqYBAVjVB3scJhgQh3SWAHDl0MacR2sp_ZZ4nqynqm2MEYpddeE2ZAZtbUbmqLZe23wgD_RRcMW8tKN9olyyzDZo4xsnjVESOvvqGwZZUW_kt3QaQIriNuLnnoI7NjwAl1OepoKkBY1v5p-WI7ONoIdENmcFf4EBGYtym8XwpxCqQpiwrwtDGFpCrAq17sl9C0ecGsWU38hzqHm6f5Pxa-CwlF36WnjHaQ=="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "modelVersion": "gemini-3.1-flash-lite",
+  "responseId": "XBQMa_n4Ge6LkdUP2emN-Q8",
+  "usageMetadata": {
+    "candidatesTokenCount": 253,
+    "promptTokenCount": 1111,
+    "promptTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1066
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 45
+      }
+    ],
+    "totalTokenCount": 1364
+  },
+  "automaticFunctionCallingHistory": [],
+  "parsed": {
+    "is_food": true,
+    "dish_name_ar": "لفافة الإفطار",
+    "dish_name_en": "Breakfast burrito",
+    "confidence": "high",
+    "items": [
+      {
+        "name_en": "flour tortilla",
+        "name_ar": "خبز التورتيلا",
+        "grams": 50,
+        "confidence": "high"
+      },
+      {
+        "name_en": "scrambled eggs",
+        "name_ar": "بيض مخفوق",
+        "grams": 100,
+        "confidence": "high"
+      },
+      {
+        "name_en": "vegetables",
+        "name_ar": "خضروات",
+        "grams": 30,
+        "confidence": "medium"
+      },
+      {
+        "name_en": "orange juice",
+        "name_ar": "عصير برتقال",
+        "grams": 200,
+        "confidence": "high"
+      }
+    ]
+  }
+}

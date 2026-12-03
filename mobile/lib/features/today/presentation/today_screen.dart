@@ -11,8 +11,12 @@ import '../../../core/ui/emoji.dart';
 import '../../../core/ui/kit.dart';
 import '../../../core/ui/motion.dart';
 import '../../../core/ui/rise_in.dart';
+import '../../../core/ui/skeleton.dart';
 import '../../catalog/data/healthy_meals.dart';
 import '../../catalog/domain/meal.dart';
+import '../../health/data/health_providers.dart';
+import '../../health/presentation/readings_chart.dart';
+import '../../lessons/presentation/lesson_today_card.dart';
 import '../../logging/data/logging_providers.dart';
 import '../../logging/domain/logging.dart';
 import '../../logging/presentation/eat_button.dart';
@@ -38,7 +42,6 @@ import '../../water/domain/water.dart';
 import '../../water/presentation/water_screen.dart' show addWater;
 import '../../weight/data/weight_providers.dart';
 import '../../weight/presentation/weight_sheet.dart';
-import 'quick_sheet.dart';
 import 'today_look.dart';
 
 class TodayScreen extends ConsumerWidget {
@@ -72,23 +75,16 @@ class TodayScreen extends ConsumerWidget {
     }
     final water = ref.watch(todayWaterProvider);
     final notice = ref.watch(targetNoticeProvider);
+    final readingsCard = ref.watch(showReadingsCardProvider);
+    final latestReading = <Widget>[
+      if (readingsCard) ...<Widget>[
+        const SizedBox(height: 14),
+        LatestReadingCard(onOpen: () => unawaited(context.push('/health'))),
+      ],
+    ];
     return Scaffold(
       key: const Key('today-screen'),
       backgroundColor: colors.bg,
-      // The water +250 button and a logged meal's undo sit on the end side,
-      // so the + button floats on the start side to stay clear of them.
-      floatingActionButtonLocation: FloatingActionButtonLocation.startFloat,
-      floatingActionButton: FloatingActionButton(
-        key: const Key('today-fab'),
-        tooltip: l10n.fabLabel,
-        backgroundColor: colors.brand,
-        foregroundColor: colors.onBrand,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        onPressed: () {
-          unawaited(showQuickSheet(context, hasPlan: plan != null && !general));
-        },
-        child: const Icon(Icons.add, size: 28),
-      ),
       body: SafeArea(
         child: Column(
           children: <Widget>[
@@ -105,6 +101,14 @@ class TodayScreen extends ConsumerWidget {
                   padding: const EdgeInsets.fromLTRB(18, 14, 18, 96),
                   children: staggered(<Widget>[
                     _Header(today: today, now: now, sex: user?.sex),
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: TextButton(
+                        key: const Key('today-assistant'),
+                        onPressed: () => unawaited(context.push('/assistant')),
+                        child: Text(l10n.assistantToday),
+                      ),
+                    ),
                     const Align(
                       alignment: AlignmentDirectional.centerStart,
                       child: SyncStatusChip(),
@@ -123,15 +127,17 @@ class TodayScreen extends ConsumerWidget {
                     if (general) ...<Widget>[
                       _GeneralCard(body: l10n.generalBody),
                       const SizedBox(height: 14),
+                      const LessonTodayCard(),
                       _WaterCard(water: water),
+                      ...latestReading,
                       const SizedBox(height: 14),
                       const _HealthyRow(),
                       const ExtrasSection(),
                     ] else if (planLoading) ...<Widget>[
                       const Padding(
                         key: Key('today-loading'),
-                        padding: EdgeInsets.symmetric(vertical: 48),
-                        child: Center(child: CircularProgressIndicator()),
+                        padding: EdgeInsets.only(top: 8),
+                        child: SkeletonList(count: 3),
                       ),
                     ] else if (plan == null) ...<Widget>[
                       _BuildCard(
@@ -139,6 +145,11 @@ class TodayScreen extends ConsumerWidget {
                         action: l10n.todayBuildWeek,
                         onPressed: () => openGeneration(context, ref),
                       ),
+                      const SizedBox(height: 14),
+                      const LessonTodayCard(),
+                      _WaterCard(water: water),
+                      ...latestReading,
+                      const ExtrasSection(),
                     ] else ...<Widget>[
                       _CalorieCard(
                         plan: plan,
@@ -156,7 +167,9 @@ class TodayScreen extends ConsumerWidget {
                         },
                       ),
                       MissedMealCard(plan: plan, windows: windows, now: now),
+                      const LessonTodayCard(),
                       _WaterCard(water: water),
+                      ...latestReading,
                       const SizedBox(height: 18),
                       _Timeline(
                         plan: plan,
@@ -883,7 +896,7 @@ class _NowCard extends StatelessWidget {
                 children: <Widget>[
                   Text(
                     l10n.nowCard(
-                      slotLabel(l10n, item.slot),
+                      slotLabel(l10n, item.slot, ramadan: plan.isRamadan),
                       formatHm(context, window.end),
                     ),
                     style: const TextStyle(
@@ -935,7 +948,7 @@ class _WaterCard extends ConsumerWidget {
     final filled = total ~/ 250;
     return AppCard(
       key: const Key('water-card'),
-      onTap: () => context.go('/water'),
+      onTap: () => unawaited(context.push('/today/water')),
       padding: const EdgeInsets.all(14),
       child: Row(
         children: <Widget>[
@@ -1004,17 +1017,25 @@ class _WaterCard extends ConsumerWidget {
                 onTap: () => unawaited(addWater(context, ref, 250)),
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(
-                    minHeight: 44,
+                    minHeight: 48,
                     minWidth: 64,
                   ),
                   child: Center(
-                    child: Text(
-                      '+250',
-                      textDirection: TextDirection.ltr,
-                      style: colors.numeric.copyWith(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700,
-                        color: colors.water,
+                    child: Semantics(
+                      button: true,
+                      label:
+                          '+ ${l10n.waterAmountMl(formatWhole(context, 250))}',
+                      excludeSemantics: true,
+                      child: Text(
+                        '+250',
+                        textDirection: TextDirection.ltr,
+                        style: colors.numeric.copyWith(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                          // Darker than the water tint so the label passes
+                          // WCAG AA on the tinted button.
+                          color: Color.lerp(colors.water, colors.fg, 0.45),
+                        ),
                       ),
                     ),
                   ),
@@ -1093,6 +1114,7 @@ class _Timeline extends ConsumerWidget {
                       eaten: isEaten(item, logs),
                       loggable: loggable,
                       window: _span(windows, item.slot),
+                      ramadan: plan.isRamadan,
                       nowMinutes: minutes,
                       names: names,
                       onOpen: () => onOpen(item),
@@ -1154,9 +1176,11 @@ class _TimelineRow extends StatelessWidget {
     required this.names,
     required this.onOpen,
     required this.colors,
+    this.ramadan = false,
   });
 
   final PlanItem item;
+  final bool ramadan;
   final bool eaten;
   final bool loggable;
   final MealWindowSpan? window;
@@ -1238,7 +1262,7 @@ class _TimelineRow extends StatelessWidget {
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: <Widget>[
                           Text(
-                            slotLabel(l10n, item.slot),
+                            slotLabel(l10n, item.slot, ramadan: ramadan),
                             style: TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w600,

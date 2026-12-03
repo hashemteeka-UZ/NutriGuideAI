@@ -226,3 +226,41 @@ class MealListQuery(BaseModel):
     cuisine: str | None = None
     limit: int = Field(default=20, ge=1, le=50)
     offset: int = Field(default=0, ge=0)
+
+
+class CookWithRequest(BaseModel):
+    ingredient_ids: list[int] = Field(min_length=1, max_length=60)
+
+    model_config = with_example({"ingredient_ids": [18, 42, 77]}, forbid_extra=True)
+
+
+class MissingIngredientOut(BaseModel):
+    ingredient_id: int
+    name: str
+
+    model_config = with_example({"ingredient_id": 31, "name": "فلفل أخضر"})
+
+
+class CookWithMatchOut(BaseModel):
+    meal: MealSummary
+    have_count: int
+    total_count: int
+    missing: list[MissingIngredientOut]
+    slots: list[str]
+
+    model_config = with_example(
+        {
+            "meal": SHAKSHUKA,
+            "have_count": 3,
+            "total_count": 4,
+            "missing": [{"ingredient_id": 31, "name": "فلفل أخضر"}],
+            "slots": ["BREAKFAST", "DINNER"],
+        }
+    )
+
+
+class CookWithOut(BaseModel):
+    remaining_kcal: int | None = None
+    matches: list[CookWithMatchOut]
+
+    model_config = with_example({"remaining_kcal": 820, "matches": []})

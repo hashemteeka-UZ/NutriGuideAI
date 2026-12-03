@@ -555,6 +555,67 @@ class ShoppingItems extends Table {
   Set<Column<Object>> get primaryKey => {rangeKey, ingredientId};
 }
 
+/// Personal (version 9). Blood-pressure and glucose readings, keyed by the
+/// id the phone generated. [category] and [urgent] are computed on the
+/// phone with the server's rules and replaced by the server's values.
+class HealthReadings extends Table {
+  TextColumn get clientUuid => text()();
+
+  /// BLOOD_PRESSURE or GLUCOSE.
+  TextColumn get kind => text()();
+
+  IntColumn get systolic => integer().nullable()();
+
+  IntColumn get diastolic => integer().nullable()();
+
+  IntColumn get pulse => integer().nullable()();
+
+  IntColumn get glucoseMgdl => integer().nullable()();
+
+  TextColumn get glucoseContext => text().nullable()();
+
+  TextColumn get note => text().nullable()();
+
+  DateTimeColumn get measuredAt => dateTime()();
+
+  DateTimeColumn get updatedAt => dateTime()();
+
+  TextColumn get category => text()();
+
+  BoolColumn get urgent => boolean()();
+
+  /// PENDING, CONFIRMED, REJECTED or DELETING.
+  TextColumn get state => text()();
+
+  /// MANUAL or HEALTH_CONNECT. Default keeps rows written before version 10.
+  TextColumn get source => text().withDefault(const Constant('MANUAL'))();
+
+  TextColumn get externalId => text().nullable()();
+
+  TextColumn get deviceName => text().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {clientUuid};
+}
+
+/// Personal (version 9). The last scanned products, newest first; only the
+/// last 20 are kept.
+class ScannedProducts extends Table {
+  TextColumn get barcode => text()();
+
+  TextColumn get name => text().nullable()();
+
+  TextColumn get brand => text().nullable()();
+
+  /// A to D, or null when the grade is unknown.
+  TextColumn get grade => text().nullable()();
+
+  DateTimeColumn get scannedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {barcode};
+}
+
 /// Personal (version 8). Ingredients ticked as bought within one week range
 /// (`shoppingRangeKey` of the plan week), shared by every shopping scope.
 class ShoppingChecks extends Table {
@@ -566,4 +627,35 @@ class ShoppingChecks extends Table {
 
   @override
   Set<Column<Object>> get primaryKey => {weekKey, ingredientId};
+}
+
+/// Personal (version 11). Assistant conversations, kept on the device only.
+class AssistantConversations extends Table {
+  IntColumn get id => integer().autoIncrement()();
+
+  /// The first question of the conversation.
+  TextColumn get title => text()();
+
+  DateTimeColumn get updatedAt => dateTime()();
+}
+
+/// Personal (version 11). One bubble of an assistant conversation.
+class AssistantMessages extends Table {
+  IntColumn get id => integer().autoIncrement()();
+
+  IntColumn get conversationId => integer().references(
+    AssistantConversations,
+    #id,
+    onDelete: KeyAction.cascade,
+  )();
+
+  /// `user` or `assistant`.
+  TextColumn get role => text()();
+
+  TextColumn get body => text()();
+
+  /// Cards and sources of an assistant reply as JSON, null for a question.
+  TextColumn get cardJson => text().nullable()();
+
+  DateTimeColumn get createdAt => dateTime()();
 }

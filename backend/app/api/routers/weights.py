@@ -25,6 +25,8 @@ router = APIRouter(tags=["weights"], dependencies=[Depends(get_current_user)])
     description=(
         "Create or replace the weight of that local date. "
         "STALE_IGNORED keeps the stored row when updated_at is older. "
+        "A Health Connect weight (source HEALTH_CONNECT, external_id set) is deduped by that "
+        "record id: sending it again updates the same row. "
         "A new target created by the weight is stored in the same transaction.\n"
         + error_codes("UNAUTHORIZED", "PROFILE_NOT_FOUND", "CLOCK_SKEW", "VALIDATION_ERROR")
     ),
@@ -39,7 +41,17 @@ def put_weight(
     now: Now,
 ) -> WeightOut:
     del request
-    result = record_weight(session, user_id, measured_on, body.weight_kg, body.updated_at, now)
+    result = record_weight(
+        session,
+        user_id,
+        measured_on,
+        body.weight_kg,
+        body.updated_at,
+        now,
+        source=body.source,
+        external_id=body.external_id,
+        device_name=body.device_name,
+    )
     session.commit()
     logger.info(
         "weight write user_id=%s kind=%s status=%s",

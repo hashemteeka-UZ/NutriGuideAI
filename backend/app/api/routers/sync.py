@@ -8,11 +8,13 @@ from pydantic import AwareDatetime
 from app.api.deps import CurrentUser, DbSession, Lang, Now, get_current_user
 from app.api.errors import PROBLEM_RESPONSES, SERVICE_ERRORS, error_codes, service_error
 from app.api.limiting import SYNC_RATE_LIMIT, limiter, plan_generation_key
-from app.api.routers.consumption import _out
+from app.api.routers.consumption import _out, dish_items
+from app.api.routers.health_readings import reading_input, reading_out
 from app.api.routers.plans import _plan
-from app.api.schemas.consumption import FoodLog, MealLog, PlanItemLog
+from app.api.schemas.consumption import DishLog, FoodLog, MealLog, PlanItemLog
 from app.api.schemas.meal_prefs import MealPref
 from app.api.schemas.sync import (
+    SyncActivityPut,
     SyncBatch,
     SyncChanges,
     SyncConsumptionCorrect,
@@ -21,6 +23,9 @@ from app.api.schemas.sync import (
     SyncInteractionCreate,
     SyncOperation,
     SyncOpResult,
+    SyncReadingCreate,
+    SyncReadingDelete,
+    SyncReadingUpdate,
     SyncResult,
     SyncWaterCreate,
     SyncWaterDelete,
@@ -30,12 +35,16 @@ from app.api.schemas.water import WaterLogOut
 from app.api.schemas.weights import WeightPoint
 from app.db.models.user import MealStance
 from app.services.sync_batch import (
+    ActivityPutOp,
     BatchOp,
     ConsumptionCorrectOp,
     ConsumptionCreateOp,
     ConsumptionDeleteOp,
     InteractionCreateOp,
     OpOutcome,
+    ReadingCreateOp,
+    ReadingDeleteOp,
+    ReadingUpdateOp,
     WaterCreateOp,
     WaterDeleteOp,
     WeightPutOp,
@@ -52,6 +61,10 @@ _BATCH = (
     "same batch is safe. A create or a correction whose client id and content are already stored, "
     "and a delete of a log this user already deleted, come back DUPLICATE. A weight with an older "
     "updated_at is DUPLICATE; a weight that replaced the stored value is UPDATED. "
+    "READING_CREATE, READING_UPDATE and READING_DELETE follow the health-reading routes; a stale "
+    "or repeated reading write is DUPLICATE, an applied update or delete is UPDATED. "
+    "ACTIVITY_PUT writes one day's Health Connect totals; a stale updated_at is DUPLICATE and a "
+    "replacement is UPDATED. A WEIGHT_PUT with source HEALTH_CONNECT is deduped by external_id. "
     "server_time is the instant to send as the next since.\n"
     + error_codes("UNAUTHORIZED", "VALIDATION_ERROR", "RATE_LIMITED")
 )
@@ -65,7 +78,9 @@ _FEED = (
     "each day from local yesterday onward when that plan was created after the cutoff or one "
     "of its items was updated after it, so a swap appears. profile_changed is true when the "
     "profile, health conditions, allergies, ingredient preferences, or a new target changed "
-    "after the cutoff. Send server_time back as the next since.\n"
+    "after the cutoff. health_readings are readings written after the cutoff and "
+    "deleted_health_reading_uuids those deleted after it (by server time). "
+    "Send server_time back as the next since.\n"
     + error_codes("UNAUTHORIZED", "PROFILE_NOT_FOUND", "CLOCK_SKEW", "VALIDATION_ERROR")
 )
 
@@ -76,9 +91,9 @@ def _operation(op: SyncOperation) -> BatchOp:
         plan_item_id = log.plan_item_id if isinstance(log, PlanItemLog) else None
         meal_id = log.meal_id if isinstance(log, MealLog) else None
         food_id = log.food_id if isinstance(log, FoodLog) else None
-        servings = None if isinstance(log, FoodLog) else log.servings_consumed
+        servings = log.servings_consumed if isinstance(log, PlanItemLog | MealLog) else None
         grams = log.grams_consumed if isinstance(log, FoodLog) else None
-        slot = log.slot if isinstance(log, MealLog | FoodLog) else None
+        slot = log.slot if isinstance(log, MealLog | FoodLog | DishLog) else None
         return ConsumptionCreateOp(
             op_id=op.op_id,
             kind=log.kind,
@@ -90,7 +105,15 @@ def _operation(op: SyncOperation) -> BatchOp:
             servings_consumed=servings,
             grams_consumed=grams,
             slot=None if slot is None else slot.value,
+            label=log.label if isinstance(log, DishLog) else None,
+            items=dish_items(log) if isinstance(log, DishLog) else None,
         )
+    if isinstance(op, SyncReadingCreate):
+        return ReadingCreateOp(op.op_id, op.reading.client_uuid, reading_input(op.reading))
+    if isinstance(op, SyncReadingUpdate):
+        return ReadingUpdateOp(op.op_id, op.client_uuid, reading_input(op.reading))
+    if isinstance(op, SyncReadingDelete):
+        return ReadingDeleteOp(op.op_id, op.client_uuid)
     if isinstance(op, SyncConsumptionCorrect):
         return ConsumptionCorrectOp(
             op_id=op.op_id,
@@ -108,7 +131,24 @@ def _operation(op: SyncOperation) -> BatchOp:
     if isinstance(op, SyncWaterDelete):
         return WaterDeleteOp(op.op_id, op.log_id)
     if isinstance(op, SyncWeightPut):
-        return WeightPutOp(op.op_id, op.measured_on, op.weight_kg, op.updated_at)
+        return WeightPutOp(
+            op.op_id,
+            op.measured_on,
+            op.weight_kg,
+            op.updated_at,
+            op.source,
+            op.external_id,
+            op.device_name,
+        )
+    if isinstance(op, SyncActivityPut):
+        return ActivityPutOp(
+            op.op_id,
+            op.day,
+            op.steps,
+            op.sleep_minutes,
+            op.resting_hr,
+            op.updated_at,
+        )
     if not isinstance(op, SyncInteractionCreate):
         raise TypeError(f"unknown sync operation {type(op).__name__}")
     return InteractionCreateOp(
@@ -196,4 +236,6 @@ def get_sync_changes(
             for row in feed.meal_prefs
         ],
         profile_changed=feed.profile_changed,
+        health_readings=[reading_out(row) for row in feed.health_readings],
+        deleted_health_reading_uuids=feed.deleted_health_reading_uuids,
     )

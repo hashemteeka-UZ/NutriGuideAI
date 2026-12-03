@@ -80,6 +80,8 @@ class _PlanItemScreenState extends ConsumerState<PlanItemScreen> {
         const <String, String>{};
     final windows =
         ref.watch(selectedWindowsProvider).asData?.value ?? const [];
+    final ramadan =
+        ref.watch(selectedDayPlanProvider).asData?.value?.isRamadan ?? false;
     return Scaffold(
       key: const Key('plan-item-screen'),
       backgroundColor: colors.bg,
@@ -212,7 +214,7 @@ class _PlanItemScreenState extends ConsumerState<PlanItemScreen> {
                   ),
                   Text(
                     key: const Key('plan-item-header'),
-                    '${slotLabel(l10n, item.slot)} · ${_window(context, windows, item.slot)}',
+                    '${slotLabel(l10n, item.slot, ramadan: ramadan)} · ${_window(context, windows, item.slot)}',
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                   const SizedBox(height: 4),

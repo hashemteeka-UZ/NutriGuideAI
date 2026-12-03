@@ -1499,7 +1499,7 @@ abstract class AppLocalizations {
   /// No description provided for @mealSodium.
   ///
   /// In ar, this message translates to:
-  /// **'الصوديوم (الملح)'**
+  /// **'الملح'**
   String get mealSodium;
 
   /// No description provided for @mealSaturatedFat.
@@ -1661,7 +1661,7 @@ abstract class AppLocalizations {
   /// No description provided for @nutrientSodium.
   ///
   /// In ar, this message translates to:
-  /// **'صوديوم'**
+  /// **'الملح'**
   String get nutrientSodium;
 
   /// No description provided for @nutrientPotassium.
@@ -4050,6 +4050,2219 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'المظهر'**
   String get themeTitle;
+
+  /// No description provided for @smartAddLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة ذكية'**
+  String get smartAddLabel;
+
+  /// No description provided for @smartAddTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة ذكية'**
+  String get smartAddTitle;
+
+  /// No description provided for @smartAddSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر طريقة التسجيل'**
+  String get smartAddSubtitle;
+
+  /// No description provided for @smartPhotoTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'صوّر طبقك'**
+  String get smartPhotoTitle;
+
+  /// No description provided for @smartPhotoHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'نقدّر مكوّنات طبقك من صورة'**
+  String get smartPhotoHint;
+
+  /// No description provided for @smartScanTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'امسح منتجًا'**
+  String get smartScanTitle;
+
+  /// No description provided for @smartScanHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'الباركود يكشف درجة المنتج الصحية'**
+  String get smartScanHint;
+
+  /// No description provided for @smartVoiceTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تكلّم'**
+  String get smartVoiceTitle;
+
+  /// No description provided for @smartVoiceHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'قل ما أكلته بصوتك'**
+  String get smartVoiceHint;
+
+  /// No description provided for @smartAskTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسأل المساعد'**
+  String get smartAskTitle;
+
+  /// No description provided for @smartAskHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسئلة عن أكلك وخطتك'**
+  String get smartAskHint;
+
+  /// No description provided for @smartReadingTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل قراءة'**
+  String get smartReadingTitle;
+
+  /// No description provided for @smartReadingHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضغط الدم أو سكر الدم'**
+  String get smartReadingHint;
+
+  /// No description provided for @smartSoon.
+  ///
+  /// In ar, this message translates to:
+  /// **'قريبًا'**
+  String get smartSoon;
+
+  /// No description provided for @smartQuickSection.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل بسرعة'**
+  String get smartQuickSection;
+
+  /// No description provided for @smartSmartSection.
+  ///
+  /// In ar, this message translates to:
+  /// **'بالذكاء'**
+  String get smartSmartSection;
+
+  /// No description provided for @gradeCapHighLight.
+  ///
+  /// In ar, this message translates to:
+  /// **'يوجد عنصر مرتفع، لذا الدرجة لا تتجاوز ج'**
+  String get gradeCapHighLight;
+
+  /// No description provided for @gradeCapHighCondition.
+  ///
+  /// In ar, this message translates to:
+  /// **'عنصر مهم لحالتك مرتفع، لذا الدرجة د'**
+  String get gradeCapHighCondition;
+
+  /// No description provided for @gradeCapMediumCondition.
+  ///
+  /// In ar, this message translates to:
+  /// **'عنصر مهم لحالتك متوسط، لذا الدرجة لا تتجاوز ب'**
+  String get gradeCapMediumCondition;
+
+  /// No description provided for @gradeCapDrinkSugars.
+  ///
+  /// In ar, this message translates to:
+  /// **'سكريات المشروب متوسطة، لذا الدرجة لا تتجاوز ب'**
+  String get gradeCapDrinkSugars;
+
+  /// No description provided for @healthTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'قراءاتي'**
+  String get healthTitle;
+
+  /// No description provided for @healthBp.
+  ///
+  /// In ar, this message translates to:
+  /// **'الضغط'**
+  String get healthBp;
+
+  /// No description provided for @healthGlucose.
+  ///
+  /// In ar, this message translates to:
+  /// **'السكر'**
+  String get healthGlucose;
+
+  /// No description provided for @healthAdd.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف قراءة'**
+  String get healthAdd;
+
+  /// No description provided for @healthEmptyBp.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد قراءات ضغط بعد'**
+  String get healthEmptyBp;
+
+  /// No description provided for @healthEmptyGlucose.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد قراءات سكر بعد'**
+  String get healthEmptyGlucose;
+
+  /// No description provided for @healthEmptyBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل قراءتك الأولى لتتابع تغيّرها مع أكلك'**
+  String get healthEmptyBody;
+
+  /// No description provided for @healthUrgentBanner.
+  ///
+  /// In ar, this message translates to:
+  /// **'راجع طبيبك أو اتصل بالإسعاف {number} إذا شعرت بأعراض'**
+  String healthUrgentBanner(String number);
+
+  /// No description provided for @healthPending.
+  ///
+  /// In ar, this message translates to:
+  /// **'بانتظار الرفع'**
+  String get healthPending;
+
+  /// No description provided for @healthRejected.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يقبلها الخادم'**
+  String get healthRejected;
+
+  /// No description provided for @healthChartOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرسم البياني'**
+  String get healthChartOpen;
+
+  /// No description provided for @healthLatestTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر قراءة'**
+  String get healthLatestTitle;
+
+  /// No description provided for @healthLatestEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل قراءة ضغط أو سكر'**
+  String get healthLatestEmpty;
+
+  /// No description provided for @healthPulseValue.
+  ///
+  /// In ar, this message translates to:
+  /// **'النبض {bpm}'**
+  String healthPulseValue(String bpm);
+
+  /// No description provided for @catBpNormal.
+  ///
+  /// In ar, this message translates to:
+  /// **'طبيعي'**
+  String get catBpNormal;
+
+  /// No description provided for @catBpElevated.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرتفع قليلًا'**
+  String get catBpElevated;
+
+  /// No description provided for @catBpStage1.
+  ///
+  /// In ar, this message translates to:
+  /// **'ارتفاع درجة أولى'**
+  String get catBpStage1;
+
+  /// No description provided for @catBpStage2.
+  ///
+  /// In ar, this message translates to:
+  /// **'ارتفاع درجة ثانية'**
+  String get catBpStage2;
+
+  /// No description provided for @catBpCrisis.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرتفع جدًا'**
+  String get catBpCrisis;
+
+  /// No description provided for @catGlucoseLow.
+  ///
+  /// In ar, this message translates to:
+  /// **'منخفض'**
+  String get catGlucoseLow;
+
+  /// No description provided for @catGlucoseBelow.
+  ///
+  /// In ar, this message translates to:
+  /// **'أقل من الهدف'**
+  String get catGlucoseBelow;
+
+  /// No description provided for @catGlucoseIn.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضمن الهدف'**
+  String get catGlucoseIn;
+
+  /// No description provided for @catGlucoseAbove.
+  ///
+  /// In ar, this message translates to:
+  /// **'أعلى من الهدف'**
+  String get catGlucoseAbove;
+
+  /// No description provided for @catGlucoseHigh.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرتفع جدًا'**
+  String get catGlucoseHigh;
+
+  /// No description provided for @ctxFasting.
+  ///
+  /// In ar, this message translates to:
+  /// **'صائم'**
+  String get ctxFasting;
+
+  /// No description provided for @ctxBeforeMeal.
+  ///
+  /// In ar, this message translates to:
+  /// **'قبل الأكل'**
+  String get ctxBeforeMeal;
+
+  /// No description provided for @ctxAfterMeal.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعد الأكل بساعتين'**
+  String get ctxAfterMeal;
+
+  /// No description provided for @ctxRandom.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقت عشوائي'**
+  String get ctxRandom;
+
+  /// No description provided for @readingSheetAdd.
+  ///
+  /// In ar, this message translates to:
+  /// **'قراءة جديدة'**
+  String get readingSheetAdd;
+
+  /// No description provided for @readingSheetEdit.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل القراءة'**
+  String get readingSheetEdit;
+
+  /// No description provided for @readingSystolic.
+  ///
+  /// In ar, this message translates to:
+  /// **'الانقباضي'**
+  String get readingSystolic;
+
+  /// No description provided for @readingDiastolic.
+  ///
+  /// In ar, this message translates to:
+  /// **'الانبساطي'**
+  String get readingDiastolic;
+
+  /// No description provided for @readingPulse.
+  ///
+  /// In ar, this message translates to:
+  /// **'النبض'**
+  String get readingPulse;
+
+  /// No description provided for @readingPulseAdd.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف النبض'**
+  String get readingPulseAdd;
+
+  /// No description provided for @readingPulseRemove.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدون نبض'**
+  String get readingPulseRemove;
+
+  /// No description provided for @readingGlucose.
+  ///
+  /// In ar, this message translates to:
+  /// **'سكر الدم'**
+  String get readingGlucose;
+
+  /// No description provided for @readingUnitMmhg.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملم زئبق'**
+  String get readingUnitMmhg;
+
+  /// No description provided for @readingUnitMgdl.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملغ/دسل'**
+  String get readingUnitMgdl;
+
+  /// No description provided for @readingContext.
+  ///
+  /// In ar, this message translates to:
+  /// **'متى قستها؟'**
+  String get readingContext;
+
+  /// No description provided for @readingTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوقت'**
+  String get readingTime;
+
+  /// No description provided for @readingSave.
+  ///
+  /// In ar, this message translates to:
+  /// **'احفظ'**
+  String get readingSave;
+
+  /// No description provided for @readingDelete.
+  ///
+  /// In ar, this message translates to:
+  /// **'احذف القراءة'**
+  String get readingDelete;
+
+  /// No description provided for @readingSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُفظت القراءة'**
+  String get readingSaved;
+
+  /// No description provided for @readingDeleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُذفت القراءة'**
+  String get readingDeleted;
+
+  /// No description provided for @readingErrorRange.
+  ///
+  /// In ar, this message translates to:
+  /// **'القيمة خارج المدى المسموح'**
+  String get readingErrorRange;
+
+  /// No description provided for @readingErrorSystolic.
+  ///
+  /// In ar, this message translates to:
+  /// **'يجب أن يكون الانقباضي أعلى من الانبساطي'**
+  String get readingErrorSystolic;
+
+  /// No description provided for @readingErrorFuture.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يمكن تسجيل قراءة في المستقبل'**
+  String get readingErrorFuture;
+
+  /// No description provided for @chartTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'قراءاتك مع أكلك'**
+  String get chartTitle;
+
+  /// No description provided for @chartWeek.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسبوع'**
+  String get chartWeek;
+
+  /// No description provided for @chartMonth.
+  ///
+  /// In ar, this message translates to:
+  /// **'شهر'**
+  String get chartMonth;
+
+  /// No description provided for @chartTargetBand.
+  ///
+  /// In ar, this message translates to:
+  /// **'النطاق المستهدف'**
+  String get chartTargetBand;
+
+  /// No description provided for @chartSystolic.
+  ///
+  /// In ar, this message translates to:
+  /// **'الانقباضي'**
+  String get chartSystolic;
+
+  /// No description provided for @chartDiastolic.
+  ///
+  /// In ar, this message translates to:
+  /// **'الانبساطي'**
+  String get chartDiastolic;
+
+  /// No description provided for @chartSodium.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملح اليومي'**
+  String get chartSodium;
+
+  /// No description provided for @chartCarbs.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكربوهيدرات اليومية'**
+  String get chartCarbs;
+
+  /// No description provided for @chartEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد قراءات في هذه الفترة'**
+  String get chartEmpty;
+
+  /// No description provided for @chartIntakeNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'تظهر أعمدة الأكل للأيام التي حُسب التزامها في صفحة تقدّمي'**
+  String get chartIntakeNote;
+
+  /// No description provided for @chartSummary.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} أيام فيها قراءات من {days}'**
+  String chartSummary(String count, String days);
+
+  /// No description provided for @insightsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظة من بياناتك'**
+  String get insightsTitle;
+
+  /// No description provided for @insightsMore.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل قراءات أكثر لنعطيك ملاحظة'**
+  String get insightsMore;
+
+  /// No description provided for @insightsBp.
+  ///
+  /// In ar, this message translates to:
+  /// **'في الأيام التي تلت تجاوز الملح حدّك ({limit} غ) كان متوسط ضغطك الانقباضي صباحًا {over}، مقابل {within} بعد الأيام الأخرى (عدد القراءات {overN} و{withinN}).'**
+  String insightsBp(
+    String limit,
+    String over,
+    String overN,
+    String within,
+    String withinN,
+  );
+
+  /// No description provided for @insightsGlucose.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعد وجبات فيها {min}–{max} غ كربوهيدرات كان متوسط سكرك {mean} ملغ/دسل (عدد القراءات {n}).'**
+  String insightsGlucose(String max, String mean, String min, String n);
+
+  /// No description provided for @insightsDisclaimer.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظة وليست تشخيصًا؛ ناقشها مع طبيبك.'**
+  String get insightsDisclaimer;
+
+  /// No description provided for @insightsOffline.
+  ///
+  /// In ar, this message translates to:
+  /// **'تظهر الملاحظة عند الاتصال بالإنترنت'**
+  String get insightsOffline;
+
+  /// No description provided for @scanTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'امسح منتجًا'**
+  String get scanTitle;
+
+  /// No description provided for @scanHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'وجّه الكاميرا إلى الباركود'**
+  String get scanHint;
+
+  /// No description provided for @scanTorch.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإضاءة'**
+  String get scanTorch;
+
+  /// No description provided for @scanManual.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل الرقم يدويًا'**
+  String get scanManual;
+
+  /// No description provided for @scanManualTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم الباركود'**
+  String get scanManualTitle;
+
+  /// No description provided for @scanManualHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'من 8 إلى 14 رقمًا'**
+  String get scanManualHint;
+
+  /// No description provided for @scanManualGo.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث'**
+  String get scanManualGo;
+
+  /// No description provided for @scanInvalidCode.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم الباركود غير صحيح'**
+  String get scanInvalidCode;
+
+  /// No description provided for @scanHistory.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر ما مسحت'**
+  String get scanHistory;
+
+  /// No description provided for @scanHistoryEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تمسح أي منتج بعد'**
+  String get scanHistoryEmpty;
+
+  /// No description provided for @cameraWhyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'نحتاج الكاميرا لقراءة الباركود'**
+  String get cameraWhyTitle;
+
+  /// No description provided for @cameraWhyBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'نستخدم الكاميرا لقراءة رقم الباركود فقط، ولا نحفظ الصور ولا نرسلها.'**
+  String get cameraWhyBody;
+
+  /// No description provided for @cameraAllow.
+  ///
+  /// In ar, this message translates to:
+  /// **'متابعة'**
+  String get cameraAllow;
+
+  /// No description provided for @cameraDenied.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكاميرا غير مسموحة. أدخل الرقم يدويًا أو اسمح بها من إعدادات الهاتف.'**
+  String get cameraDenied;
+
+  /// No description provided for @productGradeLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدرجة الصحية'**
+  String get productGradeLabel;
+
+  /// No description provided for @productGradeUnknown.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيانات غير كافية لتقييم المنتج'**
+  String get productGradeUnknown;
+
+  /// No description provided for @productReasons.
+  ///
+  /// In ar, this message translates to:
+  /// **'لماذا هذه الدرجة؟'**
+  String get productReasons;
+
+  /// No description provided for @productDrink.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشروب'**
+  String get productDrink;
+
+  /// No description provided for @lightFat.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدهون'**
+  String get lightFat;
+
+  /// No description provided for @lightSaturates.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدهون المشبعة'**
+  String get lightSaturates;
+
+  /// No description provided for @lightSugars.
+  ///
+  /// In ar, this message translates to:
+  /// **'السكريات'**
+  String get lightSugars;
+
+  /// No description provided for @lightSalt.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملح'**
+  String get lightSalt;
+
+  /// No description provided for @levelLow.
+  ///
+  /// In ar, this message translates to:
+  /// **'منخفض'**
+  String get levelLow;
+
+  /// No description provided for @levelMedium.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسط'**
+  String get levelMedium;
+
+  /// No description provided for @levelHigh.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرتفع'**
+  String get levelHigh;
+
+  /// No description provided for @levelUnknown.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير معروف'**
+  String get levelUnknown;
+
+  /// No description provided for @reasonPer100.
+  ///
+  /// In ar, this message translates to:
+  /// **'{amount} غ لكل 100'**
+  String reasonPer100(String amount);
+
+  /// No description provided for @reasonPerPortion.
+  ///
+  /// In ar, this message translates to:
+  /// **'{amount} غ في الحصة'**
+  String reasonPerPortion(String amount);
+
+  /// No description provided for @reasonCondition.
+  ///
+  /// In ar, this message translates to:
+  /// **'يهمّك بسبب {condition}'**
+  String reasonCondition(String condition);
+
+  /// No description provided for @productAllergens.
+  ///
+  /// In ar, this message translates to:
+  /// **'يحتوي على ما تتجنبه: {list}'**
+  String productAllergens(String list);
+
+  /// No description provided for @portionTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكمية'**
+  String get portionTitle;
+
+  /// No description provided for @portionGrams.
+  ///
+  /// In ar, this message translates to:
+  /// **'غرام'**
+  String get portionGrams;
+
+  /// No description provided for @portionServings.
+  ///
+  /// In ar, this message translates to:
+  /// **'حصص'**
+  String get portionServings;
+
+  /// No description provided for @portionGramsValue.
+  ///
+  /// In ar, this message translates to:
+  /// **'{grams} غ'**
+  String portionGramsValue(String grams);
+
+  /// No description provided for @portionServingsValue.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} حصة'**
+  String portionServingsValue(String count);
+
+  /// No description provided for @portionKcal.
+  ///
+  /// In ar, this message translates to:
+  /// **'سعرات'**
+  String get portionKcal;
+
+  /// No description provided for @portionSugar.
+  ///
+  /// In ar, this message translates to:
+  /// **'سكر (غ)'**
+  String get portionSugar;
+
+  /// No description provided for @portionSalt.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملح (غ)'**
+  String get portionSalt;
+
+  /// No description provided for @productAddLog.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف إلى سجلي'**
+  String get productAddLog;
+
+  /// No description provided for @productAdded.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُضيف إلى سجلك'**
+  String get productAdded;
+
+  /// No description provided for @productNotFoundTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم نجد هذا المنتج'**
+  String get productNotFoundTitle;
+
+  /// No description provided for @productNotFoundBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل القيم من جدول القيم الغذائية على العبوة لنقيّمه لك.'**
+  String get productNotFoundBody;
+
+  /// No description provided for @productPhotoLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'صوّر جدول القيم الغذائية'**
+  String get productPhotoLabel;
+
+  /// No description provided for @productManualEntry.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل القيم يدويًا'**
+  String get productManualEntry;
+
+  /// No description provided for @productBusy.
+  ///
+  /// In ar, this message translates to:
+  /// **'البحث مشغول الآن، حاول بعد دقيقة'**
+  String get productBusy;
+
+  /// No description provided for @productOffline.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد اتصال. البحث عن المنتجات يحتاج الإنترنت.'**
+  String get productOffline;
+
+  /// No description provided for @productError.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر جلب المنتج'**
+  String get productError;
+
+  /// No description provided for @productRetry.
+  ///
+  /// In ar, this message translates to:
+  /// **'حاول مجددًا'**
+  String get productRetry;
+
+  /// No description provided for @labelFormTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'قيم المنتج'**
+  String get labelFormTitle;
+
+  /// No description provided for @labelFormPer100.
+  ///
+  /// In ar, this message translates to:
+  /// **'القيم لكل 100 غ أو 100 مل'**
+  String get labelFormPer100;
+
+  /// No description provided for @labelName.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المنتج'**
+  String get labelName;
+
+  /// No description provided for @labelEnergy.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعرات'**
+  String get labelEnergy;
+
+  /// No description provided for @labelFat.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدهون (غ)'**
+  String get labelFat;
+
+  /// No description provided for @labelSaturates.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدهون المشبعة (غ)'**
+  String get labelSaturates;
+
+  /// No description provided for @labelSugars.
+  ///
+  /// In ar, this message translates to:
+  /// **'السكريات (غ)'**
+  String get labelSugars;
+
+  /// No description provided for @labelSalt.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملح (غ)'**
+  String get labelSalt;
+
+  /// No description provided for @labelCarbs.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكربوهيدرات (غ)'**
+  String get labelCarbs;
+
+  /// No description provided for @labelProtein.
+  ///
+  /// In ar, this message translates to:
+  /// **'البروتين (غ)'**
+  String get labelProtein;
+
+  /// No description provided for @labelServing.
+  ///
+  /// In ar, this message translates to:
+  /// **'حجم الحصة (غ)'**
+  String get labelServing;
+
+  /// No description provided for @labelIsDrink.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا مشروب'**
+  String get labelIsDrink;
+
+  /// No description provided for @labelSave.
+  ///
+  /// In ar, this message translates to:
+  /// **'احفظ وقيّم'**
+  String get labelSave;
+
+  /// No description provided for @labelEnergyRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل السعرات لكل 100'**
+  String get labelEnergyRequired;
+
+  /// No description provided for @labelInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحقق من القيم'**
+  String get labelInvalid;
+
+  /// No description provided for @devicesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأجهزة الذكية'**
+  String get devicesTitle;
+
+  /// No description provided for @devicesExplain.
+  ///
+  /// In ar, this message translates to:
+  /// **'نقرأ بياناتك من Health Connect، الذي تكتب فيه ساعتك أو جهاز الضغط أو حساس السكر.'**
+  String get devicesExplain;
+
+  /// No description provided for @devicesMissing.
+  ///
+  /// In ar, this message translates to:
+  /// **'Health Connect غير مثبّت على هذا الهاتف.'**
+  String get devicesMissing;
+
+  /// No description provided for @devicesInstall.
+  ///
+  /// In ar, this message translates to:
+  /// **'ثبّت Health Connect'**
+  String get devicesInstall;
+
+  /// No description provided for @devicesConnect.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتصال'**
+  String get devicesConnect;
+
+  /// No description provided for @devicesSyncNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'مزامنة الآن'**
+  String get devicesSyncNow;
+
+  /// No description provided for @devicesDisconnect.
+  ///
+  /// In ar, this message translates to:
+  /// **'قطع الاتصال'**
+  String get devicesDisconnect;
+
+  /// No description provided for @devicesLastSync.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر مزامنة الآن'**
+  String get devicesLastSync;
+
+  /// No description provided for @devicesNotice.
+  ///
+  /// In ar, this message translates to:
+  /// **'التطبيق ليس جهاز إنذار طبي ولا يراقبك لحظيًا. في الطوارئ اتصل بالإسعاف.'**
+  String get devicesNotice;
+
+  /// No description provided for @devicesHeart.
+  ///
+  /// In ar, this message translates to:
+  /// **'نبض القلب'**
+  String get devicesHeart;
+
+  /// No description provided for @devicesSleep.
+  ///
+  /// In ar, this message translates to:
+  /// **'النوم'**
+  String get devicesSleep;
+
+  /// No description provided for @devicesSteps.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخطوات'**
+  String get devicesSteps;
+
+  /// No description provided for @devicesReadingAlert.
+  ///
+  /// In ar, this message translates to:
+  /// **'قراءتك مرتفعة'**
+  String get devicesReadingAlert;
+
+  /// No description provided for @devicesReadingBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'أعد القياس بعد 5 دقائق وأنت مرتاح. إذا استمرت أو شعرت بأعراض، راجع طبيبك.'**
+  String get devicesReadingBody;
+
+  /// No description provided for @devicesCallAmbulance.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتصال بالإسعاف {number}'**
+  String devicesCallAmbulance(String number);
+
+  /// No description provided for @devicesMorning.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملخص الصباح عند الاستيقاظ'**
+  String get devicesMorning;
+
+  /// No description provided for @visionGuideTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'صوّر الطبق من الأعلى'**
+  String get visionGuideTitle;
+
+  /// No description provided for @visionGuideBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'صوّر الطبق من الأعلى وفي إضاءة جيدة'**
+  String get visionGuideBody;
+
+  /// No description provided for @visionCamera.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكاميرا'**
+  String get visionCamera;
+
+  /// No description provided for @visionGallery.
+  ///
+  /// In ar, this message translates to:
+  /// **'المعرض'**
+  String get visionGallery;
+
+  /// No description provided for @visionAnalysing.
+  ///
+  /// In ar, this message translates to:
+  /// **'نتعرف على المكونات...'**
+  String get visionAnalysing;
+
+  /// No description provided for @visionHintIngredients.
+  ///
+  /// In ar, this message translates to:
+  /// **'نتعرف على المكونات...'**
+  String get visionHintIngredients;
+
+  /// No description provided for @visionHintAmounts.
+  ///
+  /// In ar, this message translates to:
+  /// **'نقدّر الكميات...'**
+  String get visionHintAmounts;
+
+  /// No description provided for @visionHintMatch.
+  ///
+  /// In ar, this message translates to:
+  /// **'نطابقها مع وجباتنا...'**
+  String get visionHintMatch;
+
+  /// No description provided for @visionCancel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء'**
+  String get visionCancel;
+
+  /// No description provided for @visionNotFood.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه الصورة ليست طبق طعام'**
+  String get visionNotFood;
+
+  /// No description provided for @visionDisabled.
+  ///
+  /// In ar, this message translates to:
+  /// **'التعرف بالصورة متوقف على هذا الخادم'**
+  String get visionDisabled;
+
+  /// No description provided for @visionQuota.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهت محاولات اليوم. تتجدد عند {when}'**
+  String visionQuota(String when);
+
+  /// No description provided for @visionOffline.
+  ///
+  /// In ar, this message translates to:
+  /// **'التعرّف على الصورة يحتاج اتصالاً بالشبكة'**
+  String get visionOffline;
+
+  /// No description provided for @visionConsent.
+  ///
+  /// In ar, this message translates to:
+  /// **'نرسل الصورة إلى نموذج للتعرّف على الطعام، بلا اسمك أو بريدك'**
+  String get visionConsent;
+
+  /// No description provided for @visionConsentAccept.
+  ///
+  /// In ar, this message translates to:
+  /// **'أوافق'**
+  String get visionConsentAccept;
+
+  /// No description provided for @aiConsentTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'قبل أن نبدأ'**
+  String get aiConsentTitle;
+
+  /// No description provided for @aiConsentGemini.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصور والصوت والأسئلة تعالجها Google Gemini.'**
+  String get aiConsentGemini;
+
+  /// No description provided for @aiConsentReviewers.
+  ///
+  /// In ar, this message translates to:
+  /// **'في الخدمة المجانية قد تستخدم Google ما يُرسل لتحسين منتجاتها، وقد يقرأه مراجعون بشريون. لا تصوّر وجوهًا أو وثائق أو أي شيء شخصي، ولا تكتب تفاصيل شخصية.'**
+  String get aiConsentReviewers;
+
+  /// No description provided for @aiConsentNever.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا نرسل اسمك أو بريدك أو عمرك أو وزنك أو قراءاتك الخام.'**
+  String get aiConsentNever;
+
+  /// No description provided for @aiConsentNotMedical.
+  ///
+  /// In ar, this message translates to:
+  /// **'المساعد يعطي معلومات غذائية عامة، وليس نصيحة طبية أو تشخيصًا.'**
+  String get aiConsentNotMedical;
+
+  /// No description provided for @aiConsentAdults.
+  ///
+  /// In ar, this message translates to:
+  /// **'للبالغين من 18 سنة فما فوق.'**
+  String get aiConsentAdults;
+
+  /// No description provided for @aiConsentLater.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليس الآن'**
+  String get aiConsentLater;
+
+  /// No description provided for @visionNoneOfThese.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليست أيًا منها'**
+  String get visionNoneOfThese;
+
+  /// No description provided for @visionAddIngredient.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف مكونًا'**
+  String get visionAddIngredient;
+
+  /// No description provided for @visionLogMeal.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل الوجبة'**
+  String get visionLogMeal;
+
+  /// No description provided for @visionPortionSmall.
+  ///
+  /// In ar, this message translates to:
+  /// **'صغيرة'**
+  String get visionPortionSmall;
+
+  /// No description provided for @visionPortionMedium.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسطة'**
+  String get visionPortionMedium;
+
+  /// No description provided for @visionPortionLarge.
+  ///
+  /// In ar, this message translates to:
+  /// **'كبيرة'**
+  String get visionPortionLarge;
+
+  /// No description provided for @visionAnchorFist.
+  ///
+  /// In ar, this message translates to:
+  /// **'قبضة يد ≈ 150 غ'**
+  String get visionAnchorFist;
+
+  /// No description provided for @visionAnchorCup.
+  ///
+  /// In ar, this message translates to:
+  /// **'كوب ≈ 240 غ'**
+  String get visionAnchorCup;
+
+  /// No description provided for @visionAnchorSpoon.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملعقة كبيرة ≈ 15 غ'**
+  String get visionAnchorSpoon;
+
+  /// No description provided for @visionConfidenceLow.
+  ///
+  /// In ar, this message translates to:
+  /// **'ثقة منخفضة'**
+  String get visionConfidenceLow;
+
+  /// No description provided for @visionConfidenceMedium.
+  ///
+  /// In ar, this message translates to:
+  /// **'ثقة متوسطة'**
+  String get visionConfidenceMedium;
+
+  /// No description provided for @visionConfidenceHigh.
+  ///
+  /// In ar, this message translates to:
+  /// **'ثقة عالية'**
+  String get visionConfidenceHigh;
+
+  /// No description provided for @visionUnmatched.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر المكوّن من البحث قبل التسجيل'**
+  String get visionUnmatched;
+
+  /// No description provided for @visionSafe.
+  ///
+  /// In ar, this message translates to:
+  /// **'مناسبة لخطتك'**
+  String get visionSafe;
+
+  /// No description provided for @visionReview.
+  ///
+  /// In ar, this message translates to:
+  /// **'راجعها قبل التسجيل'**
+  String get visionReview;
+
+  /// No description provided for @visionDelete.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف'**
+  String get visionDelete;
+
+  /// No description provided for @assistantWelcome.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرحبًا، أنا المرشد'**
+  String get assistantWelcome;
+
+  /// No description provided for @assistantTyping.
+  ///
+  /// In ar, this message translates to:
+  /// **'يكتب الآن...'**
+  String get assistantTyping;
+
+  /// No description provided for @assistantHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب سؤالك'**
+  String get assistantHint;
+
+  /// No description provided for @assistantSend.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال'**
+  String get assistantSend;
+
+  /// No description provided for @assistantUrgent.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا يحتاج رعاية عاجلة.'**
+  String get assistantUrgent;
+
+  /// No description provided for @assistantSources.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصادر'**
+  String get assistantSources;
+
+  /// No description provided for @assistantConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد'**
+  String get assistantConfirm;
+
+  /// No description provided for @assistantCancel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء'**
+  String get assistantCancel;
+
+  /// No description provided for @assistantHistory.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحادثات السابقة'**
+  String get assistantHistory;
+
+  /// No description provided for @assistantDeleteAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف الكل'**
+  String get assistantDeleteAll;
+
+  /// No description provided for @assistantQuota.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصلت إلى حد اليوم. تتجدد المحاولات لاحقًا.'**
+  String get assistantQuota;
+
+  /// No description provided for @assistantMic.
+  ///
+  /// In ar, this message translates to:
+  /// **'صوت'**
+  String get assistantMic;
+
+  /// No description provided for @assistantMicWhyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'نحتاج الميكروفون للكلام'**
+  String get assistantMicWhyTitle;
+
+  /// No description provided for @assistantMicWhyBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'نحوّل كلامك إلى نص. التسجيل يُرفع ثم يُحذف من الهاتف، ولا يُرسل السؤال حتى تضغط إرسال.'**
+  String get assistantMicWhyBody;
+
+  /// No description provided for @assistantMicDenied.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُمنح إذن الميكروفون'**
+  String get assistantMicDenied;
+
+  /// No description provided for @assistantSwapDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الاستبدال'**
+  String get assistantSwapDone;
+
+  /// No description provided for @assistantChipKcal.
+  ///
+  /// In ar, this message translates to:
+  /// **'كم باقي من سعراتي؟'**
+  String get assistantChipKcal;
+
+  /// No description provided for @assistantChipNext.
+  ///
+  /// In ar, this message translates to:
+  /// **'شن الوجبة الجاية؟'**
+  String get assistantChipNext;
+
+  /// No description provided for @assistantChipReading.
+  ///
+  /// In ar, this message translates to:
+  /// **'كيف قراءتي الأخيرة؟'**
+  String get assistantChipReading;
+
+  /// No description provided for @assistantChipSodium.
+  ///
+  /// In ar, this message translates to:
+  /// **'كم الملح المسموح في اليوم؟'**
+  String get assistantChipSodium;
+
+  /// No description provided for @assistantAskMeal.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسأل عن هذه الوجبة'**
+  String get assistantAskMeal;
+
+  /// No description provided for @assistantToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'رؤية اليوم'**
+  String get assistantToday;
+
+  /// No description provided for @adaptiveTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'سعراتك حسب وزنك الحقيقي'**
+  String get adaptiveTitle;
+
+  /// No description provided for @adaptiveTrendLegend.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخط: اتجاه وزنك (متوسط متحرك). النقاط: أوزانك المسجّلة.'**
+  String get adaptiveTrendLegend;
+
+  /// No description provided for @adaptiveInsufficient.
+  ///
+  /// In ar, this message translates to:
+  /// **'نحتاج {minDays} يومًا على الأقل تُسجَّل وجباتك في {percent}% منها، و{minWeights} أوزان. حتى الآن: {logged} يومًا مسجّلًا و{weights} أوزان.'**
+  String adaptiveInsufficient(
+    Object logged,
+    Object minDays,
+    Object minWeights,
+    Object percent,
+    Object weights,
+  );
+
+  /// No description provided for @adaptiveUnreliable.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأرقام لا تبدو مكتملة، ربما لم تُسجَّل كل الوجبات، لذلك لن نقترح أي تغيير.'**
+  String get adaptiveUnreliable;
+
+  /// No description provided for @adaptiveNoChange.
+  ///
+  /// In ar, this message translates to:
+  /// **'احتياجك الفعلي قريب من المحسوب، فهدفك الحالي {target} سعرة مناسب.'**
+  String adaptiveNoChange(Object target);
+
+  /// No description provided for @adaptiveCooldown.
+  ///
+  /// In ar, this message translates to:
+  /// **'عُدِّل هدفك مؤخرًا. نراجعه من جديد يوم {date}.'**
+  String adaptiveCooldown(Object date);
+
+  /// No description provided for @adaptiveAtLimit.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يمكن تعديل هدفك أكثر من ذلك بأمان.'**
+  String get adaptiveAtLimit;
+
+  /// No description provided for @adaptiveReason.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسط ما سجّلته {intake} سعرة يوميًا، وتغيّر وزنك {change} خلال {days} يومًا، فاحتياجك الفعلي حوالي {estimated} سعرة بدل {current}.'**
+  String adaptiveReason(
+    Object change,
+    Object current,
+    Object days,
+    Object estimated,
+    Object intake,
+  );
+
+  /// No description provided for @adaptiveProposal.
+  ///
+  /// In ar, this message translates to:
+  /// **'نقترح تغيير هدفك اليومي من {from} إلى {to} سعرة.'**
+  String adaptiveProposal(Object from, Object to);
+
+  /// No description provided for @adaptiveNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يتغير شيء إلا بموافقتك، والتغيير لا يتجاوز 150 سعرة في الأسبوع.'**
+  String get adaptiveNote;
+
+  /// No description provided for @adaptiveAccept.
+  ///
+  /// In ar, this message translates to:
+  /// **'اعتمد الهدف الجديد'**
+  String get adaptiveAccept;
+
+  /// No description provided for @adaptiveLater.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليس الآن'**
+  String get adaptiveLater;
+
+  /// No description provided for @adaptiveAccepted.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تحديث هدفك اليومي'**
+  String get adaptiveAccepted;
+
+  /// No description provided for @adaptiveAcceptFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تحديث الهدف، حاول لاحقًا'**
+  String get adaptiveAcceptFailed;
+
+  /// No description provided for @reportTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقرير لأخصائي التغذية'**
+  String get reportTitle;
+
+  /// No description provided for @reportAccountRow.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقرير PDF لأخصائي التغذية'**
+  String get reportAccountRow;
+
+  /// No description provided for @reportIntro.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملخص لما سجّلته في التطبيق خلال الفترة التي تختارها، تشاركه مع أخصائي التغذية أو طبيبك.'**
+  String get reportIntro;
+
+  /// No description provided for @reportPrivacy.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُنشأ التقرير على هاتفك ولا يُرفع إلى أي خادم، ولا يحتوي بريدك الإلكتروني. أنت تختار مع من تشاركه.'**
+  String get reportPrivacy;
+
+  /// No description provided for @reportDays.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر {days} يومًا'**
+  String reportDays(Object days);
+
+  /// No description provided for @reportPreview.
+  ///
+  /// In ar, this message translates to:
+  /// **'في هذه الفترة: {logged} يومًا مسجّلًا، و{weights} أوزان، و{readings} قراءات.'**
+  String reportPreview(Object logged, Object readings, Object weights);
+
+  /// No description provided for @reportShare.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنشئ التقرير وشاركه'**
+  String get reportShare;
+
+  /// No description provided for @reportBuilding.
+  ///
+  /// In ar, this message translates to:
+  /// **'نجهّز التقرير...'**
+  String get reportBuilding;
+
+  /// No description provided for @reportFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر إنشاء التقرير'**
+  String get reportFailed;
+
+  /// No description provided for @reportPeriod.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفترة: من {from} إلى {to} ({days} يومًا)'**
+  String reportPeriod(Object days, Object from, Object to);
+
+  /// No description provided for @reportGenerated.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُنشئ في {date}'**
+  String reportGenerated(Object date);
+
+  /// No description provided for @reportDisclaimer.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيانات سجّلها المستخدم بنفسه في تطبيق NutriGuideAI. ليست تشخيصًا طبيًا.'**
+  String get reportDisclaimer;
+
+  /// No description provided for @reportProfile.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملف الصحي'**
+  String get reportProfile;
+
+  /// No description provided for @reportGoal.
+  ///
+  /// In ar, this message translates to:
+  /// **'الهدف'**
+  String get reportGoal;
+
+  /// No description provided for @reportConditions.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحالات الصحية'**
+  String get reportConditions;
+
+  /// No description provided for @reportNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد'**
+  String get reportNone;
+
+  /// No description provided for @reportSex.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجنس'**
+  String get reportSex;
+
+  /// No description provided for @reportMale.
+  ///
+  /// In ar, this message translates to:
+  /// **'ذكر'**
+  String get reportMale;
+
+  /// No description provided for @reportFemale.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنثى'**
+  String get reportFemale;
+
+  /// No description provided for @reportHeight.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطول'**
+  String get reportHeight;
+
+  /// No description provided for @reportTarget.
+  ///
+  /// In ar, this message translates to:
+  /// **'هدف السعرات اليومي'**
+  String get reportTarget;
+
+  /// No description provided for @reportWeight.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوزن'**
+  String get reportWeight;
+
+  /// No description provided for @reportWeightLine.
+  ///
+  /// In ar, this message translates to:
+  /// **'أول وزن {first}، وآخر وزن {last}، والتغيّر {change} ({count} أوزان).'**
+  String reportWeightLine(
+    Object change,
+    Object count,
+    Object first,
+    Object last,
+  );
+
+  /// No description provided for @reportNoData.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد بيانات في هذه الفترة.'**
+  String get reportNoData;
+
+  /// No description provided for @reportBp.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضغط الدم'**
+  String get reportBp;
+
+  /// No description provided for @reportBpLine.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} قراءة، والمتوسط {systolic}/{diastolic} ملم زئبق.'**
+  String reportBpLine(Object count, Object diastolic, Object systolic);
+
+  /// No description provided for @reportGlucose.
+  ///
+  /// In ar, this message translates to:
+  /// **'سكر الدم'**
+  String get reportGlucose;
+
+  /// No description provided for @reportGlucoseLine.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} قراءة، والمتوسط {mean} ملغ/دل.'**
+  String reportGlucoseLine(Object count, Object mean);
+
+  /// No description provided for @reportFastingLine.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسط القراءات الصائمة: {mean} ملغ/دل.'**
+  String reportFastingLine(Object mean);
+
+  /// No description provided for @reportCategory.
+  ///
+  /// In ar, this message translates to:
+  /// **'التصنيف'**
+  String get reportCategory;
+
+  /// No description provided for @reportCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'العدد'**
+  String get reportCount;
+
+  /// No description provided for @reportAdherence.
+  ///
+  /// In ar, this message translates to:
+  /// **'الالتزام بالخطة'**
+  String get reportAdherence;
+
+  /// No description provided for @reportAdherenceLine.
+  ///
+  /// In ar, this message translates to:
+  /// **'{logged} يومًا مسجّلًا: {achieved} محقق، {partial} جزئي، {missed} غير محقق. نسبة الالتزام {rate}%.'**
+  String reportAdherenceLine(
+    Object achieved,
+    Object logged,
+    Object missed,
+    Object partial,
+    Object rate,
+  );
+
+  /// No description provided for @reportNutrients.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعرات والعناصر الغذائية (متوسط يومي في الأيام المسجّلة)'**
+  String get reportNutrients;
+
+  /// No description provided for @reportItem.
+  ///
+  /// In ar, this message translates to:
+  /// **'البند'**
+  String get reportItem;
+
+  /// No description provided for @reportMean.
+  ///
+  /// In ar, this message translates to:
+  /// **'المتوسط'**
+  String get reportMean;
+
+  /// No description provided for @reportKnownDays.
+  ///
+  /// In ar, this message translates to:
+  /// **'أيام معروفة'**
+  String get reportKnownDays;
+
+  /// No description provided for @reportUnknownDays.
+  ///
+  /// In ar, this message translates to:
+  /// **'أيام غير معروفة'**
+  String get reportUnknownDays;
+
+  /// No description provided for @reportEnergy.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعرات (سعرة)'**
+  String get reportEnergy;
+
+  /// No description provided for @reportTargetMean.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسط الهدف'**
+  String get reportTargetMean;
+
+  /// No description provided for @reportSodium.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصوديوم (ملغ)'**
+  String get reportSodium;
+
+  /// No description provided for @reportSugars.
+  ///
+  /// In ar, this message translates to:
+  /// **'السكريات (غ)'**
+  String get reportSugars;
+
+  /// No description provided for @reportSatFat.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدهون المشبعة (غ)'**
+  String get reportSatFat;
+
+  /// No description provided for @reportFiber.
+  ///
+  /// In ar, this message translates to:
+  /// **'الألياف (غ)'**
+  String get reportFiber;
+
+  /// No description provided for @reportUnknownNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'«غير معروفة» تعني أن بعض وجبات اليوم ليس لها قيمة معروفة لهذا العنصر، فلا يُحسب اليوم صفرًا.'**
+  String get reportUnknownNote;
+
+  /// No description provided for @reportTopMeals.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكثر الوجبات تناولًا'**
+  String get reportTopMeals;
+
+  /// No description provided for @reportTimes.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} مرة'**
+  String reportTimes(Object count);
+
+  /// No description provided for @reportLessons.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدروس المكتملة: {count}'**
+  String reportLessons(Object count);
+
+  /// No description provided for @reportSources.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصنيف ضغط الدم حسب AHA/ACC 2017 (دون تغيير في إرشادات 2025)، وتصنيف السكر حسب ADA Standards of Care. القيم الغذائية من بيانات USDA.'**
+  String get reportSources;
+
+  /// No description provided for @reportWeightDown.
+  ///
+  /// In ar, this message translates to:
+  /// **'نقص {kg}'**
+  String reportWeightDown(Object kg);
+
+  /// No description provided for @reportWeightUp.
+  ///
+  /// In ar, this message translates to:
+  /// **'زيادة {kg}'**
+  String reportWeightUp(Object kg);
+
+  /// No description provided for @ramadanAccountRow.
+  ///
+  /// In ar, this message translates to:
+  /// **'وضع رمضان'**
+  String get ramadanAccountRow;
+
+  /// No description provided for @ramadanTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'وضع رمضان'**
+  String get ramadanTitle;
+
+  /// No description provided for @ramadanIntro.
+  ///
+  /// In ar, this message translates to:
+  /// **'عند التفعيل تُبنى خطط الأيام القادمة على وجبتين: السحور (40٪ من سعرات اليوم) والإفطار (45٪)، مع وجبة خفيفة واحدة بينهما (15٪). يبقى هدف اليوم وحدود الملح والسكر والدهون كما هي.'**
+  String get ramadanIntro;
+
+  /// No description provided for @ramadanSwitch.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفعيل وضع رمضان'**
+  String get ramadanSwitch;
+
+  /// No description provided for @ramadanExistingPlans.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخطط الموجودة لا تتغير؛ يُطبَّق الوضع على الخطط التي تُنشأ بعد الآن.'**
+  String get ramadanExistingPlans;
+
+  /// No description provided for @ramadanSuhoorTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقت السحور'**
+  String get ramadanSuhoorTime;
+
+  /// No description provided for @ramadanIftarTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقت الإفطار'**
+  String get ramadanIftarTime;
+
+  /// No description provided for @ramadanTimesNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأوقات محفوظة على جهازك فقط، وتُستخدم لمواعيد الوجبات وتذكيراتها. تذكيرات الماء في رمضان تكون بين الإفطار والسحور فقط.'**
+  String get ramadanTimesNote;
+
+  /// No description provided for @ramadanDiabetesWarning.
+  ///
+  /// In ar, this message translates to:
+  /// **'لديك سكري: راجع طبيبك قبل الصيام لتقييم الخطر وضبط الأدوية ومواعيدها. أوقف الصيام فورًا إذا كان سكر الدم أقل من 70 أو أعلى من 300 mg/dL، وأعد القياس بعد ساعة إلى ساعتين.'**
+  String get ramadanDiabetesWarning;
+
+  /// No description provided for @ramadanGeneralNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصيام قرار صحي شخصي. إن كانت لديك حالة في القلب أو ارتفاع في ضغط الدم فاستشر طبيبك قبل الصيام، واشرب الماء بين الإفطار والسحور.'**
+  String get ramadanGeneralNote;
+
+  /// No description provided for @ramadanSource.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصدر: IDF–DAR, Diabetes and Ramadan: Practical Guidelines 2021، ودليل IDF–DAR للصيام الآمن.'**
+  String get ramadanSource;
+
+  /// No description provided for @ramadanSaveFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر حفظ وضع رمضان. تحقّق من الاتصال وحاول مجددًا.'**
+  String get ramadanSaveFailed;
+
+  /// No description provided for @ramadanOn.
+  ///
+  /// In ar, this message translates to:
+  /// **'وضع رمضان مفعّل: السحور والإفطار'**
+  String get ramadanOn;
+
+  /// No description provided for @mealSlotSuhoor.
+  ///
+  /// In ar, this message translates to:
+  /// **'السحور'**
+  String get mealSlotSuhoor;
+
+  /// No description provided for @mealSlotIftar.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإفطار'**
+  String get mealSlotIftar;
+
+  /// No description provided for @lessonTodayTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهمة اليوم'**
+  String get lessonTodayTitle;
+
+  /// No description provided for @lessonTodayOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'درس دقيقة واحدة'**
+  String get lessonTodayOpen;
+
+  /// No description provided for @lessonTaskDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنجزت مهمة اليوم'**
+  String get lessonTaskDone;
+
+  /// No description provided for @lessonTaskReadingMorning.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل قراءة ضغط قبل الساعة 12 ظهرًا'**
+  String get lessonTaskReadingMorning;
+
+  /// No description provided for @lessonTaskSodium.
+  ///
+  /// In ar, this message translates to:
+  /// **'اجعل ملح اليوم أقل من {mg} غ'**
+  String lessonTaskSodium(Object mg);
+
+  /// No description provided for @lessonTaskAllMeals.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل كل وجبات خطة اليوم'**
+  String get lessonTaskAllMeals;
+
+  /// No description provided for @lessonTaskWater.
+  ///
+  /// In ar, this message translates to:
+  /// **'اشرب هدف الماء اليوم'**
+  String get lessonTaskWater;
+
+  /// No description provided for @lessonTaskPostMeal.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل قراءة سكر بعد الوجبة بساعتين'**
+  String get lessonTaskPostMeal;
+
+  /// No description provided for @lessonTaskOther.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكمل مهمة الدرس'**
+  String get lessonTaskOther;
+
+  /// No description provided for @lessonTaskPending.
+  ///
+  /// In ar, this message translates to:
+  /// **'يتحقق التطبيق من سجلاتك ويضع علامة النجاح وحده.'**
+  String get lessonTaskPending;
+
+  /// No description provided for @lessonTakeaway.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخلاصة'**
+  String get lessonTakeaway;
+
+  /// No description provided for @lessonQuiz.
+  ///
+  /// In ar, this message translates to:
+  /// **'سؤال سريع'**
+  String get lessonQuiz;
+
+  /// No description provided for @lessonQuizRight.
+  ///
+  /// In ar, this message translates to:
+  /// **'إجابة صحيحة'**
+  String get lessonQuizRight;
+
+  /// No description provided for @lessonQuizWrong.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليست هذه؛ سيعود الدرس بعد 3 أيام للمراجعة.'**
+  String get lessonQuizWrong;
+
+  /// No description provided for @lessonTask.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهمتك اليوم'**
+  String get lessonTask;
+
+  /// No description provided for @lessonSource.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصدر: {name}'**
+  String lessonSource(Object name);
+
+  /// No description provided for @lessonDraft.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسودة يراجعها الفريق'**
+  String get lessonDraft;
+
+  /// No description provided for @lessonNext.
+  ///
+  /// In ar, this message translates to:
+  /// **'التالي'**
+  String get lessonNext;
+
+  /// No description provided for @lessonFinish.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم'**
+  String get lessonFinish;
+
+  /// No description provided for @lessonAllDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنهيت كل الدروس المتاحة لك. دروس جديدة قريبًا.'**
+  String get lessonAllDone;
+
+  /// No description provided for @lessonReview.
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة'**
+  String get lessonReview;
+
+  /// No description provided for @lessonSaveFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر حفظ تقدّمك، حاول لاحقًا.'**
+  String get lessonSaveFailed;
+
+  /// No description provided for @cookTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ماذا أطبخ بما عندي؟'**
+  String get cookTitle;
+
+  /// No description provided for @cookSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر مكوناتك ونقترح وجبات تناسبك'**
+  String get cookSubtitle;
+
+  /// No description provided for @cookIntro.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر المكونات الموجودة عندك، وسنرتب لك وجبات الكتالوج الأنسب: الأكثر استخدامًا لمكوناتك أولًا، ثم الأقرب لما تبقى من سعراتك اليوم. لا تظهر وجبة لا تناسب حساسيتك أو حالتك.'**
+  String get cookIntro;
+
+  /// No description provided for @cookSearchHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث عن مكوّن'**
+  String get cookSearchHint;
+
+  /// No description provided for @cookCommon.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكونات شائعة'**
+  String get cookCommon;
+
+  /// No description provided for @cookSelected.
+  ///
+  /// In ar, this message translates to:
+  /// **'عندك'**
+  String get cookSelected;
+
+  /// No description provided for @cookFind.
+  ///
+  /// In ar, this message translates to:
+  /// **'اعرض الوجبات'**
+  String get cookFind;
+
+  /// No description provided for @cookHave.
+  ///
+  /// In ar, this message translates to:
+  /// **'لديك {have} من {total}'**
+  String cookHave(Object have, Object total);
+
+  /// No description provided for @cookMissing.
+  ///
+  /// In ar, this message translates to:
+  /// **'ينقصك: {items}'**
+  String cookMissing(Object items);
+
+  /// No description provided for @cookNothingMissing.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل المكونات عندك'**
+  String get cookNothingMissing;
+
+  /// No description provided for @cookRemaining.
+  ///
+  /// In ar, this message translates to:
+  /// **'تبقّى لك اليوم {kcal} سعرة'**
+  String cookRemaining(Object kcal);
+
+  /// No description provided for @cookEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد وجبة مناسبة بهذه المكونات. أضف مكونًا آخر.'**
+  String get cookEmpty;
+
+  /// No description provided for @cookAddToPlan.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف للخطة'**
+  String get cookAddToPlan;
+
+  /// No description provided for @cookAdded.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُضيفت إلى خطة اليوم بدل {slot}'**
+  String cookAdded(Object slot);
+
+  /// No description provided for @cookNoSlot.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد في خطة اليوم وجبة مناسبة لاستبدالها.'**
+  String get cookNoSlot;
+
+  /// No description provided for @cookRejected.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يمكن إضافتها لخطة اليوم دون تجاوز حدودك.'**
+  String get cookRejected;
+
+  /// No description provided for @cookFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر الاتصال، حاول لاحقًا.'**
+  String get cookFailed;
+
+  /// No description provided for @assistantTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المرشد الغذائي'**
+  String get assistantTitle;
+
+  /// No description provided for @assistantOnline.
+  ///
+  /// In ar, this message translates to:
+  /// **'جاهز لأسئلتك'**
+  String get assistantOnline;
+
+  /// No description provided for @assistantNewChat.
+  ///
+  /// In ar, this message translates to:
+  /// **'محادثة جديدة'**
+  String get assistantNewChat;
+
+  /// No description provided for @assistantIntro.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسألني عن أكلك وخطتك وقراءاتك. الأرقام تأتي من بيانات التطبيق، وليس من التخمين.'**
+  String get assistantIntro;
+
+  /// No description provided for @assistantThanks.
+  ///
+  /// In ar, this message translates to:
+  /// **'شكرًا على رأيك'**
+  String get assistantThanks;
+
+  /// No description provided for @assistantHelpful.
+  ///
+  /// In ar, this message translates to:
+  /// **'إجابة مفيدة'**
+  String get assistantHelpful;
+
+  /// No description provided for @assistantNotHelpful.
+  ///
+  /// In ar, this message translates to:
+  /// **'إجابة غير مفيدة'**
+  String get assistantNotHelpful;
+
+  /// No description provided for @assistantTryInstead.
+  ///
+  /// In ar, this message translates to:
+  /// **'أستطيع المساعدة في هذه بدلًا من ذلك'**
+  String get assistantTryInstead;
+
+  /// No description provided for @assistantMealsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'وجبات تناسبك'**
+  String get assistantMealsTitle;
+
+  /// No description provided for @assistantNoMeals.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم أجد وجبة مناسبة الآن.'**
+  String get assistantNoMeals;
+
+  /// No description provided for @assistantNoOptions.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد بدائل مناسبة الآن.'**
+  String get assistantNoOptions;
+
+  /// No description provided for @assistantSwapPick.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر البديل'**
+  String get assistantSwapPick;
+
+  /// No description provided for @assistantSwapFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر الاستبدال، حاول لاحقًا.'**
+  String get assistantSwapFailed;
+
+  /// No description provided for @assistantSwapRejected.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يمكن هذا الاستبدال دون تجاوز حدودك اليوم.'**
+  String get assistantSwapRejected;
+
+  /// No description provided for @assistantHistoryEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد محادثات محفوظة بعد.'**
+  String get assistantHistoryEmpty;
+
+  /// No description provided for @assistantHistoryNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحادثات محفوظة على هاتفك فقط.'**
+  String get assistantHistoryNote;
+
+  /// No description provided for @swipeDelete.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف'**
+  String get swipeDelete;
+
+  /// No description provided for @waterDeleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُذف الكوب'**
+  String get waterDeleted;
+
+  /// No description provided for @undoAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'تراجع'**
+  String get undoAction;
+
+  /// No description provided for @saltGrams.
+  ///
+  /// In ar, this message translates to:
+  /// **'{grams} غ'**
+  String saltGrams(String grams);
+
+  /// No description provided for @saltWithSodium.
+  ///
+  /// In ar, this message translates to:
+  /// **'{grams} غ ملح · {mg} ملغ صوديوم'**
+  String saltWithSodium(String grams, String mg);
+
+  /// No description provided for @reportSalt.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملح (غ)'**
+  String get reportSalt;
 }
 
 class _AppLocalizationsDelegate

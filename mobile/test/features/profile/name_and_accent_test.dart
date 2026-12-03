@@ -99,7 +99,7 @@ void main() {
     expect(accentForGoal('LOSE'), AccentPalette.emerald);
     expect(accentForGoal('MAINTAIN'), AccentPalette.teal);
     expect(accentForGoal('GAIN'), AccentPalette.plum);
-    expect(AccentPalette.emerald.light.$1, const Color(0xFF08875D));
+    expect(AccentPalette.emerald.light.$1, const Color(0xFF077F57));
     for (final palette in <AccentPalette>[
       AccentPalette.emerald,
       AccentPalette.teal,

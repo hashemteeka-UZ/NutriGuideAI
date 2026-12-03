@@ -214,6 +214,15 @@ class PlanScreen extends ConsumerWidget {
                       _EmptyDay(onBuild: () => openGeneration(context, ref))
                     else
                       _DayBody(day: day, windows: windows),
+                    const SizedBox(height: 16),
+                    _LinkCard(
+                      key: const Key('plan-cook'),
+                      emoji: 'cooking',
+                      tint: colors.brand,
+                      title: l10n.cookTitle,
+                      subtitle: l10n.cookSubtitle,
+                      onTap: () => context.push('/cook'),
+                    ),
                   ]),
                 ),
               ),
@@ -285,7 +294,7 @@ class _DaySelector extends ConsumerWidget {
         for (final date in dates)
           Expanded(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 2),
+              padding: const EdgeInsets.symmetric(horizontal: 1),
               child: _DayButton(
                 key: Key('plan-day-${isoDate(date)}'),
                 label: formatShortDay(context, date),
@@ -520,7 +529,7 @@ class _DayBody extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
                         Text(
-                          '${slotLabel(l10n, item.slot)} · ${_start(context, windows, item.slot)}',
+                          '${slotLabel(l10n, item.slot, ramadan: day.isRamadan)} · ${_start(context, windows, item.slot)}',
                           style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w600,

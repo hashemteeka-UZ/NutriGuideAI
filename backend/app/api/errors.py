@@ -13,8 +13,16 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 from starlette.types import ASGIApp, Receive, Scope, Send
 
+from app.ai.gateway import AiBlocked, AiBusy, AiDisabled, AiQuotaExceeded, AiUnavailable
 from app.api.observability import API_LOGGER_NAME, request_id_var
 from app.api.schemas.common import ProblemDetail, ValidationIssue
+from app.services.adaptive import NoAdaptiveSuggestionError
+from app.services.ai_access import (
+    AiAgeRestrictedError,
+    AiConsentRequiredError,
+    DailyQuotaExceededError,
+    ProjectQuotaExceededError,
+)
 from app.services.auth import (
     EmailTakenError,
     InvalidCredentialsError,
@@ -31,9 +39,14 @@ from app.services.consumption import (
     PlanItemAlreadyLoggedError,
     PlanItemNotFoundError,
 )
+from app.services.dish_logging import IngredientNotFoundError
+from app.services.health_readings import ReadingNotFoundError
+from app.services.lessons import LessonNotFoundError
+from app.services.off_client import ProductLookupBusyError, ProductLookupUnavailableError
 from app.services.plan_requests import PlanDateOutOfRangeError
 from app.services.plan_swap import SwapRejectedError
 from app.services.planner import MissingTargetError, NoFeasiblePlanError, PlannerTimeoutError
+from app.services.products import ProductNotFoundError
 from app.services.profile import UnknownCodeError
 from app.services.screening import ProfileNotFoundError
 from app.services.targets import MissingWeightError, TargetValidationError, UserNotEligibleError
@@ -48,12 +61,14 @@ PROBLEM_MEDIA_TYPE: Final = "application/problem+json"
 SERVICE_ERRORS: Mapping[type[Exception], tuple[int, str]] = {
     ProfileNotFoundError: (404, "PROFILE_NOT_FOUND"),
     MealNotFoundError: (404, "MEAL_NOT_FOUND"),
+    LessonNotFoundError: (404, "LESSON_NOT_FOUND"),
     FoodNotFoundError: (404, "FOOD_NOT_FOUND"),
     LogNotFoundError: (404, "LOG_NOT_FOUND"),
     PlanItemNotFoundError: (404, "PLAN_ITEM_NOT_FOUND"),
     UserNotEligibleError: (409, "NOT_ELIGIBLE"),
     MissingTargetError: (409, "NO_TARGET"),
     MissingWeightError: (409, "NO_WEIGHT"),
+    NoAdaptiveSuggestionError: (409, "NO_ADAPTIVE_SUGGESTION"),
     ConditionConflictError: (409, "CONDITION_CONFLICT"),
     PlanItemAlreadyLoggedError: (409, "PLAN_ITEM_ALREADY_LOGGED"),
     ClientUuidConflictError: (409, "CLIENT_UUID_CONFLICT"),
@@ -72,6 +87,20 @@ SERVICE_ERRORS: Mapping[type[Exception], tuple[int, str]] = {
     InvalidCredentialsError: (401, "INVALID_CREDENTIALS"),
     TokenInvalidError: (401, "TOKEN_INVALID"),
     TokenReusedError: (401, "TOKEN_REUSED"),
+    ReadingNotFoundError: (404, "READING_NOT_FOUND"),
+    IngredientNotFoundError: (404, "INGREDIENT_NOT_FOUND"),
+    ProductNotFoundError: (404, "PRODUCT_NOT_FOUND"),
+    ProductLookupBusyError: (503, "PRODUCT_LOOKUP_BUSY"),
+    ProductLookupUnavailableError: (503, "PRODUCT_LOOKUP_UNAVAILABLE"),
+    AiDisabled: (503, "AI_DISABLED"),
+    AiConsentRequiredError: (403, "AI_CONSENT_REQUIRED"),
+    AiAgeRestrictedError: (403, "AI_AGE_RESTRICTED"),
+    DailyQuotaExceededError: (429, "AI_QUOTA_EXCEEDED"),
+    AiQuotaExceeded: (503, "AI_BUSY"),
+    AiBusy: (503, "AI_BUSY"),
+    ProjectQuotaExceededError: (503, "AI_BUSY"),
+    AiUnavailable: (503, "AI_UNAVAILABLE"),
+    AiBlocked: (422, "AI_BLOCKED"),
 }
 
 _HTTP_CODES: Final[dict[int, str]] = {
@@ -134,17 +163,27 @@ def error_codes(*codes: str) -> str:
 # Every code named by an operation description, sorted. Framework codes that are not
 # service exceptions: PLANNER_BUSY, RATE_LIMITED, UNAUTHORIZED.
 PLANNED_ERROR_CODES: Final[tuple[str, ...]] = (
+    "AI_AGE_RESTRICTED",
+    "AI_BLOCKED",
+    "AI_BUSY",
+    "AI_CONSENT_REQUIRED",
+    "AI_DISABLED",
+    "AI_QUOTA_EXCEEDED",
+    "AI_UNAVAILABLE",
     "CLIENT_UUID_CONFLICT",
     "CLOCK_SKEW",
     "CONDITION_CONFLICT",
     "EMAIL_TAKEN",
     "FOOD_NOT_FOUND",
     "INCOMPLETE_NUTRITION",
+    "INGREDIENT_NOT_FOUND",
     "INVALID_CREDENTIALS",
     "INVALID_TIMEZONE",
+    "LESSON_NOT_FOUND",
     "LOG_NOT_FOUND",
     "MEAL_NOT_FOUND",
     "NOT_ELIGIBLE",
+    "NO_ADAPTIVE_SUGGESTION",
     "NO_FEASIBLE_PLAN",
     "NO_TARGET",
     "NO_WEIGHT",
@@ -152,8 +191,12 @@ PLANNED_ERROR_CODES: Final[tuple[str, ...]] = (
     "PLANNER_TIMEOUT",
     "PLAN_ITEM_ALREADY_LOGGED",
     "PLAN_ITEM_NOT_FOUND",
+    "PRODUCT_LOOKUP_BUSY",
+    "PRODUCT_LOOKUP_UNAVAILABLE",
+    "PRODUCT_NOT_FOUND",
     "PROFILE_NOT_FOUND",
     "RATE_LIMITED",
+    "READING_NOT_FOUND",
     "SWAP_REJECTED",
     "TARGET_VALIDATION",
     "TOKEN_INVALID",

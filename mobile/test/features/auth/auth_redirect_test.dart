@@ -12,12 +12,18 @@ void main() {
     '/onboarding',
     '/home',
     '/today',
+    '/today/water',
     '/plan',
     '/water',
     '/progress',
     '/me',
     '/generate',
     '/plan/shopping',
+    '/health',
+    '/health/chart',
+    '/scan',
+    '/scan/history',
+    '/scan/label/6111000000014',
     '/plan/item/4',
     '/meals',
     '/meals/favourites',
@@ -81,14 +87,20 @@ String? _signedIn(String location, bool hasProfile) {
   }
   const exact = <String>{
     '/today',
+    '/today/water',
     '/plan',
     '/water',
     '/progress',
     '/me',
     '/generate',
     '/plan/shopping',
+    '/health',
+    '/health/chart',
+    '/scan',
+    '/scan/history',
   };
   if (exact.contains(location) ||
+      location.startsWith('/scan/label/') ||
       location.startsWith('/plan/item/') ||
       location == '/meals' ||
       location.startsWith('/meals/')) {

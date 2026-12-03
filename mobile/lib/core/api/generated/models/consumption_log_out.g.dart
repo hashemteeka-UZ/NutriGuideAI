@@ -18,6 +18,9 @@ ConsumptionLogOut _$ConsumptionLogOutFromJson(
   status: ConsumptionLogOutStatus.fromJson(json['status'] as String),
   foodId: (json['food_id'] as num?)?.toInt(),
   gramsConsumed: json['grams_consumed'] as num?,
+  items: (json['items'] as List<dynamic>?)
+      ?.map((e) => DishItemOut.fromJson(e as Map<String, dynamic>))
+      .toList(),
   mealId: (json['meal_id'] as num?)?.toInt(),
   planItemId: (json['plan_item_id'] as num?)?.toInt(),
   servingsConsumed: json['servings_consumed'] as num?,
@@ -29,6 +32,7 @@ Map<String, dynamic> _$ConsumptionLogOutToJson(ConsumptionLogOut instance) =>
       'consumed_at': instance.consumedAt.toIso8601String(),
       'food_id': instance.foodId,
       'grams_consumed': instance.gramsConsumed,
+      'items': instance.items?.map((e) => e.toJson()).toList(),
       'kind': instance.kind.toJson(),
       'log_date': instance.logDate.toIso8601String(),
       'log_id': instance.logId,

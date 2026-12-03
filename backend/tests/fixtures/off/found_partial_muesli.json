@@ -1,0 +1,146 @@
+{
+ "code": "6194003804810",
+ "errors": [],
+ "product": {
+  "allergens_tags": [],
+  "brands": "Blendy",
+  "image_front_url": "https://images.openfoodfacts.org/images/products/619/400/380/4810/front_en.3.400.jpg",
+  "nutriscore_grade": "unknown",
+  "nutrition": {
+   "aggregated_set": {
+    "nutrients": {
+     "carbohydrates": {
+      "source": "packaging",
+      "source_index": 0,
+      "source_per": "100g",
+      "unit": "g",
+      "value": 18
+     },
+     "energy": {
+      "modifier": "~",
+      "source": "packaging",
+      "source_index": 0,
+      "source_per": "100g",
+      "unit": "kJ",
+      "value": 527.5
+     },
+     "energy-kcal": {
+      "source": "packaging",
+      "source_index": 0,
+      "source_per": "100g",
+      "unit": "kcal",
+      "value": 120,
+      "value_computed": 125.5
+     },
+     "energy-kj": {
+      "modifier": "~",
+      "source": "packaging",
+      "source_index": 0,
+      "source_per": "100g",
+      "unit": "kJ",
+      "value": 527.5
+     },
+     "fat": {
+      "source": "packaging",
+      "source_index": 0,
+      "source_per": "100g",
+      "unit": "g",
+      "value": 4.5
+     },
+     "fiber": {
+      "source": "packaging",
+      "source_index": 0,
+      "source_per": "100g",
+      "unit": "g",
+      "value": 0.5
+     },
+     "proteins": {
+      "source": "packaging",
+      "source_index": 0,
+      "source_per": "100g",
+      "unit": "g",
+      "value": 3
+     },
+     "saturated-fat": {
+      "source": "packaging",
+      "source_index": 0,
+      "source_per": "100g",
+      "unit": "g",
+      "value": 1
+     },
+     "sugars": {
+      "source": "packaging",
+      "source_index": 0,
+      "source_per": "100g",
+      "unit": "g",
+      "value": 9
+     }
+    },
+    "per": "100g",
+    "preparation": "as_sold"
+   },
+   "input_sets": [
+    {
+     "last_updated_t": 1773313326,
+     "nutrients": {
+      "carbohydrates": {
+       "unit": "g",
+       "value": 18,
+       "value_string": "18"
+      },
+      "energy-kcal": {
+       "unit": "kcal",
+       "value": 120,
+       "value_computed": 125.5,
+       "value_string": "120"
+      },
+      "energy-kj": {
+       "unit": "kJ",
+       "value_computed": 527.5
+      },
+      "fat": {
+       "unit": "g",
+       "value": 4.5,
+       "value_string": "4.5"
+      },
+      "fiber": {
+       "unit": "g",
+       "value": 0.5,
+       "value_string": "0.5"
+      },
+      "proteins": {
+       "unit": "g",
+       "value": 3,
+       "value_string": "3"
+      },
+      "saturated-fat": {
+       "unit": "g",
+       "value": 1,
+       "value_string": "1"
+      },
+      "sugars": {
+       "unit": "g",
+       "value": 9,
+       "value_string": "9"
+      }
+     },
+     "per": "100g",
+     "per_quantity": 100,
+     "per_unit": "g",
+     "preparation": "as_sold",
+     "source": "packaging"
+    }
+   ]
+  },
+  "product_name": "Muesli",
+  "product_name_ar": "موسلي",
+  "serving_quantity": 120
+ },
+ "result": {
+  "id": "product_found",
+  "lc_name": "Product found",
+  "name": "Product found"
+ },
+ "status": "success",
+ "warnings": []
+}

@@ -12092,6 +12092,1960 @@ class ShoppingChecksCompanion extends UpdateCompanion<ShoppingCheck> {
   }
 }
 
+class $HealthReadingsTable extends HealthReadings
+    with TableInfo<$HealthReadingsTable, HealthReading> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $HealthReadingsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _clientUuidMeta = const VerificationMeta(
+    'clientUuid',
+  );
+  @override
+  late final GeneratedColumn<String> clientUuid = GeneratedColumn<String>(
+    'client_uuid',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _systolicMeta = const VerificationMeta(
+    'systolic',
+  );
+  @override
+  late final GeneratedColumn<int> systolic = GeneratedColumn<int>(
+    'systolic',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _diastolicMeta = const VerificationMeta(
+    'diastolic',
+  );
+  @override
+  late final GeneratedColumn<int> diastolic = GeneratedColumn<int>(
+    'diastolic',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _pulseMeta = const VerificationMeta('pulse');
+  @override
+  late final GeneratedColumn<int> pulse = GeneratedColumn<int>(
+    'pulse',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _glucoseMgdlMeta = const VerificationMeta(
+    'glucoseMgdl',
+  );
+  @override
+  late final GeneratedColumn<int> glucoseMgdl = GeneratedColumn<int>(
+    'glucose_mgdl',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _glucoseContextMeta = const VerificationMeta(
+    'glucoseContext',
+  );
+  @override
+  late final GeneratedColumn<String> glucoseContext = GeneratedColumn<String>(
+    'glucose_context',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _measuredAtMeta = const VerificationMeta(
+    'measuredAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> measuredAt = GeneratedColumn<DateTime>(
+    'measured_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _categoryMeta = const VerificationMeta(
+    'category',
+  );
+  @override
+  late final GeneratedColumn<String> category = GeneratedColumn<String>(
+    'category',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _urgentMeta = const VerificationMeta('urgent');
+  @override
+  late final GeneratedColumn<bool> urgent = GeneratedColumn<bool>(
+    'urgent',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("urgent" IN (0, 1))',
+    ),
+  );
+  static const VerificationMeta _stateMeta = const VerificationMeta('state');
+  @override
+  late final GeneratedColumn<String> state = GeneratedColumn<String>(
+    'state',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sourceMeta = const VerificationMeta('source');
+  @override
+  late final GeneratedColumn<String> source = GeneratedColumn<String>(
+    'source',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('MANUAL'),
+  );
+  static const VerificationMeta _externalIdMeta = const VerificationMeta(
+    'externalId',
+  );
+  @override
+  late final GeneratedColumn<String> externalId = GeneratedColumn<String>(
+    'external_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _deviceNameMeta = const VerificationMeta(
+    'deviceName',
+  );
+  @override
+  late final GeneratedColumn<String> deviceName = GeneratedColumn<String>(
+    'device_name',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    clientUuid,
+    kind,
+    systolic,
+    diastolic,
+    pulse,
+    glucoseMgdl,
+    glucoseContext,
+    note,
+    measuredAt,
+    updatedAt,
+    category,
+    urgent,
+    state,
+    source,
+    externalId,
+    deviceName,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'health_readings';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<HealthReading> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('client_uuid')) {
+      context.handle(
+        _clientUuidMeta,
+        clientUuid.isAcceptableOrUnknown(data['client_uuid']!, _clientUuidMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_clientUuidMeta);
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('systolic')) {
+      context.handle(
+        _systolicMeta,
+        systolic.isAcceptableOrUnknown(data['systolic']!, _systolicMeta),
+      );
+    }
+    if (data.containsKey('diastolic')) {
+      context.handle(
+        _diastolicMeta,
+        diastolic.isAcceptableOrUnknown(data['diastolic']!, _diastolicMeta),
+      );
+    }
+    if (data.containsKey('pulse')) {
+      context.handle(
+        _pulseMeta,
+        pulse.isAcceptableOrUnknown(data['pulse']!, _pulseMeta),
+      );
+    }
+    if (data.containsKey('glucose_mgdl')) {
+      context.handle(
+        _glucoseMgdlMeta,
+        glucoseMgdl.isAcceptableOrUnknown(
+          data['glucose_mgdl']!,
+          _glucoseMgdlMeta,
+        ),
+      );
+    }
+    if (data.containsKey('glucose_context')) {
+      context.handle(
+        _glucoseContextMeta,
+        glucoseContext.isAcceptableOrUnknown(
+          data['glucose_context']!,
+          _glucoseContextMeta,
+        ),
+      );
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+        _noteMeta,
+        note.isAcceptableOrUnknown(data['note']!, _noteMeta),
+      );
+    }
+    if (data.containsKey('measured_at')) {
+      context.handle(
+        _measuredAtMeta,
+        measuredAt.isAcceptableOrUnknown(data['measured_at']!, _measuredAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_measuredAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('category')) {
+      context.handle(
+        _categoryMeta,
+        category.isAcceptableOrUnknown(data['category']!, _categoryMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_categoryMeta);
+    }
+    if (data.containsKey('urgent')) {
+      context.handle(
+        _urgentMeta,
+        urgent.isAcceptableOrUnknown(data['urgent']!, _urgentMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_urgentMeta);
+    }
+    if (data.containsKey('state')) {
+      context.handle(
+        _stateMeta,
+        state.isAcceptableOrUnknown(data['state']!, _stateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_stateMeta);
+    }
+    if (data.containsKey('source')) {
+      context.handle(
+        _sourceMeta,
+        source.isAcceptableOrUnknown(data['source']!, _sourceMeta),
+      );
+    }
+    if (data.containsKey('external_id')) {
+      context.handle(
+        _externalIdMeta,
+        externalId.isAcceptableOrUnknown(data['external_id']!, _externalIdMeta),
+      );
+    }
+    if (data.containsKey('device_name')) {
+      context.handle(
+        _deviceNameMeta,
+        deviceName.isAcceptableOrUnknown(data['device_name']!, _deviceNameMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {clientUuid};
+  @override
+  HealthReading map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return HealthReading(
+      clientUuid: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}client_uuid'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      systolic: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}systolic'],
+      ),
+      diastolic: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}diastolic'],
+      ),
+      pulse: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}pulse'],
+      ),
+      glucoseMgdl: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}glucose_mgdl'],
+      ),
+      glucoseContext: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}glucose_context'],
+      ),
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      ),
+      measuredAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}measured_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      category: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}category'],
+      )!,
+      urgent: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}urgent'],
+      )!,
+      state: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}state'],
+      )!,
+      source: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source'],
+      )!,
+      externalId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}external_id'],
+      ),
+      deviceName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}device_name'],
+      ),
+    );
+  }
+
+  @override
+  $HealthReadingsTable createAlias(String alias) {
+    return $HealthReadingsTable(attachedDatabase, alias);
+  }
+}
+
+class HealthReading extends DataClass implements Insertable<HealthReading> {
+  final String clientUuid;
+
+  /// BLOOD_PRESSURE or GLUCOSE.
+  final String kind;
+  final int? systolic;
+  final int? diastolic;
+  final int? pulse;
+  final int? glucoseMgdl;
+  final String? glucoseContext;
+  final String? note;
+  final DateTime measuredAt;
+  final DateTime updatedAt;
+  final String category;
+  final bool urgent;
+
+  /// PENDING, CONFIRMED, REJECTED or DELETING.
+  final String state;
+
+  /// MANUAL or HEALTH_CONNECT. Default keeps rows written before version 10.
+  final String source;
+  final String? externalId;
+  final String? deviceName;
+  const HealthReading({
+    required this.clientUuid,
+    required this.kind,
+    this.systolic,
+    this.diastolic,
+    this.pulse,
+    this.glucoseMgdl,
+    this.glucoseContext,
+    this.note,
+    required this.measuredAt,
+    required this.updatedAt,
+    required this.category,
+    required this.urgent,
+    required this.state,
+    required this.source,
+    this.externalId,
+    this.deviceName,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['client_uuid'] = Variable<String>(clientUuid);
+    map['kind'] = Variable<String>(kind);
+    if (!nullToAbsent || systolic != null) {
+      map['systolic'] = Variable<int>(systolic);
+    }
+    if (!nullToAbsent || diastolic != null) {
+      map['diastolic'] = Variable<int>(diastolic);
+    }
+    if (!nullToAbsent || pulse != null) {
+      map['pulse'] = Variable<int>(pulse);
+    }
+    if (!nullToAbsent || glucoseMgdl != null) {
+      map['glucose_mgdl'] = Variable<int>(glucoseMgdl);
+    }
+    if (!nullToAbsent || glucoseContext != null) {
+      map['glucose_context'] = Variable<String>(glucoseContext);
+    }
+    if (!nullToAbsent || note != null) {
+      map['note'] = Variable<String>(note);
+    }
+    map['measured_at'] = Variable<DateTime>(measuredAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    map['category'] = Variable<String>(category);
+    map['urgent'] = Variable<bool>(urgent);
+    map['state'] = Variable<String>(state);
+    map['source'] = Variable<String>(source);
+    if (!nullToAbsent || externalId != null) {
+      map['external_id'] = Variable<String>(externalId);
+    }
+    if (!nullToAbsent || deviceName != null) {
+      map['device_name'] = Variable<String>(deviceName);
+    }
+    return map;
+  }
+
+  HealthReadingsCompanion toCompanion(bool nullToAbsent) {
+    return HealthReadingsCompanion(
+      clientUuid: Value(clientUuid),
+      kind: Value(kind),
+      systolic: systolic == null && nullToAbsent
+          ? const Value.absent()
+          : Value(systolic),
+      diastolic: diastolic == null && nullToAbsent
+          ? const Value.absent()
+          : Value(diastolic),
+      pulse: pulse == null && nullToAbsent
+          ? const Value.absent()
+          : Value(pulse),
+      glucoseMgdl: glucoseMgdl == null && nullToAbsent
+          ? const Value.absent()
+          : Value(glucoseMgdl),
+      glucoseContext: glucoseContext == null && nullToAbsent
+          ? const Value.absent()
+          : Value(glucoseContext),
+      note: note == null && nullToAbsent ? const Value.absent() : Value(note),
+      measuredAt: Value(measuredAt),
+      updatedAt: Value(updatedAt),
+      category: Value(category),
+      urgent: Value(urgent),
+      state: Value(state),
+      source: Value(source),
+      externalId: externalId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(externalId),
+      deviceName: deviceName == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deviceName),
+    );
+  }
+
+  factory HealthReading.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return HealthReading(
+      clientUuid: serializer.fromJson<String>(json['clientUuid']),
+      kind: serializer.fromJson<String>(json['kind']),
+      systolic: serializer.fromJson<int?>(json['systolic']),
+      diastolic: serializer.fromJson<int?>(json['diastolic']),
+      pulse: serializer.fromJson<int?>(json['pulse']),
+      glucoseMgdl: serializer.fromJson<int?>(json['glucoseMgdl']),
+      glucoseContext: serializer.fromJson<String?>(json['glucoseContext']),
+      note: serializer.fromJson<String?>(json['note']),
+      measuredAt: serializer.fromJson<DateTime>(json['measuredAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      category: serializer.fromJson<String>(json['category']),
+      urgent: serializer.fromJson<bool>(json['urgent']),
+      state: serializer.fromJson<String>(json['state']),
+      source: serializer.fromJson<String>(json['source']),
+      externalId: serializer.fromJson<String?>(json['externalId']),
+      deviceName: serializer.fromJson<String?>(json['deviceName']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'clientUuid': serializer.toJson<String>(clientUuid),
+      'kind': serializer.toJson<String>(kind),
+      'systolic': serializer.toJson<int?>(systolic),
+      'diastolic': serializer.toJson<int?>(diastolic),
+      'pulse': serializer.toJson<int?>(pulse),
+      'glucoseMgdl': serializer.toJson<int?>(glucoseMgdl),
+      'glucoseContext': serializer.toJson<String?>(glucoseContext),
+      'note': serializer.toJson<String?>(note),
+      'measuredAt': serializer.toJson<DateTime>(measuredAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'category': serializer.toJson<String>(category),
+      'urgent': serializer.toJson<bool>(urgent),
+      'state': serializer.toJson<String>(state),
+      'source': serializer.toJson<String>(source),
+      'externalId': serializer.toJson<String?>(externalId),
+      'deviceName': serializer.toJson<String?>(deviceName),
+    };
+  }
+
+  HealthReading copyWith({
+    String? clientUuid,
+    String? kind,
+    Value<int?> systolic = const Value.absent(),
+    Value<int?> diastolic = const Value.absent(),
+    Value<int?> pulse = const Value.absent(),
+    Value<int?> glucoseMgdl = const Value.absent(),
+    Value<String?> glucoseContext = const Value.absent(),
+    Value<String?> note = const Value.absent(),
+    DateTime? measuredAt,
+    DateTime? updatedAt,
+    String? category,
+    bool? urgent,
+    String? state,
+    String? source,
+    Value<String?> externalId = const Value.absent(),
+    Value<String?> deviceName = const Value.absent(),
+  }) => HealthReading(
+    clientUuid: clientUuid ?? this.clientUuid,
+    kind: kind ?? this.kind,
+    systolic: systolic.present ? systolic.value : this.systolic,
+    diastolic: diastolic.present ? diastolic.value : this.diastolic,
+    pulse: pulse.present ? pulse.value : this.pulse,
+    glucoseMgdl: glucoseMgdl.present ? glucoseMgdl.value : this.glucoseMgdl,
+    glucoseContext: glucoseContext.present
+        ? glucoseContext.value
+        : this.glucoseContext,
+    note: note.present ? note.value : this.note,
+    measuredAt: measuredAt ?? this.measuredAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    category: category ?? this.category,
+    urgent: urgent ?? this.urgent,
+    state: state ?? this.state,
+    source: source ?? this.source,
+    externalId: externalId.present ? externalId.value : this.externalId,
+    deviceName: deviceName.present ? deviceName.value : this.deviceName,
+  );
+  HealthReading copyWithCompanion(HealthReadingsCompanion data) {
+    return HealthReading(
+      clientUuid: data.clientUuid.present
+          ? data.clientUuid.value
+          : this.clientUuid,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      systolic: data.systolic.present ? data.systolic.value : this.systolic,
+      diastolic: data.diastolic.present ? data.diastolic.value : this.diastolic,
+      pulse: data.pulse.present ? data.pulse.value : this.pulse,
+      glucoseMgdl: data.glucoseMgdl.present
+          ? data.glucoseMgdl.value
+          : this.glucoseMgdl,
+      glucoseContext: data.glucoseContext.present
+          ? data.glucoseContext.value
+          : this.glucoseContext,
+      note: data.note.present ? data.note.value : this.note,
+      measuredAt: data.measuredAt.present
+          ? data.measuredAt.value
+          : this.measuredAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      category: data.category.present ? data.category.value : this.category,
+      urgent: data.urgent.present ? data.urgent.value : this.urgent,
+      state: data.state.present ? data.state.value : this.state,
+      source: data.source.present ? data.source.value : this.source,
+      externalId: data.externalId.present
+          ? data.externalId.value
+          : this.externalId,
+      deviceName: data.deviceName.present
+          ? data.deviceName.value
+          : this.deviceName,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('HealthReading(')
+          ..write('clientUuid: $clientUuid, ')
+          ..write('kind: $kind, ')
+          ..write('systolic: $systolic, ')
+          ..write('diastolic: $diastolic, ')
+          ..write('pulse: $pulse, ')
+          ..write('glucoseMgdl: $glucoseMgdl, ')
+          ..write('glucoseContext: $glucoseContext, ')
+          ..write('note: $note, ')
+          ..write('measuredAt: $measuredAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('category: $category, ')
+          ..write('urgent: $urgent, ')
+          ..write('state: $state, ')
+          ..write('source: $source, ')
+          ..write('externalId: $externalId, ')
+          ..write('deviceName: $deviceName')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    clientUuid,
+    kind,
+    systolic,
+    diastolic,
+    pulse,
+    glucoseMgdl,
+    glucoseContext,
+    note,
+    measuredAt,
+    updatedAt,
+    category,
+    urgent,
+    state,
+    source,
+    externalId,
+    deviceName,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is HealthReading &&
+          other.clientUuid == this.clientUuid &&
+          other.kind == this.kind &&
+          other.systolic == this.systolic &&
+          other.diastolic == this.diastolic &&
+          other.pulse == this.pulse &&
+          other.glucoseMgdl == this.glucoseMgdl &&
+          other.glucoseContext == this.glucoseContext &&
+          other.note == this.note &&
+          other.measuredAt == this.measuredAt &&
+          other.updatedAt == this.updatedAt &&
+          other.category == this.category &&
+          other.urgent == this.urgent &&
+          other.state == this.state &&
+          other.source == this.source &&
+          other.externalId == this.externalId &&
+          other.deviceName == this.deviceName);
+}
+
+class HealthReadingsCompanion extends UpdateCompanion<HealthReading> {
+  final Value<String> clientUuid;
+  final Value<String> kind;
+  final Value<int?> systolic;
+  final Value<int?> diastolic;
+  final Value<int?> pulse;
+  final Value<int?> glucoseMgdl;
+  final Value<String?> glucoseContext;
+  final Value<String?> note;
+  final Value<DateTime> measuredAt;
+  final Value<DateTime> updatedAt;
+  final Value<String> category;
+  final Value<bool> urgent;
+  final Value<String> state;
+  final Value<String> source;
+  final Value<String?> externalId;
+  final Value<String?> deviceName;
+  final Value<int> rowid;
+  const HealthReadingsCompanion({
+    this.clientUuid = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.systolic = const Value.absent(),
+    this.diastolic = const Value.absent(),
+    this.pulse = const Value.absent(),
+    this.glucoseMgdl = const Value.absent(),
+    this.glucoseContext = const Value.absent(),
+    this.note = const Value.absent(),
+    this.measuredAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.category = const Value.absent(),
+    this.urgent = const Value.absent(),
+    this.state = const Value.absent(),
+    this.source = const Value.absent(),
+    this.externalId = const Value.absent(),
+    this.deviceName = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  HealthReadingsCompanion.insert({
+    required String clientUuid,
+    required String kind,
+    this.systolic = const Value.absent(),
+    this.diastolic = const Value.absent(),
+    this.pulse = const Value.absent(),
+    this.glucoseMgdl = const Value.absent(),
+    this.glucoseContext = const Value.absent(),
+    this.note = const Value.absent(),
+    required DateTime measuredAt,
+    required DateTime updatedAt,
+    required String category,
+    required bool urgent,
+    required String state,
+    this.source = const Value.absent(),
+    this.externalId = const Value.absent(),
+    this.deviceName = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : clientUuid = Value(clientUuid),
+       kind = Value(kind),
+       measuredAt = Value(measuredAt),
+       updatedAt = Value(updatedAt),
+       category = Value(category),
+       urgent = Value(urgent),
+       state = Value(state);
+  static Insertable<HealthReading> custom({
+    Expression<String>? clientUuid,
+    Expression<String>? kind,
+    Expression<int>? systolic,
+    Expression<int>? diastolic,
+    Expression<int>? pulse,
+    Expression<int>? glucoseMgdl,
+    Expression<String>? glucoseContext,
+    Expression<String>? note,
+    Expression<DateTime>? measuredAt,
+    Expression<DateTime>? updatedAt,
+    Expression<String>? category,
+    Expression<bool>? urgent,
+    Expression<String>? state,
+    Expression<String>? source,
+    Expression<String>? externalId,
+    Expression<String>? deviceName,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (clientUuid != null) 'client_uuid': clientUuid,
+      if (kind != null) 'kind': kind,
+      if (systolic != null) 'systolic': systolic,
+      if (diastolic != null) 'diastolic': diastolic,
+      if (pulse != null) 'pulse': pulse,
+      if (glucoseMgdl != null) 'glucose_mgdl': glucoseMgdl,
+      if (glucoseContext != null) 'glucose_context': glucoseContext,
+      if (note != null) 'note': note,
+      if (measuredAt != null) 'measured_at': measuredAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (category != null) 'category': category,
+      if (urgent != null) 'urgent': urgent,
+      if (state != null) 'state': state,
+      if (source != null) 'source': source,
+      if (externalId != null) 'external_id': externalId,
+      if (deviceName != null) 'device_name': deviceName,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  HealthReadingsCompanion copyWith({
+    Value<String>? clientUuid,
+    Value<String>? kind,
+    Value<int?>? systolic,
+    Value<int?>? diastolic,
+    Value<int?>? pulse,
+    Value<int?>? glucoseMgdl,
+    Value<String?>? glucoseContext,
+    Value<String?>? note,
+    Value<DateTime>? measuredAt,
+    Value<DateTime>? updatedAt,
+    Value<String>? category,
+    Value<bool>? urgent,
+    Value<String>? state,
+    Value<String>? source,
+    Value<String?>? externalId,
+    Value<String?>? deviceName,
+    Value<int>? rowid,
+  }) {
+    return HealthReadingsCompanion(
+      clientUuid: clientUuid ?? this.clientUuid,
+      kind: kind ?? this.kind,
+      systolic: systolic ?? this.systolic,
+      diastolic: diastolic ?? this.diastolic,
+      pulse: pulse ?? this.pulse,
+      glucoseMgdl: glucoseMgdl ?? this.glucoseMgdl,
+      glucoseContext: glucoseContext ?? this.glucoseContext,
+      note: note ?? this.note,
+      measuredAt: measuredAt ?? this.measuredAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      category: category ?? this.category,
+      urgent: urgent ?? this.urgent,
+      state: state ?? this.state,
+      source: source ?? this.source,
+      externalId: externalId ?? this.externalId,
+      deviceName: deviceName ?? this.deviceName,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (clientUuid.present) {
+      map['client_uuid'] = Variable<String>(clientUuid.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (systolic.present) {
+      map['systolic'] = Variable<int>(systolic.value);
+    }
+    if (diastolic.present) {
+      map['diastolic'] = Variable<int>(diastolic.value);
+    }
+    if (pulse.present) {
+      map['pulse'] = Variable<int>(pulse.value);
+    }
+    if (glucoseMgdl.present) {
+      map['glucose_mgdl'] = Variable<int>(glucoseMgdl.value);
+    }
+    if (glucoseContext.present) {
+      map['glucose_context'] = Variable<String>(glucoseContext.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (measuredAt.present) {
+      map['measured_at'] = Variable<DateTime>(measuredAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (category.present) {
+      map['category'] = Variable<String>(category.value);
+    }
+    if (urgent.present) {
+      map['urgent'] = Variable<bool>(urgent.value);
+    }
+    if (state.present) {
+      map['state'] = Variable<String>(state.value);
+    }
+    if (source.present) {
+      map['source'] = Variable<String>(source.value);
+    }
+    if (externalId.present) {
+      map['external_id'] = Variable<String>(externalId.value);
+    }
+    if (deviceName.present) {
+      map['device_name'] = Variable<String>(deviceName.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('HealthReadingsCompanion(')
+          ..write('clientUuid: $clientUuid, ')
+          ..write('kind: $kind, ')
+          ..write('systolic: $systolic, ')
+          ..write('diastolic: $diastolic, ')
+          ..write('pulse: $pulse, ')
+          ..write('glucoseMgdl: $glucoseMgdl, ')
+          ..write('glucoseContext: $glucoseContext, ')
+          ..write('note: $note, ')
+          ..write('measuredAt: $measuredAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('category: $category, ')
+          ..write('urgent: $urgent, ')
+          ..write('state: $state, ')
+          ..write('source: $source, ')
+          ..write('externalId: $externalId, ')
+          ..write('deviceName: $deviceName, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ScannedProductsTable extends ScannedProducts
+    with TableInfo<$ScannedProductsTable, ScannedProduct> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ScannedProductsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _barcodeMeta = const VerificationMeta(
+    'barcode',
+  );
+  @override
+  late final GeneratedColumn<String> barcode = GeneratedColumn<String>(
+    'barcode',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _brandMeta = const VerificationMeta('brand');
+  @override
+  late final GeneratedColumn<String> brand = GeneratedColumn<String>(
+    'brand',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _gradeMeta = const VerificationMeta('grade');
+  @override
+  late final GeneratedColumn<String> grade = GeneratedColumn<String>(
+    'grade',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _scannedAtMeta = const VerificationMeta(
+    'scannedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> scannedAt = GeneratedColumn<DateTime>(
+    'scanned_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    barcode,
+    name,
+    brand,
+    grade,
+    scannedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'scanned_products';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ScannedProduct> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('barcode')) {
+      context.handle(
+        _barcodeMeta,
+        barcode.isAcceptableOrUnknown(data['barcode']!, _barcodeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_barcodeMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    }
+    if (data.containsKey('brand')) {
+      context.handle(
+        _brandMeta,
+        brand.isAcceptableOrUnknown(data['brand']!, _brandMeta),
+      );
+    }
+    if (data.containsKey('grade')) {
+      context.handle(
+        _gradeMeta,
+        grade.isAcceptableOrUnknown(data['grade']!, _gradeMeta),
+      );
+    }
+    if (data.containsKey('scanned_at')) {
+      context.handle(
+        _scannedAtMeta,
+        scannedAt.isAcceptableOrUnknown(data['scanned_at']!, _scannedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_scannedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {barcode};
+  @override
+  ScannedProduct map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ScannedProduct(
+      barcode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}barcode'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      ),
+      brand: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}brand'],
+      ),
+      grade: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}grade'],
+      ),
+      scannedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}scanned_at'],
+      )!,
+    );
+  }
+
+  @override
+  $ScannedProductsTable createAlias(String alias) {
+    return $ScannedProductsTable(attachedDatabase, alias);
+  }
+}
+
+class ScannedProduct extends DataClass implements Insertable<ScannedProduct> {
+  final String barcode;
+  final String? name;
+  final String? brand;
+
+  /// A to D, or null when the grade is unknown.
+  final String? grade;
+  final DateTime scannedAt;
+  const ScannedProduct({
+    required this.barcode,
+    this.name,
+    this.brand,
+    this.grade,
+    required this.scannedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['barcode'] = Variable<String>(barcode);
+    if (!nullToAbsent || name != null) {
+      map['name'] = Variable<String>(name);
+    }
+    if (!nullToAbsent || brand != null) {
+      map['brand'] = Variable<String>(brand);
+    }
+    if (!nullToAbsent || grade != null) {
+      map['grade'] = Variable<String>(grade);
+    }
+    map['scanned_at'] = Variable<DateTime>(scannedAt);
+    return map;
+  }
+
+  ScannedProductsCompanion toCompanion(bool nullToAbsent) {
+    return ScannedProductsCompanion(
+      barcode: Value(barcode),
+      name: name == null && nullToAbsent ? const Value.absent() : Value(name),
+      brand: brand == null && nullToAbsent
+          ? const Value.absent()
+          : Value(brand),
+      grade: grade == null && nullToAbsent
+          ? const Value.absent()
+          : Value(grade),
+      scannedAt: Value(scannedAt),
+    );
+  }
+
+  factory ScannedProduct.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ScannedProduct(
+      barcode: serializer.fromJson<String>(json['barcode']),
+      name: serializer.fromJson<String?>(json['name']),
+      brand: serializer.fromJson<String?>(json['brand']),
+      grade: serializer.fromJson<String?>(json['grade']),
+      scannedAt: serializer.fromJson<DateTime>(json['scannedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'barcode': serializer.toJson<String>(barcode),
+      'name': serializer.toJson<String?>(name),
+      'brand': serializer.toJson<String?>(brand),
+      'grade': serializer.toJson<String?>(grade),
+      'scannedAt': serializer.toJson<DateTime>(scannedAt),
+    };
+  }
+
+  ScannedProduct copyWith({
+    String? barcode,
+    Value<String?> name = const Value.absent(),
+    Value<String?> brand = const Value.absent(),
+    Value<String?> grade = const Value.absent(),
+    DateTime? scannedAt,
+  }) => ScannedProduct(
+    barcode: barcode ?? this.barcode,
+    name: name.present ? name.value : this.name,
+    brand: brand.present ? brand.value : this.brand,
+    grade: grade.present ? grade.value : this.grade,
+    scannedAt: scannedAt ?? this.scannedAt,
+  );
+  ScannedProduct copyWithCompanion(ScannedProductsCompanion data) {
+    return ScannedProduct(
+      barcode: data.barcode.present ? data.barcode.value : this.barcode,
+      name: data.name.present ? data.name.value : this.name,
+      brand: data.brand.present ? data.brand.value : this.brand,
+      grade: data.grade.present ? data.grade.value : this.grade,
+      scannedAt: data.scannedAt.present ? data.scannedAt.value : this.scannedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ScannedProduct(')
+          ..write('barcode: $barcode, ')
+          ..write('name: $name, ')
+          ..write('brand: $brand, ')
+          ..write('grade: $grade, ')
+          ..write('scannedAt: $scannedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(barcode, name, brand, grade, scannedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ScannedProduct &&
+          other.barcode == this.barcode &&
+          other.name == this.name &&
+          other.brand == this.brand &&
+          other.grade == this.grade &&
+          other.scannedAt == this.scannedAt);
+}
+
+class ScannedProductsCompanion extends UpdateCompanion<ScannedProduct> {
+  final Value<String> barcode;
+  final Value<String?> name;
+  final Value<String?> brand;
+  final Value<String?> grade;
+  final Value<DateTime> scannedAt;
+  final Value<int> rowid;
+  const ScannedProductsCompanion({
+    this.barcode = const Value.absent(),
+    this.name = const Value.absent(),
+    this.brand = const Value.absent(),
+    this.grade = const Value.absent(),
+    this.scannedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ScannedProductsCompanion.insert({
+    required String barcode,
+    this.name = const Value.absent(),
+    this.brand = const Value.absent(),
+    this.grade = const Value.absent(),
+    required DateTime scannedAt,
+    this.rowid = const Value.absent(),
+  }) : barcode = Value(barcode),
+       scannedAt = Value(scannedAt);
+  static Insertable<ScannedProduct> custom({
+    Expression<String>? barcode,
+    Expression<String>? name,
+    Expression<String>? brand,
+    Expression<String>? grade,
+    Expression<DateTime>? scannedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (barcode != null) 'barcode': barcode,
+      if (name != null) 'name': name,
+      if (brand != null) 'brand': brand,
+      if (grade != null) 'grade': grade,
+      if (scannedAt != null) 'scanned_at': scannedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ScannedProductsCompanion copyWith({
+    Value<String>? barcode,
+    Value<String?>? name,
+    Value<String?>? brand,
+    Value<String?>? grade,
+    Value<DateTime>? scannedAt,
+    Value<int>? rowid,
+  }) {
+    return ScannedProductsCompanion(
+      barcode: barcode ?? this.barcode,
+      name: name ?? this.name,
+      brand: brand ?? this.brand,
+      grade: grade ?? this.grade,
+      scannedAt: scannedAt ?? this.scannedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (barcode.present) {
+      map['barcode'] = Variable<String>(barcode.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (brand.present) {
+      map['brand'] = Variable<String>(brand.value);
+    }
+    if (grade.present) {
+      map['grade'] = Variable<String>(grade.value);
+    }
+    if (scannedAt.present) {
+      map['scanned_at'] = Variable<DateTime>(scannedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ScannedProductsCompanion(')
+          ..write('barcode: $barcode, ')
+          ..write('name: $name, ')
+          ..write('brand: $brand, ')
+          ..write('grade: $grade, ')
+          ..write('scannedAt: $scannedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $AssistantConversationsTable extends AssistantConversations
+    with TableInfo<$AssistantConversationsTable, AssistantConversation> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AssistantConversationsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, title, updatedAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'assistant_conversations';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AssistantConversation> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  AssistantConversation map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AssistantConversation(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $AssistantConversationsTable createAlias(String alias) {
+    return $AssistantConversationsTable(attachedDatabase, alias);
+  }
+}
+
+class AssistantConversation extends DataClass
+    implements Insertable<AssistantConversation> {
+  final int id;
+
+  /// The first question of the conversation.
+  final String title;
+  final DateTime updatedAt;
+  const AssistantConversation({
+    required this.id,
+    required this.title,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['title'] = Variable<String>(title);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  AssistantConversationsCompanion toCompanion(bool nullToAbsent) {
+    return AssistantConversationsCompanion(
+      id: Value(id),
+      title: Value(title),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory AssistantConversation.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AssistantConversation(
+      id: serializer.fromJson<int>(json['id']),
+      title: serializer.fromJson<String>(json['title']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'title': serializer.toJson<String>(title),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  AssistantConversation copyWith({
+    int? id,
+    String? title,
+    DateTime? updatedAt,
+  }) => AssistantConversation(
+    id: id ?? this.id,
+    title: title ?? this.title,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  AssistantConversation copyWithCompanion(
+    AssistantConversationsCompanion data,
+  ) {
+    return AssistantConversation(
+      id: data.id.present ? data.id.value : this.id,
+      title: data.title.present ? data.title.value : this.title,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AssistantConversation(')
+          ..write('id: $id, ')
+          ..write('title: $title, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, title, updatedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AssistantConversation &&
+          other.id == this.id &&
+          other.title == this.title &&
+          other.updatedAt == this.updatedAt);
+}
+
+class AssistantConversationsCompanion
+    extends UpdateCompanion<AssistantConversation> {
+  final Value<int> id;
+  final Value<String> title;
+  final Value<DateTime> updatedAt;
+  const AssistantConversationsCompanion({
+    this.id = const Value.absent(),
+    this.title = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+  });
+  AssistantConversationsCompanion.insert({
+    this.id = const Value.absent(),
+    required String title,
+    required DateTime updatedAt,
+  }) : title = Value(title),
+       updatedAt = Value(updatedAt);
+  static Insertable<AssistantConversation> custom({
+    Expression<int>? id,
+    Expression<String>? title,
+    Expression<DateTime>? updatedAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (title != null) 'title': title,
+      if (updatedAt != null) 'updated_at': updatedAt,
+    });
+  }
+
+  AssistantConversationsCompanion copyWith({
+    Value<int>? id,
+    Value<String>? title,
+    Value<DateTime>? updatedAt,
+  }) {
+    return AssistantConversationsCompanion(
+      id: id ?? this.id,
+      title: title ?? this.title,
+      updatedAt: updatedAt ?? this.updatedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AssistantConversationsCompanion(')
+          ..write('id: $id, ')
+          ..write('title: $title, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $AssistantMessagesTable extends AssistantMessages
+    with TableInfo<$AssistantMessagesTable, AssistantMessage> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AssistantMessagesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _conversationIdMeta = const VerificationMeta(
+    'conversationId',
+  );
+  @override
+  late final GeneratedColumn<int> conversationId = GeneratedColumn<int>(
+    'conversation_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES assistant_conversations (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _roleMeta = const VerificationMeta('role');
+  @override
+  late final GeneratedColumn<String> role = GeneratedColumn<String>(
+    'role',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _bodyMeta = const VerificationMeta('body');
+  @override
+  late final GeneratedColumn<String> body = GeneratedColumn<String>(
+    'body',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _cardJsonMeta = const VerificationMeta(
+    'cardJson',
+  );
+  @override
+  late final GeneratedColumn<String> cardJson = GeneratedColumn<String>(
+    'card_json',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    conversationId,
+    role,
+    body,
+    cardJson,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'assistant_messages';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AssistantMessage> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('conversation_id')) {
+      context.handle(
+        _conversationIdMeta,
+        conversationId.isAcceptableOrUnknown(
+          data['conversation_id']!,
+          _conversationIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_conversationIdMeta);
+    }
+    if (data.containsKey('role')) {
+      context.handle(
+        _roleMeta,
+        role.isAcceptableOrUnknown(data['role']!, _roleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_roleMeta);
+    }
+    if (data.containsKey('body')) {
+      context.handle(
+        _bodyMeta,
+        body.isAcceptableOrUnknown(data['body']!, _bodyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_bodyMeta);
+    }
+    if (data.containsKey('card_json')) {
+      context.handle(
+        _cardJsonMeta,
+        cardJson.isAcceptableOrUnknown(data['card_json']!, _cardJsonMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  AssistantMessage map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AssistantMessage(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      conversationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}conversation_id'],
+      )!,
+      role: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}role'],
+      )!,
+      body: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}body'],
+      )!,
+      cardJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}card_json'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $AssistantMessagesTable createAlias(String alias) {
+    return $AssistantMessagesTable(attachedDatabase, alias);
+  }
+}
+
+class AssistantMessage extends DataClass
+    implements Insertable<AssistantMessage> {
+  final int id;
+  final int conversationId;
+
+  /// `user` or `assistant`.
+  final String role;
+  final String body;
+
+  /// Cards and sources of an assistant reply as JSON, null for a question.
+  final String? cardJson;
+  final DateTime createdAt;
+  const AssistantMessage({
+    required this.id,
+    required this.conversationId,
+    required this.role,
+    required this.body,
+    this.cardJson,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['conversation_id'] = Variable<int>(conversationId);
+    map['role'] = Variable<String>(role);
+    map['body'] = Variable<String>(body);
+    if (!nullToAbsent || cardJson != null) {
+      map['card_json'] = Variable<String>(cardJson);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  AssistantMessagesCompanion toCompanion(bool nullToAbsent) {
+    return AssistantMessagesCompanion(
+      id: Value(id),
+      conversationId: Value(conversationId),
+      role: Value(role),
+      body: Value(body),
+      cardJson: cardJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(cardJson),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory AssistantMessage.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AssistantMessage(
+      id: serializer.fromJson<int>(json['id']),
+      conversationId: serializer.fromJson<int>(json['conversationId']),
+      role: serializer.fromJson<String>(json['role']),
+      body: serializer.fromJson<String>(json['body']),
+      cardJson: serializer.fromJson<String?>(json['cardJson']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'conversationId': serializer.toJson<int>(conversationId),
+      'role': serializer.toJson<String>(role),
+      'body': serializer.toJson<String>(body),
+      'cardJson': serializer.toJson<String?>(cardJson),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  AssistantMessage copyWith({
+    int? id,
+    int? conversationId,
+    String? role,
+    String? body,
+    Value<String?> cardJson = const Value.absent(),
+    DateTime? createdAt,
+  }) => AssistantMessage(
+    id: id ?? this.id,
+    conversationId: conversationId ?? this.conversationId,
+    role: role ?? this.role,
+    body: body ?? this.body,
+    cardJson: cardJson.present ? cardJson.value : this.cardJson,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  AssistantMessage copyWithCompanion(AssistantMessagesCompanion data) {
+    return AssistantMessage(
+      id: data.id.present ? data.id.value : this.id,
+      conversationId: data.conversationId.present
+          ? data.conversationId.value
+          : this.conversationId,
+      role: data.role.present ? data.role.value : this.role,
+      body: data.body.present ? data.body.value : this.body,
+      cardJson: data.cardJson.present ? data.cardJson.value : this.cardJson,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AssistantMessage(')
+          ..write('id: $id, ')
+          ..write('conversationId: $conversationId, ')
+          ..write('role: $role, ')
+          ..write('body: $body, ')
+          ..write('cardJson: $cardJson, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, conversationId, role, body, cardJson, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AssistantMessage &&
+          other.id == this.id &&
+          other.conversationId == this.conversationId &&
+          other.role == this.role &&
+          other.body == this.body &&
+          other.cardJson == this.cardJson &&
+          other.createdAt == this.createdAt);
+}
+
+class AssistantMessagesCompanion extends UpdateCompanion<AssistantMessage> {
+  final Value<int> id;
+  final Value<int> conversationId;
+  final Value<String> role;
+  final Value<String> body;
+  final Value<String?> cardJson;
+  final Value<DateTime> createdAt;
+  const AssistantMessagesCompanion({
+    this.id = const Value.absent(),
+    this.conversationId = const Value.absent(),
+    this.role = const Value.absent(),
+    this.body = const Value.absent(),
+    this.cardJson = const Value.absent(),
+    this.createdAt = const Value.absent(),
+  });
+  AssistantMessagesCompanion.insert({
+    this.id = const Value.absent(),
+    required int conversationId,
+    required String role,
+    required String body,
+    this.cardJson = const Value.absent(),
+    required DateTime createdAt,
+  }) : conversationId = Value(conversationId),
+       role = Value(role),
+       body = Value(body),
+       createdAt = Value(createdAt);
+  static Insertable<AssistantMessage> custom({
+    Expression<int>? id,
+    Expression<int>? conversationId,
+    Expression<String>? role,
+    Expression<String>? body,
+    Expression<String>? cardJson,
+    Expression<DateTime>? createdAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (conversationId != null) 'conversation_id': conversationId,
+      if (role != null) 'role': role,
+      if (body != null) 'body': body,
+      if (cardJson != null) 'card_json': cardJson,
+      if (createdAt != null) 'created_at': createdAt,
+    });
+  }
+
+  AssistantMessagesCompanion copyWith({
+    Value<int>? id,
+    Value<int>? conversationId,
+    Value<String>? role,
+    Value<String>? body,
+    Value<String?>? cardJson,
+    Value<DateTime>? createdAt,
+  }) {
+    return AssistantMessagesCompanion(
+      id: id ?? this.id,
+      conversationId: conversationId ?? this.conversationId,
+      role: role ?? this.role,
+      body: body ?? this.body,
+      cardJson: cardJson ?? this.cardJson,
+      createdAt: createdAt ?? this.createdAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (conversationId.present) {
+      map['conversation_id'] = Variable<int>(conversationId.value);
+    }
+    if (role.present) {
+      map['role'] = Variable<String>(role.value);
+    }
+    if (body.present) {
+      map['body'] = Variable<String>(body.value);
+    }
+    if (cardJson.present) {
+      map['card_json'] = Variable<String>(cardJson.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AssistantMessagesCompanion(')
+          ..write('id: $id, ')
+          ..write('conversationId: $conversationId, ')
+          ..write('role: $role, ')
+          ..write('body: $body, ')
+          ..write('cardJson: $cardJson, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -12125,6 +14079,14 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $ProgressMetaTable progressMeta = $ProgressMetaTable(this);
   late final $EarnedBadgesTable earnedBadges = $EarnedBadgesTable(this);
   late final $ShoppingChecksTable shoppingChecks = $ShoppingChecksTable(this);
+  late final $HealthReadingsTable healthReadings = $HealthReadingsTable(this);
+  late final $ScannedProductsTable scannedProducts = $ScannedProductsTable(
+    this,
+  );
+  late final $AssistantConversationsTable assistantConversations =
+      $AssistantConversationsTable(this);
+  late final $AssistantMessagesTable assistantMessages =
+      $AssistantMessagesTable(this);
   late final Index mealsLangSearchKey = Index(
     'meals_lang_search_key',
     'CREATE INDEX meals_lang_search_key ON meals (lang, search_key)',
@@ -12159,6 +14121,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     progressMeta,
     earnedBadges,
     shoppingChecks,
+    healthReadings,
+    scannedProducts,
+    assistantConversations,
+    assistantMessages,
     mealsLangSearchKey,
   ];
   @override
@@ -12183,6 +14149,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('shopping_items', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'assistant_conversations',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('assistant_messages', kind: UpdateKind.delete)],
     ),
   ]);
 }
@@ -19190,6 +21163,1289 @@ typedef $$ShoppingChecksTableProcessedTableManager =
       ShoppingCheck,
       PrefetchHooks Function()
     >;
+typedef $$HealthReadingsTableCreateCompanionBuilder =
+    HealthReadingsCompanion Function({
+      required String clientUuid,
+      required String kind,
+      Value<int?> systolic,
+      Value<int?> diastolic,
+      Value<int?> pulse,
+      Value<int?> glucoseMgdl,
+      Value<String?> glucoseContext,
+      Value<String?> note,
+      required DateTime measuredAt,
+      required DateTime updatedAt,
+      required String category,
+      required bool urgent,
+      required String state,
+      Value<String> source,
+      Value<String?> externalId,
+      Value<String?> deviceName,
+      Value<int> rowid,
+    });
+typedef $$HealthReadingsTableUpdateCompanionBuilder =
+    HealthReadingsCompanion Function({
+      Value<String> clientUuid,
+      Value<String> kind,
+      Value<int?> systolic,
+      Value<int?> diastolic,
+      Value<int?> pulse,
+      Value<int?> glucoseMgdl,
+      Value<String?> glucoseContext,
+      Value<String?> note,
+      Value<DateTime> measuredAt,
+      Value<DateTime> updatedAt,
+      Value<String> category,
+      Value<bool> urgent,
+      Value<String> state,
+      Value<String> source,
+      Value<String?> externalId,
+      Value<String?> deviceName,
+      Value<int> rowid,
+    });
+
+class $$HealthReadingsTableFilterComposer
+    extends Composer<_$AppDatabase, $HealthReadingsTable> {
+  $$HealthReadingsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get clientUuid => $composableBuilder(
+    column: $table.clientUuid,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get systolic => $composableBuilder(
+    column: $table.systolic,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get diastolic => $composableBuilder(
+    column: $table.diastolic,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get pulse => $composableBuilder(
+    column: $table.pulse,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get glucoseMgdl => $composableBuilder(
+    column: $table.glucoseMgdl,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get glucoseContext => $composableBuilder(
+    column: $table.glucoseContext,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get measuredAt => $composableBuilder(
+    column: $table.measuredAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get category => $composableBuilder(
+    column: $table.category,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get urgent => $composableBuilder(
+    column: $table.urgent,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get source => $composableBuilder(
+    column: $table.source,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get externalId => $composableBuilder(
+    column: $table.externalId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get deviceName => $composableBuilder(
+    column: $table.deviceName,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$HealthReadingsTableOrderingComposer
+    extends Composer<_$AppDatabase, $HealthReadingsTable> {
+  $$HealthReadingsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get clientUuid => $composableBuilder(
+    column: $table.clientUuid,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get systolic => $composableBuilder(
+    column: $table.systolic,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get diastolic => $composableBuilder(
+    column: $table.diastolic,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get pulse => $composableBuilder(
+    column: $table.pulse,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get glucoseMgdl => $composableBuilder(
+    column: $table.glucoseMgdl,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get glucoseContext => $composableBuilder(
+    column: $table.glucoseContext,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get measuredAt => $composableBuilder(
+    column: $table.measuredAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get category => $composableBuilder(
+    column: $table.category,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get urgent => $composableBuilder(
+    column: $table.urgent,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get source => $composableBuilder(
+    column: $table.source,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get externalId => $composableBuilder(
+    column: $table.externalId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get deviceName => $composableBuilder(
+    column: $table.deviceName,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$HealthReadingsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $HealthReadingsTable> {
+  $$HealthReadingsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get clientUuid => $composableBuilder(
+    column: $table.clientUuid,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<int> get systolic =>
+      $composableBuilder(column: $table.systolic, builder: (column) => column);
+
+  GeneratedColumn<int> get diastolic =>
+      $composableBuilder(column: $table.diastolic, builder: (column) => column);
+
+  GeneratedColumn<int> get pulse =>
+      $composableBuilder(column: $table.pulse, builder: (column) => column);
+
+  GeneratedColumn<int> get glucoseMgdl => $composableBuilder(
+    column: $table.glucoseMgdl,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get glucoseContext => $composableBuilder(
+    column: $table.glucoseContext,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get measuredAt => $composableBuilder(
+    column: $table.measuredAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get category =>
+      $composableBuilder(column: $table.category, builder: (column) => column);
+
+  GeneratedColumn<bool> get urgent =>
+      $composableBuilder(column: $table.urgent, builder: (column) => column);
+
+  GeneratedColumn<String> get state =>
+      $composableBuilder(column: $table.state, builder: (column) => column);
+
+  GeneratedColumn<String> get source =>
+      $composableBuilder(column: $table.source, builder: (column) => column);
+
+  GeneratedColumn<String> get externalId => $composableBuilder(
+    column: $table.externalId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get deviceName => $composableBuilder(
+    column: $table.deviceName,
+    builder: (column) => column,
+  );
+}
+
+class $$HealthReadingsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $HealthReadingsTable,
+          HealthReading,
+          $$HealthReadingsTableFilterComposer,
+          $$HealthReadingsTableOrderingComposer,
+          $$HealthReadingsTableAnnotationComposer,
+          $$HealthReadingsTableCreateCompanionBuilder,
+          $$HealthReadingsTableUpdateCompanionBuilder,
+          (
+            HealthReading,
+            BaseReferences<_$AppDatabase, $HealthReadingsTable, HealthReading>,
+          ),
+          HealthReading,
+          PrefetchHooks Function()
+        > {
+  $$HealthReadingsTableTableManager(
+    _$AppDatabase db,
+    $HealthReadingsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$HealthReadingsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$HealthReadingsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$HealthReadingsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> clientUuid = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<int?> systolic = const Value.absent(),
+                Value<int?> diastolic = const Value.absent(),
+                Value<int?> pulse = const Value.absent(),
+                Value<int?> glucoseMgdl = const Value.absent(),
+                Value<String?> glucoseContext = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+                Value<DateTime> measuredAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<String> category = const Value.absent(),
+                Value<bool> urgent = const Value.absent(),
+                Value<String> state = const Value.absent(),
+                Value<String> source = const Value.absent(),
+                Value<String?> externalId = const Value.absent(),
+                Value<String?> deviceName = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => HealthReadingsCompanion(
+                clientUuid: clientUuid,
+                kind: kind,
+                systolic: systolic,
+                diastolic: diastolic,
+                pulse: pulse,
+                glucoseMgdl: glucoseMgdl,
+                glucoseContext: glucoseContext,
+                note: note,
+                measuredAt: measuredAt,
+                updatedAt: updatedAt,
+                category: category,
+                urgent: urgent,
+                state: state,
+                source: source,
+                externalId: externalId,
+                deviceName: deviceName,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String clientUuid,
+                required String kind,
+                Value<int?> systolic = const Value.absent(),
+                Value<int?> diastolic = const Value.absent(),
+                Value<int?> pulse = const Value.absent(),
+                Value<int?> glucoseMgdl = const Value.absent(),
+                Value<String?> glucoseContext = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+                required DateTime measuredAt,
+                required DateTime updatedAt,
+                required String category,
+                required bool urgent,
+                required String state,
+                Value<String> source = const Value.absent(),
+                Value<String?> externalId = const Value.absent(),
+                Value<String?> deviceName = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => HealthReadingsCompanion.insert(
+                clientUuid: clientUuid,
+                kind: kind,
+                systolic: systolic,
+                diastolic: diastolic,
+                pulse: pulse,
+                glucoseMgdl: glucoseMgdl,
+                glucoseContext: glucoseContext,
+                note: note,
+                measuredAt: measuredAt,
+                updatedAt: updatedAt,
+                category: category,
+                urgent: urgent,
+                state: state,
+                source: source,
+                externalId: externalId,
+                deviceName: deviceName,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$HealthReadingsTable, HealthReading>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $HealthReadingsTable,
+                    HealthReading
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$HealthReadingsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $HealthReadingsTable,
+      HealthReading,
+      $$HealthReadingsTableFilterComposer,
+      $$HealthReadingsTableOrderingComposer,
+      $$HealthReadingsTableAnnotationComposer,
+      $$HealthReadingsTableCreateCompanionBuilder,
+      $$HealthReadingsTableUpdateCompanionBuilder,
+      (
+        HealthReading,
+        BaseReferences<_$AppDatabase, $HealthReadingsTable, HealthReading>,
+      ),
+      HealthReading,
+      PrefetchHooks Function()
+    >;
+typedef $$ScannedProductsTableCreateCompanionBuilder =
+    ScannedProductsCompanion Function({
+      required String barcode,
+      Value<String?> name,
+      Value<String?> brand,
+      Value<String?> grade,
+      required DateTime scannedAt,
+      Value<int> rowid,
+    });
+typedef $$ScannedProductsTableUpdateCompanionBuilder =
+    ScannedProductsCompanion Function({
+      Value<String> barcode,
+      Value<String?> name,
+      Value<String?> brand,
+      Value<String?> grade,
+      Value<DateTime> scannedAt,
+      Value<int> rowid,
+    });
+
+class $$ScannedProductsTableFilterComposer
+    extends Composer<_$AppDatabase, $ScannedProductsTable> {
+  $$ScannedProductsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get barcode => $composableBuilder(
+    column: $table.barcode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get brand => $composableBuilder(
+    column: $table.brand,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get grade => $composableBuilder(
+    column: $table.grade,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get scannedAt => $composableBuilder(
+    column: $table.scannedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$ScannedProductsTableOrderingComposer
+    extends Composer<_$AppDatabase, $ScannedProductsTable> {
+  $$ScannedProductsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get barcode => $composableBuilder(
+    column: $table.barcode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get brand => $composableBuilder(
+    column: $table.brand,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get grade => $composableBuilder(
+    column: $table.grade,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get scannedAt => $composableBuilder(
+    column: $table.scannedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ScannedProductsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ScannedProductsTable> {
+  $$ScannedProductsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get barcode =>
+      $composableBuilder(column: $table.barcode, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get brand =>
+      $composableBuilder(column: $table.brand, builder: (column) => column);
+
+  GeneratedColumn<String> get grade =>
+      $composableBuilder(column: $table.grade, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get scannedAt =>
+      $composableBuilder(column: $table.scannedAt, builder: (column) => column);
+}
+
+class $$ScannedProductsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ScannedProductsTable,
+          ScannedProduct,
+          $$ScannedProductsTableFilterComposer,
+          $$ScannedProductsTableOrderingComposer,
+          $$ScannedProductsTableAnnotationComposer,
+          $$ScannedProductsTableCreateCompanionBuilder,
+          $$ScannedProductsTableUpdateCompanionBuilder,
+          (
+            ScannedProduct,
+            BaseReferences<
+              _$AppDatabase,
+              $ScannedProductsTable,
+              ScannedProduct
+            >,
+          ),
+          ScannedProduct,
+          PrefetchHooks Function()
+        > {
+  $$ScannedProductsTableTableManager(
+    _$AppDatabase db,
+    $ScannedProductsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ScannedProductsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ScannedProductsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ScannedProductsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> barcode = const Value.absent(),
+                Value<String?> name = const Value.absent(),
+                Value<String?> brand = const Value.absent(),
+                Value<String?> grade = const Value.absent(),
+                Value<DateTime> scannedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ScannedProductsCompanion(
+                barcode: barcode,
+                name: name,
+                brand: brand,
+                grade: grade,
+                scannedAt: scannedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String barcode,
+                Value<String?> name = const Value.absent(),
+                Value<String?> brand = const Value.absent(),
+                Value<String?> grade = const Value.absent(),
+                required DateTime scannedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => ScannedProductsCompanion.insert(
+                barcode: barcode,
+                name: name,
+                brand: brand,
+                grade: grade,
+                scannedAt: scannedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ScannedProductsTable, ScannedProduct>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $ScannedProductsTable,
+                    ScannedProduct
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$ScannedProductsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ScannedProductsTable,
+      ScannedProduct,
+      $$ScannedProductsTableFilterComposer,
+      $$ScannedProductsTableOrderingComposer,
+      $$ScannedProductsTableAnnotationComposer,
+      $$ScannedProductsTableCreateCompanionBuilder,
+      $$ScannedProductsTableUpdateCompanionBuilder,
+      (
+        ScannedProduct,
+        BaseReferences<_$AppDatabase, $ScannedProductsTable, ScannedProduct>,
+      ),
+      ScannedProduct,
+      PrefetchHooks Function()
+    >;
+typedef $$AssistantConversationsTableCreateCompanionBuilder =
+    AssistantConversationsCompanion Function({
+      Value<int> id,
+      required String title,
+      required DateTime updatedAt,
+    });
+typedef $$AssistantConversationsTableUpdateCompanionBuilder =
+    AssistantConversationsCompanion Function({
+      Value<int> id,
+      Value<String> title,
+      Value<DateTime> updatedAt,
+    });
+
+final class $$AssistantConversationsTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $AssistantConversationsTable,
+          AssistantConversation
+        > {
+  $$AssistantConversationsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static MultiTypedResultKey<$AssistantMessagesTable, List<AssistantMessage>>
+  _assistantMessagesRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.assistantMessages,
+        aliasName:
+            'assistant_conversations__id__assistant_messages__conversation_id',
+      );
+
+  $$AssistantMessagesTableProcessedTableManager get assistantMessagesRefs {
+    final manager = $$AssistantMessagesTableTableManager(
+      $_db,
+      $_db.assistantMessages,
+    ).filter((f) => f.conversationId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _assistantMessagesRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$AssistantConversationsTableFilterComposer
+    extends Composer<_$AppDatabase, $AssistantConversationsTable> {
+  $$AssistantConversationsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  Expression<bool> assistantMessagesRefs(
+    Expression<bool> Function($$AssistantMessagesTableFilterComposer f) f,
+  ) {
+    final $$AssistantMessagesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.assistantMessages,
+      getReferencedColumn: (t) => t.conversationId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AssistantMessagesTableFilterComposer(
+            $db: $db,
+            $table: $db.assistantMessages,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$AssistantConversationsTableOrderingComposer
+    extends Composer<_$AppDatabase, $AssistantConversationsTable> {
+  $$AssistantConversationsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$AssistantConversationsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $AssistantConversationsTable> {
+  $$AssistantConversationsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  Expression<T> assistantMessagesRefs<T extends Object>(
+    Expression<T> Function($$AssistantMessagesTableAnnotationComposer a) f,
+  ) {
+    final $$AssistantMessagesTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.assistantMessages,
+          getReferencedColumn: (t) => t.conversationId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$AssistantMessagesTableAnnotationComposer(
+                $db: $db,
+                $table: $db.assistantMessages,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+}
+
+class $$AssistantConversationsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $AssistantConversationsTable,
+          AssistantConversation,
+          $$AssistantConversationsTableFilterComposer,
+          $$AssistantConversationsTableOrderingComposer,
+          $$AssistantConversationsTableAnnotationComposer,
+          $$AssistantConversationsTableCreateCompanionBuilder,
+          $$AssistantConversationsTableUpdateCompanionBuilder,
+          (AssistantConversation, $$AssistantConversationsTableReferences),
+          AssistantConversation,
+          PrefetchHooks Function({bool assistantMessagesRefs})
+        > {
+  $$AssistantConversationsTableTableManager(
+    _$AppDatabase db,
+    $AssistantConversationsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AssistantConversationsTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$AssistantConversationsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$AssistantConversationsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+              }) => AssistantConversationsCompanion(
+                id: id,
+                title: title,
+                updatedAt: updatedAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String title,
+                required DateTime updatedAt,
+              }) => AssistantConversationsCompanion.insert(
+                id: id,
+                title: title,
+                updatedAt: updatedAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $AssistantConversationsTable,
+                    AssistantConversation
+                  >(table),
+                  $$AssistantConversationsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({assistantMessagesRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [
+                if (assistantMessagesRefs) db.assistantMessages,
+              ],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (assistantMessagesRefs)
+                    await $_getPrefetchedData<
+                      AssistantConversation,
+                      $AssistantConversationsTable,
+                      AssistantMessage
+                    >(
+                      currentTable: table,
+                      referencedTable: $$AssistantConversationsTableReferences
+                          ._assistantMessagesRefsTable(db),
+                      managerFromTypedResult: (p0) =>
+                          $$AssistantConversationsTableReferences(
+                            db,
+                            table,
+                            p0,
+                          ).assistantMessagesRefs,
+                      referencedItemsForCurrentItem: (item, referencedItems) =>
+                          referencedItems.where(
+                            (e) => e.conversationId == item.id,
+                          ),
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$AssistantConversationsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $AssistantConversationsTable,
+      AssistantConversation,
+      $$AssistantConversationsTableFilterComposer,
+      $$AssistantConversationsTableOrderingComposer,
+      $$AssistantConversationsTableAnnotationComposer,
+      $$AssistantConversationsTableCreateCompanionBuilder,
+      $$AssistantConversationsTableUpdateCompanionBuilder,
+      (AssistantConversation, $$AssistantConversationsTableReferences),
+      AssistantConversation,
+      PrefetchHooks Function({bool assistantMessagesRefs})
+    >;
+typedef $$AssistantMessagesTableCreateCompanionBuilder =
+    AssistantMessagesCompanion Function({
+      Value<int> id,
+      required int conversationId,
+      required String role,
+      required String body,
+      Value<String?> cardJson,
+      required DateTime createdAt,
+    });
+typedef $$AssistantMessagesTableUpdateCompanionBuilder =
+    AssistantMessagesCompanion Function({
+      Value<int> id,
+      Value<int> conversationId,
+      Value<String> role,
+      Value<String> body,
+      Value<String?> cardJson,
+      Value<DateTime> createdAt,
+    });
+
+final class $$AssistantMessagesTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $AssistantMessagesTable,
+          AssistantMessage
+        > {
+  $$AssistantMessagesTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $AssistantConversationsTable _conversationIdTable(_$AppDatabase db) =>
+      db.assistantConversations.createAlias(
+        'assistant_messages__conversation_id__assistant_conversations__id',
+      );
+
+  $$AssistantConversationsTableProcessedTableManager get conversationId {
+    final $_column = $_itemColumn<int>('conversation_id')!;
+
+    final manager = $$AssistantConversationsTableTableManager(
+      $_db,
+      $_db.assistantConversations,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_conversationIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$AssistantMessagesTableFilterComposer
+    extends Composer<_$AppDatabase, $AssistantMessagesTable> {
+  $$AssistantMessagesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get role => $composableBuilder(
+    column: $table.role,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get body => $composableBuilder(
+    column: $table.body,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get cardJson => $composableBuilder(
+    column: $table.cardJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$AssistantConversationsTableFilterComposer get conversationId {
+    final $$AssistantConversationsTableFilterComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.conversationId,
+          referencedTable: $db.assistantConversations,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$AssistantConversationsTableFilterComposer(
+                $db: $db,
+                $table: $db.assistantConversations,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+}
+
+class $$AssistantMessagesTableOrderingComposer
+    extends Composer<_$AppDatabase, $AssistantMessagesTable> {
+  $$AssistantMessagesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get role => $composableBuilder(
+    column: $table.role,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get body => $composableBuilder(
+    column: $table.body,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get cardJson => $composableBuilder(
+    column: $table.cardJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$AssistantConversationsTableOrderingComposer get conversationId {
+    final $$AssistantConversationsTableOrderingComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.conversationId,
+          referencedTable: $db.assistantConversations,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$AssistantConversationsTableOrderingComposer(
+                $db: $db,
+                $table: $db.assistantConversations,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+}
+
+class $$AssistantMessagesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $AssistantMessagesTable> {
+  $$AssistantMessagesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get role =>
+      $composableBuilder(column: $table.role, builder: (column) => column);
+
+  GeneratedColumn<String> get body =>
+      $composableBuilder(column: $table.body, builder: (column) => column);
+
+  GeneratedColumn<String> get cardJson =>
+      $composableBuilder(column: $table.cardJson, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  $$AssistantConversationsTableAnnotationComposer get conversationId {
+    final $$AssistantConversationsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.conversationId,
+          referencedTable: $db.assistantConversations,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$AssistantConversationsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.assistantConversations,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+}
+
+class $$AssistantMessagesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $AssistantMessagesTable,
+          AssistantMessage,
+          $$AssistantMessagesTableFilterComposer,
+          $$AssistantMessagesTableOrderingComposer,
+          $$AssistantMessagesTableAnnotationComposer,
+          $$AssistantMessagesTableCreateCompanionBuilder,
+          $$AssistantMessagesTableUpdateCompanionBuilder,
+          (AssistantMessage, $$AssistantMessagesTableReferences),
+          AssistantMessage,
+          PrefetchHooks Function({bool conversationId})
+        > {
+  $$AssistantMessagesTableTableManager(
+    _$AppDatabase db,
+    $AssistantMessagesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AssistantMessagesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$AssistantMessagesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$AssistantMessagesTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> conversationId = const Value.absent(),
+                Value<String> role = const Value.absent(),
+                Value<String> body = const Value.absent(),
+                Value<String?> cardJson = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+              }) => AssistantMessagesCompanion(
+                id: id,
+                conversationId: conversationId,
+                role: role,
+                body: body,
+                cardJson: cardJson,
+                createdAt: createdAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int conversationId,
+                required String role,
+                required String body,
+                Value<String?> cardJson = const Value.absent(),
+                required DateTime createdAt,
+              }) => AssistantMessagesCompanion.insert(
+                id: id,
+                conversationId: conversationId,
+                role: role,
+                body: body,
+                cardJson: cardJson,
+                createdAt: createdAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$AssistantMessagesTable, AssistantMessage>(table),
+                  $$AssistantMessagesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({conversationId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (conversationId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.conversationId,
+                        referencedTable: $$AssistantMessagesTableReferences
+                            ._conversationIdTable(db),
+                        referencedColumn: $$AssistantMessagesTableReferences
+                            ._conversationIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$AssistantMessagesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $AssistantMessagesTable,
+      AssistantMessage,
+      $$AssistantMessagesTableFilterComposer,
+      $$AssistantMessagesTableOrderingComposer,
+      $$AssistantMessagesTableAnnotationComposer,
+      $$AssistantMessagesTableCreateCompanionBuilder,
+      $$AssistantMessagesTableUpdateCompanionBuilder,
+      (AssistantMessage, $$AssistantMessagesTableReferences),
+      AssistantMessage,
+      PrefetchHooks Function({bool conversationId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -19244,4 +22500,15 @@ class $AppDatabaseManager {
       $$EarnedBadgesTableTableManager(_db, _db.earnedBadges);
   $$ShoppingChecksTableTableManager get shoppingChecks =>
       $$ShoppingChecksTableTableManager(_db, _db.shoppingChecks);
+  $$HealthReadingsTableTableManager get healthReadings =>
+      $$HealthReadingsTableTableManager(_db, _db.healthReadings);
+  $$ScannedProductsTableTableManager get scannedProducts =>
+      $$ScannedProductsTableTableManager(_db, _db.scannedProducts);
+  $$AssistantConversationsTableTableManager get assistantConversations =>
+      $$AssistantConversationsTableTableManager(
+        _db,
+        _db.assistantConversations,
+      );
+  $$AssistantMessagesTableTableManager get assistantMessages =>
+      $$AssistantMessagesTableTableManager(_db, _db.assistantMessages);
 }

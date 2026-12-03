@@ -1,0 +1,272 @@
+# Daily lessons (v2). Every number below is in the named source; all are drafts the team reviews.
+# task.type is one the server can check from the user's own data (app/services/lessons.py).
+
+- id: dm_post_meal_glucose
+  track: DIABETES
+  order: 1
+  title_ar: ماذا تقول قراءة ما بعد الوجبة؟
+  title_en: What the after-meal reading tells you
+  cards:
+    - text_ar: قراءة السكر قبل الوجبة تخبرك أين تبدأ، وقراءة ما بعد الوجبة تخبرك كيف أثّرت الوجبة نفسها.
+      text_en: A reading before a meal shows where you start; a reading after the meal shows what the meal itself did.
+      icon: drop-of-blood
+    - text_ar: الأهداف التي يستخدمها التطبيق من جمعية السكري الأمريكية ADA هي 80–130 mg/dL صائمًا أو قبل الوجبة.
+      text_en: The targets this app uses, from the American Diabetes Association (ADA), are 80–130 mg/dL fasting or before a meal.
+      icon: bullseye
+    - text_ar: وبعد الوجبة أو في أي وقت يكون الهدف أقل من 180 mg/dL.
+      text_en: After a meal or at random, the target is under 180 mg/dL.
+      icon: chart-increasing
+    - text_ar: أقل من 70 mg/dL انخفاض، وأقل من 54 أو أكثر من 250 يحتاج مراجعة عاجلة.
+      text_en: Under 70 mg/dL is low, and under 54 or over 250 needs urgent review.
+      icon: warning
+  takeaway_ar: قِس بعد الوجبة لتعرف أي الوجبات تناسبك، واختر «بعد الوجبة بساعتين» عند التسجيل.
+  takeaway_en: Measure after meals to learn which meals suit you, and choose "2 hours after a meal" when you log.
+  quiz:
+    question_ar: ما هدف السكر بعد الوجبة الذي يستخدمه التطبيق؟
+    question_en: What after-meal glucose target does the app use?
+    options_ar: [أقل من 140 mg/dL, أقل من 180 mg/dL, أقل من 250 mg/dL]
+    options_en: [Under 140 mg/dL, Under 180 mg/dL, Under 250 mg/dL]
+    correct: 1
+    explain_ar: أهداف ADA في التطبيق أقل من 180 mg/dL بعد الوجبة، و80–130 قبلها.
+    explain_en: The ADA targets in the app are under 180 mg/dL after a meal and 80–130 before it.
+  task:
+    type: POST_MEAL_GLUCOSE
+    params: {}
+  triggers: [HIGH_POST_MEAL_GLUCOSE]
+  source_name: American Diabetes Association Standards of Care — glycemic targets
+  source_url: https://diabetesjournals.org/care/article/47/Supplement_1/S111/153951/6-Glycemic-Goals-and-Hypoglycemia-Standards-of
+  status: draft
+
+- id: dm_free_sugars
+  track: DIABETES
+  order: 2
+  title_ar: العصير أيضًا سكر حر
+  title_en: Juice is free sugar too
+  cards:
+    - text_ar: منظمة الصحة العالمية تسمي «سكريات حرة» السكر المضاف إلى الطعام والشراب، ومعه السكر في عصير الفاكهة.
+      text_en: WHO calls "free sugars" the sugar added to food and drinks, together with the sugar in fruit juice.
+      icon: tumbler-glass
+    - text_ar: توصيتها القوية أن تكون السكريات الحرة أقل من 10٪ من طاقة اليوم.
+      text_en: Its strong recommendation is less than 10% of the day's energy from free sugars.
+      icon: balance-scale
+    - text_ar: ومع ذلك تقترح خفضًا إضافيًا إلى أقل من 5٪ توصيةً مشروطة.
+      text_en: It also suggests a further reduction to below 5% as a conditional recommendation.
+      icon: chart-decreasing
+  takeaway_ar: الفاكهة الكاملة لا تدخل في السكريات الحرة، أما عصيرها فيدخل.
+  takeaway_en: Whole fruit is not a free sugar; its juice is.
+  quiz:
+    question_ar: أي هذه يُحسب سكرًا حرًا عند منظمة الصحة العالمية؟
+    question_en: Which of these counts as free sugar for WHO?
+    options_ar: [تفاحة كاملة, عصير تفاح, حليب بلا سكر]
+    options_en: [A whole apple, Apple juice, Unsweetened milk]
+    correct: 1
+    explain_ar: السكر في عصير الفاكهة سكر حر، أما الفاكهة الكاملة والحليب فلا.
+    explain_en: The sugar in fruit juice is free sugar; whole fruit and milk are not.
+  task:
+    type: LOG_ALL_MEALS
+    params: {}
+  triggers: [HIGH_POST_MEAL_GLUCOSE]
+  source_name: WHO guideline on sugars intake for adults and children (2015)
+  source_url: https://www.who.int/publications/i/item/9789241549028
+  status: draft
+
+- id: htn_hidden_salt
+  track: HYPERTENSION
+  order: 1
+  title_ar: الملح الذي لا تراه
+  title_en: The salt you do not see
+  cards:
+    - text_ar: توصي منظمة الصحة العالمية البالغين بأقل من 2 غرام صوديوم في اليوم، أي أقل من 5 غرام ملح.
+      text_en: WHO recommends less than 2 g of sodium a day for adults, which is less than 5 g of salt.
+      icon: salt
+    - text_ar: والإرشادات الغذائية الأمريكية 2020–2025 توصي بأقل من 2,300 mg صوديوم في اليوم، أي حوالي 5.8 غرام ملح.
+      text_en: The Dietary Guidelines for Americans 2020–2025 recommend less than 2,300 mg of sodium a day, about 5.8 g of salt.
+      icon: clipboard
+    - text_ar: الملصق الغذائي يكتب الملح بالغرام أو الصوديوم بالملليغرام؛ امسح الباركود في التطبيق ليعرض لك الملح في الحصة.
+      text_en: Nutrition labels give salt in grams or sodium in milligrams; scan the barcode in the app to see the salt in a serving.
+      icon: magnifying-glass-tilted-left
+  takeaway_ar: اجعل ملح اليوم أقل من 5 غرام، والتطبيق يجمعه لك من وجباتك المسجلة.
+  takeaway_en: Keep today's salt under 5 g; the app adds it up from your logged meals.
+  quiz:
+    question_ar: كم غرام ملح يقابل حد الصوديوم عند منظمة الصحة العالمية؟
+    question_en: How many grams of salt match the WHO sodium limit?
+    options_ar: [أقل من 5 غرام, أقل من 10 غرام, أقل من 2 غرام]
+    options_en: [Less than 5 g, Less than 10 g, Less than 2 g]
+    correct: 0
+    explain_ar: أقل من 2 غرام صوديوم تساوي أقل من 5 غرام ملح.
+    explain_en: Less than 2 g of sodium equals less than 5 g of salt.
+  task:
+    type: SODIUM_UNDER
+    params: {max_mg: 2000}
+  triggers: [SODIUM_OVER_YESTERDAY]
+  source_name: WHO guideline on sodium intake for adults and children (2012)
+  source_url: https://www.who.int/publications/i/item/9789241504836
+  status: draft
+
+- id: htn_know_your_numbers
+  track: HYPERTENSION
+  order: 2
+  title_ar: اعرف أرقام ضغطك
+  title_en: Know your blood pressure numbers
+  cards:
+    - text_ar: حسب تصنيف AHA/ACC لعام 2017، وهو نفسه في 2025، يكون الضغط طبيعيًا عندما يكون أقل من 120 وأقل من 80.
+      text_en: In the 2017 AHA/ACC categories, unchanged in 2025, blood pressure is normal when it is under 120 and under 80.
+      icon: red-heart
+    - text_ar: المرتفع 120–129 مع أقل من 80، والمرحلة الأولى 130–139 أو 80–89.
+      text_en: Elevated is 120–129 and under 80; stage 1 is 130–139 or 80–89.
+      icon: chart-increasing
+    - text_ar: المرحلة الثانية 140 أو أكثر، أو 90 أو أكثر.
+      text_en: Stage 2 is 140 or higher, or 90 or higher.
+      icon: warning
+    - text_ar: أكثر من 180 و/أو أكثر من 120 أزمة ضغط تحتاج مساعدة عاجلة.
+      text_en: Over 180 and/or over 120 is a hypertensive crisis that needs urgent help.
+      icon: stethoscope
+  takeaway_ar: قياس ثابت في وقت ثابت يجعل المقارنة بين الأيام صادقة.
+  takeaway_en: Measuring at the same time each day makes days comparable.
+  quiz:
+    question_ar: قراءة 134/78، في أي فئة هي؟
+    question_en: A reading of 134/78 is in which category?
+    options_ar: [مرتفع, المرحلة الأولى, المرحلة الثانية]
+    options_en: [Elevated, Stage 1, Stage 2]
+    correct: 1
+    explain_ar: 130–139 للرقم الأعلى تعني المرحلة الأولى حتى لو كان الأدنى أقل من 80.
+    explain_en: 130–139 for the top number is stage 1 even when the bottom number is under 80.
+  task:
+    type: LOG_READING_MORNING
+    params: {}
+  triggers: []
+  source_name: 2017 ACC/AHA Guideline for the Prevention, Detection, Evaluation, and Management of High Blood Pressure in Adults
+  source_url: https://www.ahajournals.org/doi/10.1161/HYP.0000000000000065
+  status: draft
+
+- id: heart_dash
+  track: HEART
+  order: 1
+  title_ar: طبق على طريقة DASH
+  title_en: A DASH-style plate
+  cards:
+    - text_ar: خطة DASH من المعهد الأمريكي NHLBI تركّز على الخضار والفواكه والحبوب الكاملة والألبان قليلة الدسم.
+      text_en: The NHLBI DASH eating plan emphasises vegetables, fruits, whole grains and low-fat dairy.
+      icon: leafy-green
+    - text_ar: وتضع الصوديوم عند 2,300 mg في اليوم (حوالي 5.8 غرام ملح)، مع مستوى أقل هو 1,500 mg (حوالي 3.8 غرام ملح).
+      text_en: It sets sodium at 2,300 mg a day (about 5.8 g of salt), with a lower level of 1,500 mg (about 3.8 g of salt).
+      icon: salt
+    - text_ar: وجبات خطتك اليومية مختارة ضمن حدود حالتك، وتسجيلها كلها يُظهر لك يومك الحقيقي.
+      text_en: The meals in your daily plan are chosen within your condition's limits, and logging all of them shows your real day.
+      icon: check-mark-button
+  takeaway_ar: اجعل نصف طبقك خضارًا وفاكهة، والباقي حبوبًا كاملة وبروتينًا.
+  takeaway_en: Fill half your plate with vegetables and fruit, the rest with whole grains and protein.
+  quiz:
+    question_ar: كم غرام ملح تقريبًا في المستوى الأقل لخطة DASH؟
+    question_en: About how many grams of salt is the lower DASH level?
+    options_ar: ["حوالي 3.8 غرام", "حوالي 5.8 غرام", "حوالي 7.5 غرام"]
+    options_en: ["About 3.8 g", "About 5.8 g", "About 7.5 g"]
+    correct: 0
+    explain_ar: المستوى الأقل 1,500 mg صوديوم، أي حوالي 3.8 غرام ملح (الصوديوم × 2.5).
+    explain_en: The lower level is 1,500 mg of sodium, about 3.8 g of salt (sodium x 2.5).
+  task:
+    type: LOG_ALL_MEALS
+    params: {}
+  triggers: []
+  source_name: NHLBI DASH Eating Plan
+  source_url: https://www.nhlbi.nih.gov/education/dash-eating-plan
+  status: draft
+
+- id: heart_sat_fat
+  track: HEART
+  order: 2
+  title_ar: الدهون المشبعة والسكر المضاف
+  title_en: Saturated fat and added sugars
+  cards:
+    - text_ar: توصي الإرشادات الغذائية الأمريكية 2020–2025 بأن تكون الدهون المشبعة أقل من 10٪ من السعرات.
+      text_en: The Dietary Guidelines for Americans 2020–2025 recommend less than 10% of calories from saturated fat.
+      icon: cheese-wedge
+    - text_ar: وبأن يكون السكر المضاف أيضًا أقل من 10٪ من السعرات.
+      text_en: They also recommend less than 10% of calories from added sugars.
+      icon: honey-pot
+    - text_ar: التطبيق يحسب الدهون المشبعة والسكريات من وجباتك المسجلة، ويُظهر لك ما تجاوز حدّك.
+      text_en: The app counts saturated fat and sugars from your logged meals and shows what went over your limit.
+      icon: chart-increasing
+  takeaway_ar: سجّل وجبات اليوم كلها، فالحد لا يُعرف إلا من يوم كامل.
+  takeaway_en: Log all of today's meals; a daily limit only shows on a full day.
+  quiz:
+    question_ar: ما الحد الذي توصي به الإرشادات الأمريكية للدهون المشبعة؟
+    question_en: What limit do the US guidelines set for saturated fat?
+    options_ar: [أقل من 5٪ من السعرات, أقل من 10٪ من السعرات, أقل من 30٪ من السعرات]
+    options_en: [Less than 5% of calories, Less than 10% of calories, Less than 30% of calories]
+    correct: 1
+    explain_ar: أقل من 10٪ من السعرات للدهون المشبعة، وكذلك للسكر المضاف.
+    explain_en: Less than 10% of calories for saturated fat, and the same for added sugars.
+  task:
+    type: LOG_ALL_MEALS
+    params: {}
+  triggers: []
+  source_name: Dietary Guidelines for Americans, 2020–2025
+  source_url: https://www.dietaryguidelines.gov/
+  status: draft
+
+- id: gen_water_first
+  track: GENERAL
+  order: 1
+  title_ar: الماء أولًا
+  title_en: Water first
+  cards:
+    - text_ar: توصي الإرشادات الغذائية الأمريكية 2020–2025 بأن يكون السكر المضاف أقل من 10٪ من السعرات.
+      text_en: The Dietary Guidelines for Americans 2020–2025 recommend less than 10% of calories from added sugars.
+      icon: honey-pot
+    - text_ar: والمشروبات المحلّاة من أكبر مصادر السكر المضاف، فاختيار الماء بدلها يخفّضه دون جهد.
+      text_en: Sweetened drinks are a major source of added sugars, so choosing water instead lowers it with little effort.
+      icon: droplet
+    - text_ar: هدف الماء في بطاقة الماء محسوب لك أو اخترته أنت، وكل كوب تسجّله يُضاف إليه.
+      text_en: The goal on the water card is set for you or chosen by you, and every glass you log adds to it.
+      icon: potable-water
+  takeaway_ar: اشرب الماء مع كل وجبة، وسجّله لترى تقدّمك.
+  takeaway_en: Drink water with each meal, and log it to see your progress.
+  quiz:
+    question_ar: ما حد السكر المضاف في الإرشادات الأمريكية؟
+    question_en: What is the added-sugar limit in the US guidelines?
+    options_ar: [أقل من 10٪ من السعرات, أقل من 25٪ من السعرات, لا يوجد حد]
+    options_en: [Less than 10% of calories, Less than 25% of calories, There is no limit]
+    correct: 0
+    explain_ar: أقل من 10٪ من السعرات تأتي من السكر المضاف.
+    explain_en: Less than 10% of calories from added sugars.
+  task:
+    type: WATER_GOAL
+    params: {}
+  triggers: []
+  source_name: Dietary Guidelines for Americans, 2020–2025
+  source_url: https://www.dietaryguidelines.gov/
+  status: draft
+
+- id: gen_sodium_label
+  track: GENERAL
+  order: 2
+  title_ar: اقرأ الملح على الملصق
+  title_en: Read salt on the label
+  cards:
+    - text_ar: توصي الإرشادات الغذائية الأمريكية 2020–2025 بأقل من 2,300 mg صوديوم في اليوم، أي حوالي 5.8 غرام ملح.
+      text_en: The Dietary Guidelines for Americans 2020–2025 recommend less than 2,300 mg of sodium a day, about 5.8 g of salt.
+      icon: salt
+    - text_ar: إذا كتب الملصق الصوديوم بالملليغرام فاضربه في 2.5 لتعرف الملح؛ قارن المنتجات المتشابهة واختر الأقل.
+      text_en: If the label gives sodium in milligrams, multiply by 2.5 to get salt; compare similar products and pick the lower one.
+      icon: magnifying-glass-tilted-left
+    - text_ar: ماسح الباركود في التطبيق يقرأ الملصق ويضيف المنتج إلى يومك.
+      text_en: The barcode scanner in the app reads the label and adds the product to your day.
+      icon: shopping-cart
+  takeaway_ar: سجّل وجبات اليوم ليجمع التطبيق ملحك ويقارنه بالحد.
+  takeaway_en: Log today's meals so the app can add up your salt and compare it with the limit.
+  quiz:
+    question_ar: ملصق يكتب 400 mg صوديوم في الحصة. كم ملحًا فيها تقريبًا؟
+    question_en: A label says 400 mg of sodium per serving. About how much salt is that?
+    options_ar: ["0.4 غرام", "1 غرام", "4 غرام"]
+    options_en: ["0.4 g", "1 g", "4 g"]
+    correct: 1
+    explain_ar: 400 mg صوديوم × 2.5 = 1,000 mg، أي 1 غرام ملح.
+    explain_en: 400 mg of sodium x 2.5 = 1,000 mg, which is 1 g of salt.
+  task:
+    type: SODIUM_UNDER
+    params: {max_mg: 2300}
+  triggers: []
+  source_name: Dietary Guidelines for Americans, 2020–2025
+  source_url: https://www.dietaryguidelines.gov/
+  status: draft

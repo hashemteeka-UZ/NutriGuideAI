@@ -865,7 +865,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mealMacroKcal => 'kcal';
 
   @override
-  String get mealSodium => 'Sodium (salt)';
+  String get mealSodium => 'Salt';
 
   @override
   String get mealSaturatedFat => 'Saturated fat';
@@ -947,7 +947,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nutrientCholesterol => 'Cholesterol';
 
   @override
-  String get nutrientSodium => 'Sodium';
+  String get nutrientSodium => 'Salt';
 
   @override
   String get nutrientPotassium => 'Potassium';
@@ -2324,4 +2324,1252 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get themeTitle => 'Appearance';
+
+  @override
+  String get smartAddLabel => 'Smart add';
+
+  @override
+  String get smartAddTitle => 'Smart add';
+
+  @override
+  String get smartAddSubtitle => 'Choose how to log';
+
+  @override
+  String get smartPhotoTitle => 'Snap your plate';
+
+  @override
+  String get smartPhotoHint => 'We estimate your plate from a photo';
+
+  @override
+  String get smartScanTitle => 'Scan a product';
+
+  @override
+  String get smartScanHint => 'The barcode shows the product\'s health grade';
+
+  @override
+  String get smartVoiceTitle => 'Speak';
+
+  @override
+  String get smartVoiceHint => 'Say what you ate';
+
+  @override
+  String get smartAskTitle => 'Ask the assistant';
+
+  @override
+  String get smartAskHint => 'Questions about your food and plan';
+
+  @override
+  String get smartReadingTitle => 'Log a reading';
+
+  @override
+  String get smartReadingHint => 'Blood pressure or blood sugar';
+
+  @override
+  String get smartSoon => 'Soon';
+
+  @override
+  String get smartQuickSection => 'Log quickly';
+
+  @override
+  String get smartSmartSection => 'Smart tools';
+
+  @override
+  String get gradeCapHighLight => 'A high nutrient caps the grade at C';
+
+  @override
+  String get gradeCapHighCondition =>
+      'A high nutrient that matters for your condition caps the grade at D';
+
+  @override
+  String get gradeCapMediumCondition =>
+      'A medium nutrient that matters for your condition caps the grade at B';
+
+  @override
+  String get gradeCapDrinkSugars =>
+      'Medium sugar in a drink caps the grade at B';
+
+  @override
+  String get healthTitle => 'My readings';
+
+  @override
+  String get healthBp => 'Pressure';
+
+  @override
+  String get healthGlucose => 'Sugar';
+
+  @override
+  String get healthAdd => 'Add a reading';
+
+  @override
+  String get healthEmptyBp => 'No blood pressure readings yet';
+
+  @override
+  String get healthEmptyGlucose => 'No blood sugar readings yet';
+
+  @override
+  String get healthEmptyBody =>
+      'Log your first reading to follow it alongside your food';
+
+  @override
+  String healthUrgentBanner(String number) {
+    return 'See your doctor or call an ambulance on $number if you have symptoms';
+  }
+
+  @override
+  String get healthPending => 'Waiting to upload';
+
+  @override
+  String get healthRejected => 'Not accepted by the server';
+
+  @override
+  String get healthChartOpen => 'Chart';
+
+  @override
+  String get healthLatestTitle => 'Latest reading';
+
+  @override
+  String get healthLatestEmpty => 'Log a blood pressure or sugar reading';
+
+  @override
+  String healthPulseValue(String bpm) {
+    return 'Pulse $bpm';
+  }
+
+  @override
+  String get catBpNormal => 'Normal';
+
+  @override
+  String get catBpElevated => 'Elevated';
+
+  @override
+  String get catBpStage1 => 'Stage 1 high';
+
+  @override
+  String get catBpStage2 => 'Stage 2 high';
+
+  @override
+  String get catBpCrisis => 'Very high';
+
+  @override
+  String get catGlucoseLow => 'Low';
+
+  @override
+  String get catGlucoseBelow => 'Below target';
+
+  @override
+  String get catGlucoseIn => 'In target';
+
+  @override
+  String get catGlucoseAbove => 'Above target';
+
+  @override
+  String get catGlucoseHigh => 'Very high';
+
+  @override
+  String get ctxFasting => 'Fasting';
+
+  @override
+  String get ctxBeforeMeal => 'Before a meal';
+
+  @override
+  String get ctxAfterMeal => '2 h after a meal';
+
+  @override
+  String get ctxRandom => 'Any time';
+
+  @override
+  String get readingSheetAdd => 'New reading';
+
+  @override
+  String get readingSheetEdit => 'Edit reading';
+
+  @override
+  String get readingSystolic => 'Systolic';
+
+  @override
+  String get readingDiastolic => 'Diastolic';
+
+  @override
+  String get readingPulse => 'Pulse';
+
+  @override
+  String get readingPulseAdd => 'Add pulse';
+
+  @override
+  String get readingPulseRemove => 'No pulse';
+
+  @override
+  String get readingGlucose => 'Blood sugar';
+
+  @override
+  String get readingUnitMmhg => 'mmHg';
+
+  @override
+  String get readingUnitMgdl => 'mg/dL';
+
+  @override
+  String get readingContext => 'When did you measure?';
+
+  @override
+  String get readingTime => 'Time';
+
+  @override
+  String get readingSave => 'Save';
+
+  @override
+  String get readingDelete => 'Delete reading';
+
+  @override
+  String get readingSaved => 'Reading saved';
+
+  @override
+  String get readingDeleted => 'Reading deleted';
+
+  @override
+  String get readingErrorRange => 'The value is out of range';
+
+  @override
+  String get readingErrorSystolic => 'Systolic must be higher than diastolic';
+
+  @override
+  String get readingErrorFuture => 'A reading cannot be in the future';
+
+  @override
+  String get chartTitle => 'Your readings and your food';
+
+  @override
+  String get chartWeek => 'Week';
+
+  @override
+  String get chartMonth => 'Month';
+
+  @override
+  String get chartTargetBand => 'Target range';
+
+  @override
+  String get chartSystolic => 'Systolic';
+
+  @override
+  String get chartDiastolic => 'Diastolic';
+
+  @override
+  String get chartSodium => 'Daily salt';
+
+  @override
+  String get chartCarbs => 'Daily carbohydrate';
+
+  @override
+  String get chartEmpty => 'No readings in this period';
+
+  @override
+  String get chartIntakeNote =>
+      'Food bars show for days whose adherence is loaded in Progress';
+
+  @override
+  String chartSummary(String count, String days) {
+    return '$count days with readings out of $days';
+  }
+
+  @override
+  String get insightsTitle => 'From your data';
+
+  @override
+  String get insightsMore => 'Log more readings so we can share an observation';
+
+  @override
+  String insightsBp(
+    String limit,
+    String over,
+    String overN,
+    String within,
+    String withinN,
+  ) {
+    return 'On days after your salt went over your limit ($limit g), your mean morning systolic was $over, against $within after other days ($overN and $withinN readings).';
+  }
+
+  @override
+  String insightsGlucose(String max, String mean, String min, String n) {
+    return 'After meals with $min–$max g of carbohydrate your mean sugar was $mean mg/dL ($n readings).';
+  }
+
+  @override
+  String get insightsDisclaimer =>
+      'An observation, not a diagnosis; discuss it with your doctor.';
+
+  @override
+  String get insightsOffline => 'The observation shows when you are online';
+
+  @override
+  String get scanTitle => 'Scan a product';
+
+  @override
+  String get scanHint => 'Point the camera at the barcode';
+
+  @override
+  String get scanTorch => 'Torch';
+
+  @override
+  String get scanManual => 'Enter the number';
+
+  @override
+  String get scanManualTitle => 'Barcode number';
+
+  @override
+  String get scanManualHint => '8 to 14 digits';
+
+  @override
+  String get scanManualGo => 'Look up';
+
+  @override
+  String get scanInvalidCode => 'That barcode is not valid';
+
+  @override
+  String get scanHistory => 'Recent scans';
+
+  @override
+  String get scanHistoryEmpty => 'You have not scanned anything yet';
+
+  @override
+  String get cameraWhyTitle => 'We need the camera to read barcodes';
+
+  @override
+  String get cameraWhyBody =>
+      'The camera only reads the barcode number; no picture is kept or sent.';
+
+  @override
+  String get cameraAllow => 'Continue';
+
+  @override
+  String get cameraDenied =>
+      'The camera is not allowed. Enter the number, or allow it in the phone settings.';
+
+  @override
+  String get productGradeLabel => 'Health grade';
+
+  @override
+  String get productGradeUnknown => 'Not enough data to grade this product';
+
+  @override
+  String get productReasons => 'Why this grade?';
+
+  @override
+  String get productDrink => 'Drink';
+
+  @override
+  String get lightFat => 'Fat';
+
+  @override
+  String get lightSaturates => 'Saturates';
+
+  @override
+  String get lightSugars => 'Sugars';
+
+  @override
+  String get lightSalt => 'Salt';
+
+  @override
+  String get levelLow => 'Low';
+
+  @override
+  String get levelMedium => 'Medium';
+
+  @override
+  String get levelHigh => 'High';
+
+  @override
+  String get levelUnknown => 'Unknown';
+
+  @override
+  String reasonPer100(String amount) {
+    return '$amount g per 100';
+  }
+
+  @override
+  String reasonPerPortion(String amount) {
+    return '$amount g per portion';
+  }
+
+  @override
+  String reasonCondition(String condition) {
+    return 'Matters for $condition';
+  }
+
+  @override
+  String productAllergens(String list) {
+    return 'Contains what you avoid: $list';
+  }
+
+  @override
+  String get portionTitle => 'Amount';
+
+  @override
+  String get portionGrams => 'Grams';
+
+  @override
+  String get portionServings => 'Servings';
+
+  @override
+  String portionGramsValue(String grams) {
+    return '$grams g';
+  }
+
+  @override
+  String portionServingsValue(String count) {
+    return '$count serving';
+  }
+
+  @override
+  String get portionKcal => 'Calories';
+
+  @override
+  String get portionSugar => 'Sugar (g)';
+
+  @override
+  String get portionSalt => 'Salt (g)';
+
+  @override
+  String get productAddLog => 'Add to my log';
+
+  @override
+  String get productAdded => 'Added to your log';
+
+  @override
+  String get productNotFoundTitle => 'We could not find this product';
+
+  @override
+  String get productNotFoundBody =>
+      'Enter the values from the nutrition table on the pack and we will grade it.';
+
+  @override
+  String get productPhotoLabel => 'Photograph the nutrition table';
+
+  @override
+  String get productManualEntry => 'Enter the values';
+
+  @override
+  String get productBusy => 'Lookups are busy, try again in a minute';
+
+  @override
+  String get productOffline =>
+      'No connection. Product lookup needs the internet.';
+
+  @override
+  String get productError => 'Could not load the product';
+
+  @override
+  String get productRetry => 'Try again';
+
+  @override
+  String get labelFormTitle => 'Product values';
+
+  @override
+  String get labelFormPer100 => 'Values per 100 g or 100 ml';
+
+  @override
+  String get labelName => 'Product name';
+
+  @override
+  String get labelEnergy => 'Calories';
+
+  @override
+  String get labelFat => 'Fat (g)';
+
+  @override
+  String get labelSaturates => 'Saturates (g)';
+
+  @override
+  String get labelSugars => 'Sugars (g)';
+
+  @override
+  String get labelSalt => 'Salt (g)';
+
+  @override
+  String get labelCarbs => 'Carbohydrate (g)';
+
+  @override
+  String get labelProtein => 'Protein (g)';
+
+  @override
+  String get labelServing => 'Serving size (g)';
+
+  @override
+  String get labelIsDrink => 'This is a drink';
+
+  @override
+  String get labelSave => 'Save and grade';
+
+  @override
+  String get labelEnergyRequired => 'Enter the calories per 100';
+
+  @override
+  String get labelInvalid => 'Check the values';
+
+  @override
+  String get devicesTitle => 'Smart devices';
+
+  @override
+  String get devicesExplain =>
+      'We read your data from Health Connect, where your watch, blood-pressure monitor or glucose sensor writes it.';
+
+  @override
+  String get devicesMissing => 'Health Connect is not installed on this phone.';
+
+  @override
+  String get devicesInstall => 'Install Health Connect';
+
+  @override
+  String get devicesConnect => 'Connect';
+
+  @override
+  String get devicesSyncNow => 'Sync now';
+
+  @override
+  String get devicesDisconnect => 'Disconnect';
+
+  @override
+  String get devicesLastSync => 'Last sync just now';
+
+  @override
+  String get devicesNotice =>
+      'This app is not a medical alarm and does not watch you in real time. In an emergency, call an ambulance.';
+
+  @override
+  String get devicesHeart => 'Heart rate';
+
+  @override
+  String get devicesSleep => 'Sleep';
+
+  @override
+  String get devicesSteps => 'Steps';
+
+  @override
+  String get devicesReadingAlert => 'Your reading is high';
+
+  @override
+  String get devicesReadingBody =>
+      'Measure again after 5 minutes while you are resting. If it stays high or you feel symptoms, see your doctor.';
+
+  @override
+  String devicesCallAmbulance(String number) {
+    return 'Call an ambulance $number';
+  }
+
+  @override
+  String get devicesMorning => 'Morning summary at wake time';
+
+  @override
+  String get visionGuideTitle => 'Photograph the plate from above';
+
+  @override
+  String get visionGuideBody => 'Photograph the plate from above in good light';
+
+  @override
+  String get visionCamera => 'Camera';
+
+  @override
+  String get visionGallery => 'Gallery';
+
+  @override
+  String get visionAnalysing => 'Recognising the ingredients...';
+
+  @override
+  String get visionHintIngredients => 'Recognising the ingredients...';
+
+  @override
+  String get visionHintAmounts => 'Estimating the amounts...';
+
+  @override
+  String get visionHintMatch => 'Matching them with our meals...';
+
+  @override
+  String get visionCancel => 'Cancel';
+
+  @override
+  String get visionNotFood => 'This photo is not a plate of food';
+
+  @override
+  String get visionDisabled => 'Photo recognition is turned off on this server';
+
+  @override
+  String visionQuota(String when) {
+    return 'Today\'s tries are used up. They reset at $when';
+  }
+
+  @override
+  String get visionOffline => 'Recognising a photo needs a network connection';
+
+  @override
+  String get visionConsent =>
+      'We send the photo to a model to recognise food, without your name or email';
+
+  @override
+  String get visionConsentAccept => 'I agree';
+
+  @override
+  String get aiConsentTitle => 'Before we start';
+
+  @override
+  String get aiConsentGemini =>
+      'Photos, voice and questions are processed by Google Gemini.';
+
+  @override
+  String get aiConsentReviewers =>
+      'On the free service Google may use what is sent to improve its products, and human reviewers may read it. So do not photograph faces, documents or anything personal, and do not type personal details.';
+
+  @override
+  String get aiConsentNever =>
+      'We never send your name, e-mail, age, weight or raw readings.';
+
+  @override
+  String get aiConsentNotMedical =>
+      'The assistant gives general nutrition information, not medical advice or diagnosis.';
+
+  @override
+  String get aiConsentAdults => 'For adults 18+ only.';
+
+  @override
+  String get aiConsentLater => 'Not now';
+
+  @override
+  String get visionNoneOfThese => 'None of these';
+
+  @override
+  String get visionAddIngredient => 'Add an ingredient';
+
+  @override
+  String get visionLogMeal => 'Log the meal';
+
+  @override
+  String get visionPortionSmall => 'Small';
+
+  @override
+  String get visionPortionMedium => 'Medium';
+
+  @override
+  String get visionPortionLarge => 'Large';
+
+  @override
+  String get visionAnchorFist => 'A fist ≈ 150 g';
+
+  @override
+  String get visionAnchorCup => 'A cup ≈ 240 g';
+
+  @override
+  String get visionAnchorSpoon => 'A tablespoon ≈ 15 g';
+
+  @override
+  String get visionConfidenceLow => 'Low confidence';
+
+  @override
+  String get visionConfidenceMedium => 'Medium confidence';
+
+  @override
+  String get visionConfidenceHigh => 'High confidence';
+
+  @override
+  String get visionUnmatched =>
+      'Choose the ingredient from search before logging';
+
+  @override
+  String get visionSafe => 'Fits your plan';
+
+  @override
+  String get visionReview => 'Review it before logging';
+
+  @override
+  String get visionDelete => 'Delete';
+
+  @override
+  String get assistantWelcome => 'Hello, I\'m the guide';
+
+  @override
+  String get assistantTyping => 'Writing...';
+
+  @override
+  String get assistantHint => 'Type your question';
+
+  @override
+  String get assistantSend => 'Send';
+
+  @override
+  String get assistantUrgent => 'This needs urgent care.';
+
+  @override
+  String get assistantSources => 'Sources';
+
+  @override
+  String get assistantConfirm => 'Confirm';
+
+  @override
+  String get assistantCancel => 'Cancel';
+
+  @override
+  String get assistantHistory => 'Past conversations';
+
+  @override
+  String get assistantDeleteAll => 'Delete all';
+
+  @override
+  String get assistantQuota =>
+      'You\'ve reached today\'s limit. Tries reset later.';
+
+  @override
+  String get assistantMic => 'Voice';
+
+  @override
+  String get assistantMicWhyTitle => 'We need the microphone to listen';
+
+  @override
+  String get assistantMicWhyBody =>
+      'We turn your speech into text. The recording is uploaded and then deleted from the phone, and the question is not sent until you tap send.';
+
+  @override
+  String get assistantMicDenied => 'Microphone permission was not granted';
+
+  @override
+  String get assistantSwapDone => 'Swapped';
+
+  @override
+  String get assistantChipKcal => 'How many calories do I have left?';
+
+  @override
+  String get assistantChipNext => 'What\'s the next meal?';
+
+  @override
+  String get assistantChipReading => 'How was my latest reading?';
+
+  @override
+  String get assistantChipSodium => 'How much salt is allowed a day?';
+
+  @override
+  String get assistantAskMeal => 'Ask about this meal';
+
+  @override
+  String get assistantToday => 'Today\'s view';
+
+  @override
+  String get adaptiveTitle => 'Calories from your real weight';
+
+  @override
+  String get adaptiveTrendLegend =>
+      'Line: your weight trend (moving average). Dots: your weigh-ins.';
+
+  @override
+  String adaptiveInsufficient(
+    Object logged,
+    Object minDays,
+    Object minWeights,
+    Object percent,
+    Object weights,
+  ) {
+    return 'We need at least $minDays days with your meals logged on $percent% of them, and $minWeights weigh-ins. So far: $logged logged days and $weights weigh-ins.';
+  }
+
+  @override
+  String get adaptiveUnreliable =>
+      'The numbers look incomplete, maybe some meals were not logged, so we suggest no change.';
+
+  @override
+  String adaptiveNoChange(Object target) {
+    return 'Your real needs are close to the estimate, so your current target of $target kcal fits.';
+  }
+
+  @override
+  String adaptiveCooldown(Object date) {
+    return 'Your target changed recently. We will check again on $date.';
+  }
+
+  @override
+  String get adaptiveAtLimit => 'Your target cannot safely change any further.';
+
+  @override
+  String adaptiveReason(
+    Object change,
+    Object current,
+    Object days,
+    Object estimated,
+    Object intake,
+  ) {
+    return 'You logged $intake kcal a day on average and your weight changed $change in $days days, so your real needs are about $estimated kcal instead of $current.';
+  }
+
+  @override
+  String adaptiveProposal(Object from, Object to) {
+    return 'We suggest changing your daily target from $from to $to kcal.';
+  }
+
+  @override
+  String get adaptiveNote =>
+      'Nothing changes without your approval, and a change is at most 150 kcal a week.';
+
+  @override
+  String get adaptiveAccept => 'Use the new target';
+
+  @override
+  String get adaptiveLater => 'Not now';
+
+  @override
+  String get adaptiveAccepted => 'Your daily target was updated';
+
+  @override
+  String get adaptiveAcceptFailed =>
+      'Could not update the target, try again later';
+
+  @override
+  String get reportTitle => 'Report for your dietitian';
+
+  @override
+  String get reportAccountRow => 'PDF report for your dietitian';
+
+  @override
+  String get reportIntro =>
+      'A summary of what you logged in the app over the period you choose, to share with your dietitian or doctor.';
+
+  @override
+  String get reportPrivacy =>
+      'The report is made on your phone and is not uploaded to any server. It does not include your e-mail. You choose who gets it.';
+
+  @override
+  String reportDays(Object days) {
+    return 'Last $days days';
+  }
+
+  @override
+  String reportPreview(Object logged, Object readings, Object weights) {
+    return 'In this period: $logged logged days, $weights weigh-ins and $readings readings.';
+  }
+
+  @override
+  String get reportShare => 'Create and share the report';
+
+  @override
+  String get reportBuilding => 'Preparing the report...';
+
+  @override
+  String get reportFailed => 'Could not create the report';
+
+  @override
+  String reportPeriod(Object days, Object from, Object to) {
+    return 'Period: $from to $to ($days days)';
+  }
+
+  @override
+  String reportGenerated(Object date) {
+    return 'Created on $date';
+  }
+
+  @override
+  String get reportDisclaimer =>
+      'Data logged by the user in the NutriGuideAI app. Not a medical diagnosis.';
+
+  @override
+  String get reportProfile => 'Health profile';
+
+  @override
+  String get reportGoal => 'Goal';
+
+  @override
+  String get reportConditions => 'Health conditions';
+
+  @override
+  String get reportNone => 'None';
+
+  @override
+  String get reportSex => 'Sex';
+
+  @override
+  String get reportMale => 'Male';
+
+  @override
+  String get reportFemale => 'Female';
+
+  @override
+  String get reportHeight => 'Height';
+
+  @override
+  String get reportTarget => 'Daily calorie target';
+
+  @override
+  String get reportWeight => 'Weight';
+
+  @override
+  String reportWeightLine(
+    Object change,
+    Object count,
+    Object first,
+    Object last,
+  ) {
+    return 'First $first, last $last, change $change ($count weigh-ins).';
+  }
+
+  @override
+  String get reportNoData => 'No data in this period.';
+
+  @override
+  String get reportBp => 'Blood pressure';
+
+  @override
+  String reportBpLine(Object count, Object diastolic, Object systolic) {
+    return '$count readings, mean $systolic/$diastolic mmHg.';
+  }
+
+  @override
+  String get reportGlucose => 'Blood glucose';
+
+  @override
+  String reportGlucoseLine(Object count, Object mean) {
+    return '$count readings, mean $mean mg/dL.';
+  }
+
+  @override
+  String reportFastingLine(Object mean) {
+    return 'Mean fasting reading: $mean mg/dL.';
+  }
+
+  @override
+  String get reportCategory => 'Category';
+
+  @override
+  String get reportCount => 'Count';
+
+  @override
+  String get reportAdherence => 'Plan adherence';
+
+  @override
+  String reportAdherenceLine(
+    Object achieved,
+    Object logged,
+    Object missed,
+    Object partial,
+    Object rate,
+  ) {
+    return '$logged logged days: $achieved achieved, $partial partial, $missed not achieved. Adherence $rate%.';
+  }
+
+  @override
+  String get reportNutrients =>
+      'Calories and nutrients (daily mean on logged days)';
+
+  @override
+  String get reportItem => 'Item';
+
+  @override
+  String get reportMean => 'Mean';
+
+  @override
+  String get reportKnownDays => 'Known days';
+
+  @override
+  String get reportUnknownDays => 'Unknown days';
+
+  @override
+  String get reportEnergy => 'Calories (kcal)';
+
+  @override
+  String get reportTargetMean => 'Mean target';
+
+  @override
+  String get reportSodium => 'Sodium (mg)';
+
+  @override
+  String get reportSugars => 'Sugars (g)';
+
+  @override
+  String get reportSatFat => 'Saturated fat (g)';
+
+  @override
+  String get reportFiber => 'Fiber (g)';
+
+  @override
+  String get reportUnknownNote =>
+      '\"Unknown\" means some meals that day have no known value for this nutrient, so the day is not counted as zero.';
+
+  @override
+  String get reportTopMeals => 'Most eaten meals';
+
+  @override
+  String reportTimes(Object count) {
+    return '$count times';
+  }
+
+  @override
+  String reportLessons(Object count) {
+    return 'Lessons completed: $count';
+  }
+
+  @override
+  String get reportSources =>
+      'Blood pressure categories per AHA/ACC 2017 (unchanged in the 2025 guideline); glucose categories per the ADA Standards of Care. Nutrient values from USDA data.';
+
+  @override
+  String reportWeightDown(Object kg) {
+    return 'down $kg';
+  }
+
+  @override
+  String reportWeightUp(Object kg) {
+    return 'up $kg';
+  }
+
+  @override
+  String get ramadanAccountRow => 'Ramadan mode';
+
+  @override
+  String get ramadanTitle => 'Ramadan mode';
+
+  @override
+  String get ramadanIntro =>
+      'When on, plans for the coming days have two meals: suhoor (40% of the day\'s calories) and iftar (45%), with one snack between them (15%). The day\'s target and the salt, sugar and fat limits stay the same.';
+
+  @override
+  String get ramadanSwitch => 'Turn on Ramadan mode';
+
+  @override
+  String get ramadanExistingPlans =>
+      'Existing plans do not change; the mode applies to plans created from now on.';
+
+  @override
+  String get ramadanSuhoorTime => 'Suhoor time';
+
+  @override
+  String get ramadanIftarTime => 'Iftar time';
+
+  @override
+  String get ramadanTimesNote =>
+      'The times are kept on your phone only and set meal times and their reminders. In Ramadan, water reminders are only between iftar and suhoor.';
+
+  @override
+  String get ramadanDiabetesWarning =>
+      'You have diabetes: see your doctor before fasting to assess the risk and adjust your medicines and their timing. Stop fasting at once if blood glucose is below 70 or above 300 mg/dL, and measure again after 1 to 2 hours.';
+
+  @override
+  String get ramadanGeneralNote =>
+      'Fasting is a personal health decision. If you have a heart condition or high blood pressure, ask your doctor before fasting, and drink water between iftar and suhoor.';
+
+  @override
+  String get ramadanSource =>
+      'Source: IDF–DAR, Diabetes and Ramadan: Practical Guidelines 2021, and the IDF–DAR guide to a safe fast.';
+
+  @override
+  String get ramadanSaveFailed =>
+      'Could not save Ramadan mode. Check the connection and try again.';
+
+  @override
+  String get ramadanOn => 'Ramadan mode is on: suhoor and iftar';
+
+  @override
+  String get mealSlotSuhoor => 'Suhoor';
+
+  @override
+  String get mealSlotIftar => 'Iftar';
+
+  @override
+  String get lessonTodayTitle => 'Today\'s task';
+
+  @override
+  String get lessonTodayOpen => 'A one-minute lesson';
+
+  @override
+  String get lessonTaskDone => 'Today\'s task is done';
+
+  @override
+  String get lessonTaskReadingMorning =>
+      'Log a blood pressure reading before noon';
+
+  @override
+  String lessonTaskSodium(Object mg) {
+    return 'Keep today\'s salt under $mg g';
+  }
+
+  @override
+  String get lessonTaskAllMeals => 'Log every meal in today\'s plan';
+
+  @override
+  String get lessonTaskWater => 'Reach your water goal today';
+
+  @override
+  String get lessonTaskPostMeal => 'Log a glucose reading 2 hours after a meal';
+
+  @override
+  String get lessonTaskOther => 'Complete the lesson task';
+
+  @override
+  String get lessonTaskPending =>
+      'The app checks your logs and marks it done by itself.';
+
+  @override
+  String get lessonTakeaway => 'Takeaway';
+
+  @override
+  String get lessonQuiz => 'Quick question';
+
+  @override
+  String get lessonQuizRight => 'Correct';
+
+  @override
+  String get lessonQuizWrong =>
+      'Not this one; the lesson comes back in 3 days for review.';
+
+  @override
+  String get lessonTask => 'Your task today';
+
+  @override
+  String lessonSource(Object name) {
+    return 'Source: $name';
+  }
+
+  @override
+  String get lessonDraft => 'Draft for team review';
+
+  @override
+  String get lessonNext => 'Next';
+
+  @override
+  String get lessonFinish => 'Done';
+
+  @override
+  String get lessonAllDone =>
+      'You have finished every lesson available to you. New lessons soon.';
+
+  @override
+  String get lessonReview => 'Review';
+
+  @override
+  String get lessonSaveFailed => 'Could not save your progress, try later.';
+
+  @override
+  String get cookTitle => 'What can I cook?';
+
+  @override
+  String get cookSubtitle =>
+      'Pick your ingredients and we suggest meals that suit you';
+
+  @override
+  String get cookIntro =>
+      'Pick the ingredients you have and we rank the catalog meals for you: the ones that use most of your ingredients first, then the closest to the calories you have left today. A meal that does not suit your allergies or condition never shows.';
+
+  @override
+  String get cookSearchHint => 'Search an ingredient';
+
+  @override
+  String get cookCommon => 'Common ingredients';
+
+  @override
+  String get cookSelected => 'You have';
+
+  @override
+  String get cookFind => 'Show meals';
+
+  @override
+  String cookHave(Object have, Object total) {
+    return 'You have $have of $total';
+  }
+
+  @override
+  String cookMissing(Object items) {
+    return 'Missing: $items';
+  }
+
+  @override
+  String get cookNothingMissing => 'You have every ingredient';
+
+  @override
+  String cookRemaining(Object kcal) {
+    return '$kcal kcal left today';
+  }
+
+  @override
+  String get cookEmpty =>
+      'No suitable meal with these ingredients. Add another one.';
+
+  @override
+  String get cookAddToPlan => 'Add to plan';
+
+  @override
+  String cookAdded(Object slot) {
+    return 'Added to today\'s plan instead of $slot';
+  }
+
+  @override
+  String get cookNoSlot => 'Today\'s plan has no matching meal to replace.';
+
+  @override
+  String get cookRejected =>
+      'It cannot be added to today\'s plan without going over your limits.';
+
+  @override
+  String get cookFailed => 'Could not connect, try later.';
+
+  @override
+  String get assistantTitle => 'Nutrition guide';
+
+  @override
+  String get assistantOnline => 'Ready for your questions';
+
+  @override
+  String get assistantNewChat => 'New chat';
+
+  @override
+  String get assistantIntro =>
+      'Ask about your food, plan and readings. Numbers come from the app\'s data, not from guesses.';
+
+  @override
+  String get assistantThanks => 'Thanks for the feedback';
+
+  @override
+  String get assistantHelpful => 'Helpful answer';
+
+  @override
+  String get assistantNotHelpful => 'Not helpful';
+
+  @override
+  String get assistantTryInstead => 'I can help with these instead';
+
+  @override
+  String get assistantMealsTitle => 'Meals that fit you';
+
+  @override
+  String get assistantNoMeals => 'I found no suitable meal right now.';
+
+  @override
+  String get assistantNoOptions => 'No suitable replacement right now.';
+
+  @override
+  String get assistantSwapPick => 'Pick a replacement';
+
+  @override
+  String get assistantSwapFailed => 'Could not swap. Try again later.';
+
+  @override
+  String get assistantSwapRejected =>
+      'This swap would go over today\'s limits.';
+
+  @override
+  String get assistantHistoryEmpty => 'No saved conversations yet.';
+
+  @override
+  String get assistantHistoryNote =>
+      'Conversations are kept on your phone only.';
+
+  @override
+  String get swipeDelete => 'Delete';
+
+  @override
+  String get waterDeleted => 'Glass removed';
+
+  @override
+  String get undoAction => 'Undo';
+
+  @override
+  String saltGrams(String grams) {
+    return '$grams g';
+  }
+
+  @override
+  String saltWithSodium(String grams, String mg) {
+    return '$grams g salt · $mg mg sodium';
+  }
+
+  @override
+  String get reportSalt => 'Salt (g)';
 }

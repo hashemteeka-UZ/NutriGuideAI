@@ -20,6 +20,7 @@ import 'package:nutriguide/features/auth/data/auth_repository_impl.dart';
 import 'package:nutriguide/features/auth/data/token_store.dart';
 import 'package:nutriguide/features/auth/domain/auth_repository.dart';
 import 'package:nutriguide/features/catalog/data/catalog_sync.dart';
+import 'package:nutriguide/features/lessons/data/lessons_api.dart';
 import 'package:nutriguide/features/logging/data/logging_providers.dart';
 import 'package:nutriguide/features/logging/presentation/sync_lifecycle.dart';
 import 'package:nutriguide/features/plan/data/plan_api.dart';
@@ -33,6 +34,7 @@ import 'package:nutriguide/features/profile/data/profile_photo.dart';
 import 'package:nutriguide/features/profile/data/profile_repository.dart';
 import 'package:nutriguide/features/profile/domain/profile_repository.dart';
 import 'package:nutriguide/features/profile/presentation/onboarding_controller.dart';
+import 'package:nutriguide/features/progress/data/adaptive_api.dart';
 import 'package:nutriguide/features/progress/data/progress_providers.dart';
 import 'package:nutriguide/features/progress/data/progress_repository.dart';
 import 'package:nutriguide/features/reference/data/reference_repository.dart';
@@ -157,6 +159,8 @@ Future<void> pumpNutriguide(
         syncApiProvider.overrideWithValue(syncApi ?? OfflineSyncApi()),
         waterApiProvider.overrideWithValue(waterApi ?? OfflineWaterApi()),
         userContextRefreshProvider.overrideWithValue(() async {}),
+        adaptiveSuggestionProvider.overrideWith((ref) async => null),
+        lessonTodayProvider.overrideWith((ref) async => null),
         progressApiProvider.overrideWithValue(
           progressApi ?? OfflineProgressApi(),
         ),

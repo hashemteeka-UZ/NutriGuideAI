@@ -6,6 +6,7 @@ import 'package:json_annotation/json_annotation.dart';
 
 import 'consumption_log_out.dart';
 import 'day_plan_out.dart';
+import 'health_reading_out.dart';
 import 'meal_pref.dart';
 import 'water_log_out.dart';
 import 'weight_point.dart';
@@ -17,7 +18,9 @@ class SyncChanges {
   const SyncChanges({
     required this.consumptionLogs,
     required this.deletedConsumptionLogIds,
+    required this.deletedHealthReadingUuids,
     required this.deletedWaterLogIds,
+    required this.healthReadings,
     required this.mealPrefs,
     required this.plans,
     required this.profileChanged,
@@ -32,8 +35,12 @@ class SyncChanges {
   final List<ConsumptionLogOut> consumptionLogs;
   @JsonKey(name: 'deleted_consumption_log_ids')
   final List<int> deletedConsumptionLogIds;
+  @JsonKey(name: 'deleted_health_reading_uuids')
+  final List<String> deletedHealthReadingUuids;
   @JsonKey(name: 'deleted_water_log_ids')
   final List<int> deletedWaterLogIds;
+  @JsonKey(name: 'health_readings')
+  final List<HealthReadingOut> healthReadings;
   @JsonKey(name: 'meal_prefs')
   final List<MealPref> mealPrefs;
   final List<DayPlanOut> plans;

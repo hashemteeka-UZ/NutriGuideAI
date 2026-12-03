@@ -12,7 +12,7 @@ void main() {
       'مناسبة لسعراتك',
     );
     expect(reasonLabel('HIGH_PROTEIN', languageCode: 'en'), 'High in protein');
-    expect(reasonLabel('LOW_SODIUM', languageCode: 'ar'), 'قليلة الصوديوم');
+    expect(reasonLabel('LOW_SODIUM', languageCode: 'ar'), 'قليلة الملح');
     expect(reasonLabel('LOW_SUGAR', languageCode: 'en'), 'Low in sugar');
     expect(
       reasonLabel('LOW_SATURATED_FAT', languageCode: 'ar'),

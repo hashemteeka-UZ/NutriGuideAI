@@ -253,3 +253,106 @@ def test_profile_values_are_not_logged(client: TestClient, integrity_conn: Conne
     rendered = "\n".join(f"{record.getMessage()} {record.__dict__}" for record in records)
     for secret in ("181.25", "93.75", "1984-11-03", "America/Adak", "1875", PASSWORD):
         assert secret not in rendered
+
+
+def test_adaptive_suggestion_reads_and_refuses_accept_without_data(
+    client: TestClient, integrity_conn: Connection
+) -> None:
+    _catalog(integrity_conn)
+    headers = _register(client)
+    assert client.put("/api/v1/me/profile", json=_body(), headers=headers).status_code == 200
+
+    response = client.get("/api/v1/me/targets/adaptive-suggestion", headers=headers)
+    assert response.status_code == 200, response.text
+    body = response.json()
+    assert body["status"] == "INSUFFICIENT_DATA"
+    assert body["proposed_target_kcal"] is None
+    assert body["trend"] == []  # the only weight is today; the window ends yesterday
+
+    accept = client.post("/api/v1/me/targets/adaptive-suggestion/accept", headers=headers)
+    assert accept.status_code == 409
+    assert accept.json()["code"] == "NO_ADAPTIVE_SUGGESTION"
+    target = client.get("/api/v1/me/targets", headers=headers).json()["target"]
+    assert (target["reason"], target["adaptive_offset_kcal"]) == ("INITIAL", 0)
+
+
+def test_ramadan_mode_is_off_by_default_and_survives_a_profile_save(
+    client: TestClient, integrity_conn: Connection
+) -> None:
+    _catalog(integrity_conn)
+    headers = _register(client)
+    assert (
+        client.put("/api/v1/me/ramadan-mode", json={"enabled": True}, headers=headers).json()[
+            "code"
+        ]
+        == "PROFILE_NOT_FOUND"
+    )
+    assert client.put("/api/v1/me/profile", json=_body(), headers=headers).status_code == 200
+    assert (
+        client.get("/api/v1/me/profile", headers=headers).json()["profile"]["ramadan_mode"] is False
+    )
+
+    response = client.put("/api/v1/me/ramadan-mode", json={"enabled": True}, headers=headers)
+    assert response.status_code == 200, response.text
+    assert response.json() == {"enabled": True}
+    # A later profile save does not carry the flag, so it must not reset it.
+    assert client.put("/api/v1/me/profile", json=_body(), headers=headers).status_code == 200
+    assert (
+        client.get("/api/v1/me/profile", headers=headers).json()["profile"]["ramadan_mode"] is True
+    )
+    assert client.put(
+        "/api/v1/me/ramadan-mode", json={"enabled": False}, headers=headers
+    ).json() == {"enabled": False}
+
+
+def test_lesson_of_the_day_in_both_languages_and_progress(
+    client: TestClient, integrity_conn: Connection
+) -> None:
+    _catalog(integrity_conn)
+    headers = _register(client)
+    assert client.put("/api/v1/me/profile", json=_body(), headers=headers).status_code == 200
+
+    today = client.get("/api/v1/lessons/today", headers=headers)
+    assert today.status_code == 200, today.text
+    lesson = today.json()["lesson"]
+    assert today.json()["reason"] == "NEXT"
+    assert lesson["status"] == "draft"
+    assert len(lesson["quiz"]["options"]) == 3
+    assert lesson["task"]["done"] is False
+    english = client.get(
+        "/api/v1/lessons/today", headers={**headers, "Accept-Language": "en"}
+    ).json()
+    assert english["reason"] == "TODAY"
+    assert english["lesson"]["id"] == lesson["id"]
+    assert english["lesson"]["title"] != lesson["title"]
+
+    answer = lesson["quiz"]["correct"]
+    done = client.post(
+        f"/api/v1/lessons/{lesson['id']}/progress", json={"quiz_answer": answer}, headers=headers
+    )
+    assert done.status_code == 200, done.text
+    assert (done.json()["lesson"]["completed"], done.json()["lesson"]["quiz_correct"]) == (
+        True,
+        True,
+    )
+    missing = client.post("/api/v1/lessons/nope/progress", json={}, headers=headers)
+    assert (missing.status_code, missing.json()["code"]) == (404, "LESSON_NOT_FOUND")
+    bad = client.post(
+        f"/api/v1/lessons/{lesson['id']}/progress", json={"quiz_answer": 3}, headers=headers
+    )
+    assert bad.status_code == 422
+
+
+def test_cook_with_needs_ingredients_and_answers_for_the_user(
+    client: TestClient, integrity_conn: Connection
+) -> None:
+    _catalog(integrity_conn)
+    headers = _register(client)
+    empty = client.post("/api/v1/meals/cook-with", json={"ingredient_ids": []}, headers=headers)
+    assert empty.status_code == 422
+    assert client.put("/api/v1/me/profile", json=_body(), headers=headers).status_code == 200
+    response = client.post(
+        "/api/v1/meals/cook-with", json={"ingredient_ids": [1, 2, 3]}, headers=headers
+    )
+    assert response.status_code == 200, response.text
+    assert isinstance(response.json()["matches"], list)

@@ -13,9 +13,14 @@ from app.services.condition_limits import LimitSource, ResolvedLimit, ResolvedLi
 from app.services.meal_filter import SLOT_OCCASION, MealFacts, UserPreferences
 from app.services.optimizer import _Choice, _verify, optimize_day
 from app.services.planner import (
+    RAMADAN_TEMPLATE,
+    REGULAR_TEMPLATE,
     NoFeasiblePlanError,
     PlanTarget,
     plan_day,
+    plan_slot_template,
+    slot_target_kcal,
+    slot_template,
 )
 
 D = Decimal
@@ -649,3 +654,83 @@ def test_every_pass_unknown_raises_planner_timeout(monkeypatch: pytest.MonkeyPat
     monkeypatch.setattr(optimizer, "_solve", unknown)
     with pytest.raises(PlannerTimeoutError, match="UNKNOWN"):
         _optimize(_in_band_mains())
+
+
+# --- Ramadan slot template (v2) ---------------------------------------------------------
+
+
+def _ramadan_meals() -> list[MealFacts]:
+    """Suhoor 40 % and iftar 45 % of 2000 kcal; a lunch meal that must not be used."""
+    return [
+        _meal(1, ("BREAKFAST",), ref="B", kcal=800),
+        _meal(2, ("LUNCH",), ref="L", kcal=700),
+        _meal(3, ("DINNER",), ref="D", kcal=900),
+        _meal(4, ("SNACK",), ref="S1", kcal=300),
+        _meal(5, ("SNACK",), ref="S2", kcal=300),
+    ]
+
+
+def test_ramadan_day_has_suhoor_iftar_and_one_snack() -> None:
+    result = optimize_day(
+        _ramadan_meals(),
+        _prefs(),
+        _limits(),
+        _target(),
+        PLAN_DATE,
+        NUTRIENT_CODES,
+        template=RAMADAN_TEMPLATE,
+    )
+    assert result.slot_band_pass is True
+    assert result.plan.kcal_within_10pct
+    assert [item.slot for item in result.plan.items] == ["BREAKFAST", "DINNER", "SNACK"]
+    assert _ids(result) == [1, 3, 4]
+    assert result.plan.totals["energy_kcal"] == D(2000)
+
+
+def test_ramadan_greedy_uses_the_same_template() -> None:
+    day = plan_day(
+        _ramadan_meals(),
+        _prefs(),
+        _limits(),
+        _target(),
+        PLAN_DATE,
+        NUTRIENT_CODES,
+        RAMADAN_TEMPLATE,
+    )
+    slots = [item.slot for item in day.items]
+    assert slots[:2] == ["BREAKFAST", "DINNER"]
+    assert set(slots[2:]) <= {"SNACK"}
+    assert len(slots[2:]) <= RAMADAN_TEMPLATE.max_snacks
+
+
+def test_ramadan_verification_rejects_a_lunch() -> None:
+    chosen = (
+        _Choice("breakfast", MealSlot.BREAKFAST, _ramadan_meals()[0], D("1.0"), {}, None),
+        _Choice("lunch", MealSlot.LUNCH, _ramadan_meals()[1], D("1.0"), {}, None),
+        _Choice("dinner", MealSlot.DINNER, _ramadan_meals()[2], D("1.0"), {}, None),
+    )
+    with pytest.raises(AssertionError, match="POSITION:lunch"):
+        _verify(
+            chosen,
+            _prefs(),
+            _limits(),
+            _target(),
+            frozenset(),
+            NUTRIENT_CODES,
+            NUTRIENT_CODES,
+            kcal_band=False,
+            template=RAMADAN_TEMPLATE,
+        )
+
+
+def test_slot_templates_keep_the_day_whole_and_old_plans_regular() -> None:
+    for template in (REGULAR_TEMPLATE, RAMADAN_TEMPLATE):
+        assert sum(template.shares.values()) + template.snack_share == 1
+    assert slot_target_kcal("BREAKFAST", D(2000), 0, RAMADAN_TEMPLATE) == D(800)
+    assert slot_target_kcal("DINNER", D(2000), 1, RAMADAN_TEMPLATE) == D(900)
+    assert slot_target_kcal("SNACK", D(2000), 1, RAMADAN_TEMPLATE) == D(300)
+    assert plan_slot_template(None) is REGULAR_TEMPLATE
+    assert plan_slot_template({"target": {}}) is REGULAR_TEMPLATE
+    assert plan_slot_template({"slot_template": "RAMADAN"}) is RAMADAN_TEMPLATE
+    assert slot_template(True) is RAMADAN_TEMPLATE
+    assert slot_template(False) is REGULAR_TEMPLATE

@@ -20,9 +20,11 @@ Target _$TargetFromJson(Map<String, dynamic> json) => Target(
   tdeeKcal: json['tdee_kcal'] as num,
   validFrom: DateTime.parse(json['valid_from'] as String),
   wasFloorApplied: json['was_floor_applied'] as bool,
+  adaptiveOffsetKcal: (json['adaptive_offset_kcal'] as num?)?.toInt() ?? 0,
 );
 
 Map<String, dynamic> _$TargetToJson(Target instance) => <String, dynamic>{
+  'adaptive_offset_kcal': instance.adaptiveOffsetKcal,
   'based_on_weight_kg': instance.basedOnWeightKg,
   'bmr_kcal': instance.bmrKcal,
   'carb_g': instance.carbG,

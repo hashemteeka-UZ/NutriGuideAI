@@ -859,7 +859,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mealMacroKcal => 'سعرة';
 
   @override
-  String get mealSodium => 'الصوديوم (الملح)';
+  String get mealSodium => 'الملح';
 
   @override
   String get mealSaturatedFat => 'الدهون المشبعة';
@@ -941,7 +941,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get nutrientCholesterol => 'كوليسترول';
 
   @override
-  String get nutrientSodium => 'صوديوم';
+  String get nutrientSodium => 'الملح';
 
   @override
   String get nutrientPotassium => 'بوتاسيوم';
@@ -2314,4 +2314,1238 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get themeTitle => 'المظهر';
+
+  @override
+  String get smartAddLabel => 'إضافة ذكية';
+
+  @override
+  String get smartAddTitle => 'إضافة ذكية';
+
+  @override
+  String get smartAddSubtitle => 'اختر طريقة التسجيل';
+
+  @override
+  String get smartPhotoTitle => 'صوّر طبقك';
+
+  @override
+  String get smartPhotoHint => 'نقدّر مكوّنات طبقك من صورة';
+
+  @override
+  String get smartScanTitle => 'امسح منتجًا';
+
+  @override
+  String get smartScanHint => 'الباركود يكشف درجة المنتج الصحية';
+
+  @override
+  String get smartVoiceTitle => 'تكلّم';
+
+  @override
+  String get smartVoiceHint => 'قل ما أكلته بصوتك';
+
+  @override
+  String get smartAskTitle => 'اسأل المساعد';
+
+  @override
+  String get smartAskHint => 'أسئلة عن أكلك وخطتك';
+
+  @override
+  String get smartReadingTitle => 'سجّل قراءة';
+
+  @override
+  String get smartReadingHint => 'ضغط الدم أو سكر الدم';
+
+  @override
+  String get smartSoon => 'قريبًا';
+
+  @override
+  String get smartQuickSection => 'سجّل بسرعة';
+
+  @override
+  String get smartSmartSection => 'بالذكاء';
+
+  @override
+  String get gradeCapHighLight => 'يوجد عنصر مرتفع، لذا الدرجة لا تتجاوز ج';
+
+  @override
+  String get gradeCapHighCondition => 'عنصر مهم لحالتك مرتفع، لذا الدرجة د';
+
+  @override
+  String get gradeCapMediumCondition =>
+      'عنصر مهم لحالتك متوسط، لذا الدرجة لا تتجاوز ب';
+
+  @override
+  String get gradeCapDrinkSugars =>
+      'سكريات المشروب متوسطة، لذا الدرجة لا تتجاوز ب';
+
+  @override
+  String get healthTitle => 'قراءاتي';
+
+  @override
+  String get healthBp => 'الضغط';
+
+  @override
+  String get healthGlucose => 'السكر';
+
+  @override
+  String get healthAdd => 'أضف قراءة';
+
+  @override
+  String get healthEmptyBp => 'لا توجد قراءات ضغط بعد';
+
+  @override
+  String get healthEmptyGlucose => 'لا توجد قراءات سكر بعد';
+
+  @override
+  String get healthEmptyBody => 'سجّل قراءتك الأولى لتتابع تغيّرها مع أكلك';
+
+  @override
+  String healthUrgentBanner(String number) {
+    return 'راجع طبيبك أو اتصل بالإسعاف $number إذا شعرت بأعراض';
+  }
+
+  @override
+  String get healthPending => 'بانتظار الرفع';
+
+  @override
+  String get healthRejected => 'لم يقبلها الخادم';
+
+  @override
+  String get healthChartOpen => 'الرسم البياني';
+
+  @override
+  String get healthLatestTitle => 'آخر قراءة';
+
+  @override
+  String get healthLatestEmpty => 'سجّل قراءة ضغط أو سكر';
+
+  @override
+  String healthPulseValue(String bpm) {
+    return 'النبض $bpm';
+  }
+
+  @override
+  String get catBpNormal => 'طبيعي';
+
+  @override
+  String get catBpElevated => 'مرتفع قليلًا';
+
+  @override
+  String get catBpStage1 => 'ارتفاع درجة أولى';
+
+  @override
+  String get catBpStage2 => 'ارتفاع درجة ثانية';
+
+  @override
+  String get catBpCrisis => 'مرتفع جدًا';
+
+  @override
+  String get catGlucoseLow => 'منخفض';
+
+  @override
+  String get catGlucoseBelow => 'أقل من الهدف';
+
+  @override
+  String get catGlucoseIn => 'ضمن الهدف';
+
+  @override
+  String get catGlucoseAbove => 'أعلى من الهدف';
+
+  @override
+  String get catGlucoseHigh => 'مرتفع جدًا';
+
+  @override
+  String get ctxFasting => 'صائم';
+
+  @override
+  String get ctxBeforeMeal => 'قبل الأكل';
+
+  @override
+  String get ctxAfterMeal => 'بعد الأكل بساعتين';
+
+  @override
+  String get ctxRandom => 'وقت عشوائي';
+
+  @override
+  String get readingSheetAdd => 'قراءة جديدة';
+
+  @override
+  String get readingSheetEdit => 'تعديل القراءة';
+
+  @override
+  String get readingSystolic => 'الانقباضي';
+
+  @override
+  String get readingDiastolic => 'الانبساطي';
+
+  @override
+  String get readingPulse => 'النبض';
+
+  @override
+  String get readingPulseAdd => 'أضف النبض';
+
+  @override
+  String get readingPulseRemove => 'بدون نبض';
+
+  @override
+  String get readingGlucose => 'سكر الدم';
+
+  @override
+  String get readingUnitMmhg => 'ملم زئبق';
+
+  @override
+  String get readingUnitMgdl => 'ملغ/دسل';
+
+  @override
+  String get readingContext => 'متى قستها؟';
+
+  @override
+  String get readingTime => 'الوقت';
+
+  @override
+  String get readingSave => 'احفظ';
+
+  @override
+  String get readingDelete => 'احذف القراءة';
+
+  @override
+  String get readingSaved => 'حُفظت القراءة';
+
+  @override
+  String get readingDeleted => 'حُذفت القراءة';
+
+  @override
+  String get readingErrorRange => 'القيمة خارج المدى المسموح';
+
+  @override
+  String get readingErrorSystolic => 'يجب أن يكون الانقباضي أعلى من الانبساطي';
+
+  @override
+  String get readingErrorFuture => 'لا يمكن تسجيل قراءة في المستقبل';
+
+  @override
+  String get chartTitle => 'قراءاتك مع أكلك';
+
+  @override
+  String get chartWeek => 'أسبوع';
+
+  @override
+  String get chartMonth => 'شهر';
+
+  @override
+  String get chartTargetBand => 'النطاق المستهدف';
+
+  @override
+  String get chartSystolic => 'الانقباضي';
+
+  @override
+  String get chartDiastolic => 'الانبساطي';
+
+  @override
+  String get chartSodium => 'الملح اليومي';
+
+  @override
+  String get chartCarbs => 'الكربوهيدرات اليومية';
+
+  @override
+  String get chartEmpty => 'لا توجد قراءات في هذه الفترة';
+
+  @override
+  String get chartIntakeNote =>
+      'تظهر أعمدة الأكل للأيام التي حُسب التزامها في صفحة تقدّمي';
+
+  @override
+  String chartSummary(String count, String days) {
+    return '$count أيام فيها قراءات من $days';
+  }
+
+  @override
+  String get insightsTitle => 'ملاحظة من بياناتك';
+
+  @override
+  String get insightsMore => 'سجّل قراءات أكثر لنعطيك ملاحظة';
+
+  @override
+  String insightsBp(
+    String limit,
+    String over,
+    String overN,
+    String within,
+    String withinN,
+  ) {
+    return 'في الأيام التي تلت تجاوز الملح حدّك ($limit غ) كان متوسط ضغطك الانقباضي صباحًا $over، مقابل $within بعد الأيام الأخرى (عدد القراءات $overN و$withinN).';
+  }
+
+  @override
+  String insightsGlucose(String max, String mean, String min, String n) {
+    return 'بعد وجبات فيها $min–$max غ كربوهيدرات كان متوسط سكرك $mean ملغ/دسل (عدد القراءات $n).';
+  }
+
+  @override
+  String get insightsDisclaimer => 'ملاحظة وليست تشخيصًا؛ ناقشها مع طبيبك.';
+
+  @override
+  String get insightsOffline => 'تظهر الملاحظة عند الاتصال بالإنترنت';
+
+  @override
+  String get scanTitle => 'امسح منتجًا';
+
+  @override
+  String get scanHint => 'وجّه الكاميرا إلى الباركود';
+
+  @override
+  String get scanTorch => 'الإضاءة';
+
+  @override
+  String get scanManual => 'أدخل الرقم يدويًا';
+
+  @override
+  String get scanManualTitle => 'رقم الباركود';
+
+  @override
+  String get scanManualHint => 'من 8 إلى 14 رقمًا';
+
+  @override
+  String get scanManualGo => 'ابحث';
+
+  @override
+  String get scanInvalidCode => 'رقم الباركود غير صحيح';
+
+  @override
+  String get scanHistory => 'آخر ما مسحت';
+
+  @override
+  String get scanHistoryEmpty => 'لم تمسح أي منتج بعد';
+
+  @override
+  String get cameraWhyTitle => 'نحتاج الكاميرا لقراءة الباركود';
+
+  @override
+  String get cameraWhyBody =>
+      'نستخدم الكاميرا لقراءة رقم الباركود فقط، ولا نحفظ الصور ولا نرسلها.';
+
+  @override
+  String get cameraAllow => 'متابعة';
+
+  @override
+  String get cameraDenied =>
+      'الكاميرا غير مسموحة. أدخل الرقم يدويًا أو اسمح بها من إعدادات الهاتف.';
+
+  @override
+  String get productGradeLabel => 'الدرجة الصحية';
+
+  @override
+  String get productGradeUnknown => 'بيانات غير كافية لتقييم المنتج';
+
+  @override
+  String get productReasons => 'لماذا هذه الدرجة؟';
+
+  @override
+  String get productDrink => 'مشروب';
+
+  @override
+  String get lightFat => 'الدهون';
+
+  @override
+  String get lightSaturates => 'الدهون المشبعة';
+
+  @override
+  String get lightSugars => 'السكريات';
+
+  @override
+  String get lightSalt => 'الملح';
+
+  @override
+  String get levelLow => 'منخفض';
+
+  @override
+  String get levelMedium => 'متوسط';
+
+  @override
+  String get levelHigh => 'مرتفع';
+
+  @override
+  String get levelUnknown => 'غير معروف';
+
+  @override
+  String reasonPer100(String amount) {
+    return '$amount غ لكل 100';
+  }
+
+  @override
+  String reasonPerPortion(String amount) {
+    return '$amount غ في الحصة';
+  }
+
+  @override
+  String reasonCondition(String condition) {
+    return 'يهمّك بسبب $condition';
+  }
+
+  @override
+  String productAllergens(String list) {
+    return 'يحتوي على ما تتجنبه: $list';
+  }
+
+  @override
+  String get portionTitle => 'الكمية';
+
+  @override
+  String get portionGrams => 'غرام';
+
+  @override
+  String get portionServings => 'حصص';
+
+  @override
+  String portionGramsValue(String grams) {
+    return '$grams غ';
+  }
+
+  @override
+  String portionServingsValue(String count) {
+    return '$count حصة';
+  }
+
+  @override
+  String get portionKcal => 'سعرات';
+
+  @override
+  String get portionSugar => 'سكر (غ)';
+
+  @override
+  String get portionSalt => 'ملح (غ)';
+
+  @override
+  String get productAddLog => 'أضف إلى سجلي';
+
+  @override
+  String get productAdded => 'أُضيف إلى سجلك';
+
+  @override
+  String get productNotFoundTitle => 'لم نجد هذا المنتج';
+
+  @override
+  String get productNotFoundBody =>
+      'أدخل القيم من جدول القيم الغذائية على العبوة لنقيّمه لك.';
+
+  @override
+  String get productPhotoLabel => 'صوّر جدول القيم الغذائية';
+
+  @override
+  String get productManualEntry => 'أدخل القيم يدويًا';
+
+  @override
+  String get productBusy => 'البحث مشغول الآن، حاول بعد دقيقة';
+
+  @override
+  String get productOffline =>
+      'لا يوجد اتصال. البحث عن المنتجات يحتاج الإنترنت.';
+
+  @override
+  String get productError => 'تعذّر جلب المنتج';
+
+  @override
+  String get productRetry => 'حاول مجددًا';
+
+  @override
+  String get labelFormTitle => 'قيم المنتج';
+
+  @override
+  String get labelFormPer100 => 'القيم لكل 100 غ أو 100 مل';
+
+  @override
+  String get labelName => 'اسم المنتج';
+
+  @override
+  String get labelEnergy => 'السعرات';
+
+  @override
+  String get labelFat => 'الدهون (غ)';
+
+  @override
+  String get labelSaturates => 'الدهون المشبعة (غ)';
+
+  @override
+  String get labelSugars => 'السكريات (غ)';
+
+  @override
+  String get labelSalt => 'الملح (غ)';
+
+  @override
+  String get labelCarbs => 'الكربوهيدرات (غ)';
+
+  @override
+  String get labelProtein => 'البروتين (غ)';
+
+  @override
+  String get labelServing => 'حجم الحصة (غ)';
+
+  @override
+  String get labelIsDrink => 'هذا مشروب';
+
+  @override
+  String get labelSave => 'احفظ وقيّم';
+
+  @override
+  String get labelEnergyRequired => 'أدخل السعرات لكل 100';
+
+  @override
+  String get labelInvalid => 'تحقق من القيم';
+
+  @override
+  String get devicesTitle => 'الأجهزة الذكية';
+
+  @override
+  String get devicesExplain =>
+      'نقرأ بياناتك من Health Connect، الذي تكتب فيه ساعتك أو جهاز الضغط أو حساس السكر.';
+
+  @override
+  String get devicesMissing => 'Health Connect غير مثبّت على هذا الهاتف.';
+
+  @override
+  String get devicesInstall => 'ثبّت Health Connect';
+
+  @override
+  String get devicesConnect => 'اتصال';
+
+  @override
+  String get devicesSyncNow => 'مزامنة الآن';
+
+  @override
+  String get devicesDisconnect => 'قطع الاتصال';
+
+  @override
+  String get devicesLastSync => 'آخر مزامنة الآن';
+
+  @override
+  String get devicesNotice =>
+      'التطبيق ليس جهاز إنذار طبي ولا يراقبك لحظيًا. في الطوارئ اتصل بالإسعاف.';
+
+  @override
+  String get devicesHeart => 'نبض القلب';
+
+  @override
+  String get devicesSleep => 'النوم';
+
+  @override
+  String get devicesSteps => 'الخطوات';
+
+  @override
+  String get devicesReadingAlert => 'قراءتك مرتفعة';
+
+  @override
+  String get devicesReadingBody =>
+      'أعد القياس بعد 5 دقائق وأنت مرتاح. إذا استمرت أو شعرت بأعراض، راجع طبيبك.';
+
+  @override
+  String devicesCallAmbulance(String number) {
+    return 'اتصال بالإسعاف $number';
+  }
+
+  @override
+  String get devicesMorning => 'ملخص الصباح عند الاستيقاظ';
+
+  @override
+  String get visionGuideTitle => 'صوّر الطبق من الأعلى';
+
+  @override
+  String get visionGuideBody => 'صوّر الطبق من الأعلى وفي إضاءة جيدة';
+
+  @override
+  String get visionCamera => 'الكاميرا';
+
+  @override
+  String get visionGallery => 'المعرض';
+
+  @override
+  String get visionAnalysing => 'نتعرف على المكونات...';
+
+  @override
+  String get visionHintIngredients => 'نتعرف على المكونات...';
+
+  @override
+  String get visionHintAmounts => 'نقدّر الكميات...';
+
+  @override
+  String get visionHintMatch => 'نطابقها مع وجباتنا...';
+
+  @override
+  String get visionCancel => 'إلغاء';
+
+  @override
+  String get visionNotFood => 'هذه الصورة ليست طبق طعام';
+
+  @override
+  String get visionDisabled => 'التعرف بالصورة متوقف على هذا الخادم';
+
+  @override
+  String visionQuota(String when) {
+    return 'انتهت محاولات اليوم. تتجدد عند $when';
+  }
+
+  @override
+  String get visionOffline => 'التعرّف على الصورة يحتاج اتصالاً بالشبكة';
+
+  @override
+  String get visionConsent =>
+      'نرسل الصورة إلى نموذج للتعرّف على الطعام، بلا اسمك أو بريدك';
+
+  @override
+  String get visionConsentAccept => 'أوافق';
+
+  @override
+  String get aiConsentTitle => 'قبل أن نبدأ';
+
+  @override
+  String get aiConsentGemini => 'الصور والصوت والأسئلة تعالجها Google Gemini.';
+
+  @override
+  String get aiConsentReviewers =>
+      'في الخدمة المجانية قد تستخدم Google ما يُرسل لتحسين منتجاتها، وقد يقرأه مراجعون بشريون. لا تصوّر وجوهًا أو وثائق أو أي شيء شخصي، ولا تكتب تفاصيل شخصية.';
+
+  @override
+  String get aiConsentNever =>
+      'لا نرسل اسمك أو بريدك أو عمرك أو وزنك أو قراءاتك الخام.';
+
+  @override
+  String get aiConsentNotMedical =>
+      'المساعد يعطي معلومات غذائية عامة، وليس نصيحة طبية أو تشخيصًا.';
+
+  @override
+  String get aiConsentAdults => 'للبالغين من 18 سنة فما فوق.';
+
+  @override
+  String get aiConsentLater => 'ليس الآن';
+
+  @override
+  String get visionNoneOfThese => 'ليست أيًا منها';
+
+  @override
+  String get visionAddIngredient => 'أضف مكونًا';
+
+  @override
+  String get visionLogMeal => 'سجّل الوجبة';
+
+  @override
+  String get visionPortionSmall => 'صغيرة';
+
+  @override
+  String get visionPortionMedium => 'متوسطة';
+
+  @override
+  String get visionPortionLarge => 'كبيرة';
+
+  @override
+  String get visionAnchorFist => 'قبضة يد ≈ 150 غ';
+
+  @override
+  String get visionAnchorCup => 'كوب ≈ 240 غ';
+
+  @override
+  String get visionAnchorSpoon => 'ملعقة كبيرة ≈ 15 غ';
+
+  @override
+  String get visionConfidenceLow => 'ثقة منخفضة';
+
+  @override
+  String get visionConfidenceMedium => 'ثقة متوسطة';
+
+  @override
+  String get visionConfidenceHigh => 'ثقة عالية';
+
+  @override
+  String get visionUnmatched => 'اختر المكوّن من البحث قبل التسجيل';
+
+  @override
+  String get visionSafe => 'مناسبة لخطتك';
+
+  @override
+  String get visionReview => 'راجعها قبل التسجيل';
+
+  @override
+  String get visionDelete => 'حذف';
+
+  @override
+  String get assistantWelcome => 'مرحبًا، أنا المرشد';
+
+  @override
+  String get assistantTyping => 'يكتب الآن...';
+
+  @override
+  String get assistantHint => 'اكتب سؤالك';
+
+  @override
+  String get assistantSend => 'إرسال';
+
+  @override
+  String get assistantUrgent => 'هذا يحتاج رعاية عاجلة.';
+
+  @override
+  String get assistantSources => 'المصادر';
+
+  @override
+  String get assistantConfirm => 'تأكيد';
+
+  @override
+  String get assistantCancel => 'إلغاء';
+
+  @override
+  String get assistantHistory => 'المحادثات السابقة';
+
+  @override
+  String get assistantDeleteAll => 'حذف الكل';
+
+  @override
+  String get assistantQuota => 'وصلت إلى حد اليوم. تتجدد المحاولات لاحقًا.';
+
+  @override
+  String get assistantMic => 'صوت';
+
+  @override
+  String get assistantMicWhyTitle => 'نحتاج الميكروفون للكلام';
+
+  @override
+  String get assistantMicWhyBody =>
+      'نحوّل كلامك إلى نص. التسجيل يُرفع ثم يُحذف من الهاتف، ولا يُرسل السؤال حتى تضغط إرسال.';
+
+  @override
+  String get assistantMicDenied => 'لم يُمنح إذن الميكروفون';
+
+  @override
+  String get assistantSwapDone => 'تم الاستبدال';
+
+  @override
+  String get assistantChipKcal => 'كم باقي من سعراتي؟';
+
+  @override
+  String get assistantChipNext => 'شن الوجبة الجاية؟';
+
+  @override
+  String get assistantChipReading => 'كيف قراءتي الأخيرة؟';
+
+  @override
+  String get assistantChipSodium => 'كم الملح المسموح في اليوم؟';
+
+  @override
+  String get assistantAskMeal => 'اسأل عن هذه الوجبة';
+
+  @override
+  String get assistantToday => 'رؤية اليوم';
+
+  @override
+  String get adaptiveTitle => 'سعراتك حسب وزنك الحقيقي';
+
+  @override
+  String get adaptiveTrendLegend =>
+      'الخط: اتجاه وزنك (متوسط متحرك). النقاط: أوزانك المسجّلة.';
+
+  @override
+  String adaptiveInsufficient(
+    Object logged,
+    Object minDays,
+    Object minWeights,
+    Object percent,
+    Object weights,
+  ) {
+    return 'نحتاج $minDays يومًا على الأقل تُسجَّل وجباتك في $percent% منها، و$minWeights أوزان. حتى الآن: $logged يومًا مسجّلًا و$weights أوزان.';
+  }
+
+  @override
+  String get adaptiveUnreliable =>
+      'الأرقام لا تبدو مكتملة، ربما لم تُسجَّل كل الوجبات، لذلك لن نقترح أي تغيير.';
+
+  @override
+  String adaptiveNoChange(Object target) {
+    return 'احتياجك الفعلي قريب من المحسوب، فهدفك الحالي $target سعرة مناسب.';
+  }
+
+  @override
+  String adaptiveCooldown(Object date) {
+    return 'عُدِّل هدفك مؤخرًا. نراجعه من جديد يوم $date.';
+  }
+
+  @override
+  String get adaptiveAtLimit => 'لا يمكن تعديل هدفك أكثر من ذلك بأمان.';
+
+  @override
+  String adaptiveReason(
+    Object change,
+    Object current,
+    Object days,
+    Object estimated,
+    Object intake,
+  ) {
+    return 'متوسط ما سجّلته $intake سعرة يوميًا، وتغيّر وزنك $change خلال $days يومًا، فاحتياجك الفعلي حوالي $estimated سعرة بدل $current.';
+  }
+
+  @override
+  String adaptiveProposal(Object from, Object to) {
+    return 'نقترح تغيير هدفك اليومي من $from إلى $to سعرة.';
+  }
+
+  @override
+  String get adaptiveNote =>
+      'لا يتغير شيء إلا بموافقتك، والتغيير لا يتجاوز 150 سعرة في الأسبوع.';
+
+  @override
+  String get adaptiveAccept => 'اعتمد الهدف الجديد';
+
+  @override
+  String get adaptiveLater => 'ليس الآن';
+
+  @override
+  String get adaptiveAccepted => 'تم تحديث هدفك اليومي';
+
+  @override
+  String get adaptiveAcceptFailed => 'تعذّر تحديث الهدف، حاول لاحقًا';
+
+  @override
+  String get reportTitle => 'تقرير لأخصائي التغذية';
+
+  @override
+  String get reportAccountRow => 'تقرير PDF لأخصائي التغذية';
+
+  @override
+  String get reportIntro =>
+      'ملخص لما سجّلته في التطبيق خلال الفترة التي تختارها، تشاركه مع أخصائي التغذية أو طبيبك.';
+
+  @override
+  String get reportPrivacy =>
+      'يُنشأ التقرير على هاتفك ولا يُرفع إلى أي خادم، ولا يحتوي بريدك الإلكتروني. أنت تختار مع من تشاركه.';
+
+  @override
+  String reportDays(Object days) {
+    return 'آخر $days يومًا';
+  }
+
+  @override
+  String reportPreview(Object logged, Object readings, Object weights) {
+    return 'في هذه الفترة: $logged يومًا مسجّلًا، و$weights أوزان، و$readings قراءات.';
+  }
+
+  @override
+  String get reportShare => 'أنشئ التقرير وشاركه';
+
+  @override
+  String get reportBuilding => 'نجهّز التقرير...';
+
+  @override
+  String get reportFailed => 'تعذّر إنشاء التقرير';
+
+  @override
+  String reportPeriod(Object days, Object from, Object to) {
+    return 'الفترة: من $from إلى $to ($days يومًا)';
+  }
+
+  @override
+  String reportGenerated(Object date) {
+    return 'أُنشئ في $date';
+  }
+
+  @override
+  String get reportDisclaimer =>
+      'بيانات سجّلها المستخدم بنفسه في تطبيق NutriGuideAI. ليست تشخيصًا طبيًا.';
+
+  @override
+  String get reportProfile => 'الملف الصحي';
+
+  @override
+  String get reportGoal => 'الهدف';
+
+  @override
+  String get reportConditions => 'الحالات الصحية';
+
+  @override
+  String get reportNone => 'لا يوجد';
+
+  @override
+  String get reportSex => 'الجنس';
+
+  @override
+  String get reportMale => 'ذكر';
+
+  @override
+  String get reportFemale => 'أنثى';
+
+  @override
+  String get reportHeight => 'الطول';
+
+  @override
+  String get reportTarget => 'هدف السعرات اليومي';
+
+  @override
+  String get reportWeight => 'الوزن';
+
+  @override
+  String reportWeightLine(
+    Object change,
+    Object count,
+    Object first,
+    Object last,
+  ) {
+    return 'أول وزن $first، وآخر وزن $last، والتغيّر $change ($count أوزان).';
+  }
+
+  @override
+  String get reportNoData => 'لا توجد بيانات في هذه الفترة.';
+
+  @override
+  String get reportBp => 'ضغط الدم';
+
+  @override
+  String reportBpLine(Object count, Object diastolic, Object systolic) {
+    return '$count قراءة، والمتوسط $systolic/$diastolic ملم زئبق.';
+  }
+
+  @override
+  String get reportGlucose => 'سكر الدم';
+
+  @override
+  String reportGlucoseLine(Object count, Object mean) {
+    return '$count قراءة، والمتوسط $mean ملغ/دل.';
+  }
+
+  @override
+  String reportFastingLine(Object mean) {
+    return 'متوسط القراءات الصائمة: $mean ملغ/دل.';
+  }
+
+  @override
+  String get reportCategory => 'التصنيف';
+
+  @override
+  String get reportCount => 'العدد';
+
+  @override
+  String get reportAdherence => 'الالتزام بالخطة';
+
+  @override
+  String reportAdherenceLine(
+    Object achieved,
+    Object logged,
+    Object missed,
+    Object partial,
+    Object rate,
+  ) {
+    return '$logged يومًا مسجّلًا: $achieved محقق، $partial جزئي، $missed غير محقق. نسبة الالتزام $rate%.';
+  }
+
+  @override
+  String get reportNutrients =>
+      'السعرات والعناصر الغذائية (متوسط يومي في الأيام المسجّلة)';
+
+  @override
+  String get reportItem => 'البند';
+
+  @override
+  String get reportMean => 'المتوسط';
+
+  @override
+  String get reportKnownDays => 'أيام معروفة';
+
+  @override
+  String get reportUnknownDays => 'أيام غير معروفة';
+
+  @override
+  String get reportEnergy => 'السعرات (سعرة)';
+
+  @override
+  String get reportTargetMean => 'متوسط الهدف';
+
+  @override
+  String get reportSodium => 'الصوديوم (ملغ)';
+
+  @override
+  String get reportSugars => 'السكريات (غ)';
+
+  @override
+  String get reportSatFat => 'الدهون المشبعة (غ)';
+
+  @override
+  String get reportFiber => 'الألياف (غ)';
+
+  @override
+  String get reportUnknownNote =>
+      '«غير معروفة» تعني أن بعض وجبات اليوم ليس لها قيمة معروفة لهذا العنصر، فلا يُحسب اليوم صفرًا.';
+
+  @override
+  String get reportTopMeals => 'أكثر الوجبات تناولًا';
+
+  @override
+  String reportTimes(Object count) {
+    return '$count مرة';
+  }
+
+  @override
+  String reportLessons(Object count) {
+    return 'الدروس المكتملة: $count';
+  }
+
+  @override
+  String get reportSources =>
+      'تصنيف ضغط الدم حسب AHA/ACC 2017 (دون تغيير في إرشادات 2025)، وتصنيف السكر حسب ADA Standards of Care. القيم الغذائية من بيانات USDA.';
+
+  @override
+  String reportWeightDown(Object kg) {
+    return 'نقص $kg';
+  }
+
+  @override
+  String reportWeightUp(Object kg) {
+    return 'زيادة $kg';
+  }
+
+  @override
+  String get ramadanAccountRow => 'وضع رمضان';
+
+  @override
+  String get ramadanTitle => 'وضع رمضان';
+
+  @override
+  String get ramadanIntro =>
+      'عند التفعيل تُبنى خطط الأيام القادمة على وجبتين: السحور (40٪ من سعرات اليوم) والإفطار (45٪)، مع وجبة خفيفة واحدة بينهما (15٪). يبقى هدف اليوم وحدود الملح والسكر والدهون كما هي.';
+
+  @override
+  String get ramadanSwitch => 'تفعيل وضع رمضان';
+
+  @override
+  String get ramadanExistingPlans =>
+      'الخطط الموجودة لا تتغير؛ يُطبَّق الوضع على الخطط التي تُنشأ بعد الآن.';
+
+  @override
+  String get ramadanSuhoorTime => 'وقت السحور';
+
+  @override
+  String get ramadanIftarTime => 'وقت الإفطار';
+
+  @override
+  String get ramadanTimesNote =>
+      'الأوقات محفوظة على جهازك فقط، وتُستخدم لمواعيد الوجبات وتذكيراتها. تذكيرات الماء في رمضان تكون بين الإفطار والسحور فقط.';
+
+  @override
+  String get ramadanDiabetesWarning =>
+      'لديك سكري: راجع طبيبك قبل الصيام لتقييم الخطر وضبط الأدوية ومواعيدها. أوقف الصيام فورًا إذا كان سكر الدم أقل من 70 أو أعلى من 300 mg/dL، وأعد القياس بعد ساعة إلى ساعتين.';
+
+  @override
+  String get ramadanGeneralNote =>
+      'الصيام قرار صحي شخصي. إن كانت لديك حالة في القلب أو ارتفاع في ضغط الدم فاستشر طبيبك قبل الصيام، واشرب الماء بين الإفطار والسحور.';
+
+  @override
+  String get ramadanSource =>
+      'المصدر: IDF–DAR, Diabetes and Ramadan: Practical Guidelines 2021، ودليل IDF–DAR للصيام الآمن.';
+
+  @override
+  String get ramadanSaveFailed =>
+      'تعذّر حفظ وضع رمضان. تحقّق من الاتصال وحاول مجددًا.';
+
+  @override
+  String get ramadanOn => 'وضع رمضان مفعّل: السحور والإفطار';
+
+  @override
+  String get mealSlotSuhoor => 'السحور';
+
+  @override
+  String get mealSlotIftar => 'الإفطار';
+
+  @override
+  String get lessonTodayTitle => 'مهمة اليوم';
+
+  @override
+  String get lessonTodayOpen => 'درس دقيقة واحدة';
+
+  @override
+  String get lessonTaskDone => 'أنجزت مهمة اليوم';
+
+  @override
+  String get lessonTaskReadingMorning => 'سجّل قراءة ضغط قبل الساعة 12 ظهرًا';
+
+  @override
+  String lessonTaskSodium(Object mg) {
+    return 'اجعل ملح اليوم أقل من $mg غ';
+  }
+
+  @override
+  String get lessonTaskAllMeals => 'سجّل كل وجبات خطة اليوم';
+
+  @override
+  String get lessonTaskWater => 'اشرب هدف الماء اليوم';
+
+  @override
+  String get lessonTaskPostMeal => 'سجّل قراءة سكر بعد الوجبة بساعتين';
+
+  @override
+  String get lessonTaskOther => 'أكمل مهمة الدرس';
+
+  @override
+  String get lessonTaskPending =>
+      'يتحقق التطبيق من سجلاتك ويضع علامة النجاح وحده.';
+
+  @override
+  String get lessonTakeaway => 'الخلاصة';
+
+  @override
+  String get lessonQuiz => 'سؤال سريع';
+
+  @override
+  String get lessonQuizRight => 'إجابة صحيحة';
+
+  @override
+  String get lessonQuizWrong => 'ليست هذه؛ سيعود الدرس بعد 3 أيام للمراجعة.';
+
+  @override
+  String get lessonTask => 'مهمتك اليوم';
+
+  @override
+  String lessonSource(Object name) {
+    return 'المصدر: $name';
+  }
+
+  @override
+  String get lessonDraft => 'مسودة يراجعها الفريق';
+
+  @override
+  String get lessonNext => 'التالي';
+
+  @override
+  String get lessonFinish => 'تم';
+
+  @override
+  String get lessonAllDone => 'أنهيت كل الدروس المتاحة لك. دروس جديدة قريبًا.';
+
+  @override
+  String get lessonReview => 'مراجعة';
+
+  @override
+  String get lessonSaveFailed => 'تعذّر حفظ تقدّمك، حاول لاحقًا.';
+
+  @override
+  String get cookTitle => 'ماذا أطبخ بما عندي؟';
+
+  @override
+  String get cookSubtitle => 'اختر مكوناتك ونقترح وجبات تناسبك';
+
+  @override
+  String get cookIntro =>
+      'اختر المكونات الموجودة عندك، وسنرتب لك وجبات الكتالوج الأنسب: الأكثر استخدامًا لمكوناتك أولًا، ثم الأقرب لما تبقى من سعراتك اليوم. لا تظهر وجبة لا تناسب حساسيتك أو حالتك.';
+
+  @override
+  String get cookSearchHint => 'ابحث عن مكوّن';
+
+  @override
+  String get cookCommon => 'مكونات شائعة';
+
+  @override
+  String get cookSelected => 'عندك';
+
+  @override
+  String get cookFind => 'اعرض الوجبات';
+
+  @override
+  String cookHave(Object have, Object total) {
+    return 'لديك $have من $total';
+  }
+
+  @override
+  String cookMissing(Object items) {
+    return 'ينقصك: $items';
+  }
+
+  @override
+  String get cookNothingMissing => 'كل المكونات عندك';
+
+  @override
+  String cookRemaining(Object kcal) {
+    return 'تبقّى لك اليوم $kcal سعرة';
+  }
+
+  @override
+  String get cookEmpty => 'لا توجد وجبة مناسبة بهذه المكونات. أضف مكونًا آخر.';
+
+  @override
+  String get cookAddToPlan => 'أضف للخطة';
+
+  @override
+  String cookAdded(Object slot) {
+    return 'أُضيفت إلى خطة اليوم بدل $slot';
+  }
+
+  @override
+  String get cookNoSlot => 'لا توجد في خطة اليوم وجبة مناسبة لاستبدالها.';
+
+  @override
+  String get cookRejected => 'لا يمكن إضافتها لخطة اليوم دون تجاوز حدودك.';
+
+  @override
+  String get cookFailed => 'تعذّر الاتصال، حاول لاحقًا.';
+
+  @override
+  String get assistantTitle => 'المرشد الغذائي';
+
+  @override
+  String get assistantOnline => 'جاهز لأسئلتك';
+
+  @override
+  String get assistantNewChat => 'محادثة جديدة';
+
+  @override
+  String get assistantIntro =>
+      'اسألني عن أكلك وخطتك وقراءاتك. الأرقام تأتي من بيانات التطبيق، وليس من التخمين.';
+
+  @override
+  String get assistantThanks => 'شكرًا على رأيك';
+
+  @override
+  String get assistantHelpful => 'إجابة مفيدة';
+
+  @override
+  String get assistantNotHelpful => 'إجابة غير مفيدة';
+
+  @override
+  String get assistantTryInstead => 'أستطيع المساعدة في هذه بدلًا من ذلك';
+
+  @override
+  String get assistantMealsTitle => 'وجبات تناسبك';
+
+  @override
+  String get assistantNoMeals => 'لم أجد وجبة مناسبة الآن.';
+
+  @override
+  String get assistantNoOptions => 'لا توجد بدائل مناسبة الآن.';
+
+  @override
+  String get assistantSwapPick => 'اختر البديل';
+
+  @override
+  String get assistantSwapFailed => 'تعذّر الاستبدال، حاول لاحقًا.';
+
+  @override
+  String get assistantSwapRejected =>
+      'لا يمكن هذا الاستبدال دون تجاوز حدودك اليوم.';
+
+  @override
+  String get assistantHistoryEmpty => 'لا توجد محادثات محفوظة بعد.';
+
+  @override
+  String get assistantHistoryNote => 'المحادثات محفوظة على هاتفك فقط.';
+
+  @override
+  String get swipeDelete => 'حذف';
+
+  @override
+  String get waterDeleted => 'حُذف الكوب';
+
+  @override
+  String get undoAction => 'تراجع';
+
+  @override
+  String saltGrams(String grams) {
+    return '$grams غ';
+  }
+
+  @override
+  String saltWithSodium(String grams, String mg) {
+    return '$grams غ ملح · $mg ملغ صوديوم';
+  }
+
+  @override
+  String get reportSalt => 'الملح (غ)';
 }

@@ -30,6 +30,7 @@ TARGET_EXAMPLE = {
     "fat_g": 60,
     "fiber_g": 30,
     "was_floor_applied": False,
+    "adaptive_offset_kcal": 0,
 }
 
 SCREENING_EXAMPLE = {"eligible": True, "reasons": []}
@@ -59,6 +60,7 @@ PROFILE_EXAMPLE = {
     "allergens": [{"code": "GLUTEN", "severity": "AVOID"}],
     "ingredient_prefs": [{"ingredient_id": 18, "stance": "LIKE"}],
     "cuisines": ["LIBYAN"],
+    "ramadan_mode": False,
 }
 
 
@@ -149,8 +151,17 @@ class Profile(BaseModel):
     allergens: list[AllergenChoice]
     ingredient_prefs: list[IngredientChoice]
     cuisines: list[str]
+    ramadan_mode: bool = False
 
     model_config = with_example(PROFILE_EXAMPLE)
+
+
+class RamadanMode(BaseModel):
+    """Ramadan meal timing: suhoor and iftar instead of three meals (v2)."""
+
+    enabled: bool
+
+    model_config = with_example({"enabled": True}, forbid_extra=True)
 
 
 class Screening(BaseModel):
@@ -174,6 +185,7 @@ class Target(BaseModel):
     fat_g: float
     fiber_g: int
     was_floor_applied: bool
+    adaptive_offset_kcal: int = 0
 
     model_config = with_example(TARGET_EXAMPLE)
 

@@ -25,6 +25,14 @@ MIGRATION_SHA256: dict[str, str] = {
     "0006_drop_physiological_status.py": (
         "709abaaf42cbb59c9101bed6ba2d4b90f4a96ebbb686f4806663e00073f84e75"
     ),
+    "0007_smart_assistant.py": ("ec0795278b8c6ecc1ceee20d973626fd0829d750b8affb95b605ec3d5b74ef36"),
+    "0008_assistant_feedback.py": (
+        "8287a0e028f56fd3b0160415bdbf0e0212618ecc1944ba11b1ce4a33129e086c"
+    ),
+    "0009_adaptive_calories_ramadan.py": (
+        "7b2d1fc6ce33f3457631911272e96f2965a01092734ece3bbc89345d494df528"
+    ),
+    "0010_daily_lessons.py": ("f0a3b340d853544df6e7b681bd9b7156e461aab274c9be799371e23ba29cdbd2"),
 }
 
 EDITED_MESSAGE = (
